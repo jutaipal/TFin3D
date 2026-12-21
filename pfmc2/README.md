@@ -1,0 +1,139 @@
+# Experimental TF-to-PFMC2 generator (0.1.0)
+
+Code, tests, documentation and figure written by ChatGPT (OpenAI), under
+Jussi Taipale's scientific direction, 21 December 2026. Research prototype,
+not production annotation; no changes to existing motifscan package code.
+
+## Run
+
+Python 3.10+ with NumPy and Biopython; Matplotlib is optional for the SVG.
+Tested with NumPy 2.3.5, Biopython 1.89, Matplotlib 3.10.8.
+
+```bash
+pip install numpy biopython matplotlib
+nohup python generate_pfmc2.py SPI1 --plot > spi1.log 2>&1
+# Reproduce the same structure explicitly:
+nohup python generate_pfmc2.py SPI1 --pdb 8E3K --motif-id ID-0123 --plot > spi1_pinned.log 2>&1
+```
+
+Input: human TF gene symbol. Retrieves the representative human HT-SELEX
+motif from [Osmala/Taipale Lab's public collection](https://github.com/MariaOsmala/TFBS)
+(GitHub main, not the Zenodo archive), RCSB Search and Data APIs, mmCIF from
+RCSB, and [DNAproDB](https://dnaprodb.usc.edu/) computed hydrogen bonds.
+Motif IDs and study metadata are retained. A single representative is required;
+use --motif-id to resolve ambiguity. The original PFM is not modified.
+The pilot PMID mapping is verified for Jolma2013 only; other studies get ND.
+Cache downloads locally under .pfmc2_cache; use a fresh cache to update.
+
+Selects the first usable exact-human-gene protein entity in the first 50 RCSB
+search results (default tries 10; --max-candidates changes this).
+This is not an exhaustive search or resolution ranking. Requires complementary
+duplex, unique best PWM orientation/window, heavy-atom distance <=4 Å to motif,
+and mapped DNAproDB contacts. PWM log2 odds against uniform background,
+0.5 pseudocount and default minimum score 0 bits (NOT a calibrated p-value).
+No ortholog or paralog substitution. Unsuccessful candidates are reported;
+if none eligible, no PFMC2 is generated. PDB chain identities are verified
+against DNAproDB assembly mapping; only model 1, observed single protein chain.
+Missing terminal sugar atoms may be excluded from the paired fit, while
+retaining all observed nucleotides for motif scanning. The original geometry
+script has only this targeted change. No gaps/internal mismatches supported.
+
+## PFMC2 format, revision 0.1 (21 tab-separated rows, no header)
+
+Rows 1–16 follow Jolma et al., Nature 2015, DOI 10.1038/nature15518,
+Supplementary Table S3. Each row has one value per motif base, in motif 5'→3'
+orientation; reverse-strand rows are aligned to the corresponding forward
+column, not in reverse strand sequence order. ND means not determined; zero
+means the evaluated structure/database reports no bond of that category.
+Do not pass ND-containing records to strict legacy numeric readers.
+
+| Row | Content |
+|---:|---|
+|1–4|A, C, G, T PFM counts, respectively|
+|5|Forward major phosphate H-bond count|
+|6|Forward minor phosphate H-bond count|
+|7|Forward major sugar H-bond count|
+|8|Forward minor sugar H-bond count|
+|9|Forward major base H-bond count|
+|10|Forward minor base H-bond count|
+|11|Reverse minor base H-bond count|
+|12|Reverse major base H-bond count|
+|13|Reverse minor sugar H-bond count|
+|14|Reverse major sugar H-bond count|
+|15|Reverse minor phosphate H-bond count|
+|16|Reverse major phosphate H-bond count|
+|17|Continuous PFM position, azimuth degrees, radial Å, axial Å|
+|18|Motif-source PMID, structure-primary PMID, PDB ID, motif collection ID|
+|19|Geometry program, version|
+|20|Contact program, HBPLUS version|
+|21|Format version, PDB model, motif DNA chain, partner DNA chain, protein chain, signed anchor step offset, evidence flag, fractional-position method flag, COM scope flag|
+
+Row 21 flags: evidence 1 exact experimental human TF, 2 ortholog, 3 paralog,
+4 predicted (only 1 implemented). Fractional position 0 measured
+interpolation, 1 extrapolation. COM scope 0 all observed protein-chain atoms,
+1 standardized domain (not implemented). Anchor offset 0 measured first motif
+base pair, negative/positive for B-DNA extrapolation before/after paired
+coordinates. No hashes. PDB revision, source repository, motif metadata,
+program versions, candidate order, score and DNAproDB processing date in
+the provenance JSON.
+
+Position 1 is the first motif nucleotide, even if unpaired. Positive long axis
+is the matching strand 5'→3'; fitted by PCA of observed C1' pair midpoints.
+Zero azimuth is the vector from its C1' to its partner C1', perpendicular to
+the axis. Right-handed positive rotation about the long axis; modulo 360.
+For unpaired first nucleotide (or missing terminal sugar coordinates) use
+3.4 Å rise and +360/10.5° twist per base step from nearest paired coordinate.
+Position uses piecewise interpolation of paired-centre projections and
+3.4 Å/base extrapolation outside their interval. Mass-weighted COM of all
+observed atoms in the selected protein chain. This is not necessarily the
+full-length protein; constructs differ across PDB entries.
+
+## Contact coverage and limitations
+
+DNAproDB classifies helical nucleotide moieties into major-groove base (wg),
+minor-groove base (sg), phosphate (pp) and sugar (sr). See
+https://pmc.ncbi.nlm.nih.gov/articles/PMC7145614/.
+Count distinct direct atom-pair H bonds only (water_id NA); restrict to the
+selected protein chain. Require a mapped corresponding DNAproDB pair and
+evaluated interface. Unpaired or unclassifiable base columns get ND.
+Zero is conditional on the database and observed structure, not a statement
+about missing atoms or absence of contacts in vivo. DNAproDB does **not**
+assign phosphate/sugar H bonds to major/minor grooves, so eight rows remain
+ND; unsplit counts and raw bond assignments are separate audit TSVs. The
+four base rows are provisional, not validated as numerically equivalent to
+Jolma et al. 2015. Do not fill missing values with zero.
+
+## SPI1 pilot (human)
+
+ID-0123, original Jolma et al. Cell 2013 PMID 23332764. The TF-only run
+identified 42 RCSB candidate entities and rejected 40NP_3, then selected
+8E3K_3, human PU.1 ETS domain residues 165–270 (1.28 Å, primary PMID 37352101).
+Match AATAAGCGGAAGTG, 16.0292 bits. First usable paired base is motif base 3;
+anchor offset -2. COM at PFM position 8.837287, azimuth 349.964991 degrees,
+radial 11.065725 Å, axial 26.059095 Å. Three direct major-groove base
+H bonds (columns 8 and 9). Thirteen phosphate and sugar bonds are not assigned
+to a groove; the raw bond table gives actual counts (12 phosphate, one sugar).
+The first two columns have ND base contacts. The geometry is a straight-axis
+approximation. TF-only and PDB-pinned runs produced identical numeric output.
+
+Before production: benchmark against the legacy S3 motifs, derive/validate
+backbone groove assignments, curate complete study-to-PMID mapping, pin a
+Zenodo release or archive the selected source metadata, calibrate motif
+matching, assess agreement across PDB copies/structures and standardize
+domain COM scope. Batch only after that. The example is not a complete
+structure-aware motif.
+
+## DNAproDB integration (generator 0.2.0)
+
+The existing contact backend remains DNAproDB. Supply an exported JSON object,
+array, or directory of individual JSON records with `--dnaprodb-json`.
+For example: `python generate_pfmc2.py SPI1 --pdb 8E3K --dnaprodb-json 8e3k.json --dnaprodb-release 3.0` (specify release only if known).
+The separate `_motif_mapping.json` records nucleotide IDs, motif columns,
+protein chain, COM, coordinate frame and direct hydrogen bonds. It is our
+extension, not an upload format supported by DNAproDB. The 21-row PFMC2
+format is unchanged. The bundled SPI1 example is the previous 0.1.0 result.
+The current database download is a MongoDB dump; restore and export individual
+JSON records or arrays before using this adapter. Direct MongoDB access is not
+implemented. RCSB and motif metadata are still retrieved or read from cache.
+Cite Mitra et al., Nucleic Acids Research, doi:10.1093/nar/gkae970.
+Adapter tests use synthetic records; live integration has not been rerun.

@@ -1,0 +1,4 @@
+Add local DNAproDB JSON input and motif-coordinate mapping export
+
+Preserve PFMC2 layout and conservative contact annotations.
+Record source release and processing metadata; test local record selection.
