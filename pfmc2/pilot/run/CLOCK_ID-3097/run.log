@@ -1,0 +1,8 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/CLOCK_HT-SELEX_TTGAAT40NTAC_KN_NMCAYGTGYN_1_2.pfm
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.rcsb_gene_name.value%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22CLOCK%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+50%7D%7D%7D
+Motif ID-3097; 6 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/4H10/2
+GET https://data.rcsb.org/rest/v1/core/entry/4H10
+GET https://files.rcsb.org/download/4H10.cif
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=4h10
+pilot/run/CLOCK_ID-3097/CLOCK_4H10.pfmc2

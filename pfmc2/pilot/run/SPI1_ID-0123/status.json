@@ -1,0 +1,33 @@
+{
+  "tf": "SPI1",
+  "motif_id": "ID-0123",
+  "family": "ETS",
+  "config": {
+    "row": {
+      "tf": "SPI1",
+      "motif_id": "ID-0123",
+      "family": "ETS",
+      "pdb": "8E3K"
+    },
+    "max_candidates": 3,
+    "min_score": 0.0,
+    "dnaprodb_json": null,
+    "generator_version": "0.2.0"
+  },
+  "returncode": 0,
+  "pdb": "8E3K",
+  "width": 14,
+  "score_bits": 16.029209056840198,
+  "score_max_bits": 25.19094033651347,
+  "score_gap_bits": 59.25787256432416,
+  "known_base_cells": 48,
+  "possible_base_cells": 56,
+  "direct_base_hbonds": 3,
+  "position": 8.837287017886549,
+  "azimuth": 349.9649912064604,
+  "radial_A": 11.065725221452743,
+  "axial_A": 26.059094563967268,
+  "anchor_offset_bp": -2,
+  "status": "validated",
+  "elapsed_s": 0.84
+}

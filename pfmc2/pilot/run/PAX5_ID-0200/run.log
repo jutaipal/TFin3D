@@ -1,0 +1,24 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/PAX5_HT-SELEX_TACAGG20NGAC_Y_NGTCACGCWTSRNTGNNY_2_3.pfm
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.rcsb_gene_name.value%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22PAX5%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+50%7D%7D%7D
+Motif ID-0200; 2 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/1K78/3
+GET https://data.rcsb.org/rest/v1/core/entry/1K78
+GET https://files.rcsb.org/download/1K78.cif
+  ('C', 'G')/A: No complementary paired register found
+  ('C', 'H')/A: No complementary paired register found
+  ('D', 'G')/A: No complementary paired register found
+  ('D', 'H')/A: Best score -15.8017 bits below requested threshold 0.0
+  ('C', 'G')/E: No complementary paired register found
+  ('C', 'H')/E: No complementary paired register found
+  ('D', 'G')/E: No complementary paired register found
+  ('D', 'H')/E: Best score -15.8017 bits below requested threshold 0.0
+  ('C', 'G')/I: No complementary paired register found
+  ('C', 'H')/I: No complementary paired register found
+  ('D', 'G')/I: No complementary paired register found
+  ('D', 'H')/I: Best score -15.8017 bits below requested threshold 0.0
+Rejected 1K78_3: Tied motif/chain assignments; manual review required
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/1MDM/3
+GET https://data.rcsb.org/rest/v1/core/entry/1MDM
+GET https://files.rcsb.org/download/1MDM.cif
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=1mdm
+pilot/run/PAX5_ID-0200/PAX5_1MDM.pfmc2

@@ -1,0 +1,17 @@
+test_bad_dimensions (test_batch_pfmc2.BatchTests.test_bad_dimensions) ... ok
+test_cached_spi1_and_corruption (test_batch_pfmc2.BatchTests.test_cached_spi1_and_corruption) ... ok
+test_duplicate_and_invalid_id (test_batch_pfmc2.BatchTests.test_duplicate_and_invalid_id) ... ok
+test_panel (test_batch_pfmc2.BatchTests.test_panel) ... ok
+test_crystal (test_dna_motif_vector.Tests.test_crystal) ... skipped 'Download 1PUE or set PDB_PATH'
+test_fractional_pfm_position (test_dna_motif_vector.Tests.test_fractional_pfm_position) ... ok
+test_ideal_helix_both_ends (test_dna_motif_vector.Tests.test_ideal_helix_both_ends) ... ok
+test_pfm_and_strands (test_dna_motif_vector.Tests.test_pfm_and_strands) ... ok
+test_local (test_dnaprodb_io.Adapter.test_local) ... ok
+test_single_and_array (test_dnaprodb_io.Adapter.test_single_and_array) ... ok
+test_wrong_and_duplicate (test_dnaprodb_io.Adapter.test_wrong_and_duplicate) ... ok
+test_example (test_pfmc2.Example.test_example) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.340s
+
+OK (skipped=1)

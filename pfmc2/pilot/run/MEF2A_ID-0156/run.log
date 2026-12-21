@@ -1,0 +1,124 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/MEF2A_HT-SELEX_TAATAG20NTA_Q_KCTAWAAATAGM_1_3.pfm
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.rcsb_gene_name.value%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22MEF2A%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+50%7D%7D%7D
+Motif ID-0156; 7 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/3KOV/1
+GET https://data.rcsb.org/rest/v1/core/entry/3KOV
+GET https://files.rcsb.org/download/3KOV.cif
+  ('C', 'D')/A: No complementary paired register found
+  ('C', 'K')/A: No complementary paired register found
+  ('C', 'L')/A: No complementary paired register found
+  ('D', 'K')/A: No complementary paired register found
+  ('D', 'L')/A: No complementary paired register found
+  ('C', 'D')/B: No complementary paired register found
+  ('C', 'K')/B: No complementary paired register found
+  ('C', 'L')/B: No complementary paired register found
+  ('D', 'K')/B: No complementary paired register found
+  ('D', 'L')/B: No complementary paired register found
+  ('C', 'D')/I: No complementary paired register found
+  ('C', 'K')/I: No complementary paired register found
+  ('C', 'L')/I: No complementary paired register found
+  ('D', 'K')/I: No complementary paired register found
+  ('D', 'L')/I: No complementary paired register found
+  ('C', 'D')/J: No complementary paired register found
+  ('C', 'K')/J: No complementary paired register found
+  ('C', 'L')/J: No complementary paired register found
+  ('D', 'K')/J: No complementary paired register found
+  ('D', 'L')/J: No complementary paired register found
+Rejected 3KOV_1: Tied motif/chain assignments; manual review required
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/3MU6/1
+GET https://data.rcsb.org/rest/v1/core/entry/3MU6
+GET https://files.rcsb.org/download/3MU6.cif
+  ('E', 'G')/A: No complementary paired register found
+  ('E', 'H')/A: No complementary paired register found
+  ('F', 'G')/A: No complementary paired register found
+  ('F', 'H')/A: No complementary paired register found
+  ('E', 'G')/B: No complementary paired register found
+  ('E', 'H')/B: No complementary paired register found
+  ('F', 'G')/B: No complementary paired register found
+  ('F', 'H')/B: No complementary paired register found
+  ('E', 'G')/C: No complementary paired register found
+  ('E', 'H')/C: No complementary paired register found
+  ('F', 'G')/C: No complementary paired register found
+  ('F', 'H')/C: No complementary paired register found
+  ('E', 'G')/D: No complementary paired register found
+  ('E', 'H')/D: No complementary paired register found
+  ('F', 'G')/D: No complementary paired register found
+  ('F', 'H')/D: No complementary paired register found
+Rejected 3MU6_1: Tied motif/chain assignments; manual review required
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/3P57/1
+GET https://data.rcsb.org/rest/v1/core/entry/3P57
+GET https://files.rcsb.org/download/3P57.cif
+  ('E', 'G')/A: No complementary paired register found
+  ('E', 'H')/A: No complementary paired register found
+  ('E', 'K')/A: No complementary paired register found
+  ('E', 'L')/A: No complementary paired register found
+  ('F', 'G')/A: No complementary paired register found
+  ('F', 'H')/A: No complementary paired register found
+  ('F', 'K')/A: No complementary paired register found
+  ('F', 'L')/A: No complementary paired register found
+  ('G', 'K')/A: No complementary paired register found
+  ('G', 'L')/A: No complementary paired register found
+  ('H', 'K')/A: No complementary paired register found
+  ('H', 'L')/A: No complementary paired register found
+  ('E', 'G')/B: No complementary paired register found
+  ('E', 'H')/B: No complementary paired register found
+  ('E', 'K')/B: No complementary paired register found
+  ('E', 'L')/B: No complementary paired register found
+  ('F', 'G')/B: No complementary paired register found
+  ('F', 'H')/B: No complementary paired register found
+  ('F', 'K')/B: No complementary paired register found
+  ('F', 'L')/B: No complementary paired register found
+  ('G', 'K')/B: No complementary paired register found
+  ('G', 'L')/B: No complementary paired register found
+  ('H', 'K')/B: No complementary paired register found
+  ('H', 'L')/B: No complementary paired register found
+  ('E', 'G')/C: No complementary paired register found
+  ('E', 'H')/C: No complementary paired register found
+  ('E', 'K')/C: No complementary paired register found
+  ('E', 'L')/C: No complementary paired register found
+  ('F', 'G')/C: No complementary paired register found
+  ('F', 'H')/C: No complementary paired register found
+  ('F', 'K')/C: No complementary paired register found
+  ('F', 'L')/C: No complementary paired register found
+  ('G', 'K')/C: No complementary paired register found
+  ('G', 'L')/C: No complementary paired register found
+  ('H', 'K')/C: No complementary paired register found
+  ('H', 'L')/C: No complementary paired register found
+  ('E', 'G')/D: No complementary paired register found
+  ('E', 'H')/D: No complementary paired register found
+  ('E', 'K')/D: No complementary paired register found
+  ('E', 'L')/D: No complementary paired register found
+  ('F', 'G')/D: No complementary paired register found
+  ('F', 'H')/D: No complementary paired register found
+  ('F', 'K')/D: No complementary paired register found
+  ('F', 'L')/D: No complementary paired register found
+  ('G', 'K')/D: No complementary paired register found
+  ('G', 'L')/D: No complementary paired register found
+  ('H', 'K')/D: No complementary paired register found
+  ('H', 'L')/D: No complementary paired register found
+  ('E', 'G')/I: No complementary paired register found
+  ('E', 'H')/I: No complementary paired register found
+  ('E', 'K')/I: No complementary paired register found
+  ('E', 'L')/I: No complementary paired register found
+  ('F', 'G')/I: No complementary paired register found
+  ('F', 'H')/I: No complementary paired register found
+  ('F', 'K')/I: No complementary paired register found
+  ('F', 'L')/I: No complementary paired register found
+  ('G', 'K')/I: No complementary paired register found
+  ('G', 'L')/I: No complementary paired register found
+  ('H', 'K')/I: No complementary paired register found
+  ('H', 'L')/I: No complementary paired register found
+  ('E', 'G')/J: No complementary paired register found
+  ('E', 'H')/J: No complementary paired register found
+  ('E', 'K')/J: No complementary paired register found
+  ('E', 'L')/J: No complementary paired register found
+  ('F', 'G')/J: No complementary paired register found
+  ('F', 'H')/J: No complementary paired register found
+  ('F', 'K')/J: No complementary paired register found
+  ('F', 'L')/J: No complementary paired register found
+  ('G', 'K')/J: No complementary paired register found
+  ('G', 'L')/J: No complementary paired register found
+  ('H', 'K')/J: No complementary paired register found
+  ('H', 'L')/J: No complementary paired register found
+Rejected 3P57_1: Tied motif/chain assignments; manual review required
+No usable structure among searched candidates; no PFMC2 written.

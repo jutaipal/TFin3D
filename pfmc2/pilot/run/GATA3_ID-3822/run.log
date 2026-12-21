@@ -1,0 +1,24 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/GATA3_HT-SELEX_TTCGTT40NGCC_KX_NGATAACGATCW_1_3.pfm
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.rcsb_gene_name.value%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22GATA3%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+50%7D%7D%7D
+Motif ID-3822; 5 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/3DFV/3
+Rejected 3DFV_3: Not verified human gene
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/3DFX/3
+Rejected 3DFX_3: Not verified human gene
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/4HC7/1
+GET https://data.rcsb.org/rest/v1/core/entry/4HC7
+GET https://files.rcsb.org/download/4HC7.cif
+  ('W', 'X')/A: Best score -13.7475 bits below requested threshold 0.0
+  ('W', 'Y')/A: Best score -13.7475 bits below requested threshold 0.0
+  ('W', 'Z')/A: Best score -13.7475 bits below requested threshold 0.0
+  ('X', 'Y')/A: Best score -13.7475 bits below requested threshold 0.0
+  ('X', 'Z')/A: Best score -17.2781 bits below requested threshold 0.0
+  ('Y', 'Z')/A: Best score -13.7475 bits below requested threshold 0.0
+  ('W', 'X')/B: Best score -13.7475 bits below requested threshold 0.0
+  ('W', 'Y')/B: Best score -13.7475 bits below requested threshold 0.0
+  ('W', 'Z')/B: Best score -13.7475 bits below requested threshold 0.0
+  ('X', 'Y')/B: Best score -13.7475 bits below requested threshold 0.0
+  ('X', 'Z')/B: Best score -17.2781 bits below requested threshold 0.0
+  ('Y', 'Z')/B: Best score -13.7475 bits below requested threshold 0.0
+Rejected 4HC7_1: No suitable DNA duplex with a contacting motif hit
+No usable structure among searched candidates; no PFMC2 written.

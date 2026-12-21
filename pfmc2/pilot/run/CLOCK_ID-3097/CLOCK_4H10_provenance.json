@@ -1,0 +1,73 @@
+{
+  "motif": {
+    "ID": "CLOCK_HT-SELEX_TTGAAT40NTAC_KN_NMCAYGTGYN_1_2",
+    "old_ID": "CLOCK_HT-SELEX_TTGAAT40NTAC_KN_NMCAYGTGYN_1_2",
+    "motif_ID": "ID-3097",
+    "symbol": "CLOCK",
+    "Human_Ensemble_ID": "ENSG00000134852",
+    "clone": "eDBD",
+    "family": "bHLH",
+    "Lambert2018_families": "bHLH",
+    "organism": "Homo_sapiens",
+    "study": "Yin2017",
+    "experiment": "HT-SELEX",
+    "ligand": "TTGAAT40NTAC",
+    "batch": "KN",
+    "seed": "NMCAYGTGYN",
+    "multinomial": "1",
+    "cycle": "2",
+    "representative": "YES",
+    "short": "NA",
+    "type": "NA",
+    "comment": "NA",
+    "filename": "../../Data/PWMs/pfms_tab/CLOCK_HT-SELEX_TTGAAT40NTAC_KN_NMCAYGTGYN_1_2.pfm",
+    "IC": "11.1592732115864",
+    "length": "10",
+    "consensus": "NMCACGTGYN",
+    "kld_between_revcomp": "1.80870447537096",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "300577",
+    "threshold": "6.46673635896",
+    "phyloP_threshold": "1.61460443568155"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-21",
+  "PDB_revision": {
+    "deposit_date": "2012-09-10T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2012-12-26T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 2,
+    "revision_date": "2024-02-28T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "2.3.5",
+  "biopython": "1.89",
+  "PDB_entity": "4H10_2",
+  "resolution": [
+    2.402
+  ],
+  "DNAproDB_processed_date": "2024-05-31",
+  "program_versions": {
+    "msms": "2.6.1",
+    "reduce": "3.24.130724",
+    "curves": "5.3",
+    "hbplus": "3.2",
+    "x3dna-snap": "beta-r10-2017apr10",
+    "pdb2pqr": "2.1.1",
+    "x3dna": "2.3",
+    "dssr": "1.6.9",
+    "dssp": "2.0.4"
+  },
+  "match": "GTCACGTGTT",
+  "score_bits": 10.177346727795006,
+  "min_score": 0.0,
+  "minimum_heavy_atom_distance_A": 2.830580315032501,
+  "structure_Pmid": 23229515,
+  "geometry_version": "0.2.0",
+  "candidate_order": [
+    "4H10_2",
+    "8OSJ_7",
+    "8OSK_7"
+  ]
+}

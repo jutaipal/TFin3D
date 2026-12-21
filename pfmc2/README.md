@@ -137,3 +137,33 @@ JSON records or arrays before using this adapter. Direct MongoDB access is not
 implemented. RCSB and motif metadata are still retrieved or read from cache.
 Cite Mitra et al., Nucleic Acids Research, doi:10.1093/nar/gkae970.
 Adapter tests use synthetic records; live integration has not been rerun.
+
+## Batch pilot (21 December 2026)
+
+Run from this directory with the same dependencies:
+
+```bash
+nohup python batch_pfmc2.py pilot/panel.tsv --out pilot_local --workers 6 --max-candidates 3 --timeout 150 > pilot_local.log 2>&1 &
+```
+
+One manifest row identifies a human TF and an explicit SELEX motif ID;
+optional `pdb` constrains the search. Each job has its own cached inputs,
+logs, status JSON and outputs; the batch emits an incrementally updated
+summary.json (nonzero exit if any job fails). Repeat with the same output
+and cache to reuse checked successes, retry failures without PFMC2, and
+revalidate evidence. Use a new output directory for changed parameters or
+to review/regenerate a previously written but invalid output. Keep the
+cache: the validator needs original downloaded PFM, mmCIF, entity and
+DNAproDB records. Do not publish caches indiscriminately.
+
+```bash
+nohup python catalogue_manifest.py .batch_cache/metadata.tsv all_representatives.tsv
+```
+
+The catalogue command only enumerates representative human HT-SELEX entries,
+including multiple representatives per TF; it does not start the full run.
+The committed pilot uses one preselected motif per TF and at most three
+candidate entities. See [pilot/results.md](pilot/results.md). The pilot is
+not a production database. In particular a successful consistency check
+is not proof of motif specificity, and alternative binding modes have not
+yet been resolved. Code and tests by ChatGPT under Jussi Taipale's direction.

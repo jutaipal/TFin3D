@@ -1,0 +1,26 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/IRF3_HT-SELEX_TACTGA40NACC_KS_NCNGTTTCSNSGAAACSGAAASN_2_3.pfm
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.rcsb_gene_name.value%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22IRF3%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+50%7D%7D%7D
+Motif ID-3451; 3 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/1T2K/3
+GET https://data.rcsb.org/rest/v1/core/entry/1T2K
+GET https://files.rcsb.org/download/1T2K.cif
+  ('E', 'F')/A: Best score -13.0937 bits below requested threshold 0.0
+  ('E', 'F')/B: Best score -13.0937 bits below requested threshold 0.0
+Rejected 1T2K_3: No suitable DNA duplex with a contacting motif hit
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/2O6G/3
+GET https://data.rcsb.org/rest/v1/core/entry/2O6G
+GET https://files.rcsb.org/download/2O6G.cif
+  ('D', 'C')/E: Best score -8.6076 bits below requested threshold 0.0
+  ('D', 'C')/F: Best score -8.6076 bits below requested threshold 0.0
+  ('D', 'C')/G: Best score -8.6076 bits below requested threshold 0.0
+  ('D', 'C')/H: Best score -8.6076 bits below requested threshold 0.0
+Rejected 2O6G_3: No suitable DNA duplex with a contacting motif hit
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/2PI0/3
+GET https://data.rcsb.org/rest/v1/core/entry/2PI0
+GET https://files.rcsb.org/download/2PI0.cif
+  ('E', 'F')/A: Best score -24.0814 bits below requested threshold 0.0
+  ('E', 'F')/B: Best score -24.0814 bits below requested threshold 0.0
+  ('E', 'F')/C: Best score -24.0814 bits below requested threshold 0.0
+  ('E', 'F')/D: Best score -24.0814 bits below requested threshold 0.0
+Rejected 2PI0_3: No suitable DNA duplex with a contacting motif hit
+No usable structure among searched candidates; no PFMC2 written.

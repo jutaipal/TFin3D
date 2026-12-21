@@ -8,3 +8,5 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "no, always use relative to first base, if that does not pair, assume B-DNA and correct angles. just report that. Otherwise we get results that are not comparable"
 
 2026-12-21: User requested DNAproDB compatibility, then "OK, can you fix".
+
+2026-12-21: "Extend the PFMC2 generator in jutaipal/TFin3D on the pfmc2-dnaprodb branch into a batch pipeline. Run a pilot of 20 structurally diverse human TFs, validate motif and structure matching and DNAproDB annotations, report coverage and errors, and commit code and intermediate results without modifying main. Ask before expensive full-scale computation."

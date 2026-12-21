@@ -1,0 +1,458 @@
+[
+  {
+    "tf": "CLOCK",
+    "motif_id": "ID-3097",
+    "family": "bHLH-PAS",
+    "config": {
+      "row": {
+        "tf": "CLOCK",
+        "motif_id": "ID-3097",
+        "family": "bHLH-PAS",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 0,
+    "pdb": "4H10",
+    "width": 10,
+    "score_bits": 10.177346727795006,
+    "score_max_bits": 14.383811391641181,
+    "score_gap_bits": 0.13053922017530795,
+    "known_base_cells": 40,
+    "possible_base_cells": 40,
+    "direct_base_hbonds": 4,
+    "position": 5.25215700680195,
+    "azimuth": 253.69209408236753,
+    "radial_A": 15.564742892346118,
+    "axial_A": 13.825125157638846,
+    "anchor_offset_bp": 0,
+    "status": "validated",
+    "elapsed_s": 17.4
+  },
+  {
+    "tf": "CREB1",
+    "motif_id": "ID-3183",
+    "family": "bZIP",
+    "config": {
+      "row": {
+        "tf": "CREB1",
+        "motif_id": "ID-3183",
+        "family": "bZIP",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 25.09
+  },
+  {
+    "tf": "CTCF",
+    "motif_id": "ID-0002",
+    "family": "C2H2 zinc finger",
+    "config": {
+      "row": {
+        "tf": "CTCF",
+        "motif_id": "ID-0002",
+        "family": "C2H2 zinc finger",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 28.86
+  },
+  {
+    "tf": "EGR1",
+    "motif_id": "ID-0003",
+    "family": "C2H2 zinc finger",
+    "config": {
+      "row": {
+        "tf": "EGR1",
+        "motif_id": "ID-0003",
+        "family": "C2H2 zinc finger",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 28.86
+  },
+  {
+    "tf": "ESR1",
+    "motif_id": "ID-0659",
+    "family": "Nuclear receptor",
+    "config": {
+      "row": {
+        "tf": "ESR1",
+        "motif_id": "ID-0659",
+        "family": "Nuclear receptor",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 6.3
+  },
+  {
+    "tf": "FOXA1",
+    "motif_id": "ID-1391",
+    "family": "Forkhead",
+    "config": {
+      "row": {
+        "tf": "FOXA1",
+        "motif_id": "ID-1391",
+        "family": "Forkhead",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 29.93
+  },
+  {
+    "tf": "GATA3",
+    "motif_id": "ID-3822",
+    "family": "GATA zinc finger",
+    "config": {
+      "row": {
+        "tf": "GATA3",
+        "motif_id": "ID-3822",
+        "family": "GATA zinc finger",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 19.38
+  },
+  {
+    "tf": "HNF1A",
+    "motif_id": "ID-0518",
+    "family": "Homeodomain",
+    "config": {
+      "row": {
+        "tf": "HNF1A",
+        "motif_id": "ID-0518",
+        "family": "Homeodomain",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 36.89
+  },
+  {
+    "tf": "HSF1",
+    "motif_id": "ID-3433",
+    "family": "Heat shock factor",
+    "config": {
+      "row": {
+        "tf": "HSF1",
+        "motif_id": "ID-3433",
+        "family": "Heat shock factor",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 36.0
+  },
+  {
+    "tf": "IRF3",
+    "motif_id": "ID-3451",
+    "family": "IRF",
+    "config": {
+      "row": {
+        "tf": "IRF3",
+        "motif_id": "ID-3451",
+        "family": "IRF",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 36.96
+  },
+  {
+    "tf": "MAX",
+    "motif_id": "ID-0325",
+    "family": "bHLH",
+    "config": {
+      "row": {
+        "tf": "MAX",
+        "motif_id": "ID-0325",
+        "family": "bHLH",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 28.81
+  },
+  {
+    "tf": "MEF2A",
+    "motif_id": "ID-0156",
+    "family": "MADS",
+    "config": {
+      "row": {
+        "tf": "MEF2A",
+        "motif_id": "ID-0156",
+        "family": "MADS",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 37.37
+  },
+  {
+    "tf": "NFKB1",
+    "motif_id": "ID-0189",
+    "family": "Rel homology",
+    "config": {
+      "row": {
+        "tf": "NFKB1",
+        "motif_id": "ID-0189",
+        "family": "Rel homology",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 11.87
+  },
+  {
+    "tf": "PAX5",
+    "motif_id": "ID-0200",
+    "family": "Paired domain",
+    "config": {
+      "row": {
+        "tf": "PAX5",
+        "motif_id": "ID-0200",
+        "family": "Paired domain",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 0,
+    "pdb": "1MDM",
+    "width": 18,
+    "score_bits": 1.0107844937944455,
+    "score_max_bits": 22.664321594190433,
+    "score_gap_bits": 11.112517916329256,
+    "known_base_cells": 72,
+    "possible_base_cells": 72,
+    "direct_base_hbonds": 10,
+    "position": 10.142752713807548,
+    "azimuth": 216.30116964989267,
+    "radial_A": 6.384808794996051,
+    "axial_A": 28.525004819287844,
+    "anchor_offset_bp": 0,
+    "status": "validated",
+    "elapsed_s": 26.62
+  },
+  {
+    "tf": "POU2F1",
+    "motif_id": "ID-0208",
+    "family": "POU",
+    "config": {
+      "row": {
+        "tf": "POU2F1",
+        "motif_id": "ID-0208",
+        "family": "POU",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 5.18
+  },
+  {
+    "tf": "SMAD3",
+    "motif_id": "ID-0161",
+    "family": "SMAD",
+    "config": {
+      "row": {
+        "tf": "SMAD3",
+        "motif_id": "ID-0161",
+        "family": "SMAD",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 37.01
+  },
+  {
+    "tf": "SOX4",
+    "motif_id": "ID-3423",
+    "family": "HMG",
+    "config": {
+      "row": {
+        "tf": "SOX4",
+        "motif_id": "ID-3423",
+        "family": "HMG",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 8.98
+  },
+  {
+    "tf": "SPI1",
+    "motif_id": "ID-0123",
+    "family": "ETS",
+    "config": {
+      "row": {
+        "tf": "SPI1",
+        "motif_id": "ID-0123",
+        "family": "ETS",
+        "pdb": "8E3K"
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 0,
+    "pdb": "8E3K",
+    "width": 14,
+    "score_bits": 16.029209056840198,
+    "score_max_bits": 25.19094033651347,
+    "score_gap_bits": 59.25787256432416,
+    "known_base_cells": 48,
+    "possible_base_cells": 56,
+    "direct_base_hbonds": 3,
+    "position": 8.837287017886549,
+    "azimuth": 349.9649912064604,
+    "radial_A": 11.065725221452743,
+    "axial_A": 26.059094563967268,
+    "anchor_offset_bp": -2,
+    "status": "validated",
+    "elapsed_s": 0.84
+  },
+  {
+    "tf": "TBX21",
+    "motif_id": "ID-0276",
+    "family": "T-box",
+    "config": {
+      "row": {
+        "tf": "TBX21",
+        "motif_id": "ID-0276",
+        "family": "T-box",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 10.6
+  },
+  {
+    "tf": "TFAP2A",
+    "motif_id": "ID-0292",
+    "family": "AP-2",
+    "config": {
+      "row": {
+        "tf": "TFAP2A",
+        "motif_id": "ID-0292",
+        "family": "AP-2",
+        "pdb": ""
+      },
+      "max_candidates": 3,
+      "min_score": 0.0,
+      "dnaprodb_json": null,
+      "generator_version": "0.2.0"
+    },
+    "returncode": 1,
+    "status": "generation_failed",
+    "error": "See run.log",
+    "elapsed_s": 26.73
+  }
+]

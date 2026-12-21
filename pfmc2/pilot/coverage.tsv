@@ -1,0 +1,21 @@
+tf	motif_id	status	pdb	candidate_count	position	azimuth	score_bits	score_gap_bits	known_base_cells	possible_base_cells	rejection_reasons	short_dna_seen
+CLOCK	ID-3097	validated	4H10	6	5.25215700680195	253.69209408236753	10.177346727795006	0.13053922017530795	40	40		0
+CREB1	ID-3183	generation_failed	ND	2	ND	ND	ND	ND	ND	ND	No suitable DNA duplex with a contacting motif hit; Tied motif/chain assignments; manual review required	0
+CTCF	ID-0002	generation_failed	ND	19	ND	ND	ND	ND	ND	ND	No suitable DNA duplex with a contacting motif hit	1
+EGR1	ID-0003	generation_failed	ND	9	ND	ND	ND	ND	ND	ND	No suitable DNA duplex with a contacting motif hit	1
+ESR1	ID-0659	generation_failed	ND	ND	ND	ND	ND	ND	ND	ND	Empty RCSB search response	0
+FOXA1	ID-1391	generation_failed	ND	5	ND	ND	ND	ND	ND	ND	No suitable DNA duplex with a contacting motif hit; Tied motif/chain assignments; manual review required	0
+GATA3	ID-3822	generation_failed	ND	5	ND	ND	ND	ND	ND	ND	No suitable DNA duplex with a contacting motif hit; Not verified human gene	0
+HNF1A	ID-0518	generation_failed	ND	4	ND	ND	ND	ND	ND	ND	Tied motif/chain assignments; manual review required	0
+HSF1	ID-3433	generation_failed	ND	6	ND	ND	ND	ND	ND	ND	No suitable DNA duplex with a contacting motif hit	1
+IRF3	ID-3451	generation_failed	ND	3	ND	ND	ND	ND	ND	ND	No suitable DNA duplex with a contacting motif hit	0
+MAX	ID-0325	generation_failed	ND	6	ND	ND	ND	ND	ND	ND	No suitable DNA duplex with a contacting motif hit	0
+MEF2A	ID-0156	generation_failed	ND	7	ND	ND	ND	ND	ND	ND	Tied motif/chain assignments; manual review required	0
+NFKB1	ID-0189	generation_failed	ND	8	ND	ND	ND	ND	ND	ND	Not verified human gene	0
+PAX5	ID-0200	validated	1MDM	2	10.142752713807548	216.30116964989267	1.0107844937944455	11.112517916329256	72	72	Tied motif/chain assignments; manual review required	0
+POU2F1	ID-0208	generation_failed	ND	ND	ND	ND	ND	ND	ND	ND	Empty RCSB search response	0
+SMAD3	ID-0161	generation_failed	ND	3	ND	ND	ND	ND	ND	ND	No suitable DNA duplex with a contacting motif hit; Tied motif/chain assignments; manual review required	0
+SOX4	ID-3423	generation_failed	ND	1	ND	ND	ND	ND	ND	ND	Not verified human gene	0
+SPI1	ID-0123	validated	8E3K	1	8.837287017886549	349.9649912064604	16.029209056840198	59.25787256432416	48	56		0
+TBX21	ID-0276	generation_failed	ND	1	ND	ND	ND	ND	ND	ND	Not verified human gene	0
+TFAP2A	ID-0292	generation_failed	ND	2	ND	ND	ND	ND	ND	ND	Tied motif/chain assignments; manual review required	0

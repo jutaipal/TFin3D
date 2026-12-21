@@ -1,0 +1,33 @@
+{
+  "tf": "PAX5",
+  "motif_id": "ID-0200",
+  "family": "Paired domain",
+  "config": {
+    "row": {
+      "tf": "PAX5",
+      "motif_id": "ID-0200",
+      "family": "Paired domain",
+      "pdb": ""
+    },
+    "max_candidates": 3,
+    "min_score": 0.0,
+    "dnaprodb_json": null,
+    "generator_version": "0.2.0"
+  },
+  "returncode": 0,
+  "pdb": "1MDM",
+  "width": 18,
+  "score_bits": 1.0107844937944455,
+  "score_max_bits": 22.664321594190433,
+  "score_gap_bits": 11.112517916329256,
+  "known_base_cells": 72,
+  "possible_base_cells": 72,
+  "direct_base_hbonds": 10,
+  "position": 10.142752713807548,
+  "azimuth": 216.30116964989267,
+  "radial_A": 6.384808794996051,
+  "axial_A": 28.525004819287844,
+  "anchor_offset_bp": 0,
+  "status": "validated",
+  "elapsed_s": 26.62
+}

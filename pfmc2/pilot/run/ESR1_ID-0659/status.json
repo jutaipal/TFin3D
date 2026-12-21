@@ -1,0 +1,21 @@
+{
+  "tf": "ESR1",
+  "motif_id": "ID-0659",
+  "family": "Nuclear receptor",
+  "config": {
+    "row": {
+      "tf": "ESR1",
+      "motif_id": "ID-0659",
+      "family": "Nuclear receptor",
+      "pdb": ""
+    },
+    "max_candidates": 3,
+    "min_score": 0.0,
+    "dnaprodb_json": null,
+    "generator_version": "0.2.0"
+  },
+  "returncode": 1,
+  "status": "generation_failed",
+  "error": "See run.log",
+  "elapsed_s": 6.3
+}
