@@ -58,6 +58,18 @@ responses are not reproduced. This file can also be copied to a separate
 
 > OK, add them to the zip. mention clearly that in the readme that you wrote the code
 
+## 12. Example SVG
+
+> should we commit the .svg also?
+
+## 13. Inspect output
+
+> OK, show me the output first
+
+## 14. Continuous PFM position
+
+> OK, but I want position on the .pfm as one vector, so base 3.2 or the like, and then the angle. Fix this if needed, and prepare new commit with .svg and example, and commit message
+
 ## Suggested implementation commit message
 
 ```

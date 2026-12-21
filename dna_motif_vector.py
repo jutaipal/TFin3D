@@ -104,6 +104,24 @@ def base_frame(bp, c1, c2, ez, i):
     ex,ey=np.cos(theta)*ex+np.sin(theta)*ey,-np.sin(theta)*ex+np.cos(theta)*ey
     return origin,np.array([ex,ey,ez]),k,delta
 
+def axial_to_pfm(z, paired_z, paired_columns):
+    """Invert projected paired-base positions; use ideal B-DNA outside paired range."""
+    z=np.asarray(z,dtype=float)
+    paired_z=np.asarray(paired_z,dtype=float)
+    paired_columns=np.asarray(paired_columns,dtype=float)
+    if np.any(np.diff(paired_z)<=0):
+        raise ValueError('Nonmonotonic projected base-pair centres; straight-axis PFM position undefined')
+    out=np.interp(z,paired_z,paired_columns)
+    out=np.where(z<paired_z[0],paired_columns[0]+(z-paired_z[0])/B_RISE,out)
+    return np.where(z>paired_z[-1],paired_columns[-1]+(z-paired_z[-1])/B_RISE,out)
+
+def pfm_to_axial(pos, paired_z, paired_columns):
+    """Inverse of axial_to_pfm, for plotting PFM coordinates on an Å-scaled axis."""
+    pos=np.asarray(pos,dtype=float)
+    out=np.interp(pos,paired_columns,paired_z)
+    out=np.where(pos<paired_columns[0],paired_z[0]+(pos-paired_columns[0])*B_RISE,out)
+    return np.where(pos>paired_columns[-1],paired_z[-1]+(pos-paired_columns[-1])*B_RISE,out)
+
 def calculate(chains, dna, protein, motif=None, *, pwm=None, min_score=None):
     a,b = [strand(chains,c) for c in dna]
     full={dna[0]:a,dna[1]:b}
@@ -154,6 +172,12 @@ def calculate(chains, dna, protein, motif=None, *, pwm=None, min_score=None):
             origin,basis,k,delta=base_frame(bp,c1,c2,ez,i)
             dna_origin,_,_,dna_delta=base_frame(bp,c1,c2,ez,-start)
             v=basis@(com-origin)
+            # Paired row k corresponds to motif column 1+k-i, including flanks.
+            paired_z=(bp-origin)@ez
+            paired_columns=1+np.arange(len(bp))-i
+            pos=float(axial_to_pfm(v[2],paired_z,paired_columns))
+            pos_reference=('B_DNA_extrapolated' if v[2]<paired_z[0] or v[2]>paired_z[-1]
+                           else 'observed_interpolation')
             r=np.hypot(*v[:2])
             phi=np.degrees(np.arctan2(v[1],v[0]))%360 if r>1e-8 else np.nan
             yield dict(chain=cid,start=j+1,residue=full[cid][j][0],anchor_residue=full[cid][j][0],
@@ -161,6 +185,7 @@ def calculate(chains, dna, protein, motif=None, *, pwm=None, min_score=None):
                        reference='B_DNA_extrapolated' if delta else 'observed_bp',
                        dna_reference='B_DNA_extrapolated' if dna_delta else 'observed_bp',
                        matched=word,score=score,z=v[2],phi=phi,r=r,
+                       pfm_position=pos,pfm_position_reference=pos_reference,paired_z=paired_z,paired_columns=paired_columns,
                        z_DNA=(com-dna_origin)@ez,z_first_paired=(com-bp[0])@ez,z_first_nt=(com-full[cid][0][2]["C1'"][0])@ez,
                        distance=np.linalg.norm(v),v=v,origin=origin,basis=basis,com=com,
                        c1=c1,c2=c2,bp=bp,i=j-start,m=width,protein_res=protein_res,
@@ -198,9 +223,12 @@ def plot(h,path):
     vv=draw(axs[0],side,True)
     axs[0].axhline(0,c=charcoal,lw=.9,ls='--')
     axs[0].plot([vv[0],vv[0]],[0,vv[1]],ls=':',c=charcoal)
-    axs[0].annotate('Protein COM',vv,xytext=(9,16),textcoords='offset points',color=ochre, bbox=dict(facecolor='white',edgecolor='none',pad=1))
+    axs[0].annotate(f"Protein COM\nPFM {h['pfm_position']:.2f}",vv,xytext=(9,16),textcoords='offset points',color=ochre, bbox=dict(facecolor='white',edgecolor='none',pad=1))
     axs[0].annotate('Motif origin (inferred)' if h['extrapolated_bp'] else 'Motif first bp',(0,0),xytext=(8,-28),textcoords='offset points',ha='left',bbox=dict(facecolor='white',edgecolor='none',pad=1))
-    axs[0].set(xlabel='Axial distance (Å)',ylabel='Radial-plane position (Å)')
+    # Geometry stays in Å; label axial ticks with mapped PFM columns.
+    pz,pc=h['paired_z'],h['paired_columns']
+    marks=sorted(set([1.,float((h['m']+1)//2),float(h['m'])]))
+    axs[0].set(xlabel='PFM position (base)',ylabel='Radial-plane position (Å)')
     vv=draw(axs[1],end,False)
     axs[1].plot([0,max(h['r']*1.12,7)],[0,0],ls='--',c=charcoal,lw=.9)
     rr=min(9,h['r']*.48)
@@ -211,7 +239,8 @@ def plot(h,path):
     for ax in axs:
         from matplotlib.ticker import MaxNLocator
         ax.xaxis.set_major_locator(MaxNLocator(3));ax.yaxis.set_major_locator(MaxNLocator(3))
-    fig.suptitle(f"{h['chain']}:{h['residue'][0]} {h['matched']}  |  z = {h['z']:.1f} Å, φ = {h['phi']:.1f}°, r = {h['r']:.1f} Å",fontweight='bold')
+    axs[0].set_xticks(pfm_to_axial(marks,pz,pc),[f'{m:g}' for m in marks])
+    fig.suptitle(f"{h['chain']}:{h['residue'][0]} {h['matched']}  |  PFM {h['pfm_position']:.2f}, φ = {h['phi']:.1f}°, r = {h['r']:.1f} Å",fontweight='bold')
     fig.savefig(path+'.png',dpi=300,facecolor='white')
     fig.savefig(path+'.svg',facecolor='white')
     plt.close(fig)
@@ -234,10 +263,10 @@ if __name__=='__main__':
     hits=list(calculate(chains,args.dna,args.protein,args.motif.upper() if args.motif else None,
                         pwm=pwm,min_score=args.min_score))
     if not hits: raise ValueError('Motif not found')
-    print('chain\tstart\tPDB_start\tmatch\tscore_bits\tmotif_reference\tPDB_paired_reference\textrapolated_bp\tz_motif_A\tphi_deg\tr_A\tdistance_A\tz_DNA_A\tDNA_reference\tz_first_paired_A\tz_first_nt_A')
+    print('chain\tstart\tPDB_start\tmatch\tscore_bits\tmotif_reference\tPDB_paired_reference\textrapolated_bp\tpfm_position\tphi_deg\tr_A\tz_motif_A\tdistance_A\tz_DNA_A\tDNA_reference\tz_first_paired_A\tz_first_nt_A\tpfm_position_reference')
     for j,h in enumerate(hits):
         start=''.join(map(str,h['residue'])).strip()
         anchor=''.join(map(str,h['paired_reference_residue'])).strip()
         print(f"{h['chain']}\t{h['start']}\t{start}\t{h['matched']}\t{h['score']:.4f}\t{h['reference']}\t{anchor}\t{h['extrapolated_bp']}\t"
-              f"{h['z']:.4f}\t{h['phi']:.4f}\t{h['r']:.4f}\t{h['distance']:.4f}\t{h['z_DNA']:.4f}\t{h['dna_reference']}\t{h['z_first_paired']:.4f}\t{h['z_first_nt']:.4f}")
+              f"{h['pfm_position']:.4f}\t{h['phi']:.4f}\t{h['r']:.4f}\t{h['z']:.4f}\t{h['distance']:.4f}\t{h['z_DNA']:.4f}\t{h['dna_reference']}\t{h['z_first_paired']:.4f}\t{h['z_first_nt']:.4f}\t{h['pfm_position_reference']}")
         if args.plot: plot(h,args.plot if len(hits)==1 else f'{args.plot}_{j+1}')

@@ -41,6 +41,10 @@ For the earlier GGAA example use `--motif GGAA`.
 
 ## Algorithm and output
 
+The main output vector is (pfm_position, phi_deg, r_A). The first two
+components specify the longitudinal and rotational position relative to the
+PFM. The radial component retains the full three-dimensional location.
+
 Score all full windows in both 5′→3′ DNA strands with column-wise log2 odds
 against uniform background, adding 0.5 to each matrix cell before normalization.
 This is a simple PFM scoring convention, not motifscan's internal scoring
@@ -60,6 +64,16 @@ All distances are in Å; the azimuth is in degrees (0–360).
 - `PDB_paired_reference` is the observed paired residue used for the frame;
   `motif_reference` distinguishes observed and B-DNA-extrapolated origins;
   `extrapolated_bp` is the signed offset from this paired residue.
+- `pfm_position` is the continuous one-based PFM column of the protein COM
+  projected onto the DNA axis. Let the observed projected centres of two
+  adjacent paired bases be x_j and x_(j+1), corresponding to motif columns
+  j and j+1. For COM projection x, the position is
+  j + (x - x_j)/(x_(j+1) - x_j). Column 3.2 therefore means 20% of the
+  observed axial interval from column 3 to 4. Observed flanking bases are
+  included, so results can be outside [1, motif width]. Outside the paired
+  segment, use 3.4 Å per base and flag `pfm_position_reference` as
+  B_DNA_extrapolated; otherwise it is observed_interpolation. If projected
+  centres are nonmonotonic, the straight-axis method raises an error.
 - `z_motif_A` is signed axial position relative to the first motif nucleotide.
 - `phi_deg`, `r_A`, `distance_A` are azimuth, radial distance and vector length.
 - `z_DNA_A` is axial position from the first nucleotide of the motif-oriented DNA strand, with B-DNA
@@ -71,10 +85,14 @@ All distances are in Å; the azimuth is in degrees (0–360).
 
 For the two copies, score=20.9181 bits; motif z=24.5505 and 24.5392 Å,
 phi=3.7250 and 4.1907°, r=11.2503 and 10.9812 Å, respectively.
+The fractional PFM positions are 8.5939 and 8.7572. See [example.svg](example.svg)
+for the first copy; the side-view axis labels are the actual mapped PFM
+columns (physical geometry still plotted in Å).
 The original GGAA motif-relative results are retained by regression tests.
 Tests check reverse-strand scoring, ties, threshold and malformed PFM
 handling, rigid-body invariance, chain argument order, paired anchors and
-ideal B-DNA extrapolation in both directions. Angles are wrapped modulo 360;
+ideal B-DNA extrapolation in both directions, fractional PFM interpolation,
+inverse mapping, and rejection of nonmonotonic projected centres. Angles are wrapped modulo 360;
 comparisons should use circular differences.
 
 Limitations: fully complementary paired segment with terminal overhangs only;

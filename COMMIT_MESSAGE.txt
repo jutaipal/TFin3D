@@ -1,0 +1,10 @@
+Report continuous PFM-relative protein COM coordinates
+
+Interpolate the projected COM between observed paired base positions to
+obtain a fractional, one-based PFM column. Use ideal B-DNA to extrapolate
+outside the paired segment and flag inferred positions. Preserve the
+first-motif-base azimuth convention, radial and axial distances; report
+PFM position, azimuth and radius together in TSV.
+
+Add regression tests, both 1PUE crystal-copy results, editable SVG,
+development prompts and ChatGPT code-authorship provenance.
