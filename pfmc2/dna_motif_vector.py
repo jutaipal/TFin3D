@@ -195,8 +195,127 @@ def calculate(chains, dna, protein, motif=None, *, pwm=None, min_score=None):
                        pfm_position=pos,pfm_position_reference=pos_reference,paired_z=paired_z,paired_columns=paired_columns,
                        z_DNA=(com-dna_origin)@ez,z_first_paired=(com-bp[0])@ez,z_first_nt=(com-full[cid][0][2]["C1'"][0])@ez,
                        distance=np.linalg.norm(v),v=v,origin=origin,basis=basis,com=com,
-                       c1=c1,c2=c2,bp=bp,i=j-start,m=width,protein_res=protein_res,
-                       pairdist=pairdist)
+                        c1=c1,c2=c2,bp=bp,i=j-start,m=width,protein_res=protein_res,
+                        pairdist=pairdist)
+
+
+def calculate_paired_geometry(
+    motif_strand,
+    paired_entries,
+    protein_res,
+    *,
+    chain_id,
+    partner_chain_id,
+    offset,
+    width,
+    motif_start,
+    motif_end,
+    matched,
+    matched_padded,
+    score,
+):
+    """Compute motif-oriented cylindrical coordinates for an explicit paired duplex.
+
+    Supports both full and partial PFM alignments (offset may be negative or extend
+    beyond the DNA 3' end) and DNAproDB-annotated duplexes (including symmetry-generated
+    chains and mismatched base pairs). Always preserves the first PFM base (column 1)
+    as the coordinate origin, extrapolating from the nearest observed paired base pair
+    using ideal B-DNA rise (3.4 A) and twist (360/10.5 deg) when column 1 is unpaired
+    or unobserved.
+    """
+    usable = [e for e in paired_entries if "C1'" in e[3] and "C1'" in e[6]]
+    if len(usable) < 2:
+        raise ValueError("Fewer than two paired bases with C1' coordinates")
+    c1 = np.array([e[3]["C1'"][0] for e in usable], dtype=float)
+    c2 = np.array([e[6]["C1'"][0] for e in usable], dtype=float)
+    bp = (c1 + c2) / 2.0
+    pairdist = np.linalg.norm(c1 - c2, axis=1)
+    if np.any((pairdist < 6.0) | (pairdist > 15.0)):
+        raise ValueError(f"Unexpected sugar pair distances {pairdist}")
+    _, _, vh = np.linalg.svd(bp - bp.mean(axis=0), full_matrices=False)
+    ez = vh[0]
+    if ez @ (bp[-1] - bp[0]) < 0:
+        ez = -ez
+    atoms = [atom for _, _, ats in protein_res for atom in ats.values() if atom[1] in MASS]
+    if not atoms:
+        raise ValueError("No protein atoms")
+    com = np.average([a[0] for a in atoms], axis=0, weights=[MASS[a[1]] for a in atoms])
+    paired_indices = np.array([e[0] for e in usable], dtype=int)
+    paired_columns = 1 + paired_indices - int(offset)
+    k = int(np.argmin(np.abs(paired_columns - 1)))
+    delta = int(1 - paired_columns[k])
+    origin = bp[k] + delta * B_RISE * ez
+    x = c2[k] - c1[k]
+    ex = unit(x - (x @ ez) * ez)
+    ey = np.cross(ez, ex)
+    theta = np.deg2rad(delta * B_TWIST)
+    ex, ey = (
+        np.cos(theta) * ex + np.sin(theta) * ey,
+        -np.sin(theta) * ex + np.cos(theta) * ey,
+    )
+    basis = np.array([ex, ey, ez])
+    v = basis @ (com - origin)
+    paired_z = (bp - origin) @ ez
+    pos = float(axial_to_pfm(v[2], paired_z, paired_columns))
+    pos_reference = (
+        "B_DNA_extrapolated"
+        if v[2] < paired_z[0] or v[2] > paired_z[-1]
+        else "observed_interpolation"
+    )
+    r = float(np.hypot(*v[:2]))
+    phi = float(np.degrees(np.arctan2(v[1], v[0])) % 360.0) if r > 1e-8 else float("nan")
+    dna_delta = int(-paired_indices[0])
+    dna_origin = bp[0] + dna_delta * B_RISE * ez
+    z_first_nt = (
+        float((com - motif_strand[0][2]["C1'"][0]) @ ez)
+        if motif_strand and "C1'" in motif_strand[0][2]
+        else float("nan")
+    )
+    anchor_residue = motif_strand[offset][0] if 0 <= offset < len(motif_strand) else None
+    first_obs_idx = offset + motif_start
+    first_obs_residue = (
+        motif_strand[first_obs_idx][0] if 0 <= first_obs_idx < len(motif_strand) else None
+    )
+    return dict(
+        chain=chain_id,
+        partner_chain=partner_chain_id,
+        offset=int(offset),
+        start=int(offset) + 1,
+        motif_start=int(motif_start),
+        motif_end=int(motif_end),
+        is_partial=(motif_start > 0 or motif_end < width),
+        residue=first_obs_residue,
+        anchor_residue=anchor_residue,
+        paired_reference_residue=usable[k][1],
+        extrapolated_bp=delta,
+        reference="B_DNA_extrapolated" if delta else "observed_bp",
+        dna_reference="B_DNA_extrapolated" if dna_delta else "observed_bp",
+        matched=matched,
+        matched_padded=matched_padded,
+        score=float(score),
+        z=float(v[2]),
+        phi=phi,
+        r=r,
+        pfm_position=pos,
+        pfm_position_reference=pos_reference,
+        paired_z=paired_z,
+        paired_columns=paired_columns,
+        z_DNA=float((com - dna_origin) @ ez),
+        z_first_paired=float((com - bp[0]) @ ez),
+        z_first_nt=z_first_nt,
+        distance=float(np.linalg.norm(v)),
+        v=v,
+        origin=origin,
+        basis=basis,
+        com=com,
+        c1=c1,
+        c2=c2,
+        bp=bp,
+        i=int(offset) - int(paired_indices[0]),
+        m=int(width),
+        protein_res=protein_res,
+        pairdist=pairdist,
+    )
 
 def plot(h,path):
     import matplotlib.pyplot as plt
