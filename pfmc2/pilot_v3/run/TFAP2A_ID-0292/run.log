@@ -1,0 +1,19 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/TFAP2A_HT-SELEX_TTGCAC20NTA_AF_NGCCNNNNGGCN_1_3.pfm
+GET https://rest.uniprot.org/uniprotkb/search?query=gene_exact%3ATFAP2A+AND+organism_id%3A9606+AND+reviewed%3Atrue&format=json&fields=accession%2Cgene_names%2Corganism_id&size=10
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%5B%22P05549%22%5D%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_name%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22UniProt%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+100%7D%7D%7D
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.ncbi_scientific_name%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22Homo+sapiens%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.rcsb_gene_name.value%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22TFAP2A%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+100%7D%7D%7D
+TF TFAP2A motif ID-0292 (width=12); UniProt=['P05549']; 2 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/8J0K/1
+GET https://data.rcsb.org/rest/v1/core/entry/8J0K
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=8j0k
+GET https://files.rcsb.org/download/8J0K.cif
+pfmc2/pilot_v3/run/TFAP2A_ID-0292/TFAP2A_8J0K_mode01.pfmc2
+pfmc2/pilot_v3/run/TFAP2A_ID-0292/TFAP2A_8J0K_mode02.pfmc2
+pfmc2/pilot_v3/run/TFAP2A_ID-0292/TFAP2A_8J0K_mode03.pfmc2
+pfmc2/pilot_v3/run/TFAP2A_ID-0292/TFAP2A_8J0K_mode04.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/8J0R/1
+GET https://data.rcsb.org/rest/v1/core/entry/8J0R
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=8j0r
+GET https://files.rcsb.org/download/8J0R.cif
+pfmc2/pilot_v3/run/TFAP2A_ID-0292/TFAP2A_8J0R_mode01.pfmc2
+pfmc2/pilot_v3/run/TFAP2A_ID-0292/TFAP2A_8J0R_mode02.pfmc2

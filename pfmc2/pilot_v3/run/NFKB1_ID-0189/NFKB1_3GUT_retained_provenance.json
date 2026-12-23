@@ -1,0 +1,82 @@
+{
+  "retained_failure": true,
+  "motif": {
+    "ID": "NFKB1_HT-SELEX_TCTCAA20NGA_AA_NGGGGAWTCCCCN_2_3",
+    "old_ID": "NFKB1_HT-SELEX_TCTCAA20NGA_AA_NGGGGAWTCCCCN_2_3",
+    "motif_ID": "ID-0189",
+    "symbol": "NFKB1",
+    "Human_Ensemble_ID": "ENSG00000109320",
+    "clone": "DBD",
+    "family": "NFAT",
+    "Lambert2018_families": "Rel",
+    "organism": "Homo_sapiens",
+    "study": "Jolma2013",
+    "experiment": "HT-SELEX",
+    "ligand": "TCTCAA20NGA",
+    "batch": "AA",
+    "seed": "NGGGGAWTCCCCN",
+    "multinomial": "2",
+    "cycle": "3",
+    "representative": "YES",
+    "short": "NA",
+    "type": "dimeric",
+    "comment": "NA",
+    "filename": "../../Data/PWMs/pfms_tab/NFKB1_HT-SELEX_TCTCAA20NGA_AA_NGGGGAWTCCCCN_2_3.pfm",
+    "IC": "20.522007148475",
+    "length": "13",
+    "consensus": "AGGGGAWTCCCCT",
+    "kld_between_revcomp": "0.113549356030649",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "160516",
+    "threshold": "2.00043141635",
+    "phyloP_threshold": "1.73772388838887"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-23",
+  "PDB_revision": {
+    "deposit_date": "2009-03-30T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2009-09-08T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 3,
+    "revision_date": "2023-09-06T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "2.5.5",
+  "biopython": "1.89",
+  "PDB_entity": "3GUT_2",
+  "identity_verification": "uniprot_exact_human",
+  "uniprot_accessions": [
+    "P19838"
+  ],
+  "resolution": [
+    3.59
+  ],
+  "coordinate_source": "rcsb_asu_cif",
+  "symmetry_remapped": false,
+  "annotation_source": "DNAproDB",
+  "dnaprodb_status": "available",
+  "DNAproDB_processed_date": "2024-06-07",
+  "program_versions": {
+    "msms": "2.6.1",
+    "reduce": "3.24.130724",
+    "curves": "5.3",
+    "hbplus": "3.2",
+    "x3dna-snap": "beta-r10-2017apr10",
+    "pdb2pqr": "2.1.1",
+    "x3dna": "2.3",
+    "dssr": "1.6.9",
+    "dssp": "2.0.4"
+  },
+  "duplexes_inspected": 2,
+  "best_unmapped_score_bits": -8.186222515486207,
+  "min_score": 0.0,
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "failure_reasons": [
+    "mapping:best_score_-8.186_below_0.0"
+  ],
+  "chemical_modifications_seen": [],
+  "structure_Pmid": 19683540,
+  "geometry_version": "0.3.0"
+}

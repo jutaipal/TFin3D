@@ -1,0 +1,6 @@
+PDB fallback on symmetry-generated MAX 1AN2 validated: PDB_fallback known_base_cells= 0
+  pfm_position: DNAproDB=3.550785 PDB_fallback=3.550785 diff=0.00e+00
+  phi: DNAproDB=172.038589 PDB_fallback=172.038589 diff=0.00e+00
+  r: DNAproDB=31.756887 PDB_fallback=31.756887 diff=0.00e+00
+  z: DNAproDB=8.291630 PDB_fallback=8.291630 diff=0.00e+00
+PASS: Exact numerical agreement between DNAproDB-primary and PDB-fallback on symmetry-generated assembly duplex 1AN2.

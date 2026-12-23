@@ -167,3 +167,22 @@ candidate entities. See [pilot/results.md](pilot/results.md). The pilot is
 not a production database. In particular a successful consistency check
 is not proof of motif specificity, and alternative binding modes have not
 yet been resolved. Code and tests by ChatGPT under Jussi Taipale's direction.
+
+## DNAproDB-first v0.3.0 pipeline and shuffled-PFM pilot (23 December 2026)
+
+Generator v0.3.0 integrates `dnaprodb_inventory.py` and `partial_alignment.py`:
+
+- **Exact human TF retrieval:** Resolves reviewed human UniProt accessions (`organism_id:9606`) in addition to exact human RCSB gene queries without substituting orthologs.
+- **DNAproDB primary + PDB fallback:** Reads DNAproDB interfaces first (supporting mismatched pairs and nicked strands) and falls back to RCSB biological assembly mmCIF (`-assembly1.cif.gz`, then ASU `.cif`) when DNAproDB is unavailable or lacks a target TF interface, keeping all 12 contact rows `ND`.
+- **Symmetry-generated duplexes:** Verifies DNAproDB `assembly_chains` against biological assembly 1 coordinates via 3D nucleotide origins and H-bond/contact distances.
+- **Partial PFM matches & origin preservation:** Evaluates ungapped terminal-overhang alignments (`--min-overlap`, `--min-info-fraction`) while always preserving PFM base 1 as the coordinate origin via B-DNA extrapolation (`3.4 Å` rise, `+360/10.5°` twist) and keeping unobserved contact cells `ND`.
+- **Multimeric orientations & symmetry clustering:** Enumerates all contacting target-TF chains and tied/near-tied motif orientations (`--orientation-gap-bits`), clustering geometrically equivalent symmetry copies so they are not double-counted.
+- **Full retention with `ND`:** Retains every retrieved exact-human TF–DNA structure (including mapping, geometry, or annotation failures) as validated 21-row PFMC2 + provenance/inventory JSON with `ND` for unknowns.
+- **Shuffled-PFM controls:** Computes 200-replicate column-shuffled empirical p-values per duplex and supports end-to-end shuffled-PFM batch control replicates (`--shuffled-controls`).
+
+```bash
+python3 batch_pfmc2.py pilot/panel.tsv --out pilot_v3/run --workers 6 --max-candidates 3 --shuffled-controls 5
+```
+
+See [pilot_v3/results.md](pilot_v3/results.md) for separate retrieval, mapping, annotation, and shuffled-control coverage tables.
+

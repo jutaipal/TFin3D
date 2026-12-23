@@ -1,0 +1,87 @@
+{
+  "retained_failure": true,
+  "motif": {
+    "ID": "EGR1_HT-SELEX_TCTCTT20NGA_Y_NMCGCCCMCGCANN_2_2",
+    "old_ID": "EGR1_HT-SELEX_TCTCTT20NGA_Y_NMCGCCCMCGCANN_2_2",
+    "motif_ID": "ID-0003",
+    "symbol": "EGR1",
+    "Human_Ensemble_ID": "ENSG00000120738",
+    "clone": "DBD",
+    "family": "C2H2 ZF",
+    "Lambert2018_families": "C2H2 ZF",
+    "organism": "Homo_sapiens",
+    "study": "Jolma2013",
+    "experiment": "HT-SELEX",
+    "ligand": "TCTCTT20NGA",
+    "batch": "Y",
+    "seed": "NMCGCCCMCGCANN",
+    "multinomial": "2",
+    "cycle": "2",
+    "representative": "YES",
+    "short": "NA",
+    "type": "monomeric",
+    "comment": "NA",
+    "filename": "../../Data/PWMs/pfms_tab/EGR1_HT-SELEX_TCTCTT20NGA_Y_NMCGCCCMCGCANN_2_2.pfm",
+    "IC": "15.9359143046552",
+    "length": "14",
+    "consensus": "NMCGCCCMCGCANN",
+    "kld_between_revcomp": "68.8125756221821",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "300001",
+    "threshold": "4.55843417485",
+    "phyloP_threshold": "1.60512344524406"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-23",
+  "PDB_revision": {
+    "deposit_date": "2014-08-11T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2014-10-08T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 2,
+    "revision_date": "2023-09-20T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "2.5.5",
+  "biopython": "1.89",
+  "PDB_entity": "4R2C_1",
+  "identity_verification": "uniprot_exact_human",
+  "uniprot_accessions": [
+    "P18146"
+  ],
+  "resolution": [
+    1.89
+  ],
+  "coordinate_source": "rcsb_asu_cif",
+  "symmetry_remapped": false,
+  "annotation_source": "DNAproDB",
+  "dnaprodb_status": "available",
+  "DNAproDB_processed_date": "2024-05-31",
+  "program_versions": {
+    "msms": "2.6.1",
+    "reduce": "3.24.130724",
+    "curves": "5.3",
+    "hbplus": "3.2",
+    "x3dna-snap": "beta-r10-2017apr10",
+    "pdb2pqr": "2.1.1",
+    "x3dna": "2.3",
+    "dssr": "1.6.9",
+    "dssp": "2.0.4"
+  },
+  "duplexes_inspected": 1,
+  "best_unmapped_score_bits": null,
+  "min_score": 0.0,
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "failure_reasons": [
+    "mapping:no_valid_window_B1@B2@C1"
+  ],
+  "chemical_modifications_seen": [
+    {
+      "5_methylated_cytosine": false,
+      "non-standard_nucleotides": true
+    }
+  ],
+  "structure_Pmid": 25258363,
+  "geometry_version": "0.3.0"
+}

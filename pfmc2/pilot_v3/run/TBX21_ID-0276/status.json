@@ -1,0 +1,106 @@
+{
+  "tf": "TBX21",
+  "motif_id": "ID-0276",
+  "family": "T-box",
+  "config": {
+    "row": {
+      "tf": "TBX21",
+      "motif_id": "ID-0276",
+      "family": "T-box",
+      "pdb": ""
+    },
+    "max_candidates": 3,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "shuffles": 200,
+    "shuffle_seed": 42,
+    "shuffled_controls": 5,
+    "dnaprodb_json": null,
+    "generator_version": "0.3.0"
+  },
+  "status": "validated",
+  "returncode": 0,
+  "elapsed_s": 1.38,
+  "validated_pfmc2": 0,
+  "total_pfmc2": 0,
+  "validation_errors": [],
+  "summary": {
+    "tf": "TBX21",
+    "motif_id": "ID-0276",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q9UL17"
+    ],
+    "generator_version": "0.3.0",
+    "shuffled_pfm_control": false,
+    "shuffle_pfm_seed": null,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "candidate_entities_total": 0,
+    "structures_retained": 0,
+    "skipped_non_human_count": 0,
+    "retrieval_status": "no_human_tf_dna_structures",
+    "structures": []
+  },
+  "shuffled_controls": [
+    {
+      "rep": 1,
+      "seed": 1337,
+      "status": "validated",
+      "structures_retained": 0,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": null
+    },
+    {
+      "rep": 2,
+      "seed": 2346,
+      "status": "validated",
+      "structures_retained": 0,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": null
+    },
+    {
+      "rep": 3,
+      "seed": 3355,
+      "status": "validated",
+      "structures_retained": 0,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": null
+    },
+    {
+      "rep": 4,
+      "seed": 4364,
+      "status": "validated",
+      "structures_retained": 0,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": null
+    },
+    {
+      "rep": 5,
+      "seed": 5373,
+      "status": "validated",
+      "structures_retained": 0,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": null
+    }
+  ]
+}

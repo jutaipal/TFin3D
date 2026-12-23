@@ -1,0 +1,49 @@
+tf	motif_id	pdb	coordinate_source	symmetry_remapped	mapped	n_modes	n_distinct_orientations	orientation_ambiguity	any_partial	any_geometry_ok	best_score_bits	best_empirical_p	any_calibrated_sig	failure_reasons
+CLOCK	ID-3097	4H10	rcsb_asu_cif	False	True	2	2	palindromic_or_strand_tie	False	True	10.1773	0.0050	True	
+CREB1	ID-3183	5ZK1	rcsb_assembly1_cif	True	True	4	2	multimer_multiple_orientations	False	True	6.8025	0.0299	True	
+CREB1	ID-3183	5ZKO	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	False	True	6.8025	0.0299	True	
+CTCF	ID-0002	5K5H	rcsb_asu_cif	False	True	1	1	unique	True	True	16.7602	0.0050	True	
+CTCF	ID-0002	5K5I	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-20.7212	ND	False	mapping:best_score_-20.721_below_0.0
+CTCF	ID-0002	5K5J	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-24.8887	ND	False	mapping:best_score_-24.889_below_0.0
+EGR1	ID-0003	4R2A	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@B2@C1
+EGR1	ID-0003	4R2C	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@B2@C1
+EGR1	ID-0003	4R2D	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@C1@C2@C3
+ESR1	ID-0659	1HCQ	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	24.1160	0.0050	True	
+ESR1	ID-0659	4AA6	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	14.2659	0.0050	True	
+FOXA1	ID-1391	7VOX	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	6.5432	0.1990	False	
+FOXA1	ID-1391	8VFY	rcsb_asu_cif	False	True	1	0	unique	False	False	5.3521	0.7065	False	
+FOXA1	ID-1391	8VFZ	rcsb_asu_cif	False	True	2	0	multimer_multiple_orientations	False	False	5.3521	0.7065	False	
+GATA3	ID-3822	4HC7	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-9.7655	ND	False	mapping:best_score_-9.766_below_0.0
+GATA3	ID-3822	4HC9	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-9.7655	ND	False	mapping:best_score_-9.766_below_0.0
+GATA3	ID-3822	4HCA	rcsb_asu_cif	False	True	1	1	unique	True	True	2.5516	0.0746	False	
+HNF1A	ID-0518	1IC8	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	15.6230	0.0050	True	
+HNF1A	ID-0518	8PI7	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	13.0816	0.0100	True	
+HNF1A	ID-0518	8PI8	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	13.1197	0.0100	True	
+HSF1	ID-3433	5D5U	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	-12.4210	ND	False	mapping:best_score_-12.421_below_0.0
+HSF1	ID-3433	5D5V	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-1.9174	ND	False	mapping:best_score_-1.917_below_0.0
+HSF1	ID-3433	5HDN	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-12.4210	ND	False	mapping:best_score_-12.421_below_0.0
+IRF3	ID-3451	1T2K	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-13.0937	ND	False	mapping:best_score_-13.094_below_0.0
+IRF3	ID-3451	2O61	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-24.0801	ND	False	mapping:best_score_-24.080_below_0.0
+IRF3	ID-3451	2O6G	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.6076	ND	False	mapping:best_score_-8.608_below_0.0
+MAX	ID-0325	1AN2	rcsb_assembly1_cif	True	True	4	1	symmetry_equivalent_multimer	True	True	16.9285	0.0050	True	
+MAX	ID-0325	1HLO	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_C1@D1
+MAX	ID-0325	1NKP	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-7.0214	ND	False	mapping:best_score_-7.021_below_0.0
+MEF2A	ID-0156	1C7U	rcsb_asu_cif	False	True	4	2	multimer_multiple_orientations	False	True	16.5026	0.0050	True	
+MEF2A	ID-0156	1EGW	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	16.6899	0.0050	True	
+MEF2A	ID-0156	3KOV	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	9.6933	0.0149	True	
+NFKB1	ID-0189	1SVC	rcsb_assembly1_cif	True	True	4	2	multimer_multiple_orientations	False	True	20.0251	0.0050	True	
+NFKB1	ID-0189	2O61	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-5.5848	ND	False	mapping:best_score_-5.585_below_0.0
+NFKB1	ID-0189	3GUT	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.1862	ND	False	mapping:best_score_-8.186_below_0.0
+PAX5	ID-0200	1K78	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	1.0108	0.2786	False	
+PAX5	ID-0200	1MDM	rcsb_asu_cif	False	True	1	1	unique	False	True	1.0108	0.2488	False	
+POU2F1	ID-0208	1CQT	rcsb_asu_cif	False	True	1	1	unique	True	True	7.1448	0.0498	True	
+POU2F1	ID-0208	1E3O	rcsb_assembly1_cif	True	True	4	2	multimer_multiple_orientations	True	True	4.2854	0.0249	True	
+POU2F1	ID-0208	1GT0	rcsb_asu_cif	False	True	1	0	unique	False	False	1.0638	0.4925	False	
+SMAD3	ID-0161	1MHD	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	16.2772	0.0050	True	
+SMAD3	ID-0161	1OZJ	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	16.2772	0.0050	True	
+SMAD3	ID-0161	5OD6	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.0032	ND	False	mapping:best_score_-8.003_below_0.0
+SOX4	ID-3423	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SPI1	ID-0123	8E3K	rcsb_asu_cif	False	True	1	1	unique	False	True	16.0292	0.0050	True	
+TBX21	ID-0276	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TFAP2A	ID-0292	8J0K	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	False	True	6.3314	0.1741	False	
+TFAP2A	ID-0292	8J0R	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	5.9761	0.0746	False	

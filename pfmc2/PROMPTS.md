@@ -10,3 +10,15 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 2026-12-21: User requested DNAproDB compatibility, then "OK, can you fix".
 
 2026-12-21: "Extend the PFMC2 generator in jutaipal/TFin3D on the pfmc2-dnaprodb branch into a batch pipeline. Run a pilot of 20 structurally diverse human TFs, validate motif and structure matching and DNAproDB annotations, report coverage and errors, and commit code and intermediate results without modifying main. Ask before expensive full-scale computation."
+
+2026-12-23 (branch `pfmc2-dnaprodb`):
+> Continue development of `jutaipal/TFin3D`, branch `pfmc2-dnaprodb`. Read `pfmc2/pilot/results.md`, `partial_alignment.py`, `dnaprodb_inventory.py` and the existing generator.
+>
+> - Use DNAproDB as the primary structural annotation source, with PDB fallback.
+> - Retain all TF–DNA structures, including annotation failures. Use ND for unknowns.
+> - Handle symmetry-generated duplexes, partial PFM matches and alternative multimeric binding orientations.
+> - Preserve the first PFM base as the coordinate origin.
+> - Repeat the 20-TF pilot with shuffled-PFM controls. Report retrieval, mapping and annotation coverage separately.
+> - Test correctness, preserve intermediate results and prompts, and commit to the research branch without modifying main.
+>
+> Use inexpensive pilots first. Ask before expensive full-scale computation.

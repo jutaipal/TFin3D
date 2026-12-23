@@ -1,0 +1,21 @@
+tf	motif_id	family	uniprot_accessions	candidate_entities_total	structures_retained	dnaprodb_available	pdb_fallback_only	symmetry_remapped	retrieval_status
+CLOCK	ID-3097	bHLH-PAS	O15516	1	1	1	0	0	retrieved
+CREB1	ID-3183	bZIP	P16220	2	2	2	0	1	retrieved
+CTCF	ID-0002	C2H2 zinc finger	P49711	19	3	3	0	0	retrieved
+EGR1	ID-0003	C2H2 zinc finger	P18146	4	3	3	0	0	retrieved
+ESR1	ID-0659	Nuclear receptor	P03372	2	2	2	0	0	retrieved
+FOXA1	ID-1391	Forkhead	P55317	5	3	3	0	0	retrieved
+GATA3	ID-3822	GATA zinc finger	P23771	3	3	3	0	0	retrieved
+HNF1A	ID-0518	Homeodomain	P20823	5	3	3	0	0	retrieved
+HSF1	ID-3433	Heat shock factor	Q00613	6	3	3	0	1	retrieved
+IRF3	ID-3451	IRF	Q14653	4	3	3	0	0	retrieved
+MAX	ID-0325	bHLH	P61244	9	3	3	0	1	retrieved
+MEF2A	ID-0156	MADS	Q02078	9	3	3	0	0	retrieved
+NFKB1	ID-0189	Rel homology	P19838	3	3	3	0	1	retrieved
+PAX5	ID-0200	Paired domain	Q02548	2	2	2	0	0	retrieved
+POU2F1	ID-0208	POU	P14859	6	3	3	0	1	retrieved
+SMAD3	ID-0161	SMAD	P84022	5	3	3	0	0	retrieved
+SOX4	ID-3423	HMG	Q06945	0	0	0	0	0	no_human_tf_dna_structures
+SPI1	ID-0123	ETS	P17947	1	1	1	0	0	retrieved
+TBX21	ID-0276	T-box	Q9UL17	0	0	0	0	0	no_human_tf_dna_structures
+TFAP2A	ID-0292	AP-2	P05549	2	2	2	0	0	retrieved
