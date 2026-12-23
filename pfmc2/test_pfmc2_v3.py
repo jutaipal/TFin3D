@@ -282,9 +282,12 @@ class RetainedFailureAndControlTests(unittest.TestCase):
                 "filename": "TEST.pfm",
             }
             pf = d / "TESTTF_9TST_retained.pfmc2"
+            mf = dict(score_bits=-4.2, score_gap_bits=None, empirical_p=None, motif_start=None, overlap_bp=None, min_heavy_dist_A=None)
+            sf = dict(resolution_A=2.1, n_paired_bp=None, axis_rms_A=None, mean_rise_A=None, symmetry_flag=0, total_modes=0, symmetry_group_size=None)
             _write_pfmc2(
                 pf, mat, [["ND"] * 6 for _ in range(12)], None, motif, "12345678", "9TST",
                 "PDB_fallback\tND", 1, "ND", "ND", "ND", "ND", 1, "ND", 0, geom_prog_line="ND\tND",
+                motif_fit=mf, struct_fit=sf,
             )
             (d / "TESTTF_9TST_retained_provenance.json").write_text(
                 json.dumps(
@@ -293,17 +296,47 @@ class RetainedFailureAndControlTests(unittest.TestCase):
                         "motif": motif,
                         "PDB_entity": "9TST_1",
                         "uniprot_accessions": ["P99999"],
+                        "fit_stats": {"motif_fit": mf, "struct_fit": sf},
                     }
                 )
             )
+            lines = pf.read_text().splitlines()
+            self.assertEqual(len(lines), 23)
+            self.assertEqual(lines[20].split("\t")[0], "0.2")
+            self.assertEqual(lines[21].split("\t"), ["-4.2000", "ND", "ND", "ND", "ND", "ND"])
+            self.assertEqual(lines[22].split("\t"), ["2.10", "ND", "ND", "ND", "0", "0", "ND"])
             res = validate(pf, d)
             self.assertTrue(res["retained_failure"])
-            # Corrupt one ND cell to '0' -> validator must reject!
-            lines = pf.read_text().splitlines()
-            lines[8] = "0\tND\tND\tND\tND\tND"
-            pf.write_text("\n".join(lines) + "\n")
+            # Non-numeric text in Row 22 must be rejected!
+            bad_lines = list(lines)
+            bad_lines[21] = "bad_text\tND\tND\tND\tND\tND"
+            pf.write_text("\n".join(bad_lines) + "\n")
+            with self.assertRaisesRegex(ValueError, "Non-numeric"):
+                validate(pf, d)
+            # Corrupt one ND cell in contacts to '0' -> validator must reject!
+            bad_lines = list(lines)
+            bad_lines[8] = "0\tND\tND\tND\tND\tND"
+            pf.write_text("\n".join(bad_lines) + "\n")
             with self.assertRaisesRegex(ValueError, "ND"):
                 validate(pf, d)
+
+    def test_ideal_helix_axis_fit_stats(self):
+        motif = "AACCGGTTAACC"
+        fwd, rev = _ideal_duplex_residues(motif)
+        prot = [((1, " "), "ALA", {"CA": (np.array([6.0, 8.0, 15.0]), "C", 1.0, " ")})]
+        paired = [
+            (k, fwd[k][0], fwd[k][1], fwd[k][2],
+             rev[len(motif) - 1 - k][0], rev[len(motif) - 1 - k][1], rev[len(motif) - 1 - k][2])
+            for k in range(len(motif))
+        ]
+        g = calculate_paired_geometry(
+            fwd, paired, prot,
+            chain_id="A", partner_chain_id="B", offset=0, width=len(motif),
+            motif_start=0, motif_end=len(motif), matched=motif, matched_padded=motif, score=20.0,
+        )
+        self.assertEqual(g["n_paired_bp"], 12)
+        self.assertAlmostEqual(g["axis_rms_A"], 0.0, places=10)
+        self.assertAlmostEqual(g["mean_rise_A"], B_RISE, places=10)
 
     def test_shuffled_control_separates_true_vs_random_motif(self):
         motif = "AACGTTCGAA"

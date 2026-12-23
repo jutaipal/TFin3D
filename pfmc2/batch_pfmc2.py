@@ -60,7 +60,22 @@ def validate(pf, cache):
             raise ValueError(message)
 
     rows = [x.split("\t") for x in pf.read_text().splitlines()]
-    require(len(rows) == 21 and len(rows[0]) > 0, "Wrong PFMC2 dimensions")
+    require(len(rows) in (21, 23) and len(rows[0]) > 0, "Wrong PFMC2 dimensions")
+    fmt_ver = rows[20][0] if len(rows) >= 21 and rows[20] else ""
+    if fmt_ver == "0.2":
+        require(len(rows) == 23, "PFMC2 0.2 requires 23 rows")
+        require(len(rows[21]) == 6, "Row 22 requires 6 numeric fields")
+        require(len(rows[22]) == 7, "Row 23 requires 7 numeric fields")
+        for r_idx in (21, 22):
+            for val in rows[r_idx]:
+                if val != "ND":
+                    try:
+                        fval = float(val)
+                        require(np.isfinite(fval), f"Non-finite value in row {r_idx+1}")
+                    except ValueError:
+                        raise ValueError(f"Non-numeric value {val!r} in row {r_idx+1}")
+    else:
+        require(len(rows) == 21, "PFMC2 0.1 requires 21 rows")
     m = len(rows[0])
     require(all(len(x) == m for x in rows[:16]), "Unequal matrix widths")
     prefix = pf.with_suffix("")
@@ -78,6 +93,24 @@ def validate(pf, cache):
     require(np.allclose(np.array(rows[:4], float), matrix, rtol=5e-6, atol=1e-8), "PFM mismatch")
     pdb = rows[17][2]
     require(rows[17][3] == motif["motif_ID"], "Motif ID mismatch")
+
+    if fmt_ver == "0.2" and "fit_stats" in prov:
+        mf = prov["fit_stats"]["motif_fit"]
+        sf = prov["fit_stats"]["struct_fit"]
+        r22_keys = ("score_bits", "score_gap_bits", "empirical_p", "motif_start", "overlap_bp", "min_heavy_dist_A")
+        r23_keys = ("resolution_A", "n_paired_bp", "axis_rms_A", "mean_rise_A", "symmetry_flag", "total_modes", "symmetry_group_size")
+        for cell, k in zip(rows[21], r22_keys):
+            v = mf.get(k)
+            if v is None:
+                require(cell == "ND", f"Row 22 {k} expected ND, got {cell}")
+            else:
+                require(cell != "ND" and abs(float(cell) - float(v)) < 1e-2, f"Row 22 {k} mismatch")
+        for cell, k in zip(rows[22], r23_keys):
+            v = sf.get(k)
+            if v is None:
+                require(cell == "ND", f"Row 23 {k} expected ND, got {cell}")
+            else:
+                require(cell != "ND" and abs(float(cell) - float(v)) < 1e-2, f"Row 23 {k} mismatch")
 
     # Verify exact human TF entity identity from cached polymer entity JSON.
     entity = json.loads((cache / f"{prov['PDB_entity']}.json").read_text())
@@ -350,10 +383,9 @@ def _run_generator_and_validate(row, out, cache, args, shuffle_pfm_seed=None):
 def job(row, args, metadata):
     name = row["tf"] + "_" + row["motif_id"]
     out = args.out / name
-    cache = args.cache / name
+    cache = args.cache
     out.mkdir(parents=True, exist_ok=True)
     cache.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(metadata, cache / "metadata.tsv")
     status_path = out / "status.json"
     config = dict(
         row=row,
@@ -565,6 +597,10 @@ def write_coverage_tables(records, out_dir):
         "r",
         "z",
         "anchor_offset_bp",
+        "resolution_A",
+        "n_paired_bp",
+        "axis_rms_A",
+        "mean_rise_A",
         "symmetry_group_id",
         "symmetry_group_size",
         "is_symmetry_representative",
@@ -582,6 +618,12 @@ def write_coverage_tables(records, out_dir):
             for st in s.get("structures") or []:
                 modes = st.get("modes") or []
                 if not modes:
+                    res_val = st.get("resolution")
+                    res_num = (
+                        f"{float(res_val[0]):.2f}"
+                        if isinstance(res_val, list) and res_val and res_val[0] is not None
+                        else "ND"
+                    )
                     w.writerow(
                         dict(
                             tf=r["tf"],
@@ -599,6 +641,10 @@ def write_coverage_tables(records, out_dir):
                             r="ND",
                             z="ND",
                             anchor_offset_bp="ND",
+                            resolution_A=res_num,
+                            n_paired_bp="ND",
+                            axis_rms_A="ND",
+                            mean_rise_A="ND",
                             symmetry_group_id="ND",
                             symmetry_group_size="ND",
                             is_symmetry_representative="ND",
@@ -634,6 +680,26 @@ def write_coverage_tables(records, out_dir):
                             anchor_offset_bp=(
                                 m["anchor_offset_bp"]
                                 if m.get("anchor_offset_bp") is not None
+                                else "ND"
+                            ),
+                            resolution_A=(
+                                f"{m['resolution_A']:.2f}"
+                                if m.get("resolution_A") is not None
+                                else "ND"
+                            ),
+                            n_paired_bp=(
+                                m["n_paired_bp"]
+                                if m.get("n_paired_bp") is not None
+                                else "ND"
+                            ),
+                            axis_rms_A=(
+                                f"{m['axis_rms_A']:.4f}"
+                                if m.get("axis_rms_A") is not None
+                                else "ND"
+                            ),
+                            mean_rise_A=(
+                                f"{m['mean_rise_A']:.4f}"
+                                if m.get("mean_rise_A") is not None
                                 else "ND"
                             ),
                             symmetry_group_id=(

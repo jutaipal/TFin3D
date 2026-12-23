@@ -13,8 +13,10 @@ import gzip
 import io
 import itertools
 import json
+import os
 import re
 import sys
+import threading
 from datetime import date
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -49,12 +51,19 @@ from partial_alignment import (
     shuffle_pfm_columns,
 )
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
+FORMAT_VERSION = "0.2"
 ROOT = "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/"
 RCSB = "https://data.rcsb.org/rest/v1/core/"
 UNIPROT = "https://rest.uniprot.org/uniprotkb/search"
 PMIDS = {"Jolma2013": "23332764"}
 WC_PAIRS = {("A", "T"), ("T", "A"), ("C", "G"), ("G", "C")}
+
+
+def _atomic_write_bytes(path, data):
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_bytes(data)
+    os.replace(tmp, path)
 
 
 def fetch(url, path):
@@ -64,12 +73,12 @@ def fetch(url, path):
             data = response.read()
         if not data:
             raise ValueError(f"Empty response: {url}")
-        path.write_bytes(data)
+        _atomic_write_bytes(path, data)
     return path
 
 
 def fetch_optional(url, path):
-    """Fetch URL into cache; cache negative sentinel if HTTP 404/204/empty."""
+    """Fetch URL into cache atomically; cache negative sentinel if HTTP 404/204/empty."""
     miss = path.with_suffix(path.suffix + ".miss")
     if path.exists():
         return path
@@ -80,13 +89,13 @@ def fetch_optional(url, path):
         with urlopen(url, timeout=45) as response:
             data = response.read()
         if not data:
-            miss.write_text("empty\n")
+            _atomic_write_bytes(miss, b"empty\n")
             return None
-        path.write_bytes(data)
+        _atomic_write_bytes(path, data)
         return path
     except HTTPError as ex:
         if ex.code in (204, 404, 410):
-            miss.write_text(f"HTTP {ex.code}\n")
+            _atomic_write_bytes(miss, f"HTTP {ex.code}\n".encode())
             return None
         raise
 
@@ -463,9 +472,10 @@ def contact_rows_dnaprodb(db, dup, hit, motif_nuc_ids, pair_lookup, protein_dnap
                 if b.get("water_id") != "NA":
                     continue
                 key = (v["nuc_id"], v["res_id"], b["nuc_atom"], b["res_atom"])
-                if key in records and records[key] != b["nuc_moiety"]:
+                moiety = b.get("nuc_moiety") or "ND"
+                if key in records and records[key] != moiety:
                     raise ValueError("Conflicting bond annotation")
-                records[key] = b["nuc_moiety"]
+                records[key] = moiety
 
     entity = inv_entry.get("dna_entity") or {}
     entity_nucs = set(entity.get("nucleotides", []))
@@ -495,7 +505,7 @@ def contact_rows_dnaprodb(db, dup, hit, motif_nuc_ids, pair_lookup, protein_dnap
             if nid not in entity_nucs:
                 continue
             bonds = {k: mo for k, mo in records.items() if k[0] == nid}
-            if not any(mo == "bs" for mo in bonds.values()):
+            if not any(mo in ("bs", "ND") for mo in bonds.values()):
                 rows[major][col] = str(sum(mo == "wg" for mo in bonds.values()))
                 rows[minor][col] = str(sum(mo == "sg" for mo in bonds.values()))
             sidecar.append(
@@ -692,6 +702,17 @@ def _classify_ambiguity(modes, n_clusters):
     return "multimer_multiple_orientations"
 
 
+def _fmt_num(val, digits=4):
+    if val is None:
+        return "ND"
+    if isinstance(val, (int, np.integer)):
+        return str(int(val))
+    f = float(val)
+    if not np.isfinite(f):
+        return "ND"
+    return f"{f:.{digits}f}"
+
+
 def _write_pfmc2(
     path,
     matrix,
@@ -710,6 +731,8 @@ def _write_pfmc2(
     frac_flag,
     com_flag,
     geom_prog_line=None,
+    motif_fit=None,
+    struct_fit=None,
 ):
     lines = ["\t".join(f"{x:g}" for x in row) for row in matrix]
     lines += ["\t".join(row) for row in rows]
@@ -720,6 +743,29 @@ def _write_pfmc2(
         )
     else:
         g_line = "ND\tND\tND\tND"
+    mf = motif_fit or {}
+    sf = struct_fit or {}
+    row22 = "\t".join(
+        (
+            _fmt_num(mf.get("score_bits"), 4),
+            _fmt_num(mf.get("score_gap_bits"), 4),
+            _fmt_num(mf.get("empirical_p"), 4),
+            _fmt_num(mf.get("motif_start"), 0),
+            _fmt_num(mf.get("overlap_bp"), 0),
+            _fmt_num(mf.get("min_heavy_dist_A"), 3),
+        )
+    )
+    row23 = "\t".join(
+        (
+            _fmt_num(sf.get("resolution_A"), 2),
+            _fmt_num(sf.get("n_paired_bp"), 0),
+            _fmt_num(sf.get("axis_rms_A"), 4),
+            _fmt_num(sf.get("mean_rise_A"), 4),
+            _fmt_num(sf.get("symmetry_flag"), 0),
+            _fmt_num(sf.get("total_modes"), 0),
+            _fmt_num(sf.get("symmetry_group_size"), 0),
+        )
+    )
     lines += [
         g_line,
         "\t".join(map(str, (PMIDS.get(motif["study"], "ND"), pmid, pdb, motif["motif_ID"]))),
@@ -729,7 +775,7 @@ def _write_pfmc2(
             map(
                 str,
                 (
-                    "0.1",
+                    FORMAT_VERSION,
                     model_num,
                     motif_chain,
                     partner_chain,
@@ -741,6 +787,8 @@ def _write_pfmc2(
                 ),
             )
         ),
+        row22,
+        row23,
     ]
     path.write_text("\n".join(lines) + "\n")
 
@@ -1299,6 +1347,13 @@ def _process_structure(
         else "PDB_fallback\tND"
     )
 
+    res_A = (
+        float(resolution[0])
+        if isinstance(resolution, list) and resolution and resolution[0] is not None
+        else (float(resolution) if isinstance(resolution, (int, float)) else None)
+    )
+    sym_flag = int(bool(symmetry_remapped))
+
     written_files = []
     mode_summaries = []
     if modes:
@@ -1311,6 +1366,34 @@ def _process_structure(
                 int(geom["pfm_position_reference"] != "observed_interpolation")
                 if geom is not None
                 else "ND"
+            )
+            n_paired_bp = int(geom["n_paired_bp"]) if geom is not None else None
+            axis_rms_A = (
+                float(geom["axis_rms_A"])
+                if geom is not None and np.isfinite(geom["axis_rms_A"])
+                else None
+            )
+            mean_rise_A = (
+                float(geom["mean_rise_A"])
+                if geom is not None and np.isfinite(geom["mean_rise_A"])
+                else None
+            )
+            motif_fit = dict(
+                score_bits=m["hit"]["score"],
+                score_gap_bits=m["score_gap_bits"],
+                empirical_p=m["shuffled_calibration"]["empirical_p"],
+                motif_start=int(m["hit"]["motif_start"]) + 1,
+                overlap_bp=int(m["hit"]["overlap_bp"]),
+                min_heavy_dist_A=m["min_heavy_dist_A"],
+            )
+            struct_fit = dict(
+                resolution_A=res_A,
+                n_paired_bp=n_paired_bp,
+                axis_rms_A=axis_rms_A,
+                mean_rise_A=mean_rise_A,
+                symmetry_flag=sym_flag,
+                total_modes=len(modes),
+                symmetry_group_size=m["symmetry_group_size"],
             )
             _write_pfmc2(
                 prefix.with_suffix(".pfmc2"),
@@ -1330,6 +1413,8 @@ def _process_structure(
                 frac_flag,
                 0,
                 geom_prog_line=f"dna_motif_vector\t{VERSION}" if geom is not None else "ND\tND",
+                motif_fit=motif_fit,
+                struct_fit=struct_fit,
             )
             with prefix.with_name(prefix.name + "_backbone.tsv").open("w") as f:
                 f.write("column\tnucleotide\tphosphate_hbonds\tsugar_hbonds\n")
@@ -1350,6 +1435,7 @@ def _process_structure(
                 "identity_verification": identity_method,
                 "uniprot_accessions": uniprot_accs,
                 "resolution": resolution,
+                "resolution_A": res_A,
                 "coordinate_source": coord_source,
                 "symmetry_remapped": symmetry_remapped,
                 "annotation_source": m["annotation_source"],
@@ -1386,8 +1472,10 @@ def _process_structure(
                 "dnaprodb_contact_nucleotides": m["db_contact_nucs"],
                 "geometry_status": m["geometry_status"],
                 "geometry_error": m["geometry_error"],
+                "fit_stats": {"motif_fit": motif_fit, "struct_fit": struct_fit},
                 "structure_Pmid": pmid,
                 "geometry_version": VERSION,
+                "pfmc2_format_version": FORMAT_VERSION,
                 "chains": {
                     "motif_chain": m["motif_chain"],
                     "partner_chain": m["partner_chain"],
@@ -1431,6 +1519,7 @@ def _process_structure(
                 "information_fraction": m["hit"]["information_fraction"],
                 "nucleotide_mapping": m["nucleotide_mapping"],
                 "geometry": m["geometry"],
+                "fit_stats": {"motif_fit": motif_fit, "struct_fit": struct_fit},
                 "origin_A": geom["origin"].tolist() if geom is not None else None,
                 "com_A": geom["com"].tolist() if geom is not None else None,
                 "basis": geom["basis"].tolist() if geom is not None else None,
@@ -1477,6 +1566,7 @@ def _process_structure(
                     score_gap_bits=m["score_gap_bits"],
                     empirical_p=m["shuffled_calibration"]["empirical_p"],
                     score_z=m["shuffled_calibration"]["score_z"],
+                    min_heavy_dist_A=m["min_heavy_dist_A"],
                     geometry_status=m["geometry_status"],
                     geometry_error=m["geometry_error"],
                     pfm_position=m["geometry"]["pfm_position"] if m["geometry"] else None,
@@ -1484,6 +1574,10 @@ def _process_structure(
                     r=m["geometry"]["r"] if m["geometry"] else None,
                     z=m["geometry"]["z"] if m["geometry"] else None,
                     anchor_offset_bp=int(geom["extrapolated_bp"]) if geom is not None else None,
+                    n_paired_bp=n_paired_bp,
+                    axis_rms_A=axis_rms_A,
+                    mean_rise_A=mean_rise_A,
+                    resolution_A=res_A,
                     annotation_source=m["annotation_source"],
                     annotation_status=m["annotation_status"],
                     known_base_cells=m["known_base_cells"],
@@ -1499,6 +1593,23 @@ def _process_structure(
         # Retain TF-DNA structure even when mapping or annotation failed; use ND for unknowns.
         prefix = out / f"{tf}_{pdb}_retained"
         rows = [["ND"] * width for _ in range(12)]
+        motif_fit = dict(
+            score_bits=best_rejected_score,
+            score_gap_bits=None,
+            empirical_p=None,
+            motif_start=None,
+            overlap_bp=None,
+            min_heavy_dist_A=None,
+        )
+        struct_fit = dict(
+            resolution_A=res_A,
+            n_paired_bp=None,
+            axis_rms_A=None,
+            mean_rise_A=None,
+            symmetry_flag=sym_flag,
+            total_modes=0,
+            symmetry_group_size=None,
+        )
         _write_pfmc2(
             prefix.with_suffix(".pfmc2"),
             matrix,
@@ -1517,6 +1628,8 @@ def _process_structure(
             "ND",
             0,
             geom_prog_line="ND\tND",
+            motif_fit=motif_fit,
+            struct_fit=struct_fit,
         )
         prov = {
             "retained_failure": True,
@@ -1530,6 +1643,7 @@ def _process_structure(
             "identity_verification": identity_method,
             "uniprot_accessions": uniprot_accs,
             "resolution": resolution,
+            "resolution_A": res_A,
             "coordinate_source": coord_source,
             "symmetry_remapped": symmetry_remapped,
             "annotation_source": annotation_source,
@@ -1543,8 +1657,10 @@ def _process_structure(
             "shuffle_pfm_seed": args.shuffle_pfm_seed,
             "failure_reasons": sorted(set(failure_reasons)),
             "chemical_modifications_seen": chemical_modifications_seen,
+            "fit_stats": {"motif_fit": motif_fit, "struct_fit": struct_fit},
             "structure_Pmid": pmid,
             "geometry_version": VERSION,
+            "pfmc2_format_version": FORMAT_VERSION,
         }
         prefix.with_name(prefix.name + "_provenance.json").write_text(
             json.dumps(prov, indent=2, allow_nan=False) + "\n"

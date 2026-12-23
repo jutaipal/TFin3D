@@ -256,6 +256,17 @@ def calculate_paired_geometry(
     basis = np.array([ex, ey, ez])
     v = basis @ (com - origin)
     paired_z = (bp - origin) @ ez
+    bp_centered = bp - bp.mean(axis=0)
+    bp_proj = np.outer(bp_centered @ ez, ez)
+    axis_rms_A = float(np.sqrt(np.mean(np.sum((bp_centered - bp_proj) ** 2, axis=1))))
+    col_steps = np.diff(paired_columns)
+    z_steps = np.diff(paired_z)
+    valid_steps = col_steps > 0
+    mean_rise_A = (
+        float(np.mean(z_steps[valid_steps] / col_steps[valid_steps]))
+        if np.any(valid_steps)
+        else float("nan")
+    )
     pos = float(axial_to_pfm(v[2], paired_z, paired_columns))
     pos_reference = (
         "B_DNA_extrapolated"
@@ -300,6 +311,9 @@ def calculate_paired_geometry(
         pfm_position_reference=pos_reference,
         paired_z=paired_z,
         paired_columns=paired_columns,
+        n_paired_bp=int(len(bp)),
+        axis_rms_A=axis_rms_A,
+        mean_rise_A=mean_rise_A,
         z_DNA=float((com - dna_origin) @ ez),
         z_first_paired=float((com - bp[0]) @ ez),
         z_first_nt=z_first_nt,
