@@ -28,4 +28,8 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, it seems plausible. but we should attach stats of the fit to the .pfme2 design, so that later strange things can be traced back to mistake in construction. OK?"
 - "OK, but numbers only format please, and try to keep width limited. Could we eliminate some of the 11 fields?"
 - "looks good now. can we try the larger extraction run?"
+- "can you sanity check to see that the whole 360 deg is used and there is no bias to indicate bugs?"
+- "OK, can we extend the pfme2 to related TFs using structural alignment? so that it would cover all or most human TFs? would that be the best future direction for the repo?"
+- "OK, please go on. try also the ones we already have to see if the paralog approach gives wrong angles for known cases"
+
 

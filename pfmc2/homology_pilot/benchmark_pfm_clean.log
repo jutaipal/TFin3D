@@ -1,0 +1,73 @@
+
+================ Leave-one-TF-out (pfm, clean=True) (n=53 motif-targets across 43 TFs) ================
+Within-TF experimental cross-PDB noise floor (n=82 pairs): median |dPos|=0.25 bp, median |dPhi|=4.9°, p90 |dPhi|=81.8°
+  Full-chain COM (Top-1)      : med |dPos|=1.36 bp, med |dPhi|= 31.8°, accurate(<=20° & <=0.75bp)=8/53 (15.1%), catastrophic(>45°)=23/53 (43.4%), (>1.5bp)=25/53
+  Full-chain COM (Multi-mode) : med |dPos|=0.66 bp, med |dPhi|= 10.4°, accurate(<=20° & <=0.75bp)=17/53 (32.1%), catastrophic(>45°)=6/53 (11.3%), (>1.5bp)=10/53
+  DBD-core COM   (Top-1)      : med |dPos|=1.16 bp, med |dPhi|= 34.4°, accurate(<=20° & <=0.75bp)=13/53 (24.5%), catastrophic(>45°)=25/53 (47.2%), (>1.5bp)=25/53
+  DBD-core COM   (Multi-mode) : med |dPos|=0.66 bp, med |dPhi|= 14.9°, accurate(<=20° & <=0.75bp)=27/53 (50.9%), catastrophic(>45°)=6/53 (11.3%), (>1.5bp)=7/53
+  Failure-mode diagnosis (full top-1 -> DBD multi-mode):
+    palindrome_or_dimer_orientation_flip: 21
+    accurate_full_and_dbd               : 18
+    pfm_register_shift_same_groove      : 4
+    non_transferable_c2h2_zf            : 3
+    true_3d_binding_mode_divergence     : 3
+    construct_domain_com_shift          : 2
+    weak_pfm_alignment                  : 2
+  HIGH-CONFIDENCE GATED SUBSET (non-C2H2, pfm>=0.65, p<=0.05, seq_id>=0.40; n=32/53):
+    Full-chain (multi-mode): med |dPos|=0.65 bp, med |dPhi|=10.4°, >45°=0/32
+    DBD-core   (multi-mode): med |dPos|=0.55 bp, med |dPhi|=14.1°, >45°=0/32
+
+  Per-case table (sorted by DBD-core multi-mode |dPhi| desc):
+    C2H2 ZF          CTCF   (5KKQ)<-HIC2   (7TXC) pfm=0.45(p=0.1144) id=0.39 rmsd=2.38 | full1=(1.95bp, 45.4°) dbd1=(2.94bp,167.7°) dbdSet=(2.94bp,167.7°,loc=66.9°) [non_transferable_c2h2_zf]
+    C2H2 ZF          HIC2   (7TXC)<-CTCF   (5KKQ) pfm=0.45(p=0.1144) id=0.39 rmsd=2.38 | full1=(1.95bp, 45.4°) dbd1=(2.94bp,167.7°) dbdSet=(2.94bp,167.7°,loc=66.9°) [non_transferable_c2h2_zf]
+    Homeodomain      BARHL2 (8PMF)<-CDX2   (6ES2) pfm=0.57(p=0.0498) id=0.41 rmsd=0.77 | full1=(3.02bp,174.8°) dbd1=(3.80bp,163.1°) dbdSet=(3.80bp,163.1°,loc=66.7°) [true_3d_binding_mode_divergence]
+    C2H2 ZF          ZNF410 (6WMI)<-HIC2   (7TXC) pfm=0.33(p=0.2189) id=0.45 rmsd=2.16 | full1=(0.65bp, 78.0°) dbd1=(3.72bp,131.0°) dbdSet=(3.72bp,131.0°,loc=101.5°) [non_transferable_c2h2_zf]
+    Homeodomain      HNF1A  (1IC8)<-ALX4   (8OSB) pfm=0.56(p=0.1095) id=0.33 rmsd=1.12 | full1=(0.52bp,126.2°) dbd1=(5.58bp,146.4°) dbdSet=(3.05bp,116.8°,loc=12.2°) [weak_pfm_alignment]
+    IRF              IRF7   (2O61)<-IRF4   (7OGS) pfm=0.60(p=0.005) id=0.45 rmsd=1.43 | full1=(3.91bp, 21.1°) dbd1=(8.59bp, 51.2°) dbdSet=(8.59bp, 51.2°,loc=14.4°) [pfm_register_shift_same_groove]
+    Forkhead         FOXG1  (7CBY)<-FOXK1  (8BZM) pfm=0.65(p=0.005) id=0.59 rmsd=1.00 | full1=(0.18bp, 39.9°) dbd1=(0.31bp, 40.5°) dbdSet=(0.31bp, 40.5°,loc=29.8°) [true_3d_binding_mode_divergence]
+    Forkhead         FOXC2  (6AKO)<-FOXK1  (8BZM) pfm=0.93(p=0.005) id=0.52 rmsd=0.98 | full1=(0.06bp, 29.7°) dbd1=(0.17bp, 30.5°) dbdSet=(0.17bp, 30.5°,loc=24.6°) [accurate_full_and_dbd]
+    Forkhead         FOXK1  (8BZM)<-FOXC2  (6AKO) pfm=0.93(p=0.005) id=0.52 rmsd=0.98 | full1=(0.06bp, 29.7°) dbd1=(0.17bp, 30.5°) dbdSet=(0.17bp, 30.5°,loc=24.6°) [accurate_full_and_dbd]
+    POU              POU2F2 (9DZM)<-POU2F3 (9PFP) pfm=0.62(p=0.005) id=0.96 rmsd=0.74 | full1=(7.64bp,106.9°) dbd1=(5.86bp,178.9°) dbdSet=(1.41bp, 27.7°,loc=20.5°) [pfm_register_shift_same_groove]
+    POU              POU2F3 (9PFP)<-POU2F2 (9DZM) pfm=0.62(p=0.01) id=0.96 rmsd=0.74 | full1=(7.64bp,106.9°) dbd1=(5.86bp,178.9°) dbdSet=(1.41bp, 27.7°,loc=20.5°) [pfm_register_shift_same_groove]
+    Ets              ELK1   (1DUX)<-SPDEF  (1YO5) pfm=0.84(p=0.005) id=0.54 rmsd=0.98 | full1=(0.64bp, 25.1°) dbd1=(0.64bp, 27.7°) dbdSet=(0.64bp, 27.7°,loc=49.6°) [accurate_full_and_dbd]
+    Ets              SPDEF  (1YO5)<-ELK1   (1DUX) pfm=0.84(p=0.005) id=0.54 rmsd=0.98 | full1=(0.64bp, 25.1°) dbd1=(0.64bp, 27.7°) dbdSet=(0.64bp, 27.7°,loc=49.6°) [accurate_full_and_dbd]
+    Ets              ETS1   (3MFK)<-ELK1   (1DUX) pfm=0.68(p=0.01) id=0.64 rmsd=0.79 | full1=(0.65bp, 25.4°) dbd1=(0.37bp, 27.2°) dbdSet=(0.37bp, 27.2°,loc=40.0°) [accurate_full_and_dbd]
+    IRF              IRF3   (2O6G)<-IRF4   (7OGS) pfm=0.78(p=0.005) id=0.43 rmsd=1.32 | full1=(7.08bp,145.9°) dbd1=(7.07bp,148.2°) dbdSet=(0.77bp, 26.8°,loc= 0.4°) [palindrome_or_dimer_orientation_flip]
+    IRF              IRF4   (7OGS)<-IRF3   (2O6G) pfm=0.78(p=0.005) id=0.43 rmsd=1.32 | full1=(7.08bp,145.9°) dbd1=(7.07bp,148.2°) dbdSet=(0.77bp, 26.8°,loc= 0.4°) [palindrome_or_dimer_orientation_flip]
+    Homeodomain      PBX1   (1B72)<-ALX4   (8OSB) pfm=0.55(p=0.0697) id=0.36 rmsd=0.79 | full1=(1.36bp, 31.0°) dbd1=(1.14bp, 23.7°) dbdSet=(1.14bp, 23.7°,loc=15.5°) [weak_pfm_alignment]
+    Ets              ERG    (31CY)<-SPDEF  (1YO5) pfm=0.68(p=0.005) id=0.51 rmsd=1.02 | full1=(5.39bp,177.9°) dbd1=(5.74bp,170.3°) dbdSet=(0.23bp, 23.6°,loc=31.6°) [palindrome_or_dimer_orientation_flip]
+    POU              POU2F1 (1CQT)<-POU2F2 (9DZM) pfm=0.67(p=0.005) id=0.99 rmsd=0.75 | full1=(8.30bp,132.6°) dbd1=(6.29bp,153.6°) dbdSet=(0.29bp, 20.4°,loc=30.5°) [palindrome_or_dimer_orientation_flip]
+    POU              POU2F2 (9DZM)<-POU2F1 (1CQT) pfm=0.67(p=0.01) id=0.99 rmsd=0.75 | full1=(8.30bp,132.6°) dbd1=(6.29bp,153.6°) dbdSet=(0.29bp, 20.4°,loc=30.5°) [palindrome_or_dimer_orientation_flip]
+    bZIP             MAFG   (7X5E)<-CREB1  (5ZKO) pfm=0.45(p=0.1095) id=0.40 rmsd=5.12 | full1=(0.57bp,  2.1°) dbd1=(2.03bp, 14.3°) dbdSet=(0.75bp, 19.8°,loc=45.6°) [accurate_full_and_dbd]
+    bZIP             CREB1  (5ZKO)<-MAFG   (7X5E) pfm=0.67(p=0.0149) id=0.40 rmsd=5.12 | full1=(1.62bp, 63.7°) dbd1=(0.25bp, 54.7°) dbdSet=(0.67bp, 19.1°,loc=42.1°) [palindrome_or_dimer_orientation_flip]
+    bZIP             MAFG   (7X5E)<-CREB1  (5ZKO) pfm=0.67(p=0.0149) id=0.40 rmsd=5.12 | full1=(1.62bp, 63.7°) dbd1=(0.25bp, 54.7°) dbdSet=(0.67bp, 19.1°,loc=42.1°) [palindrome_or_dimer_orientation_flip]
+    Nuclear receptor RARA   (6XWG)<-NR2C2  (7XV6) pfm=0.66(p=0.005) id=0.62 rmsd=0.65 | full1=(0.81bp, 33.1°) dbd1=(0.65bp, 34.4°) dbdSet=(0.66bp, 18.4°,loc=40.9°) [palindrome_or_dimer_orientation_flip]
+    Nuclear receptor THRB   (2NLL)<-RARA   (6XWG) pfm=0.71(p=0.005) id=0.58 rmsd=0.60 | full1=(9.46bp, 14.7°) dbd1=(10.45bp, 16.5°) dbdSet=(10.45bp, 16.5°,loc=14.9°) [pfm_register_shift_same_groove]
+    bHLH             SREBF1 (1AM9)<-CLOCK  (4H10) pfm=0.51(p=0.0299) id=0.42 rmsd=0.90 | full1=(0.27bp,  8.8°) dbd1=(0.06bp, 17.4°) dbdSet=(0.06bp, 15.5°,loc=13.6°) [accurate_full_and_dbd]
+    bZIP             MAFG   (7X5E)<-CREB1  (5ZKO) pfm=0.50(p=0.0448) id=0.40 rmsd=5.12 | full1=(1.62bp, 57.3°) dbd1=(0.25bp, 50.4°) dbdSet=(0.67bp, 14.9°,loc=37.9°) [palindrome_or_dimer_orientation_flip]
+    bHLH             CLOCK  (4H10)<-MAX    (1AN2) pfm=0.68(p=0.005) id=0.27 rmsd=0.92 | full1=(0.30bp, 13.1°) dbd1=(0.04bp, 14.3°) dbdSet=(0.04bp, 14.3°,loc=15.5°) [accurate_full_and_dbd]
+    bHLH             MAX    (1AN2)<-CLOCK  (4H10) pfm=0.68(p=0.005) id=0.27 rmsd=0.92 | full1=(0.30bp, 13.1°) dbd1=(0.04bp, 14.3°) dbdSet=(0.04bp, 14.3°,loc=15.5°) [accurate_full_and_dbd]
+    Forkhead         FOXO1  (3CO7)<-FOXK1  (8BZM) pfm=0.68(p=0.005) id=0.51 rmsd=1.00 | full1=(0.64bp, 21.6°) dbd1=(0.28bp, 14.2°) dbdSet=(0.28bp, 14.2°,loc= 4.5°) [accurate_full_and_dbd]
+    Nuclear receptor ESRRA  (9LVP)<-RARA   (6XWG) pfm=0.86(p=0.005) id=0.54 rmsd=0.59 | full1=(0.21bp,  8.6°) dbd1=(0.77bp, 14.0°) dbdSet=(0.77bp, 14.0°,loc=40.3°) [accurate_full_and_dbd]
+    Homeodomain      ALX4   (8OSB)<-CDX2   (6ES2) pfm=0.68(p=0.0199) id=0.44 rmsd=0.57 | full1=(0.83bp,  4.0°) dbd1=(0.36bp, 12.9°) dbdSet=(0.36bp, 12.9°,loc=25.2°) [accurate_full_and_dbd]
+    Homeodomain      CDX2   (6ES2)<-ALX4   (8OSB) pfm=0.68(p=0.0149) id=0.44 rmsd=0.57 | full1=(0.83bp,  4.0°) dbd1=(0.36bp, 12.9°) dbdSet=(0.36bp, 12.9°,loc=25.2°) [accurate_full_and_dbd]
+    Nuclear receptor NR4A2  (6L6L)<-RARA   (6XWG) pfm=0.67(p=0.005) id=0.61 rmsd=0.56 | full1=(1.26bp, 15.7°) dbd1=(1.46bp, 24.1°) dbdSet=(1.21bp, 11.2°,loc=52.8°) [true_3d_binding_mode_divergence]
+    Nuclear receptor NR4A2  (6L6Q)<-ESRRA  (9LVP) pfm=0.63(p=0.005) id=0.58 rmsd=0.51 | full1=(11.25bp, 43.1°) dbd1=(12.54bp, 50.6°) dbdSet=(0.58bp, 10.3°,loc= 9.6°) [palindrome_or_dimer_orientation_flip]
+    MADS             MEF2A  (1EGW)<-SRF    (1SRS) pfm=0.47(p=0.0697) id=0.35 rmsd=1.03 | full1=(2.56bp, 21.6°) dbd1=(3.37bp, 25.6°) dbdSet=(0.65bp,  9.4°,loc=31.6°) [palindrome_or_dimer_orientation_flip]
+    MADS             SRF    (1SRS)<-MEF2A  (1EGW) pfm=0.47(p=0.0448) id=0.35 rmsd=1.03 | full1=(2.56bp, 21.6°) dbd1=(3.37bp, 25.6°) dbdSet=(0.65bp,  9.4°,loc=31.6°) [palindrome_or_dimer_orientation_flip]
+    Ets              SPI1   (8E3K)<-ELK1   (1DUX) pfm=0.72(p=0.005) id=0.40 rmsd=0.82 | full1=(0.29bp,  4.6°) dbd1=(0.36bp,  7.1°) dbdSet=(0.36bp,  7.1°,loc=19.4°) [accurate_full_and_dbd]
+    Ets              ELF3   (9SNL)<-ELK1   (1DUX) pfm=0.74(p=0.005) id=0.46 rmsd=0.79 | full1=(1.49bp,  4.9°) dbd1=(0.01bp,  6.5°) dbdSet=(0.01bp,  6.5°,loc= 6.1°) [construct_domain_com_shift]
+    Nuclear receptor ESR1   (1HCQ)<-RARA   (6XWG) pfm=0.69(p=0.005) id=0.59 rmsd=0.89 | full1=(0.38bp,  9.8°) dbd1=(0.24bp,  5.8°) dbdSet=(0.24bp,  5.8°,loc=14.1°) [accurate_full_and_dbd]
+    Nuclear receptor AR     (8RM6)<-ESR1   (1HCQ) pfm=0.50(p=0.01) id=0.59 rmsd=0.86 | full1=(8.00bp, 18.9°) dbd1=(7.28bp, 23.7°) dbdSet=(0.17bp,  5.6°,loc= 0.3°) [palindrome_or_dimer_orientation_flip]
+    Forkhead         FOXC2  (6O3T)<-FOXK1  (8BZM) pfm=0.75(p=0.01) id=0.52 rmsd=1.03 | full1=(0.73bp,  4.9°) dbd1=(0.70bp,  5.1°) dbdSet=(0.70bp,  5.1°,loc=18.8°) [accurate_full_and_dbd]
+    TBX              TBX1   (4A04)<-TBX3   (1H6F) pfm=0.60(p=0.005) id=0.62 rmsd=1.03 | full1=(1.05bp, 70.2°) dbd1=(1.16bp, 72.2°) dbdSet=(0.84bp,  4.9°,loc=33.6°) [palindrome_or_dimer_orientation_flip]
+    TBX              TBX3   (1H6F)<-TBX1   (4A04) pfm=0.60(p=0.005) id=0.62 rmsd=1.03 | full1=(1.05bp, 70.2°) dbd1=(1.16bp, 72.2°) dbdSet=(0.84bp,  4.9°,loc=33.6°) [palindrome_or_dimer_orientation_flip]
+    HSF              HSF1   (7DCS)<-HSF5   (8ZYS) pfm=0.73(p=0.005) id=0.47 rmsd=1.42 | full1=(3.99bp,101.0°) dbd1=(3.73bp,102.8°) dbdSet=(0.39bp,  3.0°,loc=10.4°) [palindrome_or_dimer_orientation_flip]
+    HSF              HSF5   (8ZYS)<-HSF1   (7DCS) pfm=0.73(p=0.005) id=0.47 rmsd=1.42 | full1=(3.99bp,101.0°) dbd1=(3.73bp,102.8°) dbdSet=(0.39bp,  3.0°,loc=10.4°) [palindrome_or_dimer_orientation_flip]
+    Nuclear receptor NR2C2  (7XV6)<-RARA   (6XWG) pfm=0.95(p=0.005) id=0.62 rmsd=0.65 | full1=(0.81bp, 13.1°) dbd1=(0.65bp, 14.1°) dbdSet=(0.66bp,  1.9°,loc=20.6°) [accurate_full_and_dbd]
+    Nuclear receptor RARA   (6XWG)<-NR2C2  (7XV6) pfm=0.95(p=0.005) id=0.62 rmsd=0.65 | full1=(0.81bp, 13.1°) dbd1=(0.65bp, 14.1°) dbdSet=(0.66bp,  1.9°,loc=20.6°) [accurate_full_and_dbd]
+    Nuclear receptor HNF4A  (3CBB)<-NR2C2  (7XV6) pfm=0.80(p=0.005) id=0.62 rmsd=0.47 | full1=(6.11bp, 91.1°) dbd1=(6.31bp, 93.5°) dbdSet=(0.66bp,  0.7°,loc=22.0°) [palindrome_or_dimer_orientation_flip]
+    Nuclear receptor HNF4A  (3CBB)<-NR2C2  (7XV6) pfm=0.64(p=0.005) id=0.62 rmsd=0.47 | full1=(6.11bp, 91.1°) dbd1=(6.31bp, 93.5°) dbdSet=(0.66bp,  0.7°,loc=22.0°) [palindrome_or_dimer_orientation_flip]
+    Nuclear receptor HNF4A  (3CBB)<-NR2C2  (7XV6) pfm=0.83(p=0.005) id=0.62 rmsd=0.47 | full1=(6.11bp, 91.1°) dbd1=(6.31bp, 93.5°) dbdSet=(0.66bp,  0.7°,loc=22.0°) [palindrome_or_dimer_orientation_flip]
+    Nuclear receptor NR2C2  (7XV6)<-HNF4A  (3CBB) pfm=0.83(p=0.005) id=0.62 rmsd=0.47 | full1=(6.11bp, 91.1°) dbd1=(6.31bp, 93.5°) dbdSet=(0.66bp,  0.7°,loc=22.0°) [palindrome_or_dimer_orientation_flip]
+    Nuclear receptor THRB   (2NLL)<-RARA   (6XWG) pfm=0.65(p=0.005) id=0.58 rmsd=0.60 | full1=(0.54bp, 31.8°) dbd1=(0.45bp,  0.7°) dbdSet=(0.45bp,  0.7°,loc=14.9°) [construct_domain_com_shift]
