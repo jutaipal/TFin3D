@@ -1,0 +1,402 @@
+tf	motif_id	family	uniprot_accessions	candidate_entities_total	structures_retained	dnaprodb_available	pdb_fallback_only	symmetry_remapped	retrieval_status
+ALX4	ID-2993	Homeodomain	Q9H161	2	2	2	0	0	retrieved
+AR	ID-0657	Nuclear receptor	P10275	2	2	2	0	0	retrieved
+ARNT2	ID-3099	bHLH	Q9HBZ2	0	0	0	0	0	no_human_tf_dna_structures
+ASCL2	ID-3163	bHLH	Q99929	0	0	0	0	0	no_human_tf_dna_structures
+ATF6B	ID-3190	bZIP	Q99941	0	0	0	0	0	no_human_tf_dna_structures
+ATF7	ID-3238	bZIP	P17544	0	0	0	0	0	no_human_tf_dna_structures
+BACH2	ID-3208	bZIP	Q9BYV9	0	0	0	0	0	no_human_tf_dna_structures
+BACH2	ID-3209	bZIP	Q9BYV9	0	0	0	0	0	no_human_tf_dna_structures
+BARHL2	ID-0461	Homeodomain	Q9NY43	12	5	5	0	0	retrieved
+BARHL2	ID-2788	Homeodomain	Q9NY43	12	5	5	0	0	retrieved
+BARX1	ID-0465	Homeodomain	Q9HBU1	0	0	0	0	0	no_human_tf_dna_structures
+BARX2	ID-2792	Homeodomain	Q9UMQ3	0	0	0	0	0	no_human_tf_dna_structures
+BATF	ID-3231	bZIP	Q16520	0	0	0	0	0	no_human_tf_dna_structures
+BBX	ID-3403	HMG	Q8WY36	0	0	0	0	0	no_human_tf_dna_structures
+BCL11B	ID-3732	Znf_C2H2 ZF	Q9C0K0	8	5	5	0	0	retrieved
+BCL6B	ID-0001	C2H2 ZF	Q8N143	0	0	0	0	0	no_human_tf_dna_structures
+BCL6B	ID-3924	BTB_aka_POZ_Znf_C2H2 ZF	Q8N143	0	0	0	0	0	no_human_tf_dna_structures
+BCL6B	ID-3925	BTB_aka_POZ_Znf_C2H2 ZF	Q8N143	0	0	0	0	0	no_human_tf_dna_structures
+BSX	ID-2794	Homeodomain	Q3C1V8	0	0	0	0	0	no_human_tf_dna_structures
+CDX2	ID-2972	Homeodomain	Q99626	4	4	4	0	0	retrieved
+CEBPG	ID-0362	bZIP	P53567	0	0	0	0	0	no_human_tf_dna_structures
+CENPB	ID-0058	CENPB	P07199	1	1	1	0	0	retrieved
+CLOCK	ID-3097	bHLH	O15516	1	1	1	0	0	retrieved
+CPSF4	ID-3779	Znf_CCCH	O95639	0	0	0	0	0	no_human_tf_dna_structures
+CREB1	ID-3183	bZIP	P16220	2	2	2	0	1	retrieved
+CREB1	ID-3185	bZIP	P16220	2	2	2	0	1	retrieved
+CREB3	ID-3203	bZIP	O43889	0	0	0	0	0	no_human_tf_dna_structures
+CREB3L1	ID-3200	bZIP	Q96BA8	0	0	0	0	0	no_human_tf_dna_structures
+CRX	ID-3006	Homeodomain	O43186	1	1	1	0	0	retrieved
+CTCF	ID-0002	C2H2 ZF	P49711	19	5	5	0	0	retrieved
+CUX1	ID-0064	CUT	P39880,Q13948	0	0	0	0	0	no_human_tf_dna_structures
+CUX1	ID-0065	CUT	P39880,Q13948	0	0	0	0	0	no_human_tf_dna_structures
+CUX1	ID-3351	CUT_Homeodomain	P39880,Q13948	0	0	0	0	0	no_human_tf_dna_structures
+CUX2	ID-3353	CUT_Homeodomain	O14529	0	0	0	0	0	no_human_tf_dna_structures
+DLX2	ID-2812	Homeodomain	Q07687	0	0	0	0	0	no_human_tf_dna_structures
+DMRT1	ID-3356	DM	Q9Y5R6	1	1	1	0	0	retrieved
+DMRTC2	ID-3359	DM	Q8IXT2	0	0	0	0	0	no_human_tf_dna_structures
+DPF1	ID-3858	Znf_PHD	Q92782	0	0	0	0	0	no_human_tf_dna_structures
+DPRX	ID-0482	Homeodomain	A6NFQ7	0	0	0	0	0	no_human_tf_dna_structures
+DUXA	ID-0484	Homeodomain	A6NLW8	0	0	0	0	0	no_human_tf_dna_structures
+E2F2	ID-3364	E2F	Q14209	0	0	0	0	0	no_human_tf_dna_structures
+E2F3	ID-0075	E2F	O00716	0	0	0	0	0	no_human_tf_dna_structures
+E2F7	ID-0078	E2F	Q96AV8	0	0	0	0	0	no_human_tf_dna_structures
+E2F7	ID-3368	E2F	Q96AV8	0	0	0	0	0	no_human_tf_dna_structures
+E2F8	ID-0755	E2F	A0AVK6	1	1	1	0	0	retrieved
+EBF1	ID-0079	EBF	Q9UH73	0	0	0	0	0	no_human_tf_dna_structures
+EGR1	ID-0003	C2H2 ZF	P18146	4	4	4	0	0	retrieved
+EHF	ID-0080	Ets	Q9NZC4	0	0	0	0	0	no_human_tf_dna_structures
+ELF2	ID-3322	Ets	Q15723	1	1	1	0	0	retrieved
+ELF3	ID-3280	Ets	P78545	1	1	1	0	0	retrieved
+ELF3	ID-3281	Ets	P78545	1	1	1	0	0	retrieved
+ELF3	ID-3282	Ets	P78545	1	1	1	0	0	retrieved
+ELF3	ID-3284	Ets	P78545	1	1	1	0	0	retrieved
+ELK1	ID-0088	Ets	P19419	1	1	1	0	0	retrieved
+ELK1	ID-0090	Ets	P19419	1	1	1	0	0	retrieved
+ELK3	ID-3312	Ets	P41970	0	0	0	0	0	no_human_tf_dna_structures
+EMX1	ID-0488	Homeodomain	Q04741	0	0	0	0	0	no_human_tf_dna_structures
+EN1	ID-0494	Homeodomain	Q05925	0	0	0	0	0	no_human_tf_dna_structures
+EN1	ID-2981	Homeodomain	Q05925	0	0	0	0	0	no_human_tf_dna_structures
+EOMES	ID-0255	TBX	O95936	0	0	0	0	0	no_human_tf_dna_structures
+EOMES	ID-0256	TBX	O95936	0	0	0	0	0	no_human_tf_dna_structures
+ERG	ID-3288	Ets	P11308,Q12809	5	5	5	0	0	retrieved
+ESR1	ID-0659	Nuclear receptor	P03372	2	2	2	0	0	retrieved
+ESR2	ID-2762	NA	Q92731	0	0	0	0	0	no_human_tf_dna_structures
+ESRRA	ID-0661	Nuclear receptor	P11474	1	1	1	0	0	retrieved
+ESRRA	ID-0662	Nuclear receptor	P11474	1	1	1	0	0	retrieved
+ESRRA	ID-3562	Nuclear_receptor	P11474	1	1	1	0	0	retrieved
+ETS1	ID-0101	Ets	P14921	18	5	5	0	0	retrieved
+ETV3	ID-3296	Ets	P41162	0	0	0	0	0	no_human_tf_dna_structures
+ETV6	ID-0107	Ets	P41212	0	0	0	0	0	no_human_tf_dna_structures
+ETV7	ID-3325	Ets	Q9Y603	0	0	0	0	0	no_human_tf_dna_structures
+ETV7	ID-3326	Ets	Q9Y603	0	0	0	0	0	no_human_tf_dna_structures
+FERD3L	ID-3154	bHLH	Q96RJ6	0	0	0	0	0	no_human_tf_dna_structures
+FIGLA	ID-0318	bHLH	Q6QHK4	0	0	0	0	0	no_human_tf_dna_structures
+FOSL1	ID-3221	bZIP	P15407	0	0	0	0	0	no_human_tf_dna_structures
+FOXA1	ID-1391	Forkhead	P55317	5	5	5	0	0	retrieved
+FOXA2	ID-3381	Forkhead	Q9Y261	3	3	3	0	0	retrieved
+FOXB1	ID-0399	Forkhead	Q99853	0	0	0	0	0	no_human_tf_dna_structures
+FOXC2	ID-0407	Forkhead	Q99958	7	5	4	1	0	retrieved
+FOXC2	ID-3378	Forkhead	Q99958	7	5	4	1	0	retrieved
+FOXD2	ID-3375	Forkhead	O60548	0	0	0	0	0	no_human_tf_dna_structures
+FOXD3	ID-3376	Forkhead	Q9UJU5	0	0	0	0	0	no_human_tf_dna_structures
+FOXG1	ID-0413	Forkhead	P55316	1	1	1	0	0	retrieved
+FOXI1	ID-0416	Forkhead	Q12951	0	0	0	0	0	no_human_tf_dna_structures
+FOXJ2	ID-0417	Forkhead	Q9P0K8	0	0	0	0	0	no_human_tf_dna_structures
+FOXJ2	ID-0418	Forkhead	Q9P0K8	0	0	0	0	0	no_human_tf_dna_structures
+FOXJ2	ID-0419	Forkhead	Q9P0K8	0	0	0	0	0	no_human_tf_dna_structures
+FOXJ2	ID-3393	Forkhead	Q9P0K8	0	0	0	0	0	no_human_tf_dna_structures
+FOXK1	ID-0423	Forkhead	P85037	1	1	1	0	0	retrieved
+FOXK1	ID-3396	Forkhead	P85037	1	1	1	0	0	retrieved
+FOXM1	ID-2766	NA	Q08050	3	3	3	0	0	retrieved
+FOXN2	ID-3369	Forkhead	P32314	0	0	0	0	0	no_human_tf_dna_structures
+FOXO1	ID-0427	Forkhead	Q12778	6	5	5	0	0	retrieved
+FOXO1	ID-0428	Forkhead	Q12778	6	5	5	0	0	retrieved
+FOXP1	ID-3397	Forkhead	Q9H334	0	0	0	0	0	no_human_tf_dna_structures
+FOXP3	ID-3398	Forkhead	Q9BZS1	2	2	2	0	0	retrieved
+FOXR2	ID-3370	Forkhead	Q6PJQ5	0	0	0	0	0	no_human_tf_dna_structures
+GATA1	ID-3824	Znf_GATA	P15976	0	0	0	0	0	no_human_tf_dna_structures
+GATA2	ID-3820	Znf_GATA	P23769	0	0	0	0	0	no_human_tf_dna_structures
+GATA3	ID-3822	Znf_GATA	P23771	3	3	3	0	0	retrieved
+GATA3	ID-3823	Znf_GATA	P23771	3	3	3	0	0	retrieved
+GATA5	ID-3826	Znf_GATA	Q9BWX5	0	0	0	0	0	no_human_tf_dna_structures
+GCM1	ID-0131	GCM	Q9NP62	0	0	0	0	0	no_human_tf_dna_structures
+GCM1	ID-0132	GCM	Q9NP62	0	0	0	0	0	no_human_tf_dna_structures
+GFI1B	ID-3724	Znf_C2H2 ZF	Q5VTD9	0	0	0	0	0	no_human_tf_dna_structures
+GLI2	ID-0010	C2H2 ZF	P10070	0	0	0	0	0	no_human_tf_dna_structures
+GLI2	ID-0011	C2H2 ZF	P10070	0	0	0	0	0	no_human_tf_dna_structures
+GLIS1	ID-0012	C2H2 ZF	Q8NBF1	0	0	0	0	0	no_human_tf_dna_structures
+GLIS1	ID-3837	Znf_C2H2 ZF	Q8NBF1	0	0	0	0	0	no_human_tf_dna_structures
+GMEB1	ID-3691	SAND	Q9Y692	0	0	0	0	0	no_human_tf_dna_structures
+GMEB2	ID-0253	SAND	Q9UKD1	0	0	0	0	0	no_human_tf_dna_structures
+GRHL1	ID-0059	CP2	Q9NZI5	1	1	1	0	0	retrieved
+GRHL1	ID-0060	CP2	Q9NZI5	1	1	1	0	0	retrieved
+GSC2	ID-3017	Homeodomain	O15499	0	0	0	0	0	no_human_tf_dna_structures
+HES1	ID-1394	bHLH	Q14469	0	0	0	0	0	no_human_tf_dna_structures
+HESX1	ID-0513	Homeodomain	Q9UBX0	0	0	0	0	0	no_human_tf_dna_structures
+HIC1	ID-3932	BTB_aka_POZ_Znf_C2H2 ZF	Q14526	0	0	0	0	0	no_human_tf_dna_structures
+HIC2	ID-0015	C2H2 ZF	Q96JB3	1	1	1	0	0	retrieved
+HINFP1	ID-0016	C2H2 ZF	ND	0	0	0	0	0	no_human_tf_dna_structures
+HINFP1	ID-0017	C2H2 ZF	ND	0	0	0	0	0	no_human_tf_dna_structures
+HINFP1	ID-0018	C2H2 ZF	ND	0	0	0	0	0	no_human_tf_dna_structures
+HMBOX1	ID-0514	Homeodomain	Q6NT76	1	1	1	0	0	retrieved
+HMBOX1	ID-3093	Homeodomain	Q6NT76	1	1	1	0	0	retrieved
+HMX2	ID-2830	Homeodomain	A2RU54	0	0	0	0	0	no_human_tf_dna_structures
+HNF1A	ID-0518	Homeodomain	P20823	5	5	5	0	0	retrieved
+HNF4A	ID-0673	Nuclear receptor	P41235	2	2	2	0	0	retrieved
+HNF4A	ID-3514	Nuclear_receptor	P41235	2	2	2	0	0	retrieved
+HNF4A	ID-3515	Nuclear_receptor	P41235	2	2	2	0	0	retrieved
+HOMEZ	ID-0139	HOMEZ	Q8IX15	0	0	0	0	0	no_human_tf_dna_structures
+HOXA13	ID-2957	Homeodomain	P31271	0	0	0	0	0	no_human_tf_dna_structures
+HOXA13	ID-2958	Homeodomain	P31271	0	0	0	0	0	no_human_tf_dna_structures
+HOXA7	ID-1398	Homeodomain	P31268	0	0	0	0	0	no_human_tf_dna_structures
+HOXA7	ID-2854	Homeodomain	P31268	0	0	0	0	0	no_human_tf_dna_structures
+HOXD11	ID-2950	Homeodomain	P31277	0	0	0	0	0	no_human_tf_dna_structures
+HSF1	ID-3433	HSF	Q00613	6	5	5	0	1	retrieved
+HSF5	ID-3426	HSF	Q4G112	1	1	1	0	0	retrieved
+HSF5	ID-3427	HSF	Q4G112	1	1	1	0	0	retrieved
+HSFY1	ID-3428	HSF	Q96LI6	0	0	0	0	0	no_human_tf_dna_structures
+HSFY2	ID-0145	HSF	Q96LI6	0	0	0	0	0	no_human_tf_dna_structures
+ID4	ID-0324	bHLH	P47928	0	0	0	0	0	no_human_tf_dna_structures
+IRF2	ID-1400	Irf	P14316	0	0	0	0	0	no_human_tf_dna_structures
+IRF3	ID-3451	IRF	Q14653	4	4	4	0	0	retrieved
+IRF3	ID-3453	IRF	Q14653	4	4	4	0	0	retrieved
+IRF4	ID-0148	IRF	Q15306	11	5	5	0	0	retrieved
+IRF5	ID-0150	IRF	Q13568	0	0	0	0	0	no_human_tf_dna_structures
+IRF6	ID-3445	IRF	O14896	0	0	0	0	0	no_human_tf_dna_structures
+IRF7	ID-0152	IRF	Q92985	1	1	1	0	0	retrieved
+IRF8	ID-0153	IRF	Q02556	0	0	0	0	0	no_human_tf_dna_structures
+IRX1	ID-3077	Homeodomain	P78414	0	0	0	0	0	no_human_tf_dna_structures
+IRX2	ID-0563	Homeodomain	Q9BZI1	0	0	0	0	0	no_human_tf_dna_structures
+IRX5	ID-3081	Homeodomain	P78411	0	0	0	0	0	no_human_tf_dna_structures
+ISL1	ID-3072	Znf_LIM_Homeodomain	P61371	0	0	0	0	0	no_human_tf_dna_structures
+JUND	ID-3213	bZIP	P17535	2	2	2	0	0	retrieved
+KLF10	ID-3807	Znf_C2H2 ZF	Q13118	0	0	0	0	0	no_human_tf_dna_structures
+KLF13	ID-0021	C2H2 ZF	Q9Y2Y9	0	0	0	0	0	no_human_tf_dna_structures
+KLF13	ID-3813	Znf_C2H2 ZF	Q9Y2Y9	0	0	0	0	0	no_human_tf_dna_structures
+KLF17	ID-3819	Znf_C2H2 ZF	Q5JT82	0	0	0	0	0	no_human_tf_dna_structures
+LBX2	ID-0570	Homeodomain	Q6XYB7	0	0	0	0	0	no_human_tf_dna_structures
+LEF1	ID-3407	HMG	Q9UJU2	0	0	0	0	0	no_human_tf_dna_structures
+LHX2	ID-0573	Homeodomain	P50458	0	0	0	0	0	no_human_tf_dna_structures
+LHX6	ID-0574	Homeodomain	Q9UPM6	0	0	0	0	0	no_human_tf_dna_structures
+LHX6	ID-0575	Homeodomain	Q9UPM6	0	0	0	0	0	no_human_tf_dna_structures
+LHX6	ID-0576	Homeodomain	Q9UPM6	0	0	0	0	0	no_human_tf_dna_structures
+LIN28B	ID-3864	CSP_znf_CCHC	Q6ZN17	0	0	0	0	0	no_human_tf_dna_structures
+LMX1B	ID-0580	Homeodomain	O60663	0	0	0	0	0	no_human_tf_dna_structures
+MAFF	ID-0383	bZIP	Q9ULX9	0	0	0	0	0	no_human_tf_dna_structures
+MAFF	ID-3260	bZIP	Q9ULX9	0	0	0	0	0	no_human_tf_dna_structures
+MAFG	ID-3265	bZIP	O15525	3	3	3	0	0	retrieved
+MAFG	ID-3266	bZIP	O15525	3	3	3	0	0	retrieved
+MAFG	ID-3267	bZIP	O15525	3	3	3	0	0	retrieved
+MAX	ID-0325	bHLH	P61244	9	5	5	0	2	retrieved
+MBNL2	ID-3778	Znf_CCCH	Q5VZF2	0	0	0	0	0	no_human_tf_dna_structures
+MEF2A	ID-0156	MADS	Q02078	9	5	5	0	0	retrieved
+MEF2B	ID-3469	MADS	Q02080	6	5	5	0	0	retrieved
+MEIS2	ID-0164	MEIS	O14770	3	3	3	0	0	retrieved
+MEIS2	ID-3473	MEIS	O14770	3	3	3	0	0	retrieved
+MEOX2	ID-0589	Homeodomain	P50222	0	0	0	0	0	no_human_tf_dna_structures
+MGA	ID-0258	TBX	Q8IWI9,O43451	0	0	0	0	0	no_human_tf_dna_structures
+MGA	ID-0259	TBX	Q8IWI9,O43451	0	0	0	0	0	no_human_tf_dna_structures
+MIXL1	ID-3023	Homeodomain	Q9H2W2	0	0	0	0	0	no_human_tf_dna_structures
+MLX	ID-3176	bHLH	Q9UH92	0	0	0	0	0	no_human_tf_dna_structures
+MSC	ID-3148	bHLH	O60682	0	0	0	0	0	no_human_tf_dna_structures
+MSX1	ID-0592	Homeodomain	P28360	0	0	0	0	0	no_human_tf_dna_structures
+MTF1	ID-0742	C2H2 ZF	Q01538,Q14872	0	0	0	0	0	no_human_tf_dna_structures
+MTF1	ID-3887	Znf_C2H2 ZF	Q01538,Q14872	0	0	0	0	0	no_human_tf_dna_structures
+MYBL1	ID-0177	MYB	P10243	0	0	0	0	0	no_human_tf_dna_structures
+MYBL1	ID-0178	MYB	P10243	0	0	0	0	0	no_human_tf_dna_structures
+MYBL1	ID-0179	MYB	P10243	0	0	0	0	0	no_human_tf_dna_structures
+MYBL1	ID-0180	MYB	P10243	0	0	0	0	0	no_human_tf_dna_structures
+MYBL2	ID-0182	MYB	P10244	0	0	0	0	0	no_human_tf_dna_structures
+MYF6	ID-3174	bHLH	P23409	0	0	0	0	0	no_human_tf_dna_structures
+NEUROG1	ID-3138	bHLH	Q92886	0	0	0	0	0	no_human_tf_dna_structures
+NFAT5	ID-3668	RHD_IPT	O94916	1	1	1	0	0	retrieved
+NFATC1	ID-0186	NFAT	O95644	1	1	1	0	0	retrieved
+NFATC1	ID-0187	NFAT	O95644	1	1	1	0	0	retrieved
+NFATC1	ID-3671	RHD_IPT	O95644	1	1	1	0	0	retrieved
+NFATC1	ID-3672	RHD_IPT	O95644	1	1	1	0	0	retrieved
+NFATC3	ID-3680	RHD_IPT	Q12968	0	0	0	0	0	no_human_tf_dna_structures
+NFATC3	ID-3682	RHD_IPT	Q12968	0	0	0	0	0	no_human_tf_dna_structures
+NFIA	ID-0191	NFI	Q12857	4	4	4	0	1	retrieved
+NFKB1	ID-0189	NFAT	P19838	3	3	3	0	1	retrieved
+NHLH1	ID-3158	bHLH	Q02575	0	0	0	0	0	no_human_tf_dna_structures
+NKX2-8	ID-0603	Homeodomain	O15522	0	0	0	0	0	no_human_tf_dna_structures
+NKX3-1	ID-2818	Homeodomain	Q99801	0	0	0	0	0	no_human_tf_dna_structures
+NR1I2	ID-1422	NA	O75469	0	0	0	0	0	no_human_tf_dna_structures
+NR1I3	ID-1423	NA	Q14994	0	0	0	0	0	no_human_tf_dna_structures
+NR1I3	ID-3498	Nuclear_receptor	Q14994	0	0	0	0	0	no_human_tf_dna_structures
+NR2C1	ID-3517	Nuclear_receptor	P13056	0	0	0	0	0	no_human_tf_dna_structures
+NR2C1	ID-3518	Nuclear_receptor	P13056	0	0	0	0	0	no_human_tf_dna_structures
+NR2C2	ID-0676	Nuclear receptor	P49116	2	2	2	0	0	retrieved
+NR2C2	ID-3519	Nuclear_receptor	P49116	2	2	2	0	0	retrieved
+NR2E1	ID-0677	Nuclear receptor	Q9Y466	0	0	0	0	0	no_human_tf_dna_structures
+NR2E1	ID-0678	Nuclear receptor	Q9Y466	0	0	0	0	0	no_human_tf_dna_structures
+NR2F1	ID-0680	Nuclear receptor	P10589	0	0	0	0	0	no_human_tf_dna_structures
+NR2F1	ID-3502	Nuclear_receptor	P10589	0	0	0	0	0	no_human_tf_dna_structures
+NR4A1	ID-3520	Nuclear_receptor	P22736	1	1	1	0	0	retrieved
+NR4A2	ID-0687	Nuclear receptor	P43354	3	3	3	0	0	retrieved
+NR4A2	ID-0688	Nuclear receptor	P43354	3	3	3	0	0	retrieved
+NR5A2	ID-3560	Nuclear_receptor	O00482	5	4	3	1	0	retrieved
+NR5A2	ID-3561	Nuclear_receptor	O00482	5	4	3	1	0	retrieved
+NR6A1	ID-3556	Nuclear_receptor	Q15406	0	0	0	0	0	no_human_tf_dna_structures
+NRF1	ID-0194	NRF	Q16656,Q14494	2	2	2	0	1	retrieved
+ONECUT1	ID-0069	CUT	Q9UBC0	0	0	0	0	0	no_human_tf_dna_structures
+OSR1	ID-3720	Znf_C2H2 ZF	Q8TAX0,O95747	0	0	0	0	0	no_human_tf_dna_structures
+OTX1	ID-0613	Homeodomain	P32242	0	0	0	0	0	no_human_tf_dna_structures
+OVOL1	ID-3879	Znf_C2H2 ZF	O14753	0	0	0	0	0	no_human_tf_dna_structures
+PAX3	ID-1413	PAX+Homeodomain	P23760	1	1	0	1	1	retrieved
+PAX3	ID-3589	PAX_Homeodomain	P23760	1	1	0	1	1	retrieved
+PAX3	ID-3590	PAX_Homeodomain	P23760	1	1	0	1	1	retrieved
+PAX4	ID-3604	PAX_Homeodomain	O43316	0	0	0	0	0	no_human_tf_dna_structures
+PAX4	ID-3605	PAX_Homeodomain	O43316	0	0	0	0	0	no_human_tf_dna_structures
+PAX4	ID-3606	PAX_Homeodomain	O43316	0	0	0	0	0	no_human_tf_dna_structures
+PAX4	ID-3607	PAX_Homeodomain	O43316	0	0	0	0	0	no_human_tf_dna_structures
+PAX5	ID-0200	PAX	Q02548	2	2	2	0	0	retrieved
+PAX7	ID-0203	PAX	P23759	0	0	0	0	0	no_human_tf_dna_structures
+PBX1	ID-3090	Homeodomain	P40424	2	2	2	0	0	retrieved
+POU1F1	ID-3651	POU	P28069	1	1	1	0	0	retrieved
+POU2F1	ID-0208	POU	P14859	6	5	5	0	1	retrieved
+POU2F2	ID-3610	POU	P09086	1	1	1	0	0	retrieved
+POU2F2	ID-3611	POU	P09086	1	1	1	0	0	retrieved
+POU2F2	ID-3613	POU	P09086	1	1	1	0	0	retrieved
+POU2F3	ID-3615	POU	Q9UKI9	3	3	3	0	0	retrieved
+POU3F1	ID-3636	POU	Q03052	0	0	0	0	0	no_human_tf_dna_structures
+POU3F1	ID-3637	POU	Q03052	0	0	0	0	0	no_human_tf_dna_structures
+POU3F2	ID-0215	POU	P20265	1	0	0	0	0	no_human_tf_dna_structures
+POU3F2	ID-3623	POU	P20265	1	0	0	0	0	no_human_tf_dna_structures
+POU3F4	ID-3630	POU	P49335	0	0	0	0	0	no_human_tf_dna_structures
+POU4F1	ID-0222	POU	Q01851	0	0	0	0	0	no_human_tf_dna_structures
+POU6F1	ID-3654	POU	Q14863	1	1	1	0	0	retrieved
+POU6F1	ID-3656	POU	Q14863	1	1	1	0	0	retrieved
+POU6F1	ID-3657	POU	Q14863	1	1	1	0	0	retrieved
+PRDM1	ID-0025	C2H2 ZF	O75626	0	0	0	0	0	no_human_tf_dna_structures
+PRDM1	ID-3859	SET_Znf_C2H2 ZF	O75626	0	0	0	0	0	no_human_tf_dna_structures
+PRDM4	ID-0743	C2H2 ZF	Q9UKN5	0	0	0	0	0	no_human_tf_dna_structures
+PROX1	ID-0233	PROX	Q92786	0	0	0	0	0	no_human_tf_dna_structures
+PRRX2	ID-2997	Homeodomain	Q99811	1	1	1	0	0	retrieved
+RARA	ID-0694	Nuclear receptor	P10276	2	2	2	0	0	retrieved
+RARA	ID-0695	Nuclear receptor	P10276	2	2	2	0	0	retrieved
+RARA	ID-0696	Nuclear receptor	P10276	2	2	2	0	0	retrieved
+RARA	ID-3538	Nuclear_receptor	P10276	2	2	2	0	0	retrieved
+RFX1	ID-3658	RFX	P22670	1	1	1	0	1	retrieved
+RFX3	ID-3661	RFX	P48380	0	0	0	0	0	no_human_tf_dna_structures
+RFX5	ID-3664	RFX	P48382	1	1	1	0	0	retrieved
+RFX5	ID-3665	RFX	P48382	1	1	1	0	0	retrieved
+RFX7	ID-3666	RFX	Q2KHR2	0	0	0	0	0	no_human_tf_dna_structures
+RHOXF1	ID-0639	Homeodomain	Q8NHV9	0	0	0	0	0	no_human_tf_dna_structures
+RORB	ID-1407	Nuclear receptor	Q92753	0	0	0	0	0	no_human_tf_dna_structures
+RUNX2	ID-0245	RUNX	Q13950	4	4	4	0	0	retrieved
+RUNX2	ID-0246	RUNX	Q13950	4	4	4	0	0	retrieved
+RUNX2	ID-0247	RUNX	Q13950	4	4	4	0	0	retrieved
+SCRT1	ID-0026	C2H2 ZF	Q9BWW7	0	0	0	0	0	no_human_tf_dna_structures
+SIX1	ID-3083	Homeodomain	Q15475	0	0	0	0	0	no_human_tf_dna_structures
+SMAD3	ID-0161	MAD	P84022	5	5	5	0	1	retrieved
+SOX10	ID-0757	HMG	P56693	0	0	0	0	0	no_human_tf_dna_structures
+SOX10	ID-0760	HMG	P56693	0	0	0	0	0	no_human_tf_dna_structures
+SOX10	ID-3420	HMG	P56693	0	0	0	0	0	no_human_tf_dna_structures
+SOX10	ID-3421	HMG	P56693	0	0	0	0	0	no_human_tf_dna_structures
+SOX12	ID-3422	HMG	O15370,O60248	0	0	0	0	0	no_human_tf_dna_structures
+SOX14	ID-0761	HMG	O95416	0	0	0	0	0	no_human_tf_dna_structures
+SOX14	ID-3413	HMG	O95416	0	0	0	0	0	no_human_tf_dna_structures
+SOX18	ID-0767	HMG	P35713	0	0	0	0	0	no_human_tf_dna_structures
+SOX18	ID-0768	HMG	P35713	0	0	0	0	0	no_human_tf_dna_structures
+SOX18	ID-3415	HMG	P35713	0	0	0	0	0	no_human_tf_dna_structures
+SOX4	ID-3423	HMG	Q06945	0	0	0	0	0	no_human_tf_dna_structures
+SOX7	ID-0781	HMG	Q9BT81	0	0	0	0	0	no_human_tf_dna_structures
+SOX8	ID-3418	HMG	P57073	0	0	0	0	0	no_human_tf_dna_structures
+SOX9	ID-0793	HMG	P48436	1	1	1	0	0	retrieved
+SOX9	ID-0794	HMG	P48436	1	1	1	0	0	retrieved
+SP2	ID-3791	Znf_C2H2 ZF	Q02086	0	0	0	0	0	no_human_tf_dna_structures
+SPDEF	ID-0121	Ets	O95238	1	1	1	0	0	retrieved
+SPDEF	ID-0122	Ets	O95238	1	1	1	0	0	retrieved
+SPDEF	ID-3327	Ets	O95238	1	1	1	0	0	retrieved
+SPI1	ID-0123	Ets	P17947	36	5	5	0	0	retrieved
+SREBF1	ID-3114	bHLH	P36956	1	1	1	0	0	retrieved
+SRF	ID-0159	MADS	P11831	3	3	3	0	0	retrieved
+TBX1	ID-0265	TBX	O43435	1	1	1	0	0	retrieved
+TBX1	ID-0269	TBX	O43435	1	1	1	0	0	retrieved
+TBX15	ID-0262	TBX	Q96SF7	0	0	0	0	0	no_human_tf_dna_structures
+TBX19	ID-0264	TBX	O60806	0	0	0	0	0	no_human_tf_dna_structures
+TBX2	ID-3701	T_box	Q13207	0	0	0	0	0	no_human_tf_dna_structures
+TBX20	ID-0270	TBX	Q9UMR3	0	0	0	0	0	no_human_tf_dna_structures
+TBX21	ID-0276	TBX	Q9UL17	0	0	0	0	0	no_human_tf_dna_structures
+TBX3	ID-1411	TBX	O15119	1	1	1	0	0	retrieved
+TCF12	ID-3152	bHLH	Q99081	0	0	0	0	0	no_human_tf_dna_structures
+TCFL5	ID-3112	bHLH	Q9UL49	0	0	0	0	0	no_human_tf_dna_structures
+TEAD1	ID-0288	TEA	P28347	2	2	1	1	1	retrieved
+TEAD3	ID-0290	TEA	Q99594	0	0	0	0	0	no_human_tf_dna_structures
+TEF	ID-3256	bZIP	Q10587	0	0	0	0	0	no_human_tf_dna_structures
+TFAP2A	ID-0292	TFAP	P05549	2	2	2	0	0	retrieved
+TFAP2A	ID-0294	TFAP	P05549	2	2	2	0	0	retrieved
+TFAP2B	ID-3331	TFAP	Q92481	0	0	0	0	0	no_human_tf_dna_structures
+TFCP2L1	ID-3343	CP2	Q9NZI6	0	0	0	0	0	no_human_tf_dna_structures
+TGIF2	ID-3484	MEIS	Q9GZN2	0	0	0	0	0	no_human_tf_dna_structures
+THHEX	ID-2772	NA	ND	0	0	0	0	0	no_human_tf_dna_structures
+THRA	ID-0728	Nuclear receptor	P10827	0	0	0	0	0	no_human_tf_dna_structures
+THRB	ID-0730	Nuclear receptor	P10828	1	1	1	0	0	retrieved
+THRB	ID-0731	Nuclear receptor	P10828	1	1	1	0	0	retrieved
+THRB	ID-3555	Nuclear_receptor	P10828	1	1	1	0	0	retrieved
+TLX3	ID-2831	Homeodomain	O43711	0	0	0	0	0	no_human_tf_dna_structures
+TLX3	ID-2832	Homeodomain	O43711	0	0	0	0	0	no_human_tf_dna_structures
+TP63	ID-0734	p53	Q9H3D4	5	5	5	0	1	retrieved
+VENTX	ID-0650	Homeodomain	O95231	0	0	0	0	0	no_human_tf_dna_structures
+VENTX	ID-0651	Homeodomain	O95231	0	0	0	0	0	no_human_tf_dna_structures
+VENTX	ID-2847	Homeodomain	O95231	0	0	0	0	0	no_human_tf_dna_structures
+XPA	ID-3863	Znf_XPA	P23025	19	5	3	2	0	retrieved
+YBX1	ID-3344	CSP	P67809	1	1	1	0	0	retrieved
+YY1	ID-3884	Znf_C2H2 ZF	P25490	1	1	1	0	0	retrieved
+YY2	ID-0034	C2H2 ZF	O15391	0	0	0	0	0	no_human_tf_dna_structures
+ZBED1	ID-0036	znf_BED	O96006	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB12	ID-3916	BTB_aka_POZ_Znf_C2H2 ZF	Q9Y330	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB12	ID-3917	BTB_aka_POZ_Znf_C2H2 ZF	Q9Y330	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB14	ID-3913	BTB_aka_POZ_Znf_C2H2 ZF	O43829	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB18	ID-3929	BTB_aka_POZ_Znf_C2H2 ZF	Q99592	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB2	ID-3933	BTB_aka_POZ_Znf_C2H2 ZF	Q8N680	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB20	ID-3922	BTB_aka_POZ_Znf_C2H2 ZF	Q9HC78	2	2	2	0	0	retrieved
+ZBTB22	ID-3920	BTB_aka_POZ_Znf_C2H2 ZF	O15209	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB26	ID-3754	Znf_C2H2 ZF	Q9HCK0	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB32	ID-3914	BTB_aka_POZ_Znf_C2H2 ZF	Q9Y2Y4	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB37	ID-3931	BTB_aka_POZ_Znf_C2H2 ZF	Q5TC79	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB43	ID-3918	BTB_aka_POZ_Znf_C2H2 ZF	O43298	1	1	1	0	0	retrieved
+ZBTB49	ID-0744	C2H2 ZF	Q6ZSB9	0	0	0	0	0	no_human_tf_dna_structures
+ZBTB7A	ID-0037	C2H2 ZF	O95365	9	5	5	0	0	retrieved
+ZFP1	ID-3898	KRAB_Znf_C2H2 ZF	Q6P2D0	0	0	0	0	0	no_human_tf_dna_structures
+ZFP41	ID-3728	Znf_C2H2 ZF	Q8N8Y5	0	0	0	0	0	no_human_tf_dna_structures
+ZIC1	ID-3842	Znf_C2H2 ZF	Q15915	0	0	0	0	0	no_human_tf_dna_structures
+ZNF12	ID-3904	KRAB_Znf_C2H2 ZF	P17014	0	0	0	0	0	no_human_tf_dna_structures
+ZNF140	ID-3897	KRAB_Znf_C2H2 ZF	P52738	0	0	0	0	0	no_human_tf_dna_structures
+ZNF143	ID-0043	C2H2 ZF	P52747	0	0	0	0	0	no_human_tf_dna_structures
+ZNF174	ID-3765	SCAN_Znf_C2H2 ZF	Q15697	0	0	0	0	0	no_human_tf_dna_structures
+ZNF177	ID-3906	KRAB_Znf_C2H2 ZF	Q13360	0	0	0	0	0	no_human_tf_dna_structures
+ZNF23	ID-3902	KRAB_Znf_C2H2 ZF	P17027	0	0	0	0	0	no_human_tf_dna_structures
+ZNF232	ID-0745	C2H2 ZF	Q9UNY5	0	0	0	0	0	no_human_tf_dna_structures
+ZNF250	ID-3890	KRAB_Znf_C2H2 ZF	P15622	0	0	0	0	0	no_human_tf_dna_structures
+ZNF263	ID-3766	SCAN_KRAB_Znf_C2H2 ZF	O14978	0	0	0	0	0	no_human_tf_dna_structures
+ZNF274	ID-3777	KRAB_SCAN_Znf_C2H2 ZF	Q96GC6	0	0	0	0	0	no_human_tf_dna_structures
+ZNF276	ID-3742	Znf_C2H2 ZF	Q8N554	0	0	0	0	0	no_human_tf_dna_structures
+ZNF281	ID-3722	Znf_C2H2 ZF	Q9Y2X9	0	0	0	0	0	no_human_tf_dna_structures
+ZNF282	ID-0746	C2H2 ZF	Q9UDV7	0	0	0	0	0	no_human_tf_dna_structures
+ZNF282	ID-3896	KRAB_Znf_C2H2 ZF	Q9UDV7	0	0	0	0	0	no_human_tf_dna_structures
+ZNF296	ID-3735	Znf_C2H2 ZF	Q8WUU4	0	0	0	0	0	no_human_tf_dna_structures
+ZNF306	ID-0046	C2H2 ZF	Q9BRR0	0	0	0	0	0	no_human_tf_dna_structures
+ZNF32	ID-3730	Znf_C2H2 ZF	P17041	0	0	0	0	0	no_human_tf_dna_structures
+ZNF343	ID-3900	KRAB_Znf_C2H2 ZF	Q6P1L6	0	0	0	0	0	no_human_tf_dna_structures
+ZNF345	ID-3734	Znf_C2H2 ZF	Q14585	0	0	0	0	0	no_human_tf_dna_structures
+ZNF384	ID-3731	Znf_C2H2 ZF	Q8TF68	0	0	0	0	0	no_human_tf_dna_structures
+ZNF385D	ID-3878	Znf_U1	Q9H6B1	0	0	0	0	0	no_human_tf_dna_structures
+ZNF396	ID-3771	SCAN_Znf_C2H2 ZF	Q96N95	0	0	0	0	0	no_human_tf_dna_structures
+ZNF410	ID-0047	C2H2 ZF	Q86VK4	1	1	1	0	0	retrieved
+ZNF435	ID-0747	C2H2 ZF	Q9H4T2	0	0	0	0	0	no_human_tf_dna_structures
+ZNF444	ID-3775	SCAN_Znf_C2H2 ZF	Q8N0Y2	0	0	0	0	0	no_human_tf_dna_structures
+ZNF449	ID-3767	SCAN_Znf_C2H2 ZF	Q6P9G9	0	0	0	0	0	no_human_tf_dna_structures
+ZNF449	ID-3768	SCAN_Znf_C2H2 ZF	Q6P9G9	0	0	0	0	0	no_human_tf_dna_structures
+ZNF454	ID-3888	KRAB_Znf_C2H2 ZF	Q8N9F8	0	0	0	0	0	no_human_tf_dna_structures
+ZNF454	ID-3889	KRAB_Znf_C2H2 ZF	Q8N9F8	0	0	0	0	0	no_human_tf_dna_structures
+ZNF460	ID-3911	KRAB_Znf_C2H2 ZF	Q14592	0	0	0	0	0	no_human_tf_dna_structures
+ZNF501	ID-3743	Znf_C2H2 ZF	Q96CX3	0	0	0	0	0	no_human_tf_dna_structures
+ZNF524	ID-0048	C2H2 ZF	Q96C55	1	1	1	0	0	retrieved
+ZNF524	ID-0049	C2H2 ZF	Q96C55	1	1	1	0	0	retrieved
+ZNF580	ID-3715	Znf_C2H2 ZF	Q9UK33	0	0	0	0	0	no_human_tf_dna_structures
+ZNF580	ID-3716	Znf_C2H2 ZF	Q9UK33	0	0	0	0	0	no_human_tf_dna_structures
+ZNF580	ID-3717	Znf_C2H2 ZF	Q9UK33	0	0	0	0	0	no_human_tf_dna_structures
+ZNF660	ID-3748	Znf_C2H2 ZF	Q6AZW8	0	0	0	0	0	no_human_tf_dna_structures
+ZNF684	ID-3910	KRAB_Znf_C2H2 ZF	Q5T5D7	0	0	0	0	0	no_human_tf_dna_structures
+ZNF704	ID-3749	Znf_C2H2 ZF	Q6ZNC4	0	0	0	0	0	no_human_tf_dna_structures
+ZNF713	ID-0748	C2H2 ZF	Q8N859	0	0	0	0	0	no_human_tf_dna_structures
+ZNF713	ID-3894	KRAB_Znf_C2H2 ZF	Q8N859	0	0	0	0	0	no_human_tf_dna_structures
+ZNF713	ID-3895	KRAB_Znf_C2H2 ZF	Q8N859	0	0	0	0	0	no_human_tf_dna_structures
+ZNF740	ID-0050	C2H2 ZF	Q8NDX6	0	0	0	0	0	no_human_tf_dna_structures
+ZNF75A	ID-0052	C2H2 ZF	Q96N20	0	0	0	0	0	no_human_tf_dna_structures
+ZNF771	ID-3737	Znf_C2H2 ZF	Q7L3S4	0	0	0	0	0	no_human_tf_dna_structures
+ZNF784	ID-3745	Znf_C2H2 ZF	Q8NCA9	0	0	0	0	0	no_human_tf_dna_structures
+ZNF787	ID-3746	Znf_C2H2 ZF	Q6DD87	0	0	0	0	0	no_human_tf_dna_structures
+ZNF787	ID-3747	Znf_C2H2 ZF	Q6DD87	0	0	0	0	0	no_human_tf_dna_structures
+ZNF821	ID-3751	Znf_C2H2 ZF	O75541	0	0	0	0	0	no_human_tf_dna_structures
+ZSCAN1	ID-3756	SCAN_Znf_C2H2 ZF	Q8NBB4	0	0	0	0	0	no_human_tf_dna_structures
+ZSCAN16	ID-3762	SCAN_Znf_C2H2 ZF	Q9H4T2	0	0	0	0	0	no_human_tf_dna_structures
+ZSCAN23	ID-3761	SCAN_Znf_C2H2 ZF	Q3MJ62	0	0	0	0	0	no_human_tf_dna_structures
+ZSCAN29	ID-3773	SCAN_Znf_C2H2 ZF	Q8IWY8	0	0	0	0	0	no_human_tf_dna_structures
+ZSCAN31	ID-3770	SCAN_Znf_C2H2 ZF	Q96LW9	0	0	0	0	0	no_human_tf_dna_structures
+ZSCAN5A	ID-3759	SCAN_Znf_C2H2 ZF	Q9BUG6	0	0	0	0	0	no_human_tf_dna_structures
+ZSCAN9	ID-3760	SCAN_Znf_C2H2 ZF	O15535	0	0	0	0	0	no_human_tf_dna_structures

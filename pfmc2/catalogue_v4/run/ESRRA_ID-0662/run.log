@@ -1,0 +1,6 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/ESRRA_HT-SELEX_TGACGA30NGCA_AI_SAAGGTCANNTSAAGGTCA_2_4.pfm
+TF ESRRA motif ID-0662 (width=19); UniProt=['P11474']; 1 candidate entities
+GET https://data.rcsb.org/rest/v1/core/entry/9LVP
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=9lvp
+GET https://files.rcsb.org/download/9LVP.cif
+pfmc2/catalogue_v4/run/ESRRA_ID-0662/ESRRA_9LVP_retained.pfmc2

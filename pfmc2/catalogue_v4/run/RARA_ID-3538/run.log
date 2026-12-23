@@ -1,0 +1,4 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/RARA_HT-SELEX_TGAACC40NCCA_KS_NRRGGTCANN_1_4.pfm
+TF RARA motif ID-3538 (width=10); UniProt=['P10276']; 2 candidate entities
+pfmc2/catalogue_v4/run/RARA_ID-3538/RARA_1DSZ.pfmc2
+pfmc2/catalogue_v4/run/RARA_ID-3538/RARA_6XWG.pfmc2

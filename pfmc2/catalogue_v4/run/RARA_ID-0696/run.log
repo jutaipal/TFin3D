@@ -1,0 +1,9 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/RARA_HT-SELEX_TAAAAT20NTA_Q_RGGTCANNNARRGGTCA_2_3.pfm
+TF RARA motif ID-0696 (width=17); UniProt=['P10276']; 2 candidate entities
+GET https://files.rcsb.org/download/1DSZ.cif
+pfmc2/catalogue_v4/run/RARA_ID-0696/RARA_1DSZ_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/6XWG/4
+GET https://data.rcsb.org/rest/v1/core/entry/6XWG
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=6xwg
+GET https://files.rcsb.org/download/6XWG.cif
+pfmc2/catalogue_v4/run/RARA_ID-0696/RARA_6XWG.pfmc2

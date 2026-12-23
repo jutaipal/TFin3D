@@ -1,0 +1,176 @@
+{
+  "tf": "BARHL2",
+  "motif_id": "ID-0461",
+  "motif_width": 16,
+  "uniprot_accessions": [
+    "Q9NY43"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 12,
+  "structures_retained": 5,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "8PM5_1",
+      "pdb": "8PM5",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.4
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -13.688435343478966,
+      "failure_reasons": [
+        "mapping:best_score_-13.688_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/BARHL2_ID-0461/BARHL2_8PM5_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "8PM7_3",
+      "pdb": "8PM7",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        1.7
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -13.986565246415873,
+      "failure_reasons": [
+        "mapping:best_score_-13.987_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/BARHL2_ID-0461/BARHL2_8PM7_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "8PMC_3",
+      "pdb": "8PMC",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        1.85
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -17.10227576453145,
+      "failure_reasons": [
+        "mapping:best_score_-17.102_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/BARHL2_ID-0461/BARHL2_8PMC_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "8PMF_3",
+      "pdb": "8PMF",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        0.95
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -14.246183711246111,
+      "failure_reasons": [
+        "mapping:best_score_-14.246_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/BARHL2_ID-0461/BARHL2_8PMF_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "8PMN_2",
+      "pdb": "8PMN",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        1.3
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -14.246183711246111,
+      "failure_reasons": [
+        "mapping:best_score_-14.246_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/BARHL2_ID-0461/BARHL2_8PMN_retained.pfmc2"
+      ],
+      "modes": []
+    }
+  ]
+}

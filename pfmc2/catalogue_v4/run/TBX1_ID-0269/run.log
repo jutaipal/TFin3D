@@ -1,0 +1,10 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/TBX1_HT-SELEX_TACGGA40NGGC_AI_YTCACACCTNNAGGTGTGAR_2_4.pfm
+TF TBX1 motif ID-0269 (width=20); UniProt=['O43435']; 1 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/4A04/1
+GET https://data.rcsb.org/rest/v1/core/entry/4A04
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=4a04
+GET https://files.rcsb.org/download/4A04.cif
+pfmc2/catalogue_v4/run/TBX1_ID-0269/TBX1_4A04_mode01.pfmc2
+pfmc2/catalogue_v4/run/TBX1_ID-0269/TBX1_4A04_mode02.pfmc2
+pfmc2/catalogue_v4/run/TBX1_ID-0269/TBX1_4A04_mode03.pfmc2
+pfmc2/catalogue_v4/run/TBX1_ID-0269/TBX1_4A04_mode04.pfmc2

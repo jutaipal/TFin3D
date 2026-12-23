@@ -1,0 +1,94 @@
+{
+  "retained_failure": true,
+  "motif": {
+    "ID": "XPA_HT-SELEX_TCACGC40NACT_KX_NCACCTCACAN_1_4",
+    "old_ID": "XPA_HT-SELEX_TCACGC40NACT_KX_NCACCTCACAN_1_4",
+    "motif_ID": "ID-3863",
+    "symbol": "XPA",
+    "Human_Ensemble_ID": "ENSG00000136936",
+    "clone": "FL",
+    "family": "Znf_XPA",
+    "Lambert2018_families": "Znf_XPA",
+    "organism": "Homo_sapiens",
+    "study": "Yin2017",
+    "experiment": "HT-SELEX",
+    "ligand": "TCACGC40NACT",
+    "batch": "KX",
+    "seed": "NCACCTCACAN",
+    "multinomial": "1",
+    "cycle": "4",
+    "representative": "YES",
+    "short": "NA",
+    "type": "NA",
+    "comment": "NA",
+    "filename": "../../Data/PWMs/pfms_tab/XPA_HT-SELEX_TCACGC40NACT_KX_NCACCTCACAN_1_4.pfm",
+    "IC": "10.5351956980129",
+    "length": "11",
+    "consensus": "NCACCTCACAC",
+    "kld_between_revcomp": "63.106755087347",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "300175",
+    "threshold": "7.54020299826",
+    "phyloP_threshold": "1.59541631170381"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-23",
+  "PDB_revision": {
+    "deposit_date": "2026-02-04T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2026-05-06T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 2,
+    "revision_date": "2026-09-02T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "2.5.5",
+  "biopython": "1.89",
+  "PDB_entity": "28KE_10",
+  "identity_verification": "uniprot_exact_human",
+  "uniprot_accessions": [
+    "P23025"
+  ],
+  "resolution": [
+    3.6
+  ],
+  "resolution_A": 3.6,
+  "coordinate_source": "rcsb_assembly1_cif",
+  "symmetry_remapped": false,
+  "annotation_source": "PDB_fallback",
+  "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 28KE; found 0",
+  "DNAproDB_processed_date": "ND",
+  "program_versions": {},
+  "duplexes_inspected": 0,
+  "best_unmapped_score_bits": null,
+  "min_score": 0.0,
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "failure_reasons": [
+    "dnaprodb:ValueError: Expected one DNAproDB record for 28KE; found 0",
+    "pdb_fallback:no_duplex_detected"
+  ],
+  "chemical_modifications_seen": [],
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": null,
+      "score_gap_bits": null,
+      "empirical_p": null,
+      "motif_start": null,
+      "overlap_bp": null,
+      "min_heavy_dist_A": null
+    },
+    "struct_fit": {
+      "resolution_A": 3.6,
+      "n_paired_bp": null,
+      "axis_rms_A": null,
+      "mean_rise_A": null,
+      "symmetry_flag": 0,
+      "total_modes": 0,
+      "symmetry_group_size": null
+    }
+  },
+  "structure_Pmid": 42490432,
+  "geometry_version": "0.4.0",
+  "pfmc2_format_version": "0.2"
+}

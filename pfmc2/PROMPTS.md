@@ -22,3 +22,10 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 > - Test correctness, preserve intermediate results and prompts, and commit to the research branch without modifying main.
 >
 > Use inexpensive pilots first. Ask before expensive full-scale computation.
+
+2026-12-23 (branch `pfmc2-dnaprodb`, follow-ups):
+- "so give me tdlr, does it work? should we commit?"
+- "OK, it seems plausible. but we should attach stats of the fit to the .pfme2 design, so that later strange things can be traced back to mistake in construction. OK?"
+- "OK, but numbers only format please, and try to keep width limited. Could we eliminate some of the 11 fields?"
+- "looks good now. can we try the larger extraction run?"
+

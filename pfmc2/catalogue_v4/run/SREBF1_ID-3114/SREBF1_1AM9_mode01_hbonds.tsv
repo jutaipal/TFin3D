@@ -1,0 +1,14 @@
+nucleotide	residue	nucleotide_atom	protein_atom	moiety
+F.22. 	A.319. 	OP2	N	pp
+F.24. 	A.334. 	OP2	NE	pp
+F.24. 	A.334. 	OP2	NH2	pp
+F.26. 	A.332. 	N4	OE1	wg
+F.26. 	A.335. 	OP2	OH	pp
+F.27. 	A.332. 	N6	OE2	wg
+G.46. 	A.359. 	OP1	N	pp
+G.47. 	A.359. 	OP2	NZ	pp
+G.49. 	A.336. 	N7	NH2	wg
+G.50. 	A.325. 	OP2	NE	pp
+G.50. 	A.329. 	OP2	ND2	pp
+G.51. 	A.328. 	N7	NE2	wg
+G.51. 	A.328. 	O6	NE2	wg

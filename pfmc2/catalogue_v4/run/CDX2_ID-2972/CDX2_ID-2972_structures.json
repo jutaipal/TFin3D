@@ -1,0 +1,219 @@
+{
+  "tf": "CDX2",
+  "motif_id": "ID-2972",
+  "motif_width": 9,
+  "uniprot_accessions": [
+    "Q99626"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 4,
+  "structures_retained": 4,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "5LTY_2",
+      "pdb": "5LTY",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.66
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -2.8872991065080758,
+      "failure_reasons": [
+        "mapping:best_score_-2.887_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/CDX2_ID-2972/CDX2_5LTY_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "6ES2_2",
+      "pdb": "6ES2",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.95
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": true,
+      "n_modes": 1,
+      "n_distinct_orientations": 1,
+      "orientation_ambiguity": "unique",
+      "any_partial": false,
+      "any_geometry_ok": true,
+      "any_annotated": true,
+      "any_calibrated_sig": true,
+      "best_score_bits": 9.47794119948242,
+      "failure_reasons": [],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/CDX2_ID-2972/CDX2_6ES2.pfmc2"
+      ],
+      "modes": [
+        {
+          "pfmc2_file": "CDX2_6ES2.pfmc2",
+          "mode_index": 1,
+          "protein_chain": "K",
+          "motif_chain": "D",
+          "partner_chain": "A",
+          "offset": 4,
+          "is_partial": false,
+          "overlap_bp": 9,
+          "information_fraction": 1.0,
+          "matched": "GCAATAAAA",
+          "matched_padded": "GCAATAAAA",
+          "score_bits": 9.47794119948242,
+          "score_gap_bits": 9.81061757048242,
+          "empirical_p": 0.004975124378109453,
+          "score_z": 2.8644111926881632,
+          "min_heavy_dist_A": 2.365071225194882,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 4.323962384442623,
+          "phi": 165.116446714682,
+          "r": 14.040366407620787,
+          "z": 11.354454307108693,
+          "anchor_offset_bp": 0,
+          "n_paired_bp": 18,
+          "axis_rms_A": 3.570095661358254,
+          "mean_rise_A": 3.440559185410001,
+          "resolution_A": 2.95,
+          "annotation_source": "DNAproDB",
+          "annotation_status": "dnaprodb_annotated",
+          "known_base_cells": 36,
+          "possible_base_cells": 36,
+          "direct_base_hbonds": 3,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 1
+        }
+      ]
+    },
+    {
+      "entity_id": "6ES3_2",
+      "pdb": "6ES3",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.57
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": true,
+      "n_modes": 1,
+      "n_distinct_orientations": 1,
+      "orientation_ambiguity": "unique",
+      "any_partial": false,
+      "any_geometry_ok": true,
+      "any_annotated": true,
+      "any_calibrated_sig": true,
+      "best_score_bits": 7.298336898217856,
+      "failure_reasons": [],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/CDX2_ID-2972/CDX2_6ES3.pfmc2"
+      ],
+      "modes": [
+        {
+          "pfmc2_file": "CDX2_6ES3.pfmc2",
+          "mode_index": 1,
+          "protein_chain": "K",
+          "motif_chain": "F",
+          "partner_chain": "A",
+          "offset": 4,
+          "is_partial": false,
+          "overlap_bp": 9,
+          "information_fraction": 1.0,
+          "matched": "GTCGTAAAA",
+          "matched_padded": "GTCGTAAAA",
+          "score_bits": 7.298336898217856,
+          "score_gap_bits": 7.640897112217855,
+          "empirical_p": 0.03980099502487562,
+          "score_z": 1.6913606514060833,
+          "min_heavy_dist_A": 2.0191202962920647,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 4.32668948588126,
+          "phi": 157.30094681048936,
+          "r": 13.489432415390006,
+          "z": 11.190912885634729,
+          "anchor_offset_bp": 0,
+          "n_paired_bp": 18,
+          "axis_rms_A": 3.6664506208004433,
+          "mean_rise_A": 3.430818977493409,
+          "resolution_A": 2.57,
+          "annotation_source": "DNAproDB",
+          "annotation_status": "dnaprodb_annotated",
+          "known_base_cells": 36,
+          "possible_base_cells": 36,
+          "direct_base_hbonds": 5,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 1
+        }
+      ]
+    },
+    {
+      "entity_id": "7Q4N_3",
+      "pdb": "7Q4N",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        3.2
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -0.0038316158829479058,
+      "failure_reasons": [
+        "mapping:best_score_-0.004_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/CDX2_ID-2972/CDX2_7Q4N_retained.pfmc2"
+      ],
+      "modes": []
+    }
+  ]
+}

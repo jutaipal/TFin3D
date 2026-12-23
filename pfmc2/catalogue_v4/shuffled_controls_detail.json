@@ -1,0 +1,6320 @@
+[
+  {
+    "tf": "ALX4",
+    "motif_id": "ID-2993",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1281,
+    "structures": [
+      {
+        "pdb": "8OSB",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 1.2074447821366139,
+        "best_empirical_p": 0.7512437810945274
+      },
+      {
+        "pdb": "9D9R",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.9351743578582872,
+        "best_empirical_p": 0.6069651741293532
+      }
+    ]
+  },
+  {
+    "tf": "ARNT2",
+    "motif_id": "ID-3099",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1359,
+    "structures": []
+  },
+  {
+    "tf": "AR",
+    "motif_id": "ID-0657",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1147,
+    "structures": [
+      {
+        "pdb": "8RM6",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.809337193219525,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8RM7",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -17.263329453104653,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ASCL2",
+    "motif_id": "ID-3163",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1341,
+    "structures": []
+  },
+  {
+    "tf": "ATF6B",
+    "motif_id": "ID-3190",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1339,
+    "structures": []
+  },
+  {
+    "tf": "ATF7",
+    "motif_id": "ID-3238",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1274,
+    "structures": []
+  },
+  {
+    "tf": "BACH2",
+    "motif_id": "ID-3208",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1320,
+    "structures": []
+  },
+  {
+    "tf": "BACH2",
+    "motif_id": "ID-3209",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1320,
+    "structures": []
+  },
+  {
+    "tf": "BARHL2",
+    "motif_id": "ID-0461",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1411,
+    "structures": [
+      {
+        "pdb": "8PM5",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.655228848334355,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PM7",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.586421984533267,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PMC",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.8270020415140085,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PMF",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.486306763193042,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PMN",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.486306763193042,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "BARHL2",
+    "motif_id": "ID-2788",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1411,
+    "structures": [
+      {
+        "pdb": "8PM5",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 5.600519757436141,
+        "best_empirical_p": 0.05970149253731343
+      },
+      {
+        "pdb": "8PM7",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -8.502483932567907,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PMC",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -11.551882086311405,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PMF",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 6.850145779393369,
+        "best_empirical_p": 0.029850746268656716
+      },
+      {
+        "pdb": "8PMN",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 6.850145779393369,
+        "best_empirical_p": 0.029850746268656716
+      }
+    ]
+  },
+  {
+    "tf": "BARX1",
+    "motif_id": "ID-0465",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1350,
+    "structures": []
+  },
+  {
+    "tf": "BARX2",
+    "motif_id": "ID-2792",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1351,
+    "structures": []
+  },
+  {
+    "tf": "BATF",
+    "motif_id": "ID-3231",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1285,
+    "structures": []
+  },
+  {
+    "tf": "BBX",
+    "motif_id": "ID-3403",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1220,
+    "structures": []
+  },
+  {
+    "tf": "BCL11B",
+    "motif_id": "ID-3732",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1373,
+    "structures": [
+      {
+        "pdb": "12UL",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "12UM",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "12UN",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "12UO",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "12UP",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "BCL6B",
+    "motif_id": "ID-0001",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1329,
+    "structures": []
+  },
+  {
+    "tf": "BCL6B",
+    "motif_id": "ID-3924",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1329,
+    "structures": []
+  },
+  {
+    "tf": "BCL6B",
+    "motif_id": "ID-3925",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1329,
+    "structures": []
+  },
+  {
+    "tf": "BSX",
+    "motif_id": "ID-2794",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1237,
+    "structures": []
+  },
+  {
+    "tf": "CDX2",
+    "motif_id": "ID-2972",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1273,
+    "structures": [
+      {
+        "pdb": "5LTY",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.8053921013246805,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6ES2",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -0.6240956983615803,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6ES3",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.8053921013246805,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7Q4N",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.8053921013246805,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "CEBPG",
+    "motif_id": "ID-0362",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1353,
+    "structures": []
+  },
+  {
+    "tf": "CENPB",
+    "motif_id": "ID-0058",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1360,
+    "structures": [
+      {
+        "pdb": "1HLV",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 1.786408507289799,
+        "best_empirical_p": 0.1791044776119403
+      }
+    ]
+  },
+  {
+    "tf": "CLOCK",
+    "motif_id": "ID-3097",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1364,
+    "structures": [
+      {
+        "pdb": "4H10",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -22.247137464580288,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "CPSF4",
+    "motif_id": "ID-3779",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1352,
+    "structures": []
+  },
+  {
+    "tf": "CREB1",
+    "motif_id": "ID-3183",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1333,
+    "structures": [
+      {
+        "pdb": "5ZK1",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.962906085383926,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5ZKO",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.962906085383926,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "CREB1",
+    "motif_id": "ID-3185",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1333,
+    "structures": [
+      {
+        "pdb": "5ZK1",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.7514016332373954,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5ZKO",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.7514016332373954,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "CREB3L1",
+    "motif_id": "ID-3200",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1460,
+    "structures": []
+  },
+  {
+    "tf": "CREB3",
+    "motif_id": "ID-3203",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1335,
+    "structures": []
+  },
+  {
+    "tf": "CRX",
+    "motif_id": "ID-3006",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1237,
+    "structures": [
+      {
+        "pdb": "9B8U",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.61744251186238,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "CTCF",
+    "motif_id": "ID-0002",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1288,
+    "structures": [
+      {
+        "pdb": "5K5H",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.9126624172409099,
+        "best_empirical_p": 0.06965174129353234
+      },
+      {
+        "pdb": "5K5I",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -11.09254453629086,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5K5J",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.319779326964561,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5K5L",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5KKQ",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 1.0862909648478412,
+        "best_empirical_p": 0.05970149253731343
+      }
+    ]
+  },
+  {
+    "tf": "CUX1",
+    "motif_id": "ID-0064",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1289,
+    "structures": []
+  },
+  {
+    "tf": "CUX1",
+    "motif_id": "ID-0065",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1289,
+    "structures": []
+  },
+  {
+    "tf": "CUX1",
+    "motif_id": "ID-3351",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1289,
+    "structures": []
+  },
+  {
+    "tf": "CUX2",
+    "motif_id": "ID-3353",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1290,
+    "structures": []
+  },
+  {
+    "tf": "DLX2",
+    "motif_id": "ID-2812",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1282,
+    "structures": []
+  },
+  {
+    "tf": "DMRT1",
+    "motif_id": "ID-3356",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1360,
+    "structures": [
+      {
+        "pdb": "4YJ0",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 2.274747288126253,
+        "best_empirical_p": 0.31840796019900497
+      }
+    ]
+  },
+  {
+    "tf": "DMRTC2",
+    "motif_id": "ID-3359",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1428,
+    "structures": []
+  },
+  {
+    "tf": "DPF1",
+    "motif_id": "ID-3858",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1267,
+    "structures": []
+  },
+  {
+    "tf": "DPRX",
+    "motif_id": "ID-0482",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1318,
+    "structures": []
+  },
+  {
+    "tf": "DUXA",
+    "motif_id": "ID-0484",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1306,
+    "structures": []
+  },
+  {
+    "tf": "E2F2",
+    "motif_id": "ID-3364",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1239,
+    "structures": []
+  },
+  {
+    "tf": "E2F3",
+    "motif_id": "ID-0075",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1240,
+    "structures": []
+  },
+  {
+    "tf": "E2F7",
+    "motif_id": "ID-0078",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1244,
+    "structures": []
+  },
+  {
+    "tf": "E2F7",
+    "motif_id": "ID-3368",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1244,
+    "structures": []
+  },
+  {
+    "tf": "E2F8",
+    "motif_id": "ID-0755",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1245,
+    "structures": [
+      {
+        "pdb": "4YO2",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.9893791810782198,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "EBF1",
+    "motif_id": "ID-0079",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1254,
+    "structures": []
+  },
+  {
+    "tf": "EGR1",
+    "motif_id": "ID-0003",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1271,
+    "structures": [
+      {
+        "pdb": "4R2A",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4R2C",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4R2D",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4X9J",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "EHF",
+    "motif_id": "ID-0080",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1211,
+    "structures": []
+  },
+  {
+    "tf": "ELF2",
+    "motif_id": "ID-3322",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1265,
+    "structures": [
+      {
+        "pdb": "9IGJ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.7471898075122922,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3280",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1266,
+    "structures": [
+      {
+        "pdb": "9SNL",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.365573175034042,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3281",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1266,
+    "structures": [
+      {
+        "pdb": "9SNL",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -15.713480781239712,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3282",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1266,
+    "structures": [
+      {
+        "pdb": "9SNL",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.105228034399726,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3284",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1266,
+    "structures": [
+      {
+        "pdb": "9SNL",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.136177672182552,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ELK1",
+    "motif_id": "ID-0088",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1269,
+    "structures": [
+      {
+        "pdb": "1DUX",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.449618429768002,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ELK1",
+    "motif_id": "ID-0090",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1269,
+    "structures": [
+      {
+        "pdb": "1DUX",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -27.554105762728227,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ELK3",
+    "motif_id": "ID-3312",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1271,
+    "structures": []
+  },
+  {
+    "tf": "EMX1",
+    "motif_id": "ID-0488",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1283,
+    "structures": []
+  },
+  {
+    "tf": "EN1",
+    "motif_id": "ID-0494",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1196,
+    "structures": []
+  },
+  {
+    "tf": "EN1",
+    "motif_id": "ID-2981",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1196,
+    "structures": []
+  },
+  {
+    "tf": "EOMES",
+    "motif_id": "ID-0255",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1377,
+    "structures": []
+  },
+  {
+    "tf": "EOMES",
+    "motif_id": "ID-0256",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1377,
+    "structures": []
+  },
+  {
+    "tf": "ERG",
+    "motif_id": "ID-3288",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1222,
+    "structures": [
+      {
+        "pdb": "31CY",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -15.77007971962288,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4IRI",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -13.140956973680773,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5YBD",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -14.07920432529941,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGE",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.169625638660688,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.169625638660688,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ESR1",
+    "motif_id": "ID-0659",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1283,
+    "structures": [
+      {
+        "pdb": "1HCQ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -20.61913668447012,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4AA6",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -19.524721287858185,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ESR2",
+    "motif_id": "ID-2762",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1284,
+    "structures": []
+  },
+  {
+    "tf": "ESRRA",
+    "motif_id": "ID-0661",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1381,
+    "structures": [
+      {
+        "pdb": "9LVP",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -17.959495691645394,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ESRRA",
+    "motif_id": "ID-0662",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1381,
+    "structures": [
+      {
+        "pdb": "9LVP",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -27.269625561589685,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ESRRA",
+    "motif_id": "ID-3562",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1381,
+    "structures": [
+      {
+        "pdb": "9LVP",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 3.128527551687488,
+        "best_empirical_p": 0.05970149253731343
+      }
+    ]
+  },
+  {
+    "tf": "ETS1",
+    "motif_id": "ID-0101",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1285,
+    "structures": [
+      {
+        "pdb": "2NNY",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -37.40760559752393,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "2STT",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -24.06990704952508,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "2STW",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -24.06990704952508,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3MFK",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -34.3483442426679,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3RI4",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -30.17394226091785,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ETV3",
+    "motif_id": "ID-3296",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1290,
+    "structures": []
+  },
+  {
+    "tf": "ETV6",
+    "motif_id": "ID-0107",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1293,
+    "structures": []
+  },
+  {
+    "tf": "ETV7",
+    "motif_id": "ID-3325",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1294,
+    "structures": []
+  },
+  {
+    "tf": "ETV7",
+    "motif_id": "ID-3326",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1294,
+    "structures": []
+  },
+  {
+    "tf": "FERD3L",
+    "motif_id": "ID-3154",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1416,
+    "structures": []
+  },
+  {
+    "tf": "FIGLA",
+    "motif_id": "ID-0318",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1355,
+    "structures": []
+  },
+  {
+    "tf": "FOSL1",
+    "motif_id": "ID-3221",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1357,
+    "structures": []
+  },
+  {
+    "tf": "FOXA1",
+    "motif_id": "ID-1391",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1351,
+    "structures": [
+      {
+        "pdb": "7VOX",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -0.7090167900570568,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8VFY",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.3636705943030685,
+        "best_empirical_p": 1.0
+      },
+      {
+        "pdb": "8VFZ",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.3636705943030685,
+        "best_empirical_p": 1.0
+      },
+      {
+        "pdb": "8VG1",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.3636705943030685,
+        "best_empirical_p": 1.0
+      },
+      {
+        "pdb": "8VG2",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.3636705943030685,
+        "best_empirical_p": 1.0
+      }
+    ]
+  },
+  {
+    "tf": "FOXA2",
+    "motif_id": "ID-3381",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1352,
+    "structures": [
+      {
+        "pdb": "5X07",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.4554494381650156,
+        "best_empirical_p": 0.3034825870646766
+      },
+      {
+        "pdb": "7YZE",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 2.340660491618156,
+        "best_empirical_p": 0.18407960199004975
+      },
+      {
+        "pdb": "7YZF",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 2.388539896628681,
+        "best_empirical_p": 0.208955223880597
+      }
+    ]
+  },
+  {
+    "tf": "FOXB1",
+    "motif_id": "ID-0399",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1352,
+    "structures": []
+  },
+  {
+    "tf": "FOXC2",
+    "motif_id": "ID-0407",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1354,
+    "structures": [
+      {
+        "pdb": "6AKO",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 5.018209604614364,
+        "best_empirical_p": 0.3283582089552239
+      },
+      {
+        "pdb": "6AKP",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 7.52802487678607,
+        "best_empirical_p": 0.11940298507462686
+      },
+      {
+        "pdb": "6LBM",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 4.142026890558281,
+        "best_empirical_p": 0.004975124378109453
+      },
+      {
+        "pdb": "6O3T",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 4.160689705346966,
+        "best_empirical_p": 0.36318407960199006
+      },
+      {
+        "pdb": "9VRQ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": 2.8113788567151703,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "FOXC2",
+    "motif_id": "ID-3378",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1354,
+    "structures": [
+      {
+        "pdb": "6AKO",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 2.92491867932947,
+        "best_empirical_p": 0.4925373134328358
+      },
+      {
+        "pdb": "6AKP",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.67630964609631,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6LBM",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.876606787798993,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6O3T",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 8.37703818532889,
+        "best_empirical_p": 0.03482587064676617
+      },
+      {
+        "pdb": "9VRQ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.5309129748304366,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "FOXD2",
+    "motif_id": "ID-3375",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1355,
+    "structures": []
+  },
+  {
+    "tf": "FOXD3",
+    "motif_id": "ID-3376",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1356,
+    "structures": []
+  },
+  {
+    "tf": "FOXG1",
+    "motif_id": "ID-0413",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1357,
+    "structures": [
+      {
+        "pdb": "7CBY",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -18.594638717624665,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "FOXI1",
+    "motif_id": "ID-0416",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1359,
+    "structures": []
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-0417",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1361,
+    "structures": []
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-0418",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1361,
+    "structures": []
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-0419",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1361,
+    "structures": []
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-3393",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1361,
+    "structures": []
+  },
+  {
+    "tf": "FOXK1",
+    "motif_id": "ID-0423",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1361,
+    "structures": [
+      {
+        "pdb": "8BZM",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -21.46079075061689,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "FOXK1",
+    "motif_id": "ID-3396",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1361,
+    "structures": [
+      {
+        "pdb": "8BZM",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 6.4300676340457334,
+        "best_empirical_p": 0.13930348258706468
+      }
+    ]
+  },
+  {
+    "tf": "FOXM1",
+    "motif_id": "ID-2766",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1363,
+    "structures": [
+      {
+        "pdb": "3G73",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.734978701151882,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7FJ2",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -0.020364474463086202,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "9XS1",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.8286132188601316,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "FOXN2",
+    "motif_id": "ID-3369",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1365,
+    "structures": []
+  },
+  {
+    "tf": "FOXO1",
+    "motif_id": "ID-0427",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1365,
+    "structures": [
+      {
+        "pdb": "3CO6",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -17.190862824334705,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3CO7",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -19.208713295515135,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3COA",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -17.190862824334705,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4LG0",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -19.203683868192226,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5DUI",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -11.003496379915427,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "FOXO1",
+    "motif_id": "ID-0428",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1365,
+    "structures": [
+      {
+        "pdb": "3CO6",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.388438556573927,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3CO7",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -14.616612471664064,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3COA",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.319748016092106,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4LG0",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -10.257820676799755,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5DUI",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.100346545330064,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "FOXP1",
+    "motif_id": "ID-3397",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1366,
+    "structures": []
+  },
+  {
+    "tf": "FOXP3",
+    "motif_id": "ID-3398",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1368,
+    "structures": [
+      {
+        "pdb": "3QRF",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -8.436570911385534,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4WK8",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -8.436570911385534,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "FOXR2",
+    "motif_id": "ID-3370",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1369,
+    "structures": []
+  },
+  {
+    "tf": "GATA1",
+    "motif_id": "ID-3824",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1334,
+    "structures": []
+  },
+  {
+    "tf": "GATA2",
+    "motif_id": "ID-3820",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1335,
+    "structures": []
+  },
+  {
+    "tf": "GATA3",
+    "motif_id": "ID-3822",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1336,
+    "structures": [
+      {
+        "pdb": "4HC7",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -8.75166272062055,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4HC9",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -8.75166272062055,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4HCA",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.509090630947222,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "GATA3",
+    "motif_id": "ID-3823",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1336,
+    "structures": [
+      {
+        "pdb": "4HC7",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.439941857271782,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4HC9",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.439941857271782,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4HCA",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.568490406940049,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "GATA5",
+    "motif_id": "ID-3826",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1338,
+    "structures": []
+  },
+  {
+    "tf": "GCM1",
+    "motif_id": "ID-0131",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1264,
+    "structures": []
+  },
+  {
+    "tf": "GCM1",
+    "motif_id": "ID-0132",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1264,
+    "structures": []
+  },
+  {
+    "tf": "GFI1B",
+    "motif_id": "ID-3724",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1329,
+    "structures": []
+  },
+  {
+    "tf": "GLI2",
+    "motif_id": "ID-0010",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1270,
+    "structures": []
+  },
+  {
+    "tf": "GLI2",
+    "motif_id": "ID-0011",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1270,
+    "structures": []
+  },
+  {
+    "tf": "GLIS1",
+    "motif_id": "ID-0012",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1352,
+    "structures": []
+  },
+  {
+    "tf": "GLIS1",
+    "motif_id": "ID-3837",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1352,
+    "structures": []
+  },
+  {
+    "tf": "GMEB1",
+    "motif_id": "ID-3691",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1332,
+    "structures": []
+  },
+  {
+    "tf": "GMEB2",
+    "motif_id": "ID-0253",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1333,
+    "structures": []
+  },
+  {
+    "tf": "GRHL1",
+    "motif_id": "ID-0059",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1350,
+    "structures": [
+      {
+        "pdb": "5MPF",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -21.235361461854072,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "GRHL1",
+    "motif_id": "ID-0060",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1350,
+    "structures": [
+      {
+        "pdb": "5MPF",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.4801447632842715,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "GSC2",
+    "motif_id": "ID-3017",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1271,
+    "structures": []
+  },
+  {
+    "tf": "HES1",
+    "motif_id": "ID-1394",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1273,
+    "structures": []
+  },
+  {
+    "tf": "HESX1",
+    "motif_id": "ID-0513",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1361,
+    "structures": []
+  },
+  {
+    "tf": "HIC1",
+    "motif_id": "ID-3932",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1261,
+    "structures": []
+  },
+  {
+    "tf": "HIC2",
+    "motif_id": "ID-0015",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1262,
+    "structures": [
+      {
+        "pdb": "7TXC",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.086757950347342,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "HINFP1",
+    "motif_id": "ID-0016",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1422,
+    "structures": []
+  },
+  {
+    "tf": "HINFP1",
+    "motif_id": "ID-0017",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1422,
+    "structures": []
+  },
+  {
+    "tf": "HINFP1",
+    "motif_id": "ID-0018",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1422,
+    "structures": []
+  },
+  {
+    "tf": "HMBOX1",
+    "motif_id": "ID-0514",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1431,
+    "structures": [
+      {
+        "pdb": "4J19",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.5939566809489802,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "HMBOX1",
+    "motif_id": "ID-3093",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1431,
+    "structures": [
+      {
+        "pdb": "4J19",
+        "mapped": true,
+        "n_modes": 4,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 4.552293946011533,
+        "best_empirical_p": 0.09950248756218906
+      }
+    ]
+  },
+  {
+    "tf": "HMX2",
+    "motif_id": "ID-2830",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1287,
+    "structures": []
+  },
+  {
+    "tf": "HNF1A",
+    "motif_id": "ID-0518",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1334,
+    "structures": [
+      {
+        "pdb": "1IC8",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 2.087047474930262,
+        "best_empirical_p": 0.29850746268656714
+      },
+      {
+        "pdb": "8PI7",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.8758836709896751,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PI8",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.8377494405615573,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PI9",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.8377494405615573,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PIA",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.8377494405615573,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "HNF4A",
+    "motif_id": "ID-0673",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1337,
+    "structures": [
+      {
+        "pdb": "3CBB",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -10.140562714294418,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4IQR",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -15.61918251088601,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "HNF4A",
+    "motif_id": "ID-3514",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1337,
+    "structures": [
+      {
+        "pdb": "3CBB",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.340948372922252,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4IQR",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.59837667059709,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "HNF4A",
+    "motif_id": "ID-3515",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1337,
+    "structures": [
+      {
+        "pdb": "3CBB",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -14.92517620640129,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "4IQR",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.415837754266918,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "HOMEZ",
+    "motif_id": "ID-0139",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1387,
+    "structures": []
+  },
+  {
+    "tf": "HOXA13",
+    "motif_id": "ID-2957",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1404,
+    "structures": []
+  },
+  {
+    "tf": "HOXA13",
+    "motif_id": "ID-2958",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1404,
+    "structures": []
+  },
+  {
+    "tf": "HOXA7",
+    "motif_id": "ID-1398",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1359,
+    "structures": []
+  },
+  {
+    "tf": "HOXA7",
+    "motif_id": "ID-2854",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1359,
+    "structures": []
+  },
+  {
+    "tf": "HOXD11",
+    "motif_id": "ID-2950",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1405,
+    "structures": []
+  },
+  {
+    "tf": "HSF1",
+    "motif_id": "ID-3433",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1274,
+    "structures": [
+      {
+        "pdb": "5D5U",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.604179134491263,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5D5V",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.4579767647549495,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5HDN",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.604179134491263,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7DCJ",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 7.090609619334045,
+        "best_empirical_p": 0.009950248756218905
+      },
+      {
+        "pdb": "7DCS",
+        "mapped": true,
+        "n_modes": 3,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 2.823312300850157,
+        "best_empirical_p": 0.11442786069651742
+      }
+    ]
+  },
+  {
+    "tf": "HSF5",
+    "motif_id": "ID-3426",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1278,
+    "structures": [
+      {
+        "pdb": "8ZYS",
+        "mapped": true,
+        "n_modes": 3,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 4.34620502131155,
+        "best_empirical_p": 0.07462686567164178
+      }
+    ]
+  },
+  {
+    "tf": "HSF5",
+    "motif_id": "ID-3427",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1278,
+    "structures": [
+      {
+        "pdb": "8ZYS",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.4252845893592605,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "HSFY1",
+    "motif_id": "ID-3428",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1363,
+    "structures": []
+  },
+  {
+    "tf": "HSFY2",
+    "motif_id": "ID-0145",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1364,
+    "structures": []
+  },
+  {
+    "tf": "ID4",
+    "motif_id": "ID-0324",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1193,
+    "structures": []
+  },
+  {
+    "tf": "IRF2",
+    "motif_id": "ID-1400",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1275,
+    "structures": []
+  },
+  {
+    "tf": "IRF3",
+    "motif_id": "ID-3451",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1276,
+    "structures": [
+      {
+        "pdb": "1T2K",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -20.41212574042433,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "2O61",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -13.991261741222475,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "2O6G",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -19.324183052597984,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "2PI0",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -14.657521005127311,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "IRF3",
+    "motif_id": "ID-3453",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1276,
+    "structures": [
+      {
+        "pdb": "1T2K",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.305766803437044,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "2O61",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.316778534225028,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "2O6G",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.724029370108622,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "2PI0",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.143269836969532,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "IRF4",
+    "motif_id": "ID-0148",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1277,
+    "structures": [
+      {
+        "pdb": "7JM4",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": false,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 0.22087768596887303,
+        "best_empirical_p": 0.03980099502487562
+      },
+      {
+        "pdb": "7O56",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -18.95557433758098,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7OGS",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -14.59270420713911,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7OOT",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 0.22087768596887303,
+        "best_empirical_p": 0.03482587064676617
+      },
+      {
+        "pdb": "7RH2",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": false,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 0.22087768596887303,
+        "best_empirical_p": 0.03980099502487562
+      }
+    ]
+  },
+  {
+    "tf": "IRF5",
+    "motif_id": "ID-0150",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1278,
+    "structures": []
+  },
+  {
+    "tf": "IRF6",
+    "motif_id": "ID-3445",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1279,
+    "structures": []
+  },
+  {
+    "tf": "IRF7",
+    "motif_id": "ID-0152",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1280,
+    "structures": [
+      {
+        "pdb": "2O61",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.358305270416057,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "IRF8",
+    "motif_id": "ID-0153",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1281,
+    "structures": []
+  },
+  {
+    "tf": "IRX1",
+    "motif_id": "ID-3077",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1292,
+    "structures": []
+  },
+  {
+    "tf": "IRX2",
+    "motif_id": "ID-0563",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1293,
+    "structures": []
+  },
+  {
+    "tf": "IRX5",
+    "motif_id": "ID-3081",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1296,
+    "structures": []
+  },
+  {
+    "tf": "ISL1",
+    "motif_id": "ID-3072",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1281,
+    "structures": []
+  },
+  {
+    "tf": "JUND",
+    "motif_id": "ID-3213",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1305,
+    "structures": [
+      {
+        "pdb": "5VPE",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 5.354706279097625,
+        "best_empirical_p": 0.0945273631840796
+      },
+      {
+        "pdb": "5VPF",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 5.354706279097625,
+        "best_empirical_p": 0.0845771144278607
+      }
+    ]
+  },
+  {
+    "tf": "KLF10",
+    "motif_id": "ID-3807",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1318,
+    "structures": []
+  },
+  {
+    "tf": "KLF13",
+    "motif_id": "ID-0021",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1321,
+    "structures": []
+  },
+  {
+    "tf": "KLF13",
+    "motif_id": "ID-3813",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1321,
+    "structures": []
+  },
+  {
+    "tf": "KLF17",
+    "motif_id": "ID-3819",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1325,
+    "structures": []
+  },
+  {
+    "tf": "LBX2",
+    "motif_id": "ID-0570",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1280,
+    "structures": []
+  },
+  {
+    "tf": "LEF1",
+    "motif_id": "ID-3407",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1264,
+    "structures": []
+  },
+  {
+    "tf": "LHX2",
+    "motif_id": "ID-0573",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1286,
+    "structures": []
+  },
+  {
+    "tf": "LHX6",
+    "motif_id": "ID-0574",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1290,
+    "structures": []
+  },
+  {
+    "tf": "LHX6",
+    "motif_id": "ID-0575",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1290,
+    "structures": []
+  },
+  {
+    "tf": "LHX6",
+    "motif_id": "ID-0576",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1290,
+    "structures": []
+  },
+  {
+    "tf": "LIN28B",
+    "motif_id": "ID-3864",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1399,
+    "structures": []
+  },
+  {
+    "tf": "LMX1B",
+    "motif_id": "ID-0580",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1356,
+    "structures": []
+  },
+  {
+    "tf": "MAFF",
+    "motif_id": "ID-0383",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1282,
+    "structures": []
+  },
+  {
+    "tf": "MAFF",
+    "motif_id": "ID-3260",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1282,
+    "structures": []
+  },
+  {
+    "tf": "MAFG",
+    "motif_id": "ID-3265",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1283,
+    "structures": [
+      {
+        "pdb": "7X5E",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -25.05170448825289,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7X5F",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -16.565794614434033,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7X5G",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -16.565794614434033,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "MAFG",
+    "motif_id": "ID-3266",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1283,
+    "structures": [
+      {
+        "pdb": "7X5E",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -0.13113756680814093,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7X5F",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.850835238053107,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7X5G",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.850835238053107,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "MAFG",
+    "motif_id": "ID-3267",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1283,
+    "structures": [
+      {
+        "pdb": "7X5E",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 3.5264655155734896,
+        "best_empirical_p": 0.09950248756218906
+      },
+      {
+        "pdb": "7X5F",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.54558365944214,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7X5G",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.54558365944214,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "MAX",
+    "motif_id": "ID-0325",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1230,
+    "structures": [
+      {
+        "pdb": "1AN2",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -22.977573491128776,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1HLO",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -29.048474028454777,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1NKP",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -22.632136044886703,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1NLW",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -22.632136044886703,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5EYO",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "MBNL2",
+    "motif_id": "ID-3778",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1347,
+    "structures": []
+  },
+  {
+    "tf": "MEF2A",
+    "motif_id": "ID-0156",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1331,
+    "structures": [
+      {
+        "pdb": "1C7U",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -21.015881246702286,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1EGW",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.6953483033849768,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3KOV",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.7880064656141776,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3MU6",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.6953483033849768,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3P57",
+        "mapped": true,
+        "n_modes": 6,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 5.614103488559889,
+        "best_empirical_p": 0.12935323383084577
+      }
+    ]
+  },
+  {
+    "tf": "MEF2B",
+    "motif_id": "ID-3469",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1332,
+    "structures": [
+      {
+        "pdb": "1N6J",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 3.191300065825915,
+        "best_empirical_p": 0.03482587064676617
+      },
+      {
+        "pdb": "1TQE",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.371833614472942,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6BYY",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 6.372288733765587,
+        "best_empirical_p": 0.004975124378109453
+      },
+      {
+        "pdb": "6BZ1",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 6.372288733765587,
+        "best_empirical_p": 0.004975124378109453
+      },
+      {
+        "pdb": "6WC2",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -12.290533500348404,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "MEIS2",
+    "motif_id": "ID-0164",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1352,
+    "structures": [
+      {
+        "pdb": "4XRM",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.9974979840944975,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5BNG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.293139879375965,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5EG0",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.016800581225055566,
+        "best_empirical_p": 0.31343283582089554
+      }
+    ]
+  },
+  {
+    "tf": "MEIS2",
+    "motif_id": "ID-3473",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1352,
+    "structures": [
+      {
+        "pdb": "4XRM",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -12.473971443089933,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5BNG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.485800794971106,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5EG0",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.50061175741562,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "MEOX2",
+    "motif_id": "ID-0589",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1363,
+    "structures": []
+  },
+  {
+    "tf": "MGA",
+    "motif_id": "ID-0258",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1213,
+    "structures": []
+  },
+  {
+    "tf": "MGA",
+    "motif_id": "ID-0259",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1213,
+    "structures": []
+  },
+  {
+    "tf": "MIXL1",
+    "motif_id": "ID-3023",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1363,
+    "structures": []
+  },
+  {
+    "tf": "MLX",
+    "motif_id": "ID-3176",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1241,
+    "structures": []
+  },
+  {
+    "tf": "MSC",
+    "motif_id": "ID-3148",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1227,
+    "structures": []
+  },
+  {
+    "tf": "MSX1",
+    "motif_id": "ID-0592",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1297,
+    "structures": []
+  },
+  {
+    "tf": "MTF1",
+    "motif_id": "ID-0742",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1280,
+    "structures": []
+  },
+  {
+    "tf": "MTF1",
+    "motif_id": "ID-3887",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1280,
+    "structures": []
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0177",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1357,
+    "structures": []
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0178",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1357,
+    "structures": []
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0179",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1357,
+    "structures": []
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0180",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1357,
+    "structures": []
+  },
+  {
+    "tf": "MYBL2",
+    "motif_id": "ID-0182",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1358,
+    "structures": []
+  },
+  {
+    "tf": "MYF6",
+    "motif_id": "ID-3174",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1290,
+    "structures": []
+  },
+  {
+    "tf": "NEUROG1",
+    "motif_id": "ID-3138",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1513,
+    "structures": []
+  },
+  {
+    "tf": "NFAT5",
+    "motif_id": "ID-3668",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1350,
+    "structures": [
+      {
+        "pdb": "1IMH",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -11.270362484492257,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-0186",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1413,
+    "structures": [
+      {
+        "pdb": "1A66",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-0187",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1413,
+    "structures": [
+      {
+        "pdb": "1A66",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -28.099329319862047,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-3671",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1413,
+    "structures": [
+      {
+        "pdb": "1A66",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-3672",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1413,
+    "structures": [
+      {
+        "pdb": "1A66",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -23.210469607477073,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NFATC3",
+    "motif_id": "ID-3680",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1415,
+    "structures": []
+  },
+  {
+    "tf": "NFATC3",
+    "motif_id": "ID-3682",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1415,
+    "structures": []
+  },
+  {
+    "tf": "NFIA",
+    "motif_id": "ID-0191",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1286,
+    "structures": [
+      {
+        "pdb": "9JH2",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -12.387840835310826,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "9LC2",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -22.13495466904987,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "9XVF",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -29.314486118196186,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "9XVQ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -21.593355239168712,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NFKB1",
+    "motif_id": "ID-0189",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1338,
+    "structures": [
+      {
+        "pdb": "1SVC",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -28.436941278619678,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "2O61",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -20.647967312710733,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3GUT",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -16.63014908445402,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NHLH1",
+    "motif_id": "ID-3158",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1347,
+    "structures": []
+  },
+  {
+    "tf": "NKX2-8",
+    "motif_id": "ID-0603",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1392,
+    "structures": []
+  },
+  {
+    "tf": "NKX3-1",
+    "motif_id": "ID-2818",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1386,
+    "structures": []
+  },
+  {
+    "tf": "NR1I2",
+    "motif_id": "ID-1422",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1332,
+    "structures": []
+  },
+  {
+    "tf": "NR1I3",
+    "motif_id": "ID-1423",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1333,
+    "structures": []
+  },
+  {
+    "tf": "NR1I3",
+    "motif_id": "ID-3498",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1333,
+    "structures": []
+  },
+  {
+    "tf": "NR2C1",
+    "motif_id": "ID-3517",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1326,
+    "structures": []
+  },
+  {
+    "tf": "NR2C1",
+    "motif_id": "ID-3518",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1326,
+    "structures": []
+  },
+  {
+    "tf": "NR2C2",
+    "motif_id": "ID-0676",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1327,
+    "structures": [
+      {
+        "pdb": "7XV6",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -11.004728050047785,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7XV8",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -11.004728050047785,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NR2C2",
+    "motif_id": "ID-3519",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1327,
+    "structures": [
+      {
+        "pdb": "7XV6",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.6466788290382075,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7XV8",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.6466788290382075,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NR2E1",
+    "motif_id": "ID-0677",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1328,
+    "structures": []
+  },
+  {
+    "tf": "NR2E1",
+    "motif_id": "ID-0678",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1328,
+    "structures": []
+  },
+  {
+    "tf": "NR2F1",
+    "motif_id": "ID-0680",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1329,
+    "structures": []
+  },
+  {
+    "tf": "NR2F1",
+    "motif_id": "ID-3502",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1329,
+    "structures": []
+  },
+  {
+    "tf": "NR4A1",
+    "motif_id": "ID-3520",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1326,
+    "structures": [
+      {
+        "pdb": "6LC1",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -15.637452005330156,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NR4A2",
+    "motif_id": "ID-0687",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1327,
+    "structures": [
+      {
+        "pdb": "6L6L",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -16.359731375708588,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6L6Q",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -21.483844294856965,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7WNH",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -10.826456888300022,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NR4A2",
+    "motif_id": "ID-0688",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1327,
+    "structures": [
+      {
+        "pdb": "6L6L",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -24.209172816010735,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6L6Q",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -11.556016122328433,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7WNH",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -18.960647154088097,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NR5A2",
+    "motif_id": "ID-3560",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1328,
+    "structures": [
+      {
+        "pdb": "2A66",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5L0M",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PKI",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.201794627621393,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8ZZZ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NR5A2",
+    "motif_id": "ID-3561",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1328,
+    "structures": [
+      {
+        "pdb": "2A66",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5L0M",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8PKI",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.195568951262472,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8ZZZ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "NR6A1",
+    "motif_id": "ID-3556",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1328,
+    "structures": []
+  },
+  {
+    "tf": "NRF1",
+    "motif_id": "ID-0194",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1279,
+    "structures": [
+      {
+        "pdb": "8K3D",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -8.758864170489591,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8K4L",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -8.758864170489591,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ONECUT1",
+    "motif_id": "ID-0069",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1511,
+    "structures": []
+  },
+  {
+    "tf": "OSR1",
+    "motif_id": "ID-3720",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1293,
+    "structures": []
+  },
+  {
+    "tf": "OTX1",
+    "motif_id": "ID-0613",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1300,
+    "structures": []
+  },
+  {
+    "tf": "OVOL1",
+    "motif_id": "ID-3879",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1369,
+    "structures": []
+  },
+  {
+    "tf": "PAX3",
+    "motif_id": "ID-1413",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1284,
+    "structures": [
+      {
+        "pdb": "3CMY",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "PAX3",
+    "motif_id": "ID-3589",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1284,
+    "structures": [
+      {
+        "pdb": "3CMY",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "PAX3",
+    "motif_id": "ID-3590",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1284,
+    "structures": [
+      {
+        "pdb": "3CMY",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3604",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1285,
+    "structures": []
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3605",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1285,
+    "structures": []
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3606",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1285,
+    "structures": []
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3607",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1285,
+    "structures": []
+  },
+  {
+    "tf": "PAX5",
+    "motif_id": "ID-0200",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1286,
+    "structures": [
+      {
+        "pdb": "1K78",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.636818358772589,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1MDM",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.9237970784795126,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "PAX7",
+    "motif_id": "ID-0203",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1288,
+    "structures": []
+  },
+  {
+    "tf": "PBX1",
+    "motif_id": "ID-3090",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1283,
+    "structures": [
+      {
+        "pdb": "1B72",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 4.580494850580876,
+        "best_empirical_p": 0.14925373134328357
+      },
+      {
+        "pdb": "1PUF",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 2.792867387970864,
+        "best_empirical_p": 0.22885572139303484
+      }
+    ]
+  },
+  {
+    "tf": "POU1F1",
+    "motif_id": "ID-3651",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1412,
+    "structures": [
+      {
+        "pdb": "5WC9",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.4457864670303406,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "POU2F1",
+    "motif_id": "ID-0208",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1413,
+    "structures": [
+      {
+        "pdb": "1CQT",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 4.776322597705303,
+        "best_empirical_p": 0.19900497512437812
+      },
+      {
+        "pdb": "1E3O",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.20610644489752,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1GT0",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": false,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 2.615022758536558,
+        "best_empirical_p": 0.34328358208955223
+      },
+      {
+        "pdb": "1HF0",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.07567463681088,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1O4X",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 3.991127977393478,
+        "best_empirical_p": 0.13930348258706468
+      }
+    ]
+  },
+  {
+    "tf": "POU2F2",
+    "motif_id": "ID-3610",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1414,
+    "structures": [
+      {
+        "pdb": "9DZM",
+        "mapped": true,
+        "n_modes": 4,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 1.7342198568703955,
+        "best_empirical_p": 0.4427860696517413
+      }
+    ]
+  },
+  {
+    "tf": "POU2F2",
+    "motif_id": "ID-3611",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1414,
+    "structures": [
+      {
+        "pdb": "9DZM",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.757616211254067,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "POU2F2",
+    "motif_id": "ID-3613",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1414,
+    "structures": [
+      {
+        "pdb": "9DZM",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -0.8110794201889451,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "POU2F3",
+    "motif_id": "ID-3615",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1415,
+    "structures": [
+      {
+        "pdb": "9PFN",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 6.488978096951961,
+        "best_empirical_p": 0.03482587064676617
+      },
+      {
+        "pdb": "9PFO",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 6.488978096951961,
+        "best_empirical_p": 0.03482587064676617
+      },
+      {
+        "pdb": "9PFP",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 6.488978096951961,
+        "best_empirical_p": 0.03482587064676617
+      }
+    ]
+  },
+  {
+    "tf": "POU3F1",
+    "motif_id": "ID-3636",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1414,
+    "structures": []
+  },
+  {
+    "tf": "POU3F1",
+    "motif_id": "ID-3637",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1414,
+    "structures": []
+  },
+  {
+    "tf": "POU3F2",
+    "motif_id": "ID-0215",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1415,
+    "structures": []
+  },
+  {
+    "tf": "POU3F2",
+    "motif_id": "ID-3623",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1415,
+    "structures": []
+  },
+  {
+    "tf": "POU3F4",
+    "motif_id": "ID-3630",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1417,
+    "structures": []
+  },
+  {
+    "tf": "POU4F1",
+    "motif_id": "ID-0222",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1415,
+    "structures": []
+  },
+  {
+    "tf": "POU6F1",
+    "motif_id": "ID-3654",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1417,
+    "structures": [
+      {
+        "pdb": "3D1N",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.715273268346501,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "POU6F1",
+    "motif_id": "ID-3656",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1417,
+    "structures": [
+      {
+        "pdb": "3D1N",
+        "mapped": true,
+        "n_modes": 3,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 3.588438591215033,
+        "best_empirical_p": 0.1890547263681592
+      }
+    ]
+  },
+  {
+    "tf": "POU6F1",
+    "motif_id": "ID-3657",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1417,
+    "structures": [
+      {
+        "pdb": "3D1N",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.102618738806656,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "PRDM1",
+    "motif_id": "ID-0025",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1356,
+    "structures": []
+  },
+  {
+    "tf": "PRDM1",
+    "motif_id": "ID-3859",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1356,
+    "structures": []
+  },
+  {
+    "tf": "PRDM4",
+    "motif_id": "ID-0743",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1359,
+    "structures": []
+  },
+  {
+    "tf": "PROX1",
+    "motif_id": "ID-0233",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1378,
+    "structures": []
+  },
+  {
+    "tf": "PRRX2",
+    "motif_id": "ID-2997",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1382,
+    "structures": [
+      {
+        "pdb": "9LYV",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.21800655260467,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RARA",
+    "motif_id": "ID-0694",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1294,
+    "structures": [
+      {
+        "pdb": "1DSZ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -20.700977397303276,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6XWG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -15.780052142519748,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RARA",
+    "motif_id": "ID-0695",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1294,
+    "structures": [
+      {
+        "pdb": "1DSZ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -25.311383494689693,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6XWG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -41.467043877689335,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RARA",
+    "motif_id": "ID-0696",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1294,
+    "structures": [
+      {
+        "pdb": "1DSZ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -16.118003156957197,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6XWG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -19.465723898118938,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RARA",
+    "motif_id": "ID-3538",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1294,
+    "structures": [
+      {
+        "pdb": "1DSZ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.367317191300867,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6XWG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -6.906457912659137,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RFX1",
+    "motif_id": "ID-3658",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1289,
+    "structures": [
+      {
+        "pdb": "1DP7",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RFX3",
+    "motif_id": "ID-3661",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1291,
+    "structures": []
+  },
+  {
+    "tf": "RFX5",
+    "motif_id": "ID-3664",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1293,
+    "structures": [
+      {
+        "pdb": "8ZJR",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.5827339098105966,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RFX5",
+    "motif_id": "ID-3665",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1293,
+    "structures": [
+      {
+        "pdb": "8ZJR",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": 11.930631612290028,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RFX7",
+    "motif_id": "ID-3666",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1295,
+    "structures": []
+  },
+  {
+    "tf": "RHOXF1",
+    "motif_id": "ID-0639",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1440,
+    "structures": []
+  },
+  {
+    "tf": "RORB",
+    "motif_id": "ID-1407",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1309,
+    "structures": []
+  },
+  {
+    "tf": "RUNX2",
+    "motif_id": "ID-0245",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1383,
+    "structures": [
+      {
+        "pdb": "6VG8",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.004098235524991,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGD",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.004098235524991,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGE",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.004098235524991,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.004098235524991,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RUNX2",
+    "motif_id": "ID-0246",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1383,
+    "structures": [
+      {
+        "pdb": "6VG8",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.4220116603249364,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGD",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.4220116603249364,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGE",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.4220116603249364,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.4220116603249364,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "RUNX2",
+    "motif_id": "ID-0247",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1383,
+    "structures": [
+      {
+        "pdb": "6VG8",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.126201129429964,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGD",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.126201129429964,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGE",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.126201129429964,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6VGG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.126201129429964,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "SCRT1",
+    "motif_id": "ID-0026",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1365,
+    "structures": []
+  },
+  {
+    "tf": "SIX1",
+    "motif_id": "ID-3083",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1293,
+    "structures": []
+  },
+  {
+    "tf": "SMAD3",
+    "motif_id": "ID-0161",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1344,
+    "structures": [
+      {
+        "pdb": "1MHD",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -14.80985915160609,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1OZJ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -14.44414885134204,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5OD6",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.788320659884095,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "5ODG",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -15.5376546435019,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6ZMN",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -9.788320659884095,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-0757",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1347,
+    "structures": []
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-0760",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1347,
+    "structures": []
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-3420",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1347,
+    "structures": []
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-3421",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1347,
+    "structures": []
+  },
+  {
+    "tf": "SOX12",
+    "motif_id": "ID-3422",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1349,
+    "structures": []
+  },
+  {
+    "tf": "SOX14",
+    "motif_id": "ID-0761",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1351,
+    "structures": []
+  },
+  {
+    "tf": "SOX14",
+    "motif_id": "ID-3413",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1351,
+    "structures": []
+  },
+  {
+    "tf": "SOX18",
+    "motif_id": "ID-0767",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1355,
+    "structures": []
+  },
+  {
+    "tf": "SOX18",
+    "motif_id": "ID-0768",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1355,
+    "structures": []
+  },
+  {
+    "tf": "SOX18",
+    "motif_id": "ID-3415",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1355,
+    "structures": []
+  },
+  {
+    "tf": "SOX4",
+    "motif_id": "ID-3423",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1302,
+    "structures": []
+  },
+  {
+    "tf": "SOX7",
+    "motif_id": "ID-0781",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1305,
+    "structures": []
+  },
+  {
+    "tf": "SOX8",
+    "motif_id": "ID-3418",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1306,
+    "structures": []
+  },
+  {
+    "tf": "SOX9",
+    "motif_id": "ID-0793",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1307,
+    "structures": [
+      {
+        "pdb": "4EUW",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -28.363963237050825,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "SOX9",
+    "motif_id": "ID-0794",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1307,
+    "structures": [
+      {
+        "pdb": "4EUW",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -44.89935037455684,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "SP2",
+    "motif_id": "ID-3791",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1213,
+    "structures": []
+  },
+  {
+    "tf": "SPDEF",
+    "motif_id": "ID-0121",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1370,
+    "structures": [
+      {
+        "pdb": "1YO5",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -30.338970805374352,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "SPDEF",
+    "motif_id": "ID-0122",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1370,
+    "structures": [
+      {
+        "pdb": "1YO5",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -12.301911768973259,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "SPDEF",
+    "motif_id": "ID-3327",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1370,
+    "structures": [
+      {
+        "pdb": "1YO5",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -17.902337241221453,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "SPI1",
+    "motif_id": "ID-0123",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1285,
+    "structures": [
+      {
+        "pdb": "40NP",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.086166824577028,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8E3K",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -14.08207527069424,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8E3R",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 10.21432873967071,
+        "best_empirical_p": 0.01990049751243781
+      },
+      {
+        "pdb": "8E4H",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.086166824577028,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8E5Y",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -14.08207527069424,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "SREBF1",
+    "motif_id": "ID-3114",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1419,
+    "structures": [
+      {
+        "pdb": "1AM9",
+        "mapped": true,
+        "n_modes": 8,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 5.222737113693656,
+        "best_empirical_p": 0.31343283582089554
+      }
+    ]
+  },
+  {
+    "tf": "SRF",
+    "motif_id": "ID-0159",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1235,
+    "structures": [
+      {
+        "pdb": "1HBX",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -15.611717970545323,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1K6O",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.570292250737255,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "1SRS",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -12.888249434161363,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "TBX15",
+    "motif_id": "ID-0262",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1340,
+    "structures": []
+  },
+  {
+    "tf": "TBX19",
+    "motif_id": "ID-0264",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1344,
+    "structures": []
+  },
+  {
+    "tf": "TBX1",
+    "motif_id": "ID-0265",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1287,
+    "structures": [
+      {
+        "pdb": "4A04",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -28.6689263304129,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "TBX1",
+    "motif_id": "ID-0269",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1287,
+    "structures": [
+      {
+        "pdb": "4A04",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -46.708596385760764,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "TBX20",
+    "motif_id": "ID-0270",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1336,
+    "structures": []
+  },
+  {
+    "tf": "TBX21",
+    "motif_id": "ID-0276",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1337,
+    "structures": []
+  },
+  {
+    "tf": "TBX2",
+    "motif_id": "ID-3701",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1288,
+    "structures": []
+  },
+  {
+    "tf": "TBX3",
+    "motif_id": "ID-1411",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1289,
+    "structures": [
+      {
+        "pdb": "1H6F",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.425600509904874,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "TCF12",
+    "motif_id": "ID-3152",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1320,
+    "structures": []
+  },
+  {
+    "tf": "TCFL5",
+    "motif_id": "ID-3112",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1350,
+    "structures": []
+  },
+  {
+    "tf": "TEAD1",
+    "motif_id": "ID-0288",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1335,
+    "structures": [
+      {
+        "pdb": "5NNX",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -12.920500434243918,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "9A0R",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "TEAD3",
+    "motif_id": "ID-0290",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1337,
+    "structures": []
+  },
+  {
+    "tf": "TEF",
+    "motif_id": "ID-3256",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1223,
+    "structures": []
+  },
+  {
+    "tf": "TFAP2A",
+    "motif_id": "ID-0292",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1414,
+    "structures": [
+      {
+        "pdb": "8J0K",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 5.229877361561083,
+        "best_empirical_p": 0.22885572139303484
+      },
+      {
+        "pdb": "8J0R",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.266503651029447,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "TFAP2A",
+    "motif_id": "ID-0294",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1414,
+    "structures": [
+      {
+        "pdb": "8J0K",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.179023873463393,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8J0R",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -17.35908929914997,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "TFAP2B",
+    "motif_id": "ID-3331",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1415,
+    "structures": []
+  },
+  {
+    "tf": "TFCP2L1",
+    "motif_id": "ID-3343",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1476,
+    "structures": []
+  },
+  {
+    "tf": "TGIF2",
+    "motif_id": "ID-3484",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1348,
+    "structures": []
+  },
+  {
+    "tf": "THHEX",
+    "motif_id": "ID-2772",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1385,
+    "structures": []
+  },
+  {
+    "tf": "THRA",
+    "motif_id": "ID-0728",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1303,
+    "structures": []
+  },
+  {
+    "tf": "THRB",
+    "motif_id": "ID-0730",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1304,
+    "structures": [
+      {
+        "pdb": "2NLL",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -20.58143782645945,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "THRB",
+    "motif_id": "ID-0731",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1304,
+    "structures": [
+      {
+        "pdb": "2NLL",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -24.59709270574285,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "THRB",
+    "motif_id": "ID-3555",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1304,
+    "structures": [
+      {
+        "pdb": "2NLL",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -22.321687711006007,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "TLX3",
+    "motif_id": "ID-2831",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1299,
+    "structures": []
+  },
+  {
+    "tf": "TLX3",
+    "motif_id": "ID-2832",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1299,
+    "structures": []
+  },
+  {
+    "tf": "TP63",
+    "motif_id": "ID-0734",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1269,
+    "structures": [
+      {
+        "pdb": "3QYM",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3QYN",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -30.210826595886658,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3US0",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -35.80139308302005,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3US1",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -29.335669718515035,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "3US2",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -30.817686361084974,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "VENTX",
+    "motif_id": "ID-0650",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1405,
+    "structures": []
+  },
+  {
+    "tf": "VENTX",
+    "motif_id": "ID-0651",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1405,
+    "structures": []
+  },
+  {
+    "tf": "VENTX",
+    "motif_id": "ID-2847",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1405,
+    "structures": []
+  },
+  {
+    "tf": "XPA",
+    "motif_id": "ID-3863",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1233,
+    "structures": [
+      {
+        "pdb": "28KE",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "6LAE",
+        "mapped": true,
+        "n_modes": 2,
+        "any_partial": false,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.8595899517885137,
+        "best_empirical_p": 0.24378109452736318
+      },
+      {
+        "pdb": "6RO4",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.986475508607768,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7AD8",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.986475508607768,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "8EBT",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "YBX1",
+    "motif_id": "ID-3344",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1292,
+    "structures": [
+      {
+        "pdb": "6LMR",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "YY1",
+    "motif_id": "ID-3884",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1227,
+    "structures": [
+      {
+        "pdb": "1UBD",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -16.544352177910994,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "YY2",
+    "motif_id": "ID-0034",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1228,
+    "structures": []
+  },
+  {
+    "tf": "ZBED1",
+    "motif_id": "ID-0036",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1342,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB12",
+    "motif_id": "ID-3916",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1405,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB12",
+    "motif_id": "ID-3917",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1405,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB14",
+    "motif_id": "ID-3913",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1407,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB18",
+    "motif_id": "ID-3929",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1411,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB20",
+    "motif_id": "ID-3922",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1404,
+    "structures": [
+      {
+        "pdb": "9JZT",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -4.375283329427659,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "9KH2",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -5.187516126034282,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ZBTB22",
+    "motif_id": "ID-3920",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1406,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB26",
+    "motif_id": "ID-3754",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1410,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB2",
+    "motif_id": "ID-3933",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1356,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB32",
+    "motif_id": "ID-3914",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1407,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB37",
+    "motif_id": "ID-3931",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1412,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB43",
+    "motif_id": "ID-3918",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1409,
+    "structures": [
+      {
+        "pdb": "8YMZ",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -25.750175275683713,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ZBTB49",
+    "motif_id": "ID-0744",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1415,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB7A",
+    "motif_id": "ID-0037",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1426,
+    "structures": [
+      {
+        "pdb": "7EYI",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -7.218301343553474,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7N5S",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.4829522635400965,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7N5T",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.9212911500901588,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7N5U",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -3.79466530730844,
+        "best_empirical_p": null
+      },
+      {
+        "pdb": "7N5V",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -1.8478771588055491,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ZFP1",
+    "motif_id": "ID-3898",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1289,
+    "structures": []
+  },
+  {
+    "tf": "ZFP41",
+    "motif_id": "ID-3728",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1341,
+    "structures": []
+  },
+  {
+    "tf": "ZIC1",
+    "motif_id": "ID-3842",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1279,
+    "structures": []
+  },
+  {
+    "tf": "ZNF12",
+    "motif_id": "ID-3904",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1337,
+    "structures": []
+  },
+  {
+    "tf": "ZNF140",
+    "motif_id": "ID-3897",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1387,
+    "structures": []
+  },
+  {
+    "tf": "ZNF143",
+    "motif_id": "ID-0043",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1390,
+    "structures": []
+  },
+  {
+    "tf": "ZNF174",
+    "motif_id": "ID-3765",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1394,
+    "structures": []
+  },
+  {
+    "tf": "ZNF177",
+    "motif_id": "ID-3906",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1397,
+    "structures": []
+  },
+  {
+    "tf": "ZNF232",
+    "motif_id": "ID-0745",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1389,
+    "structures": []
+  },
+  {
+    "tf": "ZNF23",
+    "motif_id": "ID-3902",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1339,
+    "structures": []
+  },
+  {
+    "tf": "ZNF250",
+    "motif_id": "ID-3890",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1389,
+    "structures": []
+  },
+  {
+    "tf": "ZNF263",
+    "motif_id": "ID-3766",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": []
+  },
+  {
+    "tf": "ZNF274",
+    "motif_id": "ID-3777",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1395,
+    "structures": []
+  },
+  {
+    "tf": "ZNF276",
+    "motif_id": "ID-3742",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1397,
+    "structures": []
+  },
+  {
+    "tf": "ZNF281",
+    "motif_id": "ID-3722",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": []
+  },
+  {
+    "tf": "ZNF282",
+    "motif_id": "ID-0746",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1394,
+    "structures": []
+  },
+  {
+    "tf": "ZNF282",
+    "motif_id": "ID-3896",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1394,
+    "structures": []
+  },
+  {
+    "tf": "ZNF296",
+    "motif_id": "ID-3735",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1399,
+    "structures": []
+  },
+  {
+    "tf": "ZNF306",
+    "motif_id": "ID-0046",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1391,
+    "structures": []
+  },
+  {
+    "tf": "ZNF32",
+    "motif_id": "ID-3730",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1339,
+    "structures": []
+  },
+  {
+    "tf": "ZNF343",
+    "motif_id": "ID-3900",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1392,
+    "structures": []
+  },
+  {
+    "tf": "ZNF345",
+    "motif_id": "ID-3734",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1394,
+    "structures": []
+  },
+  {
+    "tf": "ZNF384",
+    "motif_id": "ID-3731",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1397,
+    "structures": []
+  },
+  {
+    "tf": "ZNF385D",
+    "motif_id": "ID-3878",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1466,
+    "structures": []
+  },
+  {
+    "tf": "ZNF396",
+    "motif_id": "ID-3771",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1400,
+    "structures": []
+  },
+  {
+    "tf": "ZNF410",
+    "motif_id": "ID-0047",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1387,
+    "structures": [
+      {
+        "pdb": "6WMI",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -42.34208848676922,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ZNF435",
+    "motif_id": "ID-0747",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1394,
+    "structures": []
+  },
+  {
+    "tf": "ZNF444",
+    "motif_id": "ID-3775",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1394,
+    "structures": []
+  },
+  {
+    "tf": "ZNF449",
+    "motif_id": "ID-3767",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1399,
+    "structures": []
+  },
+  {
+    "tf": "ZNF449",
+    "motif_id": "ID-3768",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1399,
+    "structures": []
+  },
+  {
+    "tf": "ZNF454",
+    "motif_id": "ID-3888",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1395,
+    "structures": []
+  },
+  {
+    "tf": "ZNF454",
+    "motif_id": "ID-3889",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1395,
+    "structures": []
+  },
+  {
+    "tf": "ZNF460",
+    "motif_id": "ID-3911",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1392,
+    "structures": []
+  },
+  {
+    "tf": "ZNF501",
+    "motif_id": "ID-3743",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1388,
+    "structures": []
+  },
+  {
+    "tf": "ZNF524",
+    "motif_id": "ID-0048",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": [
+      {
+        "pdb": "7YSF",
+        "mapped": true,
+        "n_modes": 1,
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": false,
+        "best_score_bits": 0.11890750610913337,
+        "best_empirical_p": 0.2736318407960199
+      }
+    ]
+  },
+  {
+    "tf": "ZNF524",
+    "motif_id": "ID-0049",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": [
+      {
+        "pdb": "7YSF",
+        "mapped": false,
+        "n_modes": 0,
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.743801854764552,
+        "best_empirical_p": null
+      }
+    ]
+  },
+  {
+    "tf": "ZNF580",
+    "motif_id": "ID-3715",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1395,
+    "structures": []
+  },
+  {
+    "tf": "ZNF580",
+    "motif_id": "ID-3716",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1395,
+    "structures": []
+  },
+  {
+    "tf": "ZNF580",
+    "motif_id": "ID-3717",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1395,
+    "structures": []
+  },
+  {
+    "tf": "ZNF660",
+    "motif_id": "ID-3748",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1394,
+    "structures": []
+  },
+  {
+    "tf": "ZNF684",
+    "motif_id": "ID-3910",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1400,
+    "structures": []
+  },
+  {
+    "tf": "ZNF704",
+    "motif_id": "ID-3749",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": []
+  },
+  {
+    "tf": "ZNF713",
+    "motif_id": "ID-0748",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": []
+  },
+  {
+    "tf": "ZNF713",
+    "motif_id": "ID-3894",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": []
+  },
+  {
+    "tf": "ZNF713",
+    "motif_id": "ID-3895",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": []
+  },
+  {
+    "tf": "ZNF740",
+    "motif_id": "ID-0050",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": []
+  },
+  {
+    "tf": "ZNF75A",
+    "motif_id": "ID-0052",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1411,
+    "structures": []
+  },
+  {
+    "tf": "ZNF771",
+    "motif_id": "ID-3737",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1397,
+    "structures": []
+  },
+  {
+    "tf": "ZNF784",
+    "motif_id": "ID-3745",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1401,
+    "structures": []
+  },
+  {
+    "tf": "ZNF787",
+    "motif_id": "ID-3746",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1404,
+    "structures": []
+  },
+  {
+    "tf": "ZNF787",
+    "motif_id": "ID-3747",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1404,
+    "structures": []
+  },
+  {
+    "tf": "ZNF821",
+    "motif_id": "ID-3751",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1393,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN16",
+    "motif_id": "ID-3762",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1486,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN1",
+    "motif_id": "ID-3756",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1432,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN23",
+    "motif_id": "ID-3761",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1484,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN29",
+    "motif_id": "ID-3773",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1490,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN31",
+    "motif_id": "ID-3770",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1483,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN5A",
+    "motif_id": "ID-3759",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1501,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN9",
+    "motif_id": "ID-3760",
+    "replicate": "rep_01",
+    "shuffle_pfm_seed": 1440,
+    "structures": []
+  }
+]

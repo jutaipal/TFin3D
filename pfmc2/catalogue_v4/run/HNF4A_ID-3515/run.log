@@ -1,0 +1,11 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/HNF4A_HT-SELEX_TACCTT40NCGA_KO_NRGTCCAAAGGTCRN_1_3.pfm
+TF HNF4A motif ID-3515 (width=15); UniProt=['P41235']; 2 candidate entities
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=3cbb
+GET https://files.rcsb.org/download/3CBB.cif
+pfmc2/catalogue_v4/run/HNF4A_ID-3515/HNF4A_3CBB_mode01.pfmc2
+pfmc2/catalogue_v4/run/HNF4A_ID-3515/HNF4A_3CBB_mode02.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/4IQR/1
+GET https://data.rcsb.org/rest/v1/core/entry/4IQR
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=4iqr
+pfmc2/catalogue_v4/run/HNF4A_ID-3515/HNF4A_4IQR_mode01.pfmc2
+pfmc2/catalogue_v4/run/HNF4A_ID-3515/HNF4A_4IQR_mode02.pfmc2

@@ -1,0 +1,20 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/CREB1_HT-SELEX_TTTGAC40NGGT_KR_NTGACGCGTCAN_1_4.pfm
+TF CREB1 motif ID-3185 (width=12); UniProt=['P16220']; 2 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/5ZK1/2
+GET https://data.rcsb.org/rest/v1/core/entry/5ZK1
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=5zk1
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZK1_mode01.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZK1_mode02.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZK1_mode03.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZK1_mode04.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZK1_mode05.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZK1_mode06.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/5ZKO/1
+GET https://data.rcsb.org/rest/v1/core/entry/5ZKO
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=5zko
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZKO_mode01.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZKO_mode02.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZKO_mode03.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZKO_mode04.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZKO_mode05.pfmc2
+pfmc2/catalogue_v4/run/CREB1_ID-3185/CREB1_5ZKO_mode06.pfmc2

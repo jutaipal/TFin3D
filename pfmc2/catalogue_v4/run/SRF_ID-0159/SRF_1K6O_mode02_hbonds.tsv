@@ -1,0 +1,8 @@
+nucleotide	residue	nucleotide_atom	protein_atom	moiety
+D.117. 	C.143. 	O2	NH1	sg
+D.119. 	C.144. 	O4'	N	sr
+D.119. 	C.160. 	OP2	OG1	pp
+D.119. 	C.164. 	OP1	NH1	pp
+E.203. 	C.163. 	O4	NZ	wg
+E.205. 	C.140. 	O2	OG1	sg
+E.206. 	C.143. 	O2	N	sg

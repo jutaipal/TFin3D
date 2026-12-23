@@ -1,0 +1,6 @@
+nucleotide	residue	nucleotide_atom	protein_atom	moiety
+A.4012. 	D.220. 	OP2	OH	pp
+A.4012. 	D.316. 	OP1	N	pp
+A.4013. 	D.222. 	OP2	OG1	pp
+B.5002. 	D.219. 	OP2	NH2	pp
+B.5003. 	D.223. 	N4	OE2	wg

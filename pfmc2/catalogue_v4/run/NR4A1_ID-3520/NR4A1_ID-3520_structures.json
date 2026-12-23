@@ -1,0 +1,52 @@
+{
+  "tf": "NR4A1",
+  "motif_id": "ID-3520",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "P22736"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 1,
+  "structures_retained": 1,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "6LC1_2",
+      "pdb": "6LC1",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        3.12
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 2,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -2.5172389831604765,
+      "failure_reasons": [
+        "mapping:best_score_-2.517_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/NR4A1_ID-3520/NR4A1_6LC1_retained.pfmc2"
+      ],
+      "modes": []
+    }
+  ]
+}

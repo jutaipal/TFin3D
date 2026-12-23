@@ -1,0 +1,2 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/PRDM1_HT-SELEX_TATATA40NGCT_KS_NRGNGAAAGTGN_1_4.pfm
+TF PRDM1 motif ID-3859 (width=12); UniProt=['O75626']; 0 candidate entities

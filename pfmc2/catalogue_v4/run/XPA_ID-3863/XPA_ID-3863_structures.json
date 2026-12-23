@@ -1,0 +1,254 @@
+{
+  "tf": "XPA",
+  "motif_id": "ID-3863",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "P23025"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 19,
+  "structures_retained": 5,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "28KE_10",
+      "pdb": "28KE",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        3.6
+      ],
+      "coordinate_source": "rcsb_assembly1_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": false,
+      "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 28KE; found 0",
+      "annotation_source": "PDB_fallback",
+      "duplexes_inspected": 0,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": null,
+      "failure_reasons": [
+        "dnaprodb:ValueError: Expected one DNAproDB record for 28KE; found 0",
+        "pdb_fallback:no_duplex_detected"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_28KE_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "6LAE_1",
+      "pdb": "6LAE",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.81
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 2,
+      "mapped": true,
+      "n_modes": 2,
+      "n_distinct_orientations": 2,
+      "orientation_ambiguity": "multimer_multiple_orientations",
+      "any_partial": true,
+      "any_geometry_ok": true,
+      "any_annotated": true,
+      "any_calibrated_sig": false,
+      "best_score_bits": 1.5554005598194396,
+      "failure_reasons": [],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_6LAE_mode01.pfmc2",
+        "pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_6LAE_mode02.pfmc2"
+      ],
+      "modes": [
+        {
+          "pfmc2_file": "XPA_6LAE_mode01.pfmc2",
+          "mode_index": 1,
+          "protein_chain": "A",
+          "motif_chain": "C",
+          "partner_chain": "D",
+          "offset": -2,
+          "is_partial": true,
+          "overlap_bp": 9,
+          "information_fraction": 0.9326823674683034,
+          "matched": "GCATCTCGC",
+          "matched_padded": "--GCATCTCGC",
+          "score_bits": 1.5554005598194396,
+          "score_gap_bits": 2.1981787308194396,
+          "empirical_p": 0.23383084577114427,
+          "score_z": 0.7675938534321537,
+          "min_heavy_dist_A": 2.5045798633369354,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 9.35921032122645,
+          "phi": 14.528362322131725,
+          "r": 20.431402555088585,
+          "z": 28.46824522468835,
+          "anchor_offset_bp": -2,
+          "n_paired_bp": 9,
+          "axis_rms_A": 2.8065208734953173,
+          "mean_rise_A": 3.426262117838345,
+          "resolution_A": 2.81,
+          "annotation_source": "DNAproDB",
+          "annotation_status": "dnaprodb_annotated",
+          "known_base_cells": 28,
+          "possible_base_cells": 44,
+          "direct_base_hbonds": 0,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 1
+        },
+        {
+          "pfmc2_file": "XPA_6LAE_mode02.pfmc2",
+          "mode_index": 2,
+          "protein_chain": "B",
+          "motif_chain": "C",
+          "partner_chain": "D",
+          "offset": -2,
+          "is_partial": true,
+          "overlap_bp": 9,
+          "information_fraction": 0.9326823674683034,
+          "matched": "GCATCTCGC",
+          "matched_padded": "--GCATCTCGC",
+          "score_bits": 1.5554005598194396,
+          "score_gap_bits": 2.1981787308194396,
+          "empirical_p": 0.23383084577114427,
+          "score_z": 0.7675938534321537,
+          "min_heavy_dist_A": 2.457715521867488,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 5.292140053056353,
+          "phi": 277.55909532439955,
+          "r": 17.42711952093223,
+          "z": 13.89185941033328,
+          "anchor_offset_bp": -2,
+          "n_paired_bp": 9,
+          "axis_rms_A": 2.8065208734953173,
+          "mean_rise_A": 3.426262117838345,
+          "resolution_A": 2.81,
+          "annotation_source": "DNAproDB",
+          "annotation_status": "dnaprodb_annotated",
+          "known_base_cells": 28,
+          "possible_base_cells": 44,
+          "direct_base_hbonds": 0,
+          "symmetry_group_id": 2,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 1
+        }
+      ]
+    },
+    {
+      "entity_id": "6RO4_9",
+      "pdb": "6RO4",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        3.5
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -1.7513633367278776,
+      "failure_reasons": [
+        "mapping:best_score_-1.751_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_6RO4_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "7AD8_9",
+      "pdb": "7AD8",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        3.5
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -1.7513633367278776,
+      "failure_reasons": [
+        "mapping:best_score_-1.751_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_7AD8_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "8EBT_10",
+      "pdb": "8EBT",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        3.9
+      ],
+      "coordinate_source": "rcsb_assembly1_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": false,
+      "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 8EBT; found 0",
+      "annotation_source": "PDB_fallback",
+      "duplexes_inspected": 0,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": null,
+      "failure_reasons": [
+        "dnaprodb:ValueError: Expected one DNAproDB record for 8EBT; found 0",
+        "pdb_fallback:no_duplex_detected"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_8EBT_retained.pfmc2"
+      ],
+      "modes": []
+    }
+  ]
+}

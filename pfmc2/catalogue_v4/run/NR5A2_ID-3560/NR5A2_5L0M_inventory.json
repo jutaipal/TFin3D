@@ -1,0 +1,49 @@
+{
+  "structure_id": "5l0m",
+  "status": "retained",
+  "interface_count": 1,
+  "interfaces": [
+    {
+      "model": 1,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1@C1",
+      "pair_count": 12,
+      "pair_status": "mapped"
+    }
+  ],
+  "assembly_chains": {
+    "A": "A",
+    "C": "C",
+    "B": "B"
+  },
+  "assembly_chain_resolution": {
+    "C": {
+      "kind": "dna",
+      "auth_chain": "C",
+      "asm_chain": "C",
+      "mean_origin_dist_A": 3.2346,
+      "n_checked": 8,
+      "verified_by": "nucleotide_origin"
+    },
+    "B": {
+      "kind": "dna",
+      "auth_chain": "B",
+      "asm_chain": "B",
+      "mean_origin_dist_A": 2.7494,
+      "n_checked": 8,
+      "verified_by": "nucleotide_origin"
+    },
+    "A": {
+      "kind": "protein",
+      "auth_chain": "A",
+      "asm_chain": "A",
+      "mean_hbond_err_A": 0.00248,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    }
+  },
+  "unresolved_assembly_chains": []
+}

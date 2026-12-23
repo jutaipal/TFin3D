@@ -1,0 +1,4 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/ELK1_HT-SELEX_TGAGTG20NTGA_AG_NACTTCCGSCGGAARMN_2_3.pfm
+TF ELK1 motif ID-0090 (width=17); UniProt=['P19419']; 1 candidate entities
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=1dux
+pfmc2/catalogue_v4/run/ELK1_ID-0090/ELK1_1DUX_retained.pfmc2

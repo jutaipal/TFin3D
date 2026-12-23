@@ -1,0 +1,9 @@
+nucleotide	residue	nucleotide_atom	protein_atom	moiety
+G.16. 	I.354. 	N7	NH2	wg
+G.16. 	I.354. 	O6	NH1	wg
+G.16. 	I.354. 	O6	NH2	wg
+G.16. 	I.377. 	OP1	N	pp
+G.16. 	I.377. 	OP1	OG	pp
+G.16. 	I.379. 	OP2	NE1	pp
+G.17. 	I.358. 	OP2	OG	pp
+G.17. 	I.365. 	OP1	NZ	pp

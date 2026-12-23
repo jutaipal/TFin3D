@@ -1,0 +1,575 @@
+tf	motif_id	pdb	coordinate_source	symmetry_remapped	mapped	n_modes	n_distinct_orientations	orientation_ambiguity	any_partial	any_geometry_ok	best_score_bits	best_empirical_p	any_calibrated_sig	failure_reasons
+ALX4	ID-2993	8OSB	rcsb_asu_cif	False	True	2	2	palindromic_or_strand_tie	False	True	10.1239	0.0199	True	
+ALX4	ID-2993	9D9R	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	9.3353	0.0547	False	
+AR	ID-0657	8RM6	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	13.4526	0.0050	True	
+AR	ID-0657	8RM7	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	5.4483	0.0100	True	
+ARNT2	ID-3099	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ASCL2	ID-3163	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ATF6B	ID-3190	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ATF7	ID-3238	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BACH2	ID-3208	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BACH2	ID-3209	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BARHL2	ID-0461	8PM5	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-13.6884	ND	False	mapping:best_score_-13.688_below_0.0
+BARHL2	ID-0461	8PM7	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-13.9866	ND	False	mapping:best_score_-13.987_below_0.0
+BARHL2	ID-0461	8PMC	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-17.1023	ND	False	mapping:best_score_-17.102_below_0.0
+BARHL2	ID-0461	8PMF	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-14.2462	ND	False	mapping:best_score_-14.246_below_0.0
+BARHL2	ID-0461	8PMN	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-14.2462	ND	False	mapping:best_score_-14.246_below_0.0
+BARHL2	ID-2788	8PM5	rcsb_asu_cif	False	True	1	1	unique	False	True	12.7802	0.0050	True	
+BARHL2	ID-2788	8PM7	rcsb_asu_cif	False	True	1	1	unique	False	True	11.6711	0.0100	True	
+BARHL2	ID-2788	8PMC	rcsb_asu_cif	False	True	1	1	unique	False	True	8.1997	0.0299	True	
+BARHL2	ID-2788	8PMF	rcsb_asu_cif	False	True	1	1	unique	False	True	14.2732	0.0050	True	
+BARHL2	ID-2788	8PMN	rcsb_asu_cif	False	True	1	1	unique	False	True	14.2732	0.0050	True	
+BARX1	ID-0465	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BARX2	ID-2792	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BATF	ID-3231	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BBX	ID-3403	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BCL11B	ID-3732	12UL	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_E1@F1
+BCL11B	ID-3732	12UM	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_D1@E1
+BCL11B	ID-3732	12UN	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_I1@J1
+BCL11B	ID-3732	12UO	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_I1@J1
+BCL11B	ID-3732	12UP	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_D1@E1
+BCL6B	ID-0001	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BCL6B	ID-3924	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BCL6B	ID-3925	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+BSX	ID-2794	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+CDX2	ID-2972	5LTY	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.8873	ND	False	mapping:best_score_-2.887_below_0.0
+CDX2	ID-2972	6ES2	rcsb_asu_cif	False	True	1	1	unique	False	True	9.4779	0.0050	True	
+CDX2	ID-2972	6ES3	rcsb_asu_cif	False	True	1	1	unique	False	True	7.2983	0.0398	True	
+CDX2	ID-2972	7Q4N	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-0.0038	ND	False	mapping:best_score_-0.004_below_0.0
+CEBPG	ID-0362	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+CENPB	ID-0058	1HLV	rcsb_asu_cif	False	True	1	1	unique	False	True	18.8798	0.0050	True	
+CLOCK	ID-3097	4H10	rcsb_asu_cif	False	True	2	2	palindromic_or_strand_tie	False	True	10.1773	0.0050	True	
+CPSF4	ID-3779	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+CREB1	ID-3183	5ZK1	rcsb_assembly1_cif	True	True	4	2	multimer_multiple_orientations	False	True	6.8025	0.0299	True	
+CREB1	ID-3183	5ZKO	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	False	True	6.8025	0.0299	True	
+CREB1	ID-3185	5ZK1	rcsb_assembly1_cif	True	True	6	3	multimer_multiple_orientations	True	True	0.4914	0.5124	False	
+CREB1	ID-3185	5ZKO	rcsb_asu_cif	False	True	6	6	multimer_multiple_orientations	True	True	0.4914	0.5124	False	
+CREB3	ID-3203	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+CREB3L1	ID-3200	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+CRX	ID-3006	9B8U	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	4.2264	0.0796	False	
+CTCF	ID-0002	5K5H	rcsb_asu_cif	False	True	1	1	unique	True	True	16.7602	0.0050	True	
+CTCF	ID-0002	5K5I	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-20.7212	ND	False	mapping:best_score_-20.721_below_0.0
+CTCF	ID-0002	5K5J	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-24.8887	ND	False	mapping:best_score_-24.889_below_0.0
+CTCF	ID-0002	5K5L	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-11.6154	ND	False	mapping:best_score_-11.615_below_0.0; mapping:best_score_-30.090_below_0.0
+CTCF	ID-0002	5KKQ	rcsb_asu_cif	False	True	1	1	unique	True	True	19.4014	0.0050	True	
+CUX1	ID-0064	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+CUX1	ID-0065	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+CUX1	ID-3351	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+CUX2	ID-3353	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+DLX2	ID-2812	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+DMRT1	ID-3356	4YJ0	rcsb_asu_cif	False	True	3	3	multimer_multiple_orientations	False	True	15.2244	0.0050	True	
+DMRTC2	ID-3359	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+DPF1	ID-3858	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+DPRX	ID-0482	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+DUXA	ID-0484	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+E2F2	ID-3364	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+E2F3	ID-0075	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+E2F7	ID-0078	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+E2F7	ID-3368	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+E2F8	ID-0755	4YO2	rcsb_asu_cif	False	True	1	1	unique	False	True	23.0433	0.0050	True	
+EBF1	ID-0079	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+EGR1	ID-0003	4R2A	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@B2@C1
+EGR1	ID-0003	4R2C	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@B2@C1
+EGR1	ID-0003	4R2D	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@C1@C2@C3
+EGR1	ID-0003	4X9J	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@C1@C2
+EHF	ID-0080	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ELF2	ID-3322	9IGJ	rcsb_asu_cif	False	True	2	0	multimer_multiple_orientations	False	False	14.4614	0.0050	True	"coordinates:unresolved chains: [('J', ""DNA coordinate match failed/ambiguous: [(68.90772039099642, 'J', 8)]""), ('I', ""DNA coordinate match failed/ambiguous: [(69.21328008235761, 'I', 8)]"")]"
+ELF3	ID-3280	9SNL	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-11.2921	ND	False	mapping:best_score_-11.292_below_0.0
+ELF3	ID-3281	9SNL	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-12.1864	ND	False	mapping:best_score_-12.186_below_0.0
+ELF3	ID-3282	9SNL	rcsb_asu_cif	False	True	1	1	unique	False	True	4.7227	0.0348	True	
+ELF3	ID-3284	9SNL	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-4.9486	ND	False	mapping:best_score_-4.949_below_0.0
+ELK1	ID-0088	1DUX	rcsb_asu_cif	False	True	2	1	symmetry_equivalent_multimer	False	True	16.0238	0.0050	True	
+ELK1	ID-0090	1DUX	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-1.2435	ND	False	mapping:best_score_-1.243_below_0.0
+ELK3	ID-3312	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+EMX1	ID-0488	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+EN1	ID-0494	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+EN1	ID-2981	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+EOMES	ID-0255	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+EOMES	ID-0256	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ERG	ID-3288	31CY	rcsb_asu_cif	False	True	2	2	palindromic_or_strand_tie	False	True	20.6998	0.0050	True	dnaprodb:no_duplex_in_entity_M1
+ERG	ID-3288	4IRI	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-3.0671	ND	False	mapping:best_score_-3.067_below_0.0
+ERG	ID-3288	5YBD	rcsb_asu_cif	False	True	1	1	unique	True	True	3.2704	0.0187	True	
+ERG	ID-3288	6VGE	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-13.6168	ND	False	mapping:best_score_-13.617_below_0.0
+ERG	ID-3288	6VGG	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-13.6168	ND	False	mapping:best_score_-13.617_below_0.0
+ESR1	ID-0659	1HCQ	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	24.1160	0.0050	True	
+ESR1	ID-0659	4AA6	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	14.2659	0.0050	True	
+ESR2	ID-2762	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ESRRA	ID-0661	9LVP	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-4.0112	ND	False	mapping:best_score_-4.011_below_0.0
+ESRRA	ID-0662	9LVP	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-23.1394	ND	False	mapping:best_score_-23.139_below_0.0
+ESRRA	ID-3562	9LVP	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	11.7929	0.0050	True	
+ETS1	ID-0101	2NNY	rcsb_asu_cif	False	True	4	2	multimer_multiple_orientations	False	True	16.7891	0.0050	True	
+ETS1	ID-0101	2STT	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.1184	ND	False	mapping:best_score_-8.118_below_0.0
+ETS1	ID-0101	2STW	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.1184	ND	False	mapping:best_score_-8.118_below_0.0
+ETS1	ID-0101	3MFK	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	True	True	19.7547	0.0050	True	
+ETS1	ID-0101	3RI4	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-17.4116	ND	False	mapping:best_score_-17.412_below_0.0
+ETV3	ID-3296	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ETV6	ID-0107	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ETV7	ID-3325	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ETV7	ID-3326	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FERD3L	ID-3154	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FIGLA	ID-0318	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOSL1	ID-3221	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXA1	ID-1391	7VOX	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	6.5432	0.1990	False	
+FOXA1	ID-1391	8VFY	rcsb_asu_cif	False	True	1	0	unique	False	False	5.3521	0.7065	False	
+FOXA1	ID-1391	8VFZ	rcsb_asu_cif	False	True	2	0	multimer_multiple_orientations	False	False	5.3521	0.7065	False	
+FOXA1	ID-1391	8VG1	rcsb_asu_cif	False	True	1	0	unique	False	False	5.3521	0.7065	False	
+FOXA1	ID-1391	8VG2	rcsb_asu_cif	False	True	1	0	unique	False	False	5.3521	0.5920	False	
+FOXA2	ID-3381	5X07	rcsb_asu_cif	False	True	1	1	unique	True	True	3.1508	0.1692	False	
+FOXA2	ID-3381	7YZE	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-0.6741	ND	False	mapping:best_score_-0.674_below_0.0
+FOXA2	ID-3381	7YZF	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-1.2957	ND	False	mapping:best_score_-1.296_below_0.0
+FOXB1	ID-0399	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXC2	ID-0407	6AKO	rcsb_asu_cif	False	True	1	1	unique	True	True	7.3301	0.1294	False	
+FOXC2	ID-0407	6AKP	rcsb_asu_cif	False	True	2	2	palindromic_or_strand_tie	True	True	8.5113	0.0746	False	
+FOXC2	ID-0407	6LBM	rcsb_asu_cif	False	True	1	1	unique	False	True	1.2594	0.0597	False	
+FOXC2	ID-0407	6O3T	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	10.1400	0.0498	True	
+FOXC2	ID-0407	9VRQ	rcsb_assembly1_cif	False	False	0	0	unmapped	False	False	3.5967	ND	False	dnaprodb:ValueError: Expected one DNAproDB record for 9VRQ; found 0
+FOXC2	ID-3378	6AKO	rcsb_asu_cif	False	True	1	1	unique	False	True	12.9834	0.0050	True	
+FOXC2	ID-3378	6AKP	rcsb_asu_cif	False	True	2	2	palindromic_or_strand_tie	True	True	8.3308	0.0746	False	
+FOXC2	ID-3378	6LBM	rcsb_asu_cif	False	True	1	1	unique	True	True	8.1022	0.0149	True	
+FOXC2	ID-3378	6O3T	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	10.3709	0.0199	True	
+FOXC2	ID-3378	9VRQ	rcsb_assembly1_cif	False	False	0	0	unmapped	False	False	-6.6032	ND	False	dnaprodb:ValueError: Expected one DNAproDB record for 9VRQ; found 0; pdb_fallback:best_score_-6.603_below_0.0
+FOXD2	ID-3375	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXD3	ID-3376	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXG1	ID-0413	7CBY	rcsb_asu_cif	False	True	1	1	unique	True	True	2.5350	0.0249	True	
+FOXI1	ID-0416	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXJ2	ID-0417	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXJ2	ID-0418	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXJ2	ID-0419	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXJ2	ID-3393	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXK1	ID-0423	8BZM	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-7.9657	ND	False	mapping:best_score_-7.966_below_0.0
+FOXK1	ID-3396	8BZM	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	11.2182	0.0050	True	
+FOXM1	ID-2766	3G73	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	2.2877	0.2438	False	
+FOXM1	ID-2766	7FJ2	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-0.6971	ND	False	mapping:best_score_-0.697_below_0.0
+FOXM1	ID-2766	9XS1	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-0.3363	ND	False	mapping:best_score_-0.336_below_0.0
+FOXN2	ID-3369	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXO1	ID-0427	3CO6	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-14.9254	ND	False	mapping:best_score_-14.925_below_0.0
+FOXO1	ID-0427	3CO7	rcsb_asu_cif	False	True	1	1	unique	True	True	5.3976	0.0199	True	
+FOXO1	ID-0427	3COA	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-24.8604	ND	False	mapping:best_score_-24.860_below_0.0
+FOXO1	ID-0427	4LG0	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-16.7281	ND	False	mapping:best_score_-16.728_below_0.0
+FOXO1	ID-0427	5DUI	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-21.3205	ND	False	mapping:best_score_-21.320_below_0.0
+FOXO1	ID-0428	3CO6	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-10.8380	ND	False	mapping:best_score_-10.838_below_0.0
+FOXO1	ID-0428	3CO7	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-10.9052	ND	False	mapping:best_score_-10.905_below_0.0
+FOXO1	ID-0428	3COA	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-12.5103	ND	False	mapping:best_score_-12.510_below_0.0
+FOXO1	ID-0428	4LG0	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-9.9209	ND	False	mapping:best_score_-9.921_below_0.0
+FOXO1	ID-0428	5DUI	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-10.4340	ND	False	mapping:best_score_-10.434_below_0.0
+FOXP1	ID-3397	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+FOXP3	ID-3398	3QRF	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.6049	ND	False	mapping:best_score_-8.605_below_0.0
+FOXP3	ID-3398	4WK8	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.6049	ND	False	mapping:best_score_-8.605_below_0.0
+FOXR2	ID-3370	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GATA1	ID-3824	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GATA2	ID-3820	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GATA3	ID-3822	4HC7	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-9.7655	ND	False	mapping:best_score_-9.766_below_0.0
+GATA3	ID-3822	4HC9	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-9.7655	ND	False	mapping:best_score_-9.766_below_0.0
+GATA3	ID-3822	4HCA	rcsb_asu_cif	False	True	1	1	unique	True	True	2.5516	0.0746	False	
+GATA3	ID-3823	4HC7	rcsb_asu_cif	False	True	1	1	unique	True	True	8.3049	0.0498	True	
+GATA3	ID-3823	4HC9	rcsb_asu_cif	False	False	0	0	unmapped	False	False	8.3049	ND	False	mapping:no_contacting_hit_A
+GATA3	ID-3823	4HCA	rcsb_asu_cif	False	True	1	1	unique	True	True	7.9117	0.0199	True	
+GATA5	ID-3826	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GCM1	ID-0131	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GCM1	ID-0132	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GFI1B	ID-3724	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GLI2	ID-0010	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GLI2	ID-0011	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GLIS1	ID-0012	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GLIS1	ID-3837	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GMEB1	ID-3691	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GMEB2	ID-0253	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+GRHL1	ID-0059	5MPF	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-28.6172	ND	False	mapping:best_score_-28.617_below_0.0
+GRHL1	ID-0060	5MPF	rcsb_asu_cif	False	True	4	2	multimer_multiple_orientations	False	True	16.7148	0.0050	True	
+GSC2	ID-3017	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HES1	ID-1394	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HESX1	ID-0513	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HIC1	ID-3932	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HIC2	ID-0015	7TXC	rcsb_asu_cif	False	True	1	1	unique	False	True	9.8795	0.0149	True	
+HINFP1	ID-0016	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HINFP1	ID-0017	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HINFP1	ID-0018	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HMBOX1	ID-0514	4J19	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	True	True	0.3082	0.3930	False	
+HMBOX1	ID-3093	4J19	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-5.3702	ND	False	mapping:best_score_-5.370_below_0.0
+HMX2	ID-2830	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HNF1A	ID-0518	1IC8	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	15.6230	0.0050	True	
+HNF1A	ID-0518	8PI7	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	13.0816	0.0100	True	
+HNF1A	ID-0518	8PI8	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	13.1197	0.0100	True	
+HNF1A	ID-0518	8PI9	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	11.3460	0.0100	True	
+HNF1A	ID-0518	8PIA	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	9.8709	0.0100	True	
+HNF4A	ID-0673	3CBB	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	12.9571	0.0050	True	
+HNF4A	ID-0673	4IQR	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	8.8289	0.0050	True	
+HNF4A	ID-3514	3CBB	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	20.1007	0.0050	True	
+HNF4A	ID-3514	4IQR	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	2.6788	0.0149	True	
+HNF4A	ID-3515	3CBB	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	19.7366	0.0050	True	
+HNF4A	ID-3515	4IQR	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	12.9260	0.0050	True	
+HOMEZ	ID-0139	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HOXA13	ID-2957	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HOXA13	ID-2958	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HOXA7	ID-1398	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HOXA7	ID-2854	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HOXD11	ID-2950	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HSF1	ID-3433	5D5U	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	-12.4210	ND	False	mapping:best_score_-12.421_below_0.0
+HSF1	ID-3433	5D5V	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-1.9174	ND	False	mapping:best_score_-1.917_below_0.0
+HSF1	ID-3433	5HDN	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-12.4210	ND	False	mapping:best_score_-12.421_below_0.0
+HSF1	ID-3433	7DCJ	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	11.4504	0.0050	True	
+HSF1	ID-3433	7DCS	rcsb_asu_cif	False	True	3	3	multimer_multiple_orientations	False	True	18.3327	0.0050	True	
+HSF5	ID-3426	8ZYS	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-14.1394	ND	False	mapping:best_score_-14.139_below_0.0
+HSF5	ID-3427	8ZYS	rcsb_asu_cif	False	True	3	3	multimer_multiple_orientations	False	True	19.0341	0.0050	True	
+HSFY1	ID-3428	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+HSFY2	ID-0145	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ID4	ID-0324	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+IRF2	ID-1400	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+IRF3	ID-3451	1T2K	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-13.0937	ND	False	mapping:best_score_-13.094_below_0.0
+IRF3	ID-3451	2O61	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-24.0801	ND	False	mapping:best_score_-24.080_below_0.0
+IRF3	ID-3451	2O6G	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.6076	ND	False	mapping:best_score_-8.608_below_0.0
+IRF3	ID-3451	2PI0	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-5.1940	ND	False	mapping:best_score_-5.194_below_0.0
+IRF3	ID-3453	1T2K	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	10.0253	0.0547	False	
+IRF3	ID-3453	2O61	rcsb_asu_cif	False	True	3	1	palindromic_or_strand_tie	False	True	3.5181	0.0697	False	
+IRF3	ID-3453	2O6G	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	False	True	22.1091	0.0050	True	
+IRF3	ID-3453	2PI0	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	False	True	10.0253	0.0348	True	
+IRF4	ID-0148	7JM4	rcsb_asu_cif	False	True	2	0	multimer_multiple_orientations	True	False	7.1167	0.0199	True	
+IRF4	ID-0148	7O56	rcsb_asu_cif	False	True	3	3	multimer_multiple_orientations	False	True	15.3222	0.0050	True	
+IRF4	ID-0148	7OGS	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	20.2014	0.0050	True	
+IRF4	ID-0148	7OOT	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	0.4394	0.0299	True	
+IRF4	ID-0148	7RH2	rcsb_asu_cif	False	True	2	0	multimer_multiple_orientations	True	False	7.1167	0.0199	True	
+IRF5	ID-0150	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+IRF6	ID-3445	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+IRF7	ID-0152	2O61	rcsb_asu_cif	False	True	3	1	palindromic_or_strand_tie	False	True	4.2305	0.0149	True	
+IRF8	ID-0153	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+IRX1	ID-3077	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+IRX2	ID-0563	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+IRX5	ID-3081	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ISL1	ID-3072	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+JUND	ID-3213	5VPE	rcsb_asu_cif	False	True	1	1	unique	False	True	3.4695	0.1791	False	
+JUND	ID-3213	5VPF	rcsb_asu_cif	False	True	1	1	unique	False	True	3.4695	0.1592	False	
+KLF10	ID-3807	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+KLF13	ID-0021	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+KLF13	ID-3813	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+KLF17	ID-3819	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+LBX2	ID-0570	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+LEF1	ID-3407	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+LHX2	ID-0573	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+LHX6	ID-0574	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+LHX6	ID-0575	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+LHX6	ID-0576	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+LIN28B	ID-3864	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+LMX1B	ID-0580	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MAFF	ID-0383	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MAFF	ID-3260	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MAFG	ID-3265	7X5E	rcsb_asu_cif	False	True	1	1	unique	True	True	10.3642	0.0050	True	
+MAFG	ID-3265	7X5F	rcsb_asu_cif	False	True	1	1	unique	True	True	5.0401	0.0100	True	
+MAFG	ID-3265	7X5G	rcsb_asu_cif	False	True	1	1	unique	True	True	5.0401	0.0100	True	
+MAFG	ID-3266	7X5E	rcsb_asu_cif	False	True	1	1	unique	False	True	12.5253	0.0050	True	
+MAFG	ID-3266	7X5F	rcsb_asu_cif	False	True	1	1	unique	False	True	8.7934	0.0199	True	
+MAFG	ID-3266	7X5G	rcsb_asu_cif	False	True	1	1	unique	False	True	8.7934	0.0199	True	
+MAFG	ID-3267	7X5E	rcsb_asu_cif	False	True	1	1	unique	False	True	11.5614	0.0050	True	
+MAFG	ID-3267	7X5F	rcsb_asu_cif	False	True	1	1	unique	False	True	4.1058	0.1144	False	
+MAFG	ID-3267	7X5G	rcsb_asu_cif	False	True	1	1	unique	False	True	4.1058	0.1144	False	
+MAX	ID-0325	1AN2	rcsb_assembly1_cif	True	True	4	1	symmetry_equivalent_multimer	True	True	16.9285	0.0050	True	
+MAX	ID-0325	1HLO	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_C1@D1
+MAX	ID-0325	1NKP	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-7.0214	ND	False	mapping:best_score_-7.021_below_0.0
+MAX	ID-0325	1NLW	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.9302	ND	False	mapping:best_score_-8.930_below_0.0
+MAX	ID-0325	5EYO	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@D1
+MBNL2	ID-3778	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MEF2A	ID-0156	1C7U	rcsb_asu_cif	False	True	4	2	multimer_multiple_orientations	False	True	16.5026	0.0050	True	
+MEF2A	ID-0156	1EGW	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	16.6899	0.0050	True	
+MEF2A	ID-0156	3KOV	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	9.6933	0.0149	True	
+MEF2A	ID-0156	3MU6	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	16.6899	0.0050	True	
+MEF2A	ID-0156	3P57	rcsb_asu_cif	False	True	6	4	multimer_multiple_orientations	False	True	10.5016	0.0199	True	
+MEF2B	ID-3469	1N6J	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-7.9137	ND	False	mapping:best_score_-7.914_below_0.0
+MEF2B	ID-3469	1TQE	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-6.2746	ND	False	mapping:best_score_-6.275_below_0.0
+MEF2B	ID-3469	6BYY	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-4.7327	ND	False	mapping:best_score_-4.733_below_0.0
+MEF2B	ID-3469	6BZ1	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-4.7327	ND	False	mapping:best_score_-4.733_below_0.0
+MEF2B	ID-3469	6WC2	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	0.4458	0.0697	False	
+MEIS2	ID-0164	4XRM	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	13.5722	0.0050	True	
+MEIS2	ID-0164	5BNG	rcsb_asu_cif	False	True	1	1	unique	True	True	12.3636	0.0050	True	
+MEIS2	ID-0164	5EG0	rcsb_asu_cif	False	True	1	1	unique	False	True	10.5855	0.0050	True	
+MEIS2	ID-3473	4XRM	rcsb_asu_cif	False	True	4	2	multimer_multiple_orientations	False	True	20.7226	0.0050	True	
+MEIS2	ID-3473	5BNG	rcsb_asu_cif	False	True	1	1	unique	False	True	9.2184	0.0050	True	
+MEIS2	ID-3473	5EG0	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-4.1796	ND	False	mapping:best_score_-4.180_below_0.0
+MEOX2	ID-0589	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MGA	ID-0258	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MGA	ID-0259	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MIXL1	ID-3023	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MLX	ID-3176	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MSC	ID-3148	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MSX1	ID-0592	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MTF1	ID-0742	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MTF1	ID-3887	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MYBL1	ID-0177	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MYBL1	ID-0178	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MYBL1	ID-0179	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MYBL1	ID-0180	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MYBL2	ID-0182	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+MYF6	ID-3174	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NEUROG1	ID-3138	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NFAT5	ID-3668	1IMH	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	10.4853	0.0100	True	
+NFATC1	ID-0186	1A66	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@C1
+NFATC1	ID-0187	1A66	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-33.2054	ND	False	mapping:best_score_-33.205_below_0.0
+NFATC1	ID-3671	1A66	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-42.0630	ND	False	mapping:best_score_-42.063_below_0.0
+NFATC1	ID-3672	1A66	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-16.6023	ND	False	mapping:best_score_-16.602_below_0.0
+NFATC3	ID-3680	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NFATC3	ID-3682	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NFIA	ID-0191	9JH2	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-36.2948	ND	False	mapping:best_score_-36.295_below_0.0
+NFIA	ID-0191	9LC2	rcsb_asu_cif	False	True	2	2	palindromic_or_strand_tie	False	True	15.9609	0.0050	True	
+NFIA	ID-0191	9XVF	rcsb_asu_cif	False	True	4	2	multimer_multiple_orientations	False	True	23.1003	0.0050	True	
+NFIA	ID-0191	9XVQ	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	-17.6643	ND	False	mapping:best_score_-17.664_below_0.0
+NFKB1	ID-0189	1SVC	rcsb_assembly1_cif	True	True	4	2	multimer_multiple_orientations	False	True	20.0251	0.0050	True	
+NFKB1	ID-0189	2O61	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-5.5848	ND	False	mapping:best_score_-5.585_below_0.0
+NFKB1	ID-0189	3GUT	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.1862	ND	False	mapping:best_score_-8.186_below_0.0
+NHLH1	ID-3158	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NKX2-8	ID-0603	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NKX3-1	ID-2818	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR1I2	ID-1422	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR1I3	ID-1423	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR1I3	ID-3498	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR2C1	ID-3517	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR2C1	ID-3518	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR2C2	ID-0676	7XV6	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	23.1112	0.0050	True	
+NR2C2	ID-0676	7XV8	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	23.1112	0.0050	True	
+NR2C2	ID-3519	7XV6	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	True	True	10.2539	0.0050	True	
+NR2C2	ID-3519	7XV8	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	True	True	10.2539	0.0050	True	
+NR2E1	ID-0677	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR2E1	ID-0678	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR2F1	ID-0680	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR2F1	ID-3502	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NR4A1	ID-3520	6LC1	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.5172	ND	False	mapping:best_score_-2.517_below_0.0
+NR4A2	ID-0687	6L6L	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	24.9793	0.0050	True	
+NR4A2	ID-0687	6L6Q	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-25.6483	ND	False	mapping:best_score_-25.648_below_0.0
+NR4A2	ID-0687	7WNH	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-33.4210	ND	False	mapping:best_score_-33.421_below_0.0
+NR4A2	ID-0688	6L6L	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-29.6638	ND	False	mapping:best_score_-29.664_below_0.0
+NR4A2	ID-0688	6L6Q	rcsb_asu_cif	False	True	4	2	multimer_multiple_orientations	False	True	30.3465	0.0050	True	
+NR4A2	ID-0688	7WNH	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.9251	ND	False	mapping:best_score_-2.925_below_0.0
+NR5A2	ID-3560	2A66	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@C1
+NR5A2	ID-3560	5L0M	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_B1@C1
+NR5A2	ID-3560	8PKI	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.5103	ND	False	mapping:best_score_-2.510_below_0.0
+NR5A2	ID-3560	8ZZZ	ND	False	False	0	0	unmapped	False	False	ND	ND	False	coordinates:Failed to download or parse mmCIF coordinates; dnaprodb:ValueError: Expected one DNAproDB record for 8ZZZ; found 0
+NR5A2	ID-3561	2A66	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-3.0496	ND	False	mapping:best_score_-3.050_below_0.0
+NR5A2	ID-3561	5L0M	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-0.7085	ND	False	mapping:best_score_-0.709_below_0.0
+NR5A2	ID-3561	8PKI	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.2782	ND	False	mapping:best_score_-2.278_below_0.0
+NR5A2	ID-3561	8ZZZ	ND	False	False	0	0	unmapped	False	False	ND	ND	False	coordinates:Failed to download or parse mmCIF coordinates; dnaprodb:ValueError: Expected one DNAproDB record for 8ZZZ; found 0
+NR6A1	ID-3556	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+NRF1	ID-0194	8K3D	rcsb_assembly1_cif	True	True	4	2	multimer_multiple_orientations	False	True	21.1458	0.0050	True	
+NRF1	ID-0194	8K4L	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	False	True	21.1458	0.0050	True	
+ONECUT1	ID-0069	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+OSR1	ID-3720	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+OTX1	ID-0613	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+OVOL1	ID-3879	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PAX3	ID-1413	3CMY	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	ND	ND	False	dnaprodb:ValueError: Expected one DNAproDB record for 3CMY; found 0; pdb_fallback:no_valid_window_B-2@C-2; pdb_fallback:no_valid_window_B@C
+PAX3	ID-3589	3CMY	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	-15.1593	ND	False	dnaprodb:ValueError: Expected one DNAproDB record for 3CMY; found 0; pdb_fallback:best_score_-15.159_below_0.0
+PAX3	ID-3590	3CMY	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	ND	ND	False	dnaprodb:ValueError: Expected one DNAproDB record for 3CMY; found 0; pdb_fallback:no_valid_window_B-2@C-2; pdb_fallback:no_valid_window_B@C
+PAX4	ID-3604	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PAX4	ID-3605	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PAX4	ID-3606	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PAX4	ID-3607	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PAX5	ID-0200	1K78	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	1.0108	0.2786	False	
+PAX5	ID-0200	1MDM	rcsb_asu_cif	False	True	1	1	unique	False	True	1.0108	0.2488	False	
+PAX7	ID-0203	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PBX1	ID-3090	1B72	rcsb_asu_cif	False	True	1	1	unique	False	True	10.5992	0.0050	True	
+PBX1	ID-3090	1PUF	rcsb_asu_cif	False	True	1	1	unique	False	True	3.7363	0.1990	False	
+POU1F1	ID-3651	5WC9	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-16.5076	ND	False	mapping:best_score_-16.508_below_0.0
+POU2F1	ID-0208	1CQT	rcsb_asu_cif	False	True	1	1	unique	True	True	7.1448	0.0498	True	
+POU2F1	ID-0208	1E3O	rcsb_assembly1_cif	True	True	4	2	multimer_multiple_orientations	True	True	4.2854	0.0249	True	
+POU2F1	ID-0208	1GT0	rcsb_asu_cif	False	True	1	0	unique	False	False	1.0638	0.4925	False	
+POU2F1	ID-0208	1HF0	rcsb_asu_cif	False	True	8	4	multimer_multiple_orientations	True	True	2.7166	0.2438	False	
+POU2F1	ID-0208	1O4X	rcsb_asu_cif	False	True	2	1	palindromic_or_strand_tie	True	True	7.0988	0.0149	True	
+POU2F2	ID-3610	9DZM	rcsb_asu_cif	False	True	14	11	multimer_multiple_orientations	True	True	8.2776	0.0149	True	
+POU2F2	ID-3611	9DZM	rcsb_asu_cif	False	True	6	6	multimer_multiple_orientations	True	True	4.7800	0.0896	False	
+POU2F2	ID-3613	9DZM	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	False	True	7.3275	0.0348	True	
+POU2F3	ID-3615	9PFN	rcsb_asu_cif	False	True	1	1	unique	False	True	10.2312	0.0050	True	
+POU2F3	ID-3615	9PFO	rcsb_asu_cif	False	True	1	1	unique	False	True	10.2312	0.0050	True	
+POU2F3	ID-3615	9PFP	rcsb_asu_cif	False	True	1	1	unique	False	True	10.2312	0.0050	True	
+POU3F1	ID-3636	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+POU3F1	ID-3637	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+POU3F2	ID-0215	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+POU3F2	ID-3623	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+POU3F4	ID-3630	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+POU4F1	ID-0222	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+POU6F1	ID-3654	3D1N	rcsb_asu_cif	False	True	1	1	unique	True	True	5.7818	0.1045	False	mapping:no_contacting_hit_L
+POU6F1	ID-3656	3D1N	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-1.8030	ND	False	mapping:best_score_-1.803_below_0.0
+POU6F1	ID-3657	3D1N	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-14.7548	ND	False	mapping:best_score_-14.755_below_0.0
+PRDM1	ID-0025	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PRDM1	ID-3859	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PRDM4	ID-0743	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PROX1	ID-0233	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+PRRX2	ID-2997	9LYV	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-3.4751	ND	False	mapping:best_score_-3.475_below_0.0
+RARA	ID-0694	1DSZ	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-7.1622	ND	False	mapping:best_score_-7.162_below_0.0
+RARA	ID-0694	6XWG	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-6.3882	ND	False	mapping:best_score_-6.388_below_0.0
+RARA	ID-0695	1DSZ	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-18.8466	ND	False	mapping:best_score_-18.847_below_0.0
+RARA	ID-0695	6XWG	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-25.5870	ND	False	mapping:best_score_-25.587_below_0.0
+RARA	ID-0696	1DSZ	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.6598	ND	False	mapping:best_score_-2.660_below_0.0
+RARA	ID-0696	6XWG	rcsb_asu_cif	False	True	1	1	unique	False	True	13.5864	0.0050	True	
+RARA	ID-3538	1DSZ	rcsb_asu_cif	False	True	1	1	unique	True	True	12.4851	0.0050	True	
+RARA	ID-3538	6XWG	rcsb_asu_cif	False	True	1	1	unique	False	True	3.7138	0.0398	True	
+RFX1	ID-3658	1DP7	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_A1@D1
+RFX3	ID-3661	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+RFX5	ID-3664	8ZJR	rcsb_asu_cif	False	True	1	0	unique	False	False	2.5835	0.3035	False	
+RFX5	ID-3665	8ZJR	rcsb_asu_cif	False	True	1	0	unique	False	False	8.3625	0.0597	False	
+RFX7	ID-3666	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+RHOXF1	ID-0639	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+RORB	ID-1407	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+RUNX2	ID-0245	6VG8	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-3.0069	ND	False	mapping:best_score_-3.007_below_0.0
+RUNX2	ID-0245	6VGD	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-3.0069	ND	False	mapping:best_score_-3.007_below_0.0
+RUNX2	ID-0245	6VGE	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-3.0069	ND	False	mapping:best_score_-3.007_below_0.0
+RUNX2	ID-0245	6VGG	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-3.0069	ND	False	mapping:best_score_-3.007_below_0.0
+RUNX2	ID-0246	6VG8	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.4156	ND	False	mapping:best_score_-2.416_below_0.0
+RUNX2	ID-0246	6VGD	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.4156	ND	False	mapping:best_score_-2.416_below_0.0
+RUNX2	ID-0246	6VGE	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.4156	ND	False	mapping:best_score_-2.416_below_0.0
+RUNX2	ID-0246	6VGG	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.4156	ND	False	mapping:best_score_-2.416_below_0.0
+RUNX2	ID-0247	6VG8	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.7533	ND	False	mapping:best_score_-2.753_below_0.0
+RUNX2	ID-0247	6VGD	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.7533	ND	False	mapping:best_score_-2.753_below_0.0
+RUNX2	ID-0247	6VGE	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.7533	ND	False	mapping:best_score_-2.753_below_0.0
+RUNX2	ID-0247	6VGG	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.7533	ND	False	mapping:best_score_-2.753_below_0.0
+SCRT1	ID-0026	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SIX1	ID-3083	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SMAD3	ID-0161	1MHD	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	16.2772	0.0050	True	
+SMAD3	ID-0161	1OZJ	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	16.2772	0.0050	True	
+SMAD3	ID-0161	5OD6	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-8.0032	ND	False	mapping:best_score_-8.003_below_0.0
+SMAD3	ID-0161	5ODG	rcsb_asu_cif	False	True	2	2	palindromic_or_strand_tie	False	True	4.5592	0.0498	True	
+SMAD3	ID-0161	6ZMN	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	-8.0032	ND	False	mapping:best_score_-8.003_below_0.0
+SOX10	ID-0757	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX10	ID-0760	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX10	ID-3420	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX10	ID-3421	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX12	ID-3422	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX14	ID-0761	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX14	ID-3413	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX18	ID-0767	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX18	ID-0768	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX18	ID-3415	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX4	ID-3423	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX7	ID-0781	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX8	ID-3418	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SOX9	ID-0793	4EUW	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-19.9908	ND	False	mapping:best_score_-19.991_below_0.0
+SOX9	ID-0794	4EUW	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-29.6574	ND	False	mapping:best_score_-29.657_below_0.0
+SP2	ID-3791	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+SPDEF	ID-0121	1YO5	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-21.1029	ND	False	mapping:best_score_-21.103_below_0.0
+SPDEF	ID-0122	1YO5	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-3.9905	ND	False	mapping:best_score_-3.991_below_0.0
+SPDEF	ID-3327	1YO5	rcsb_asu_cif	False	True	1	1	unique	False	True	12.1111	0.0050	True	
+SPI1	ID-0123	40NP	rcsb_asu_cif	False	True	1	1	unique	False	True	14.8475	0.0050	True	
+SPI1	ID-0123	8E3K	rcsb_asu_cif	False	True	1	1	unique	False	True	16.0292	0.0050	True	
+SPI1	ID-0123	8E3R	rcsb_asu_cif	False	True	1	1	unique	False	True	8.1172	0.0149	True	
+SPI1	ID-0123	8E4H	rcsb_asu_cif	False	True	1	1	unique	False	True	14.8475	0.0050	True	
+SPI1	ID-0123	8E5Y	rcsb_asu_cif	False	True	1	1	unique	False	True	16.0292	0.0050	True	
+SREBF1	ID-3114	1AM9	rcsb_asu_cif	False	True	8	5	multimer_multiple_orientations	False	True	11.8197	0.0050	True	mapping:no_contacting_hit_A; mapping:no_contacting_hit_B; mapping:no_contacting_hit_C; mapping:no_contacting_hit_D
+SRF	ID-0159	1HBX	rcsb_asu_cif	False	True	2	0	multimer_multiple_orientations	False	False	7.8780	0.0100	True	
+SRF	ID-0159	1K6O	rcsb_asu_cif	False	True	2	0	multimer_multiple_orientations	False	False	13.5960	0.0100	True	
+SRF	ID-0159	1SRS	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	7.8780	0.0050	True	
+TBX1	ID-0265	4A04	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-15.8456	ND	False	mapping:best_score_-15.846_below_0.0
+TBX1	ID-0269	4A04	rcsb_asu_cif	False	True	4	2	multimer_multiple_orientations	False	True	7.8709	0.0050	True	
+TBX15	ID-0262	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TBX19	ID-0264	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TBX2	ID-3701	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TBX20	ID-0270	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TBX21	ID-0276	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TBX3	ID-1411	1H6F	rcsb_asu_cif	False	True	3	2	multimer_multiple_orientations	False	True	11.2167	0.0050	True	
+TCF12	ID-3152	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TCFL5	ID-3112	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TEAD1	ID-0288	5NNX	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	-2.0716	ND	False	mapping:best_score_-2.072_below_0.0
+TEAD1	ID-0288	9A0R	ND	False	False	0	0	unmapped	False	False	ND	ND	False	coordinates:Failed to download or parse mmCIF coordinates; dnaprodb:ValueError: Expected one DNAproDB record for 9A0R; found 0
+TEAD3	ID-0290	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TEF	ID-3256	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TFAP2A	ID-0292	8J0K	rcsb_asu_cif	False	True	4	4	multimer_multiple_orientations	False	True	6.3314	0.1741	False	
+TFAP2A	ID-0292	8J0R	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	False	True	5.9761	0.0746	False	
+TFAP2A	ID-0294	8J0K	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-7.5044	ND	False	mapping:best_score_-7.504_below_0.0
+TFAP2A	ID-0294	8J0R	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-10.7875	ND	False	mapping:best_score_-10.788_below_0.0
+TFAP2B	ID-3331	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TFCP2L1	ID-3343	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TGIF2	ID-3484	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+THHEX	ID-2772	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+THRA	ID-0728	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+THRB	ID-0730	2NLL	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-27.4105	ND	False	mapping:best_score_-27.411_below_0.0
+THRB	ID-0731	2NLL	rcsb_asu_cif	False	True	1	1	unique	True	True	3.4634	0.0100	True	
+THRB	ID-3555	2NLL	rcsb_asu_cif	False	True	1	1	unique	True	True	19.7974	0.0050	True	
+TLX3	ID-2831	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TLX3	ID-2832	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+TP63	ID-0734	3QYM	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	mapping:no_valid_window_I1@J1@K1@L1
+TP63	ID-0734	3QYN	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-9.8432	ND	False	mapping:best_score_-9.843_below_0.0
+TP63	ID-0734	3US0	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-17.1121	ND	False	mapping:best_score_-17.112_below_0.0
+TP63	ID-0734	3US1	rcsb_assembly1_cif	True	False	0	0	unmapped	False	False	-18.2168	ND	False	mapping:best_score_-18.217_below_0.0
+TP63	ID-0734	3US2	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-27.2895	ND	False	mapping:best_score_-27.289_below_0.0
+VENTX	ID-0650	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+VENTX	ID-0651	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+VENTX	ID-2847	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+XPA	ID-3863	28KE	rcsb_assembly1_cif	False	False	0	0	unmapped	False	False	ND	ND	False	dnaprodb:ValueError: Expected one DNAproDB record for 28KE; found 0; pdb_fallback:no_duplex_detected
+XPA	ID-3863	6LAE	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	1.5554	0.2338	False	
+XPA	ID-3863	6RO4	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-1.7514	ND	False	mapping:best_score_-1.751_below_0.0
+XPA	ID-3863	7AD8	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-1.7514	ND	False	mapping:best_score_-1.751_below_0.0
+XPA	ID-3863	8EBT	rcsb_assembly1_cif	False	False	0	0	unmapped	False	False	ND	ND	False	dnaprodb:ValueError: Expected one DNAproDB record for 8EBT; found 0; pdb_fallback:no_duplex_detected
+YBX1	ID-3344	6LMR	rcsb_asu_cif	False	False	0	0	unmapped	False	False	ND	ND	False	dnaprodb:no_duplex_in_entity_B1
+YY1	ID-3884	1UBD	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-11.7650	ND	False	mapping:best_score_-11.765_below_0.0
+YY2	ID-0034	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBED1	ID-0036	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB12	ID-3916	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB12	ID-3917	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB14	ID-3913	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB18	ID-3929	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB2	ID-3933	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB20	ID-3922	9JZT	rcsb_asu_cif	False	True	1	1	unique	False	True	10.4653	0.0100	True	
+ZBTB20	ID-3922	9KH2	rcsb_asu_cif	False	True	1	1	unique	True	True	13.4733	0.0050	True	
+ZBTB22	ID-3920	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB26	ID-3754	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB32	ID-3914	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB37	ID-3931	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB43	ID-3918	8YMZ	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-22.2690	ND	False	mapping:best_score_-22.269_below_0.0
+ZBTB49	ID-0744	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZBTB7A	ID-0037	7EYI	rcsb_asu_cif	False	True	2	2	multimer_multiple_orientations	True	True	2.7751	0.2040	False	mapping:best_score_-3.543_below_0.0
+ZBTB7A	ID-0037	7N5S	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-2.3277	ND	False	mapping:best_score_-2.328_below_0.0
+ZBTB7A	ID-0037	7N5T	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-4.7155	ND	False	mapping:best_score_-4.716_below_0.0
+ZBTB7A	ID-0037	7N5U	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-1.7297	ND	False	mapping:best_score_-1.730_below_0.0
+ZBTB7A	ID-0037	7N5V	rcsb_asu_cif	False	True	1	1	unique	True	True	0.1748	0.1343	False	
+ZFP1	ID-3898	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZFP41	ID-3728	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZIC1	ID-3842	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF12	ID-3904	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF140	ID-3897	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF143	ID-0043	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF174	ID-3765	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF177	ID-3906	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF23	ID-3902	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF232	ID-0745	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF250	ID-3890	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF263	ID-3766	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF274	ID-3777	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF276	ID-3742	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF281	ID-3722	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF282	ID-0746	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF282	ID-3896	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF296	ID-3735	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF306	ID-0046	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF32	ID-3730	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF343	ID-3900	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF345	ID-3734	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF384	ID-3731	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF385D	ID-3878	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF396	ID-3771	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF410	ID-0047	6WMI	rcsb_asu_cif	False	True	1	1	unique	False	True	21.8037	0.0050	True	
+ZNF435	ID-0747	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF444	ID-3775	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF449	ID-3767	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF449	ID-3768	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF454	ID-3888	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF454	ID-3889	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF460	ID-3911	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF501	ID-3743	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF524	ID-0048	7YSF	rcsb_asu_cif	False	False	0	0	unmapped	False	False	-1.6879	ND	False	mapping:best_score_-1.688_below_0.0
+ZNF524	ID-0049	7YSF	rcsb_asu_cif	False	True	1	1	unique	True	True	2.1735	0.0796	False	
+ZNF580	ID-3715	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF580	ID-3716	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF580	ID-3717	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF660	ID-3748	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF684	ID-3910	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF704	ID-3749	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF713	ID-0748	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF713	ID-3894	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF713	ID-3895	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF740	ID-0050	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF75A	ID-0052	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF771	ID-3737	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF784	ID-3745	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF787	ID-3746	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF787	ID-3747	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZNF821	ID-3751	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZSCAN1	ID-3756	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZSCAN16	ID-3762	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZSCAN23	ID-3761	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZSCAN29	ID-3773	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZSCAN31	ID-3770	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZSCAN5A	ID-3759	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures
+ZSCAN9	ID-3760	ND	ND	ND	False	0	0	no_structures	False	False	ND	ND	False	no_human_tf_dna_structures

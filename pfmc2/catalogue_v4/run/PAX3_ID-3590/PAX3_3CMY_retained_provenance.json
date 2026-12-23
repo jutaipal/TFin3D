@@ -1,0 +1,95 @@
+{
+  "retained_failure": true,
+  "motif": {
+    "ID": "PAX3_HT-SELEX_TCAAAT40NCTG_KN_NSGTCACGSNNATTAN_1_2",
+    "old_ID": "PAX3_HT-SELEX_TCAAAT40NCTG_KN_NSGTCACGSNNATTAN_1_2",
+    "motif_ID": "ID-3590",
+    "symbol": "PAX3",
+    "Human_Ensemble_ID": "ENSG00000135903",
+    "clone": "eDBD",
+    "family": "PAX_Homeodomain",
+    "Lambert2018_families": "Homeodomain; Paired box",
+    "organism": "Homo_sapiens",
+    "study": "Yin2017",
+    "experiment": "HT-SELEX",
+    "ligand": "TCAAAT40NCTG",
+    "batch": "KN",
+    "seed": "NSGTCACGSNNATTAN",
+    "multinomial": "1",
+    "cycle": "2",
+    "representative": "YES",
+    "short": "NA",
+    "type": "NA",
+    "comment": "NA",
+    "filename": "../../Data/PWMs/pfms_tab/PAX3_HT-SELEX_TCAAAT40NCTG_KN_NSGTCACGSNNATTAN_1_2.pfm",
+    "IC": "14.7780181537922",
+    "length": "16",
+    "consensus": "NSGTCACGSYNATTAN",
+    "kld_between_revcomp": "41.5797140189728",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "300003",
+    "threshold": "5.29914205574",
+    "phyloP_threshold": "1.52921364696232"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-23",
+  "PDB_revision": {
+    "deposit_date": "2008-03-24T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2009-02-17T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 3,
+    "revision_date": "2024-04-03T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "2.5.5",
+  "biopython": "1.89",
+  "PDB_entity": "3CMY_1",
+  "identity_verification": "uniprot_exact_human",
+  "uniprot_accessions": [
+    "P23760"
+  ],
+  "resolution": [
+    1.95
+  ],
+  "resolution_A": 1.95,
+  "coordinate_source": "rcsb_assembly1_cif",
+  "symmetry_remapped": true,
+  "annotation_source": "PDB_fallback",
+  "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 3CMY; found 0",
+  "DNAproDB_processed_date": "ND",
+  "program_versions": {},
+  "duplexes_inspected": 2,
+  "best_unmapped_score_bits": null,
+  "min_score": 0.0,
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "failure_reasons": [
+    "dnaprodb:ValueError: Expected one DNAproDB record for 3CMY; found 0",
+    "pdb_fallback:no_valid_window_B-2@C-2",
+    "pdb_fallback:no_valid_window_B@C"
+  ],
+  "chemical_modifications_seen": [],
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": null,
+      "score_gap_bits": null,
+      "empirical_p": null,
+      "motif_start": null,
+      "overlap_bp": null,
+      "min_heavy_dist_A": null
+    },
+    "struct_fit": {
+      "resolution_A": 1.95,
+      "n_paired_bp": null,
+      "axis_rms_A": null,
+      "mean_rise_A": null,
+      "symmetry_flag": 1,
+      "total_modes": 0,
+      "symmetry_group_size": null
+    }
+  },
+  "structure_Pmid": 19199574,
+  "geometry_version": "0.4.0",
+  "pfmc2_format_version": "0.2"
+}

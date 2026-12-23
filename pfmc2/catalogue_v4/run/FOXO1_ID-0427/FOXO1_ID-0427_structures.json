@@ -1,0 +1,213 @@
+{
+  "tf": "FOXO1",
+  "motif_id": "ID-0427",
+  "motif_width": 14,
+  "uniprot_accessions": [
+    "Q12778"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 6,
+  "structures_retained": 5,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "3CO6_3",
+      "pdb": "3CO6",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.1
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -14.925380254807694,
+      "failure_reasons": [
+        "mapping:best_score_-14.925_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/FOXO1_ID-0427/FOXO1_3CO6_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "3CO7_3",
+      "pdb": "3CO7",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.91
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": true,
+      "n_modes": 1,
+      "n_distinct_orientations": 1,
+      "orientation_ambiguity": "unique",
+      "any_partial": true,
+      "any_geometry_ok": true,
+      "any_annotated": true,
+      "any_calibrated_sig": true,
+      "best_score_bits": 5.397578267223312,
+      "failure_reasons": [],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/FOXO1_ID-0427/FOXO1_3CO7.pfmc2"
+      ],
+      "modes": [
+        {
+          "pfmc2_file": "FOXO1_3CO7.pfmc2",
+          "mode_index": 1,
+          "protein_chain": "C",
+          "motif_chain": "A",
+          "partner_chain": "B",
+          "offset": -4,
+          "is_partial": true,
+          "overlap_bp": 10,
+          "information_fraction": 0.7585060990039382,
+          "matched": "TCTTGTTTAC",
+          "matched_padded": "----TCTTGTTTAC",
+          "score_bits": 5.397578267223312,
+          "score_gap_bits": 3.375660377223312,
+          "empirical_p": 0.01990049751243781,
+          "score_z": 2.537404926393851,
+          "min_heavy_dist_A": 2.5784322158665174,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 11.176601573910085,
+          "phi": 90.84325746097575,
+          "r": 10.054291717403936,
+          "z": 32.624348292172215,
+          "anchor_offset_bp": -4,
+          "n_paired_bp": 16,
+          "axis_rms_A": 4.617993023587003,
+          "mean_rise_A": 3.080305481619356,
+          "resolution_A": 2.91,
+          "annotation_source": "DNAproDB",
+          "annotation_status": "dnaprodb_annotated",
+          "known_base_cells": 40,
+          "possible_base_cells": 56,
+          "direct_base_hbonds": 4,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 1
+        }
+      ]
+    },
+    {
+      "entity_id": "3COA_3",
+      "pdb": "3COA",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.2
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -24.860439822886125,
+      "failure_reasons": [
+        "mapping:best_score_-24.860_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/FOXO1_ID-0427/FOXO1_3COA_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "4LG0_1",
+      "pdb": "4LG0",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.19
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -16.728100722520864,
+      "failure_reasons": [
+        "mapping:best_score_-16.728_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/FOXO1_ID-0427/FOXO1_4LG0_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "5DUI_1",
+      "pdb": "5DUI",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.306
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 2,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -21.32049254172229,
+      "failure_reasons": [
+        "mapping:best_score_-21.320_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/FOXO1_ID-0427/FOXO1_5DUI_retained.pfmc2"
+      ],
+      "modes": []
+    }
+  ]
+}

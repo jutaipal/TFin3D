@@ -1,0 +1,22 @@
+TF SPI1 motif ID-0123 (width=14); UniProt=['P17947']; 36 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/40NP/3
+GET https://data.rcsb.org/rest/v1/core/entry/40NP
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=40np
+GET https://files.rcsb.org/download/40NP.cif
+pfmc2/catalogue_v4/run/SPI1_ID-0123/SPI1_40NP.pfmc2
+pfmc2/catalogue_v4/run/SPI1_ID-0123/SPI1_8E3K.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/8E3R/3
+GET https://data.rcsb.org/rest/v1/core/entry/8E3R
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=8e3r
+GET https://files.rcsb.org/download/8E3R.cif
+pfmc2/catalogue_v4/run/SPI1_ID-0123/SPI1_8E3R.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/8E4H/3
+GET https://data.rcsb.org/rest/v1/core/entry/8E4H
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=8e4h
+GET https://files.rcsb.org/download/8E4H.cif
+pfmc2/catalogue_v4/run/SPI1_ID-0123/SPI1_8E4H.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/8E5Y/3
+GET https://data.rcsb.org/rest/v1/core/entry/8E5Y
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=8e5y
+GET https://files.rcsb.org/download/8E5Y.cif
+pfmc2/catalogue_v4/run/SPI1_ID-0123/SPI1_8E5Y.pfmc2

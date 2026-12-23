@@ -1,0 +1,28 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/FOXC2_HT-SELEX_TCAGAA40NAGG_KO_NWANRTAAACAN_1_4.pfm
+TF FOXC2 motif ID-3378 (width=12); UniProt=['Q99958']; 7 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/6AKO/3
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=6ako
+GET https://files.rcsb.org/download/6AKO.cif
+pfmc2/catalogue_v4/run/FOXC2_ID-3378/FOXC2_6AKO.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/6AKP/2
+GET https://data.rcsb.org/rest/v1/core/entry/6AKP
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=6akp
+GET https://files.rcsb.org/download/6AKP.cif
+pfmc2/catalogue_v4/run/FOXC2_ID-3378/FOXC2_6AKP_mode01.pfmc2
+pfmc2/catalogue_v4/run/FOXC2_ID-3378/FOXC2_6AKP_mode02.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/6LBM/1
+GET https://data.rcsb.org/rest/v1/core/entry/6LBM
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=6lbm
+GET https://files.rcsb.org/download/6LBM.cif
+pfmc2/catalogue_v4/run/FOXC2_ID-3378/FOXC2_6LBM.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/6O3T/1
+GET https://data.rcsb.org/rest/v1/core/entry/6O3T
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=6o3t
+GET https://files.rcsb.org/download/6O3T.cif
+pfmc2/catalogue_v4/run/FOXC2_ID-3378/FOXC2_6O3T_mode01.pfmc2
+pfmc2/catalogue_v4/run/FOXC2_ID-3378/FOXC2_6O3T_mode02.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/9VRQ/1
+GET https://data.rcsb.org/rest/v1/core/entry/9VRQ
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=9vrq
+GET https://files.rcsb.org/download/9VRQ-assembly1.cif.gz
+pfmc2/catalogue_v4/run/FOXC2_ID-3378/FOXC2_9VRQ_retained.pfmc2

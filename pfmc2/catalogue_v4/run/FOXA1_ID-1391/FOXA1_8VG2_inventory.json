@@ -1,0 +1,157 @@
+{
+  "structure_id": "8vg2",
+  "status": "retained",
+  "interface_count": 3,
+  "interfaces": [
+    {
+      "model": 1,
+      "interface_index": 0,
+      "protein_chains": [
+        "E",
+        "H",
+        "G",
+        "C",
+        "B",
+        "A",
+        "F",
+        "D"
+      ],
+      "dna_entity_id": "I1@J1",
+      "pair_count": 196,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 1,
+      "interface_index": 1,
+      "protein_chains": [
+        "U"
+      ],
+      "dna_entity_id": "I1@J1",
+      "pair_count": 196,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 1,
+      "interface_index": 2,
+      "protein_chains": [
+        "O"
+      ],
+      "dna_entity_id": "I1@J1",
+      "pair_count": 196,
+      "pair_status": "mapped"
+    }
+  ],
+  "assembly_chains": {
+    "A": "A",
+    "C": "C",
+    "B": "B",
+    "E": "E",
+    "D": "D",
+    "G": "G",
+    "F": "F",
+    "I": "I",
+    "H": "H",
+    "J": "J",
+    "O": "O",
+    "U": "U"
+  },
+  "assembly_chain_resolution": {
+    "I": {
+      "kind": "dna",
+      "auth_chain": "I",
+      "asm_chain": "I",
+      "mean_origin_dist_A": 3.2694,
+      "n_checked": 8,
+      "verified_by": "nucleotide_origin"
+    },
+    "J": {
+      "kind": "dna",
+      "auth_chain": "J",
+      "asm_chain": "J",
+      "mean_origin_dist_A": 3.1479,
+      "n_checked": 8,
+      "verified_by": "nucleotide_origin"
+    },
+    "A": {
+      "kind": "protein",
+      "auth_chain": "A",
+      "asm_chain": "A",
+      "mean_hbond_err_A": 0.00249,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    },
+    "B": {
+      "kind": "protein",
+      "auth_chain": "B",
+      "asm_chain": "B",
+      "mean_hbond_err_A": 0.00255,
+      "n_checked": 11,
+      "verified_by": "hbond_distance"
+    },
+    "C": {
+      "kind": "protein",
+      "auth_chain": "C",
+      "asm_chain": "C",
+      "mean_hbond_err_A": 0.00205,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    },
+    "D": {
+      "kind": "protein",
+      "auth_chain": "D",
+      "asm_chain": "D",
+      "mean_hbond_err_A": 0.00263,
+      "n_checked": 13,
+      "verified_by": "hbond_distance"
+    },
+    "E": {
+      "kind": "protein",
+      "auth_chain": "E",
+      "asm_chain": "E",
+      "mean_hbond_err_A": 0.00269,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    },
+    "F": {
+      "kind": "protein",
+      "auth_chain": "F",
+      "asm_chain": "F",
+      "mean_hbond_err_A": 0.00238,
+      "n_checked": 8,
+      "verified_by": "hbond_distance"
+    },
+    "G": {
+      "kind": "protein",
+      "auth_chain": "G",
+      "asm_chain": "G",
+      "mean_hbond_err_A": 0.0022,
+      "n_checked": 13,
+      "verified_by": "hbond_distance"
+    },
+    "H": {
+      "kind": "protein",
+      "auth_chain": "H",
+      "asm_chain": "H",
+      "mean_hbond_err_A": 0.00265,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    },
+    "O": {
+      "kind": "protein",
+      "auth_chain": "O",
+      "asm_chain": "O",
+      "mean_hbond_err_A": 0.00293,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    },
+    "U": {
+      "kind": "protein",
+      "auth_chain": "U",
+      "asm_chain": "U",
+      "mean_hbond_err_A": 0.00224,
+      "n_checked": 6,
+      "verified_by": "hbond_distance"
+    }
+  },
+  "unresolved_assembly_chains": []
+}

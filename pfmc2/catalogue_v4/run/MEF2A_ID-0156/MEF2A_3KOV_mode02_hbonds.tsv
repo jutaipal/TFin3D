@@ -1,0 +1,10 @@
+nucleotide	residue	nucleotide_atom	protein_atom	moiety
+C.12. 	B.20. 	OP2	OG1	pp
+C.12. 	B.23. 	N7	NZ	wg
+C.12. 	B.24. 	OP1	NE	pp
+C.12. 	B.24. 	OP1	NH2	pp
+C.12. 	B.3. 	N3	N	sg
+C.13. 	B.4. 	O3'	NZ	sr
+D.5. 	B.3. 	O2	NE	sg
+D.5. 	B.3. 	O2	NH2	sg
+D.8. 	B.2. 	O4'	N	sr

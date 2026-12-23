@@ -1,0 +1,176 @@
+{
+  "tf": "TP63",
+  "motif_id": "ID-0734",
+  "motif_width": 18,
+  "uniprot_accessions": [
+    "Q9H3D4"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 5,
+  "structures_retained": 5,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "3QYM_1",
+      "pdb": "3QYM",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        3.2
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 6,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": null,
+      "failure_reasons": [
+        "mapping:no_valid_window_I1@J1@K1@L1"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/TP63_ID-0734/TP63_3QYM_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "3QYN_1",
+      "pdb": "3QYN",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.5
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 3,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -9.843226950296827,
+      "failure_reasons": [
+        "mapping:best_score_-9.843_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/TP63_ID-0734/TP63_3QYN_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "3US0_1",
+      "pdb": "3US0",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.5
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 4,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -17.112064478954377,
+      "failure_reasons": [
+        "mapping:best_score_-17.112_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/TP63_ID-0734/TP63_3US0_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "3US1_1",
+      "pdb": "3US1",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.8
+      ],
+      "coordinate_source": "rcsb_assembly1_cif",
+      "symmetry_remapped": true,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 4,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -18.21681628970019,
+      "failure_reasons": [
+        "mapping:best_score_-18.217_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/TP63_ID-0734/TP63_3US1_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "3US2_1",
+      "pdb": "3US2",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        4.2
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 3,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -27.28948318069353,
+      "failure_reasons": [
+        "mapping:best_score_-27.289_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/TP63_ID-0734/TP63_3US2_retained.pfmc2"
+      ],
+      "modes": []
+    }
+  ]
+}

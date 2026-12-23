@@ -1,0 +1,94 @@
+{
+  "tf": "GRHL1",
+  "motif_id": "ID-0059",
+  "family": "CP2",
+  "config": {
+    "row": {
+      "tf": "GRHL1",
+      "motif_id": "ID-0059",
+      "family": "CP2",
+      "pdb": ""
+    },
+    "max_candidates": 5,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "shuffles": 200,
+    "shuffle_seed": 42,
+    "shuffled_controls": 1,
+    "dnaprodb_json": null,
+    "generator_version": "0.4.0"
+  },
+  "status": "validated",
+  "returncode": 0,
+  "elapsed_s": 4.58,
+  "validated_pfmc2": 1,
+  "total_pfmc2": 1,
+  "validation_errors": [],
+  "summary": {
+    "tf": "GRHL1",
+    "motif_id": "ID-0059",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q9NZI5"
+    ],
+    "generator_version": "0.4.0",
+    "shuffled_pfm_control": false,
+    "shuffle_pfm_seed": null,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "candidate_entities_total": 1,
+    "structures_retained": 1,
+    "skipped_non_human_count": 0,
+    "retrieval_status": "retrieved",
+    "structures": [
+      {
+        "entity_id": "5MPF_1",
+        "pdb": "5MPF",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          2.918
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 2,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -28.6172423306175,
+        "failure_reasons": [
+          "mapping:best_score_-28.617_below_0.0"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/GRHL1_ID-0059/GRHL1_5MPF_retained.pfmc2"
+        ],
+        "modes": []
+      }
+    ]
+  },
+  "shuffled_controls": [
+    {
+      "rep": 1,
+      "seed": 1350,
+      "status": "validated",
+      "structures_retained": 1,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": -21.235361461854072
+    }
+  ]
+}

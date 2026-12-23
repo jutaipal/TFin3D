@@ -1,0 +1,7 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/POU6F1_HT-SELEX_TCGATT40NTTG_KAE_TATGCNNNGCATA_1_4.pfm
+TF POU6F1 motif ID-3656 (width=13); UniProt=['Q14863']; 1 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/3D1N/3
+GET https://data.rcsb.org/rest/v1/core/entry/3D1N
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=3d1n
+GET https://files.rcsb.org/download/3D1N.cif
+pfmc2/catalogue_v4/run/POU6F1_ID-3656/POU6F1_3D1N_retained.pfmc2

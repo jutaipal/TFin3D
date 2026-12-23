@@ -1,0 +1,103 @@
+{
+  "retained_failure": true,
+  "motif": {
+    "ID": "POU1F1_HT-SELEX_TTCAAG40NGCC_KP_NTATGCWAATKAGN_1_3",
+    "old_ID": "POU1F1_HT-SELEX_TTCAAG40NGCC_KP_NTATGCWAATKAGN_1_3",
+    "motif_ID": "ID-3651",
+    "symbol": "POU1F1",
+    "Human_Ensemble_ID": "ENSG00000064835",
+    "clone": "eDBD",
+    "family": "POU",
+    "Lambert2018_families": "Homeodomain; POU",
+    "organism": "Homo_sapiens",
+    "study": "Yin2017",
+    "experiment": "HT-SELEX",
+    "ligand": "TTCAAG40NGCC",
+    "batch": "KP",
+    "seed": "NTATGCWAATKAGN",
+    "multinomial": "1",
+    "cycle": "3",
+    "representative": "YES",
+    "short": "NA",
+    "type": "NA",
+    "comment": "NA",
+    "filename": "../../Data/PWMs/pfms_tab/POU1F1_HT-SELEX_TTCAAG40NGCC_KP_NTATGCWAATKAGN_1_3.pfm",
+    "IC": "16.0725481649159",
+    "length": "14",
+    "consensus": "NTATGCWAATKAGN",
+    "kld_between_revcomp": "65.0096411524717",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "300023",
+    "threshold": "7.56451487159",
+    "phyloP_threshold": "1.68998157571755"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-23",
+  "PDB_revision": {
+    "deposit_date": "2017-06-29T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2017-11-22T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 3,
+    "revision_date": "2023-10-04T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "2.5.5",
+  "biopython": "1.89",
+  "PDB_entity": "5WC9_1",
+  "identity_verification": "uniprot_exact_human",
+  "uniprot_accessions": [
+    "P28069"
+  ],
+  "resolution": [
+    3.15
+  ],
+  "resolution_A": 3.15,
+  "coordinate_source": "rcsb_asu_cif",
+  "symmetry_remapped": false,
+  "annotation_source": "DNAproDB",
+  "dnaprodb_status": "available",
+  "DNAproDB_processed_date": "2024-05-31",
+  "program_versions": {
+    "msms": "2.6.1",
+    "reduce": "3.24.130724",
+    "curves": "5.3",
+    "hbplus": "3.2",
+    "x3dna-snap": "beta-r10-2017apr10",
+    "pdb2pqr": "2.1.1",
+    "x3dna": "2.3",
+    "dssr": "1.6.9",
+    "dssp": "2.0.4"
+  },
+  "duplexes_inspected": 2,
+  "best_unmapped_score_bits": -16.507635525640968,
+  "min_score": 0.0,
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "failure_reasons": [
+    "mapping:best_score_-16.508_below_0.0"
+  ],
+  "chemical_modifications_seen": [],
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": -16.507635525640968,
+      "score_gap_bits": null,
+      "empirical_p": null,
+      "motif_start": null,
+      "overlap_bp": null,
+      "min_heavy_dist_A": null
+    },
+    "struct_fit": {
+      "resolution_A": 3.15,
+      "n_paired_bp": null,
+      "axis_rms_A": null,
+      "mean_rise_A": null,
+      "symmetry_flag": 0,
+      "total_modes": 0,
+      "symmetry_group_size": null
+    }
+  },
+  "structure_Pmid": 29186613,
+  "geometry_version": "0.4.0",
+  "pfmc2_format_version": "0.2"
+}

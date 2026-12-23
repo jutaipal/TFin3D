@@ -1,0 +1,68 @@
+{
+  "structure_id": "9xvq",
+  "status": "retained",
+  "interface_count": 2,
+  "interfaces": [
+    {
+      "model": 1,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1@D1",
+      "pair_count": 16,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 1,
+      "interface_index": 1,
+      "protein_chains": [
+        "C"
+      ],
+      "dna_entity_id": "B1@D1",
+      "pair_count": 16,
+      "pair_status": "mapped"
+    }
+  ],
+  "assembly_chains": {
+    "A": "A",
+    "C": "A",
+    "B": "B",
+    "D": "B"
+  },
+  "assembly_chain_resolution": {
+    "B": {
+      "kind": "dna",
+      "auth_chain": "B",
+      "asm_chain": "B",
+      "mean_origin_dist_A": 2.8871,
+      "n_checked": 8,
+      "verified_by": "nucleotide_origin"
+    },
+    "D": {
+      "kind": "dna",
+      "auth_chain": "B",
+      "asm_chain": "B-2",
+      "mean_origin_dist_A": 2.887,
+      "n_checked": 8,
+      "verified_by": "nucleotide_origin"
+    },
+    "A": {
+      "kind": "protein",
+      "auth_chain": "A",
+      "asm_chain": "A",
+      "mean_hbond_err_A": 0.00335,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    },
+    "C": {
+      "kind": "protein",
+      "auth_chain": "A",
+      "asm_chain": "A-2",
+      "mean_hbond_err_A": 0.0034,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    }
+  },
+  "unresolved_assembly_chains": []
+}

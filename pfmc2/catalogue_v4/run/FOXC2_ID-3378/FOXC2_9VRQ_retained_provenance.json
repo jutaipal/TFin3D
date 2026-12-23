@@ -1,0 +1,94 @@
+{
+  "retained_failure": true,
+  "motif": {
+    "ID": "FOXC2_HT-SELEX_TCAGAA40NAGG_KO_NWANRTAAACAN_1_4",
+    "old_ID": "FOXC2_HT-SELEX_TCAGAA40NAGG_KO_NWANRTAAACAN_1_4",
+    "motif_ID": "ID-3378",
+    "symbol": "FOXC2",
+    "Human_Ensemble_ID": "ENSG00000176692",
+    "clone": "eDBD",
+    "family": "Forkhead",
+    "Lambert2018_families": "Forkhead",
+    "organism": "Homo_sapiens",
+    "study": "Yin2017",
+    "experiment": "HT-SELEX",
+    "ligand": "TCAGAA40NAGG",
+    "batch": "KO",
+    "seed": "NWANRTAAACAN",
+    "multinomial": "1",
+    "cycle": "4",
+    "representative": "YES",
+    "short": "NA",
+    "type": "NA",
+    "comment": "NA",
+    "filename": "../../Data/PWMs/pfms_tab/FOXC2_HT-SELEX_TCAGAA40NAGG_KO_NWANRTAAACAN_1_4.pfm",
+    "IC": "10.2923634612191",
+    "length": "12",
+    "consensus": "BNANRYMAACAN",
+    "kld_between_revcomp": "59.3764867897415",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "300381",
+    "threshold": "8.46444950842",
+    "phyloP_threshold": "1.73831811805967"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-23",
+  "PDB_revision": {
+    "deposit_date": "2025-07-07T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2026-05-20T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 1,
+    "revision_date": "2026-12-02T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "2.5.5",
+  "biopython": "1.89",
+  "PDB_entity": "9VRQ_1",
+  "identity_verification": "uniprot_exact_human",
+  "uniprot_accessions": [
+    "Q99958"
+  ],
+  "resolution": [
+    2.8
+  ],
+  "resolution_A": 2.8,
+  "coordinate_source": "rcsb_assembly1_cif",
+  "symmetry_remapped": false,
+  "annotation_source": "PDB_fallback",
+  "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 9VRQ; found 0",
+  "DNAproDB_processed_date": "ND",
+  "program_versions": {},
+  "duplexes_inspected": 1,
+  "best_unmapped_score_bits": -6.603181122564107,
+  "min_score": 0.0,
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "failure_reasons": [
+    "dnaprodb:ValueError: Expected one DNAproDB record for 9VRQ; found 0",
+    "pdb_fallback:best_score_-6.603_below_0.0"
+  ],
+  "chemical_modifications_seen": [],
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": -6.603181122564107,
+      "score_gap_bits": null,
+      "empirical_p": null,
+      "motif_start": null,
+      "overlap_bp": null,
+      "min_heavy_dist_A": null
+    },
+    "struct_fit": {
+      "resolution_A": 2.8,
+      "n_paired_bp": null,
+      "axis_rms_A": null,
+      "mean_rise_A": null,
+      "symmetry_flag": 0,
+      "total_modes": 0,
+      "symmetry_group_size": null
+    }
+  },
+  "structure_Pmid": 42023653,
+  "geometry_version": "0.4.0",
+  "pfmc2_format_version": "0.2"
+}

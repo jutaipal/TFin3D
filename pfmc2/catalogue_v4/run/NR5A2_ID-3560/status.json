@@ -1,0 +1,186 @@
+{
+  "tf": "NR5A2",
+  "motif_id": "ID-3560",
+  "family": "Nuclear_receptor",
+  "config": {
+    "row": {
+      "tf": "NR5A2",
+      "motif_id": "ID-3560",
+      "family": "Nuclear_receptor",
+      "pdb": ""
+    },
+    "max_candidates": 5,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "shuffles": 200,
+    "shuffle_seed": 42,
+    "shuffled_controls": 1,
+    "dnaprodb_json": null,
+    "generator_version": "0.4.0"
+  },
+  "status": "validated",
+  "returncode": 0,
+  "elapsed_s": 20.64,
+  "validated_pfmc2": 4,
+  "total_pfmc2": 4,
+  "validation_errors": [],
+  "summary": {
+    "tf": "NR5A2",
+    "motif_id": "ID-3560",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "O00482"
+    ],
+    "generator_version": "0.4.0",
+    "shuffled_pfm_control": false,
+    "shuffle_pfm_seed": null,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "candidate_entities_total": 5,
+    "structures_retained": 4,
+    "skipped_non_human_count": 0,
+    "retrieval_status": "retrieved",
+    "structures": [
+      {
+        "entity_id": "2A66_3",
+        "pdb": "2A66",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          2.2
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "failure_reasons": [
+          "mapping:no_valid_window_B1@C1"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/NR5A2_ID-3560/NR5A2_2A66_retained.pfmc2"
+        ],
+        "modes": []
+      },
+      {
+        "entity_id": "5L0M_1",
+        "pdb": "5L0M",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          2.197
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "failure_reasons": [
+          "mapping:no_valid_window_B1@C1"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/NR5A2_ID-3560/NR5A2_5L0M_retained.pfmc2"
+        ],
+        "modes": []
+      },
+      {
+        "entity_id": "8PKI_7",
+        "pdb": "8PKI",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          2.58
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -2.5103332427828753,
+        "failure_reasons": [
+          "mapping:best_score_-2.510_below_0.0"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/NR5A2_ID-3560/NR5A2_8PKI_retained.pfmc2"
+        ],
+        "modes": []
+      },
+      {
+        "entity_id": "8ZZZ_1",
+        "pdb": "8ZZZ",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": null,
+        "coordinate_source": "ND",
+        "symmetry_remapped": false,
+        "dnaprodb_available": false,
+        "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 8ZZZ; found 0",
+        "annotation_source": "PDB_fallback",
+        "duplexes_inspected": 0,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "failure_reasons": [
+          "coordinates:Failed to download or parse mmCIF coordinates",
+          "dnaprodb:ValueError: Expected one DNAproDB record for 8ZZZ; found 0"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/NR5A2_ID-3560/NR5A2_8ZZZ_retained.pfmc2"
+        ],
+        "modes": []
+      }
+    ]
+  },
+  "shuffled_controls": [
+    {
+      "rep": 1,
+      "seed": 1328,
+      "status": "validated",
+      "structures_retained": 4,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": -9.201794627621393
+    }
+  ]
+}

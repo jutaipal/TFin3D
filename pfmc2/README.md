@@ -186,3 +186,15 @@ python3 batch_pfmc2.py pilot/panel.tsv --out pilot_v3/run --workers 6 --max-cand
 
 See [pilot_v3/results.md](pilot_v3/results.md) for separate retrieval, mapping, annotation, and shuffled-control coverage tables.
 
+## PFMC2 format revision 0.2 (23 rows) and 401-motif catalogue (23 December 2026)
+
+Generator v0.4.0 bumps `.pfmc2` Row 21 column 1 to `0.2` and appends two compact, numbers-only diagnostic rows (using `ND` only when unknown, no text/headers) so anomalous records can be traced directly to alignment or axis-fit issues without external JSON:
+
+| Row | Content (tab-separated, numbers or `ND`) |
+|---:|---|
+|22|Motif alignment fit (6 numbers): `score_bits`, `score_gap_bits`, `empirical_p` (200-shuffle null), `motif_start` (1-based first aligned PFM column), `overlap_bp`, `min_heavy_dist_A`|
+|23|3D axis fit, structure & multimer (7 numbers): `resolution_A`, `n_paired_bp`, `axis_rms_A` (perpendicular RMS deviation of bp midpoints from fitted PCA axis, Å), `mean_rise_A` (Å/bp), `symmetry_flag` (`0` ASU, `1` symmetry assembly), `total_modes`, `symmetry_group_size`|
+
+All 401 representative human HT-SELEX motifs (297 unique human TFs) were extracted with `--max-candidates 5`, `--shuffles 200`, and `--shuffled-controls 1` (atomic shared cache): 401/401 jobs and 492/492 `.pfmc2` files validated. See [catalogue_v4/results.md](catalogue_v4/results.md).
+
+

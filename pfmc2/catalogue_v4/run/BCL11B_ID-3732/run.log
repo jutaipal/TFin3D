@@ -1,0 +1,30 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/BCL11B_HT-SELEX_TTCACC40NGCT_KT_GTGAACRNNNNNNYTACAC_1_4.pfm
+GET https://rest.uniprot.org/uniprotkb/search?query=gene_exact%3ABCL11B+AND+organism_id%3A9606+AND+reviewed%3Atrue&format=json&fields=accession%2Cgene_names%2Corganism_id&size=10
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%5B%22Q9C0K0%22%5D%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_name%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22UniProt%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+100%7D%7D%7D
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.ncbi_scientific_name%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22Homo+sapiens%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.rcsb_gene_name.value%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22BCL11B%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+100%7D%7D%7D
+TF BCL11B motif ID-3732 (width=19); UniProt=['Q9C0K0']; 8 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/12UL/3
+GET https://data.rcsb.org/rest/v1/core/entry/12UL
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=12ul
+GET https://files.rcsb.org/download/12UL.cif
+pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UL_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/12UM/1
+GET https://data.rcsb.org/rest/v1/core/entry/12UM
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=12um
+GET https://files.rcsb.org/download/12UM.cif
+pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UM_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/12UN/1
+GET https://data.rcsb.org/rest/v1/core/entry/12UN
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=12un
+GET https://files.rcsb.org/download/12UN.cif
+pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UN_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/12UO/1
+GET https://data.rcsb.org/rest/v1/core/entry/12UO
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=12uo
+GET https://files.rcsb.org/download/12UO.cif
+pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UO_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/12UP/1
+GET https://data.rcsb.org/rest/v1/core/entry/12UP
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=12up
+GET https://files.rcsb.org/download/12UP.cif
+pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UP_retained.pfmc2

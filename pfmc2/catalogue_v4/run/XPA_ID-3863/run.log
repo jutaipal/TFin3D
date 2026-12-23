@@ -1,0 +1,31 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/XPA_HT-SELEX_TCACGC40NACT_KX_NCACCTCACAN_1_4.pfm
+GET https://rest.uniprot.org/uniprotkb/search?query=gene_exact%3AXPA+AND+organism_id%3A9606+AND+reviewed%3Atrue&format=json&fields=accession%2Cgene_names%2Corganism_id&size=10
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_accession%22%2C+%22operator%22%3A+%22in%22%2C+%22value%22%3A+%5B%22P23025%22%5D%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_polymer_entity_container_identifiers.reference_sequence_identifiers.database_name%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22UniProt%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+100%7D%7D%7D
+GET https://search.rcsb.org/rcsbsearch/v2/query?json=%7B%22query%22%3A+%7B%22type%22%3A+%22group%22%2C+%22logical_operator%22%3A+%22and%22%2C+%22nodes%22%3A+%5B%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.ncbi_scientific_name%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22Homo+sapiens%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entity_source_organism.rcsb_gene_name.value%22%2C+%22operator%22%3A+%22exact_match%22%2C+%22value%22%3A+%22XPA%22%7D%7D%2C+%7B%22type%22%3A+%22terminal%22%2C+%22service%22%3A+%22text%22%2C+%22parameters%22%3A+%7B%22attribute%22%3A+%22rcsb_entry_info.polymer_entity_count_DNA%22%2C+%22operator%22%3A+%22greater%22%2C+%22value%22%3A+0%7D%7D%5D%7D%2C+%22return_type%22%3A+%22polymer_entity%22%2C+%22request_options%22%3A+%7B%22paginate%22%3A+%7B%22start%22%3A+0%2C+%22rows%22%3A+100%7D%7D%7D
+TF XPA motif ID-3863 (width=11); UniProt=['P23025']; 19 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/28KE/10
+GET https://data.rcsb.org/rest/v1/core/entry/28KE
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=28ke
+GET https://files.rcsb.org/download/28KE-assembly1.cif.gz
+pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_28KE_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/6LAE/1
+GET https://data.rcsb.org/rest/v1/core/entry/6LAE
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=6lae
+GET https://files.rcsb.org/download/6LAE.cif
+pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_6LAE_mode01.pfmc2
+pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_6LAE_mode02.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/6RO4/9
+GET https://data.rcsb.org/rest/v1/core/entry/6RO4
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=6ro4
+GET https://files.rcsb.org/download/6RO4.cif
+pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_6RO4_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/7AD8/9
+GET https://data.rcsb.org/rest/v1/core/entry/7AD8
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=7ad8
+GET https://files.rcsb.org/download/7AD8.cif
+pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_7AD8_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/8EBT/10
+GET https://data.rcsb.org/rest/v1/core/entry/8EBT
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=8ebt
+GET https://files.rcsb.org/download/8EBT-assembly1.cif.gz
+pfmc2/catalogue_v4/run/XPA_ID-3863/XPA_8EBT_retained.pfmc2

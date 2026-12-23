@@ -1,0 +1,92 @@
+{
+  "retained_failure": true,
+  "motif": {
+    "ID": "TEAD1_HT-SELEX_TCTTAG20NATG_W_RCATTCCNNRCATWCCN_2_4",
+    "old_ID": "TEAD1_HT-SELEX_TCTTAG20NATG_W_RCATTCCNNRCATWCCN_2_4",
+    "motif_ID": "ID-0288",
+    "symbol": "TEAD1",
+    "Human_Ensemble_ID": "ENSG00000187079",
+    "clone": "full",
+    "family": "TEA",
+    "Lambert2018_families": "TEA",
+    "organism": "Homo_sapiens",
+    "study": "Jolma2013",
+    "experiment": "HT-SELEX",
+    "ligand": "TCTTAG20NATG",
+    "batch": "W",
+    "seed": "RCATTCCNNRCATWCCN",
+    "multinomial": "2",
+    "cycle": "4",
+    "representative": "YES",
+    "short": "NA",
+    "type": "dimeric",
+    "comment": "NA",
+    "filename": "../../Data/PWMs/pfms_tab/TEAD1_HT-SELEX_TCTTAG20NATG_W_RCATTCCNNRCATWCCN_2_4.pfm",
+    "IC": "17.6180700501987",
+    "length": "17",
+    "consensus": "RCATTCCWBRMATWCCN",
+    "kld_between_revcomp": "79.5084028495209",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "300000",
+    "threshold": "6.77800445922",
+    "phyloP_threshold": "1.59507245870934"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-23",
+  "PDB_revision": {
+    "deposit_date": "2020-10-08T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2020-12-17T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 0,
+    "revision_date": "2020-12-17T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "2.5.5",
+  "biopython": "1.89",
+  "PDB_entity": "9A0R_1",
+  "identity_verification": "uniprot_exact_human",
+  "uniprot_accessions": [
+    "P28347"
+  ],
+  "resolution": null,
+  "resolution_A": null,
+  "coordinate_source": "ND",
+  "symmetry_remapped": false,
+  "annotation_source": "PDB_fallback",
+  "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 9A0R; found 0",
+  "DNAproDB_processed_date": "ND",
+  "program_versions": {},
+  "duplexes_inspected": 0,
+  "best_unmapped_score_bits": null,
+  "min_score": 0.0,
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "failure_reasons": [
+    "coordinates:Failed to download or parse mmCIF coordinates",
+    "dnaprodb:ValueError: Expected one DNAproDB record for 9A0R; found 0"
+  ],
+  "chemical_modifications_seen": [],
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": null,
+      "score_gap_bits": null,
+      "empirical_p": null,
+      "motif_start": null,
+      "overlap_bp": null,
+      "min_heavy_dist_A": null
+    },
+    "struct_fit": {
+      "resolution_A": null,
+      "n_paired_bp": null,
+      "axis_rms_A": null,
+      "mean_rise_A": null,
+      "symmetry_flag": 0,
+      "total_modes": 0,
+      "symmetry_group_size": null
+    }
+  },
+  "structure_Pmid": "ND",
+  "geometry_version": "0.4.0",
+  "pfmc2_format_version": "0.2"
+}

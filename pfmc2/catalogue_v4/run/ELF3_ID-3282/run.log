@@ -1,0 +1,6 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/ELF3_HT-SELEX_TACATC40NATA_KP_NATRCGGATGYN_1_3.pfm
+TF ELF3 motif ID-3282 (width=12); UniProt=['P78545']; 1 candidate entities
+GET https://data.rcsb.org/rest/v1/core/entry/9SNL
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=9snl
+GET https://files.rcsb.org/download/9SNL.cif
+pfmc2/catalogue_v4/run/ELF3_ID-3282/ELF3_9SNL.pfmc2

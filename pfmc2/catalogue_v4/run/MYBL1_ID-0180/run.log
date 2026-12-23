@@ -1,0 +1,2 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/MYBL1_HT-SELEX_TTGCGT20NTA_AF_NNCNGTTNNNACNGTTN_1_4.pfm
+TF MYBL1 motif ID-0180 (width=17); UniProt=['P10243']; 0 candidate entities

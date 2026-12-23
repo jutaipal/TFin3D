@@ -1,0 +1,351 @@
+{
+  "schema_version": "0.2",
+  "generator_version": "0.4.0",
+  "structure_id": "8pia",
+  "model": 1,
+  "protein_chain": "B",
+  "asm_protein_chain": "B",
+  "motif_chain": "F",
+  "partner_chain": "E",
+  "asm_motif_chain": "F",
+  "asm_partner_chain": "E",
+  "coordinate_source": "rcsb_asu_cif",
+  "annotation_source": "DNAproDB",
+  "annotation_status": "dnaprodb_annotated",
+  "geometry_status": "ok",
+  "motif_id": "ID-0518",
+  "motif_match": "CGTTAAAGAGTAAAC",
+  "motif_match_padded": "CGTTAAAGAGTAAAC",
+  "is_partial_match": false,
+  "motif_offset": 3,
+  "motif_start_0based": 0,
+  "motif_end_0based": 15,
+  "information_fraction": 1.0,
+  "nucleotide_mapping": [
+    {
+      "column": 1,
+      "forward": "F.404. ",
+      "reverse": "E.318. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 2,
+      "forward": "F.405. ",
+      "reverse": "E.317. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 3,
+      "forward": "F.406. ",
+      "reverse": "E.316. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 4,
+      "forward": "F.407. ",
+      "reverse": "E.315. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 5,
+      "forward": "F.408. ",
+      "reverse": "E.314. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 6,
+      "forward": "F.409. ",
+      "reverse": "E.313. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 7,
+      "forward": "F.410. ",
+      "reverse": "E.312. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 8,
+      "forward": "F.411. ",
+      "reverse": "E.311. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 9,
+      "forward": "F.412. ",
+      "reverse": "E.310. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 10,
+      "forward": "F.413. ",
+      "reverse": "E.309. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 11,
+      "forward": "F.414. ",
+      "reverse": "E.308. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 12,
+      "forward": "F.415. ",
+      "reverse": "E.307. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 13,
+      "forward": "F.416. ",
+      "reverse": "E.306. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 14,
+      "forward": "F.417. ",
+      "reverse": "E.305. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 15,
+      "forward": "F.418. ",
+      "reverse": "E.304. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    }
+  ],
+  "geometry": {
+    "pfm_position": 6.7082960281182125,
+    "phi": 79.41404451487323,
+    "r": 21.65599288947113,
+    "z": 19.195432182949432,
+    "z_DNA": 29.07336301731427
+  },
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": 9.870906113806322,
+      "score_gap_bits": 1.9802487068063224,
+      "empirical_p": 0.009950248756218905,
+      "motif_start": 1,
+      "overlap_bp": 15,
+      "min_heavy_dist_A": 2.4988476402959985
+    },
+    "struct_fit": {
+      "resolution_A": 2.8,
+      "n_paired_bp": 21,
+      "axis_rms_A": 2.884096953032814,
+      "mean_rise_A": 3.3236034662473415,
+      "symmetry_flag": 0,
+      "total_modes": 2,
+      "symmetry_group_size": 1
+    }
+  },
+  "origin_A": [
+    -27.105090141296387,
+    1.8992349952459335,
+    47.413373947143555
+  ],
+  "com_A": [
+    -25.53540063571917,
+    10.683300744683732,
+    19.88479046588413
+  ],
+  "basis": [
+    [
+      -0.8995451010327962,
+      -0.3195923513064686,
+      -0.29779076579756364
+    ],
+    [
+      -0.13326626685779103,
+      0.8499922820390731,
+      -0.5096599087546487
+    ],
+    [
+      0.41600326119597264,
+      -0.418776610450502,
+      -0.8071972727988517
+    ]
+  ],
+  "anchor_offset_bp": 0,
+  "dnaprodb_processed_date": "2024-08-13",
+  "dnaprodb_program_versions": {
+    "msms": "2.6.1",
+    "reduce": "3.24.130724",
+    "curves": "5.3",
+    "hbplus": "3.2",
+    "x3dna-snap": "beta-r10-2017apr10",
+    "pdb2pqr": "2.1.1",
+    "x3dna": "2.3",
+    "dssr": "1.6.9",
+    "dssp": "2.0.4"
+  },
+  "dnaprodb_source": "API/cache",
+  "dnaprodb_release": "ND",
+  "assembly_chain_resolution": {
+    "E": {
+      "kind": "dna",
+      "auth_chain": "E",
+      "asm_chain": "E",
+      "mean_origin_dist_A": 3.1591,
+      "n_checked": 8,
+      "verified_by": "nucleotide_origin"
+    },
+    "F": {
+      "kind": "dna",
+      "auth_chain": "F",
+      "asm_chain": "F",
+      "mean_origin_dist_A": 3.0353,
+      "n_checked": 8,
+      "verified_by": "nucleotide_origin"
+    },
+    "A": {
+      "kind": "protein",
+      "auth_chain": "A",
+      "asm_chain": "A",
+      "mean_hbond_err_A": 0.00346,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    },
+    "B": {
+      "kind": "protein",
+      "auth_chain": "B",
+      "asm_chain": "B",
+      "mean_hbond_err_A": 0.00188,
+      "n_checked": 12,
+      "verified_by": "hbond_distance"
+    }
+  },
+  "symmetry_group_id": 2,
+  "symmetry_group_size": 1,
+  "is_symmetry_representative": true,
+  "direct_hbonds": [
+    {
+      "nucleotide": "E.306. ",
+      "residue": "B.143. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "NE2",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "E.307. ",
+      "residue": "B.158. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "NZ",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "E.308. ",
+      "residue": "B.142. ",
+      "nucleotide_atom": "N6",
+      "protein_atom": "OG",
+      "moiety": "wg"
+    },
+    {
+      "nucleotide": "E.315. ",
+      "residue": "B.203. ",
+      "nucleotide_atom": "N3",
+      "protein_atom": "NH2",
+      "moiety": "sg"
+    },
+    {
+      "nucleotide": "E.315. ",
+      "residue": "B.270. ",
+      "nucleotide_atom": "N7",
+      "protein_atom": "ND2",
+      "moiety": "wg"
+    },
+    {
+      "nucleotide": "E.316. ",
+      "residue": "B.263. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "NH1",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "E.316. ",
+      "residue": "B.270. ",
+      "nucleotide_atom": "N6",
+      "protein_atom": "OD1",
+      "moiety": "wg"
+    },
+    {
+      "nucleotide": "E.316. ",
+      "residue": "B.270. ",
+      "nucleotide_atom": "N7",
+      "protein_atom": "ND2",
+      "moiety": "wg"
+    },
+    {
+      "nucleotide": "F.403. ",
+      "residue": "B.272. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "NH1",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "F.411. ",
+      "residue": "B.130. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "N",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "F.411. ",
+      "residue": "B.131. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "N",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "F.412. ",
+      "residue": "B.130. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "NE2",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "F.412. ",
+      "residue": "B.141. ",
+      "nucleotide_atom": "N7",
+      "protein_atom": "NE2",
+      "moiety": "wg"
+    },
+    {
+      "nucleotide": "F.412. ",
+      "residue": "B.145. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "OG",
+      "moiety": "pp"
+    }
+  ]
+}

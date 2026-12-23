@@ -1,0 +1,10 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/MEIS2_HT-SELEX_TCTACT40NACA_KAE_TGACANNTGTCA_1_3.pfm
+TF MEIS2 motif ID-3473 (width=12); UniProt=['O14770']; 3 candidate entities
+pfmc2/catalogue_v4/run/MEIS2_ID-3473/MEIS2_4XRM_mode01.pfmc2
+pfmc2/catalogue_v4/run/MEIS2_ID-3473/MEIS2_4XRM_mode02.pfmc2
+pfmc2/catalogue_v4/run/MEIS2_ID-3473/MEIS2_4XRM_mode03.pfmc2
+pfmc2/catalogue_v4/run/MEIS2_ID-3473/MEIS2_4XRM_mode04.pfmc2
+pfmc2/catalogue_v4/run/MEIS2_ID-3473/MEIS2_5BNG.pfmc2
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=5eg0
+GET https://files.rcsb.org/download/5EG0.cif
+pfmc2/catalogue_v4/run/MEIS2_ID-3473/MEIS2_5EG0_retained.pfmc2

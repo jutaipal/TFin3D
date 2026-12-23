@@ -1,0 +1,7 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/NFATC1_HT-SELEX_TTCAAG40NGCC_KS_NTTTCCRNNNNYGGAAAN_1_2.pfm
+TF NFATC1 motif ID-3671 (width=18); UniProt=['O95644']; 1 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/1A66/3
+GET https://data.rcsb.org/rest/v1/core/entry/1A66
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=1a66
+GET https://files.rcsb.org/download/1A66.cif
+pfmc2/catalogue_v4/run/NFATC1_ID-3671/NFATC1_1A66_retained.pfmc2

@@ -1,0 +1,20 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/IRF3_HT-SELEX_TAAGTC40NCGT_KV_NSGAAANSGAAASSGAAASN_2_4.pfm
+TF IRF3 motif ID-3453 (width=20); UniProt=['Q14653']; 4 candidate entities
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=1t2k
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_1T2K_mode01.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_1T2K_mode02.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/2O61/3
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=2o61
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2O61_mode01.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2O61_mode02.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2O61_mode03.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2O6G_mode01.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2O6G_mode02.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2O6G_mode03.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2O6G_mode04.pfmc2
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=2pi0
+GET https://files.rcsb.org/download/2PI0.cif
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2PI0_mode01.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2PI0_mode02.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2PI0_mode03.pfmc2
+pfmc2/catalogue_v4/run/IRF3_ID-3453/IRF3_2PI0_mode04.pfmc2

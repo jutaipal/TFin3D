@@ -1,0 +1,6 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/ESRRA_HT-SELEX_TAGACC40NAGT_KO_NYCAAGGTCAN_1_3.pfm
+TF ESRRA motif ID-3562 (width=11); UniProt=['P11474']; 1 candidate entities
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=9lvp
+GET https://files.rcsb.org/download/9LVP.cif
+pfmc2/catalogue_v4/run/ESRRA_ID-3562/ESRRA_9LVP_mode01.pfmc2
+pfmc2/catalogue_v4/run/ESRRA_ID-3562/ESRRA_9LVP_mode02.pfmc2

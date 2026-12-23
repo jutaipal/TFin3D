@@ -1,0 +1,230 @@
+{
+  "structure_id": "6lmr",
+  "status": "retained",
+  "interface_count": 20,
+  "interfaces": [
+    {
+      "model": 1,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 0,
+      "pair_status": "unresolved"
+    },
+    {
+      "model": 2,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 0,
+      "pair_status": "unresolved"
+    },
+    {
+      "model": 3,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 0,
+      "pair_status": "unresolved"
+    },
+    {
+      "model": 4,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 5,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 6,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 0,
+      "pair_status": "unresolved"
+    },
+    {
+      "model": 7,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 8,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 9,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 10,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 0,
+      "pair_status": "unresolved"
+    },
+    {
+      "model": 11,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 12,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 2,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 13,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 2,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 14,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 0,
+      "pair_status": "unresolved"
+    },
+    {
+      "model": 15,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 16,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 0,
+      "pair_status": "unresolved"
+    },
+    {
+      "model": 17,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 18,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    },
+    {
+      "model": 19,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 0,
+      "pair_status": "unresolved"
+    },
+    {
+      "model": 20,
+      "interface_index": 0,
+      "protein_chains": [
+        "A"
+      ],
+      "dna_entity_id": "B1",
+      "pair_count": 1,
+      "pair_status": "mapped"
+    }
+  ],
+  "assembly_chains": {
+    "A": "A",
+    "B": "B"
+  },
+  "assembly_chain_resolution": {
+    "B": {
+      "kind": "dna",
+      "auth_chain": "B",
+      "asm_chain": "B",
+      "mean_origin_dist_A": 3.0614,
+      "n_checked": 7,
+      "verified_by": "nucleotide_origin"
+    },
+    "A": {
+      "kind": "protein",
+      "auth_chain": "A",
+      "asm_chain": "A",
+      "mean_hbond_err_A": 0.002,
+      "n_checked": 5,
+      "verified_by": "hbond_distance"
+    }
+  },
+  "unresolved_assembly_chains": []
+}

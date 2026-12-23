@@ -1,0 +1,17 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/NR4A2_HT-SELEX_TCATTG20NTTA_W_TGACCTTTAAAGGTCA_2_4.pfm
+TF NR4A2 motif ID-0688 (width=16); UniProt=['P43354']; 3 candidate entities
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=6l6l
+GET https://files.rcsb.org/download/6L6L.cif
+pfmc2/catalogue_v4/run/NR4A2_ID-0688/NR4A2_6L6L_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/6L6Q/1
+GET https://data.rcsb.org/rest/v1/core/entry/6L6Q
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=6l6q
+GET https://files.rcsb.org/download/6L6Q.cif
+pfmc2/catalogue_v4/run/NR4A2_ID-0688/NR4A2_6L6Q_mode01.pfmc2
+pfmc2/catalogue_v4/run/NR4A2_ID-0688/NR4A2_6L6Q_mode02.pfmc2
+pfmc2/catalogue_v4/run/NR4A2_ID-0688/NR4A2_6L6Q_mode03.pfmc2
+pfmc2/catalogue_v4/run/NR4A2_ID-0688/NR4A2_6L6Q_mode04.pfmc2
+GET https://data.rcsb.org/rest/v1/core/entry/7WNH
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=7wnh
+GET https://files.rcsb.org/download/7WNH.cif
+pfmc2/catalogue_v4/run/NR4A2_ID-0688/NR4A2_7WNH_retained.pfmc2

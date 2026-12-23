@@ -1,0 +1,131 @@
+{
+  "tf": "FOXG1",
+  "motif_id": "ID-0413",
+  "family": "Forkhead",
+  "config": {
+    "row": {
+      "tf": "FOXG1",
+      "motif_id": "ID-0413",
+      "family": "Forkhead",
+      "pdb": ""
+    },
+    "max_candidates": 5,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "shuffles": 200,
+    "shuffle_seed": 42,
+    "shuffled_controls": 1,
+    "dnaprodb_json": null,
+    "generator_version": "0.4.0"
+  },
+  "status": "validated",
+  "returncode": 0,
+  "elapsed_s": 4.27,
+  "validated_pfmc2": 1,
+  "total_pfmc2": 1,
+  "validation_errors": [],
+  "summary": {
+    "tf": "FOXG1",
+    "motif_id": "ID-0413",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "P55316"
+    ],
+    "generator_version": "0.4.0",
+    "shuffled_pfm_control": false,
+    "shuffle_pfm_seed": null,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "candidate_entities_total": 1,
+    "structures_retained": 1,
+    "skipped_non_human_count": 0,
+    "retrieval_status": "retrieved",
+    "structures": [
+      {
+        "entity_id": "7CBY_3",
+        "pdb": "7CBY",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          1.646
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": true,
+        "n_modes": 1,
+        "n_distinct_orientations": 1,
+        "orientation_ambiguity": "unique",
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 2.5349678030837186,
+        "failure_reasons": [],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/FOXG1_ID-0413/FOXG1_7CBY.pfmc2"
+        ],
+        "modes": [
+          {
+            "pfmc2_file": "FOXG1_7CBY.pfmc2",
+            "mode_index": 1,
+            "protein_chain": "C",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "offset": -4,
+            "is_partial": true,
+            "overlap_bp": 13,
+            "information_fraction": 0.7739504737353263,
+            "matched": "CAAAATGTAAACA",
+            "matched_padded": "----CAAAATGTAAACA",
+            "score_bits": 2.5349678030837186,
+            "score_gap_bits": 28.85032472808372,
+            "empirical_p": 0.024875621890547265,
+            "score_z": 2.291851103844101,
+            "min_heavy_dist_A": 2.6512054798897315,
+            "geometry_status": "ok",
+            "geometry_error": null,
+            "pfm_position": 13.361700885936688,
+            "phi": 176.05452660362693,
+            "r": 15.493152174137494,
+            "z": 40.658119947045265,
+            "anchor_offset_bp": -4,
+            "n_paired_bp": 16,
+            "axis_rms_A": 3.6963786204621205,
+            "mean_rise_A": 3.239144735135047,
+            "resolution_A": 1.646,
+            "annotation_source": "DNAproDB",
+            "annotation_status": "dnaprodb_annotated",
+            "known_base_cells": 52,
+            "possible_base_cells": 68,
+            "direct_base_hbonds": 5,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true,
+            "multimer_chain_count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "shuffled_controls": [
+    {
+      "rep": 1,
+      "seed": 1357,
+      "status": "validated",
+      "structures_retained": 1,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": -18.594638717624665
+    }
+  ]
+}

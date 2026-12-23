@@ -1,0 +1,21 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/NR5A2_HT-SELEX_TGCTCA40NCTG_KR_NCAAGGTCRNGACCTTGN_2_3.pfm
+TF NR5A2 motif ID-3561 (width=18); UniProt=['O00482']; 5 candidate entities
+GET https://data.rcsb.org/rest/v1/core/entry/2A66
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=2a66
+GET https://files.rcsb.org/download/2A66.cif
+pfmc2/catalogue_v4/run/NR5A2_ID-3561/NR5A2_2A66_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/5L0M/1
+GET https://data.rcsb.org/rest/v1/core/entry/5L0M
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=5l0m
+GET https://files.rcsb.org/download/5L0M.cif
+pfmc2/catalogue_v4/run/NR5A2_ID-3561/NR5A2_5L0M_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/8PKI/7
+GET https://data.rcsb.org/rest/v1/core/entry/8PKI
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=8pki
+GET https://files.rcsb.org/download/8PKI.cif
+pfmc2/catalogue_v4/run/NR5A2_ID-3561/NR5A2_8PKI_retained.pfmc2
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/8ZZZ/1
+GET https://data.rcsb.org/rest/v1/core/entry/8ZZZ
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=8zzz
+GET https://files.rcsb.org/download/8ZZZ.cif
+pfmc2/catalogue_v4/run/NR5A2_ID-3561/NR5A2_8ZZZ_retained.pfmc2

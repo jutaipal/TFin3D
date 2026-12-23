@@ -1,0 +1,7 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/SOX9_HT-SELEX_TGGGGT20NGGT_W_ATGAATRTKCAGWCAT_1_3.pfm
+TF SOX9 motif ID-0794 (width=16); UniProt=['P48436']; 1 candidate entities
+GET https://data.rcsb.org/rest/v1/core/polymer_entity/4EUW/1
+GET https://data.rcsb.org/rest/v1/core/entry/4EUW
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=4euw
+GET https://files.rcsb.org/download/4EUW.cif
+pfmc2/catalogue_v4/run/SOX9_ID-0794/SOX9_4EUW_retained.pfmc2

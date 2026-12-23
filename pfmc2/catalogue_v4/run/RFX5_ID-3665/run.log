@@ -1,0 +1,5 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/RFX5_HT-SELEX_TTGATG40NATC_KO_NYRRCAACSGTTGCYAN_2_3.pfm
+TF RFX5 motif ID-3665 (width=17); UniProt=['P48382']; 1 candidate entities
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=8zjr
+GET https://files.rcsb.org/download/8ZJR.cif
+pfmc2/catalogue_v4/run/RFX5_ID-3665/RFX5_8ZJR.pfmc2

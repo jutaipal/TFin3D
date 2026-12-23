@@ -1,0 +1,131 @@
+{
+  "tf": "THRB",
+  "motif_id": "ID-3555",
+  "family": "Nuclear_receptor",
+  "config": {
+    "row": {
+      "tf": "THRB",
+      "motif_id": "ID-3555",
+      "family": "Nuclear_receptor",
+      "pdb": ""
+    },
+    "max_candidates": 5,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "shuffles": 200,
+    "shuffle_seed": 42,
+    "shuffled_controls": 1,
+    "dnaprodb_json": null,
+    "generator_version": "0.4.0"
+  },
+  "status": "validated",
+  "returncode": 0,
+  "elapsed_s": 4.06,
+  "validated_pfmc2": 1,
+  "total_pfmc2": 1,
+  "validation_errors": [],
+  "summary": {
+    "tf": "THRB",
+    "motif_id": "ID-3555",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "P10828"
+    ],
+    "generator_version": "0.4.0",
+    "shuffled_pfm_control": false,
+    "shuffle_pfm_seed": null,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "candidate_entities_total": 1,
+    "structures_retained": 1,
+    "skipped_non_human_count": 0,
+    "retrieval_status": "retrieved",
+    "structures": [
+      {
+        "entity_id": "2NLL_4",
+        "pdb": "2NLL",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          1.9
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": true,
+        "n_modes": 1,
+        "n_distinct_orientations": 1,
+        "orientation_ambiguity": "unique",
+        "any_partial": true,
+        "any_geometry_ok": true,
+        "any_annotated": true,
+        "any_calibrated_sig": true,
+        "best_score_bits": 19.797368907646486,
+        "failure_reasons": [],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/THRB_ID-3555/THRB_2NLL.pfmc2"
+        ],
+        "modes": [
+          {
+            "pfmc2_file": "THRB_2NLL.pfmc2",
+            "mode_index": 1,
+            "protein_chain": "B",
+            "motif_chain": "D",
+            "partner_chain": "C",
+            "offset": 0,
+            "is_partial": true,
+            "overlap_bp": 18,
+            "information_fraction": 0.9455110884931512,
+            "matched": "CTGACCTGAAATGACCTG",
+            "matched_padded": "CTGACCTGAAATGACCTG-",
+            "score_bits": 19.797368907646486,
+            "score_gap_bits": 16.887981442646485,
+            "empirical_p": 0.004975124378109453,
+            "score_z": 5.420702888938641,
+            "min_heavy_dist_A": 2.644715239636306,
+            "geometry_status": "ok",
+            "geometry_error": null,
+            "pfm_position": 5.09526591833833,
+            "phi": 189.3567769919515,
+            "r": 8.865952278576856,
+            "z": 13.797074235295478,
+            "anchor_offset_bp": 0,
+            "n_paired_bp": 18,
+            "axis_rms_A": 2.545533412628564,
+            "mean_rise_A": 3.3888291049052026,
+            "resolution_A": 1.9,
+            "annotation_source": "DNAproDB",
+            "annotation_status": "dnaprodb_annotated",
+            "known_base_cells": 72,
+            "possible_base_cells": 76,
+            "direct_base_hbonds": 6,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true,
+            "multimer_chain_count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "shuffled_controls": [
+    {
+      "rep": 1,
+      "seed": 1304,
+      "status": "validated",
+      "structures_retained": 1,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": -22.321687711006007
+    }
+  ]
+}

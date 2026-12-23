@@ -1,0 +1,16 @@
+nucleotide	residue	nucleotide_atom	protein_atom	moiety
+A.14. 	D.100. 	OP2	N	pp
+A.15. 	D.100. 	OP2	OH	pp
+A.15. 	D.109. 	O6	NZ	wg
+A.15. 	D.159. 	OP1	N	pp
+A.16. 	D.113. 	OP2	NH2	pp
+B.3. 	D.114. 	OP2	NE	pp
+B.3. 	D.114. 	OP2	NH2	pp
+B.3. 	D.138. 	O3'	ND2	sr
+B.3. 	D.141. 	OP1	NE2	pp
+B.4. 	D.114. 	N7	NH1	wg
+B.4. 	D.137. 	OP1	NE	pp
+B.4. 	D.137. 	OP1	NH2	pp
+B.4. 	D.144. 	OP2	NH1	pp
+B.4. 	D.144. 	OP2	NH2	pp
+B.6. 	D.106. 	N6	OE1	wg

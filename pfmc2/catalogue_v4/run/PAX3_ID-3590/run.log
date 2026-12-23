@@ -1,0 +1,4 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/PAX3_HT-SELEX_TCAAAT40NCTG_KN_NSGTCACGSNNATTAN_1_2.pfm
+TF PAX3 motif ID-3590 (width=16); UniProt=['P23760']; 1 candidate entities
+GET https://dnaprodb.usc.edu/cgi-bin/request-data?pdbid=3cmy
+pfmc2/catalogue_v4/run/PAX3_ID-3590/PAX3_3CMY_retained.pfmc2

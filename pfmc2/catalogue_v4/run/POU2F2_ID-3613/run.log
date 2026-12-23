@@ -1,0 +1,6 @@
+GET https://raw.githubusercontent.com/MariaOsmala/TFBS/main/Data/PWMs/pfms_tab/POU2F2_HT-SELEX_TCAGCA40NCTC_KT_NCATTANNNTAATGN_1_4.pfm
+TF POU2F2 motif ID-3613 (width=15); UniProt=['P09086']; 1 candidate entities
+pfmc2/catalogue_v4/run/POU2F2_ID-3613/POU2F2_9DZM_mode01.pfmc2
+pfmc2/catalogue_v4/run/POU2F2_ID-3613/POU2F2_9DZM_mode02.pfmc2
+pfmc2/catalogue_v4/run/POU2F2_ID-3613/POU2F2_9DZM_mode03.pfmc2
+pfmc2/catalogue_v4/run/POU2F2_ID-3613/POU2F2_9DZM_mode04.pfmc2

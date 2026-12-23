@@ -1,0 +1,89 @@
+{
+  "tf": "CENPB",
+  "motif_id": "ID-0058",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "P07199"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 1,
+  "structures_retained": 1,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "1HLV_3",
+      "pdb": "1HLV",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.5
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": true,
+      "n_modes": 1,
+      "n_distinct_orientations": 1,
+      "orientation_ambiguity": "unique",
+      "any_partial": false,
+      "any_geometry_ok": true,
+      "any_annotated": true,
+      "any_calibrated_sig": true,
+      "best_score_bits": 18.879776512671317,
+      "failure_reasons": [],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/CENPB_ID-0058/CENPB_1HLV.pfmc2"
+      ],
+      "modes": [
+        {
+          "pfmc2_file": "CENPB_1HLV.pfmc2",
+          "mode_index": 1,
+          "protein_chain": "A",
+          "motif_chain": "C",
+          "partner_chain": "B",
+          "offset": 3,
+          "is_partial": false,
+          "overlap_bp": 15,
+          "information_fraction": 1.0,
+          "matched": "CCCGTTTCCAACGAA",
+          "matched_padded": "CCCGTTTCCAACGAA",
+          "score_bits": 18.879776512671317,
+          "score_gap_bits": 27.500505045671318,
+          "empirical_p": 0.004975124378109453,
+          "score_z": 5.1812711286857525,
+          "min_heavy_dist_A": 2.2879754535662653,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 7.165626309914548,
+          "phi": 116.39976050396882,
+          "r": 13.535650050315446,
+          "z": 20.432379578121292,
+          "anchor_offset_bp": 0,
+          "n_paired_bp": 21,
+          "axis_rms_A": 4.304201474122226,
+          "mean_rise_A": 3.0151988560952216,
+          "resolution_A": 2.5,
+          "annotation_source": "DNAproDB",
+          "annotation_status": "dnaprodb_annotated",
+          "known_base_cells": 58,
+          "possible_base_cells": 60,
+          "direct_base_hbonds": 9,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 1
+        }
+      ]
+    }
+  ]
+}

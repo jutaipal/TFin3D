@@ -1,0 +1,218 @@
+{
+  "tf": "BCL11B",
+  "motif_id": "ID-3732",
+  "family": "Znf_C2H2 ZF",
+  "config": {
+    "row": {
+      "tf": "BCL11B",
+      "motif_id": "ID-3732",
+      "family": "Znf_C2H2 ZF",
+      "pdb": ""
+    },
+    "max_candidates": 5,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "shuffles": 200,
+    "shuffle_seed": 42,
+    "shuffled_controls": 1,
+    "dnaprodb_json": null,
+    "generator_version": "0.4.0"
+  },
+  "status": "validated",
+  "returncode": 0,
+  "elapsed_s": 14.62,
+  "validated_pfmc2": 5,
+  "total_pfmc2": 5,
+  "validation_errors": [],
+  "summary": {
+    "tf": "BCL11B",
+    "motif_id": "ID-3732",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q9C0K0"
+    ],
+    "generator_version": "0.4.0",
+    "shuffled_pfm_control": false,
+    "shuffle_pfm_seed": null,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "candidate_entities_total": 8,
+    "structures_retained": 5,
+    "skipped_non_human_count": 0,
+    "retrieval_status": "retrieved",
+    "structures": [
+      {
+        "entity_id": "12UL_3",
+        "pdb": "12UL",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          2.81
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "failure_reasons": [
+          "mapping:no_valid_window_E1@F1"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UL_retained.pfmc2"
+        ],
+        "modes": []
+      },
+      {
+        "entity_id": "12UM_1",
+        "pdb": "12UM",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          1.93
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "failure_reasons": [
+          "mapping:no_valid_window_D1@E1"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UM_retained.pfmc2"
+        ],
+        "modes": []
+      },
+      {
+        "entity_id": "12UN_1",
+        "pdb": "12UN",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          3.03
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "failure_reasons": [
+          "mapping:no_valid_window_I1@J1"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UN_retained.pfmc2"
+        ],
+        "modes": []
+      },
+      {
+        "entity_id": "12UO_1",
+        "pdb": "12UO",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          3.05
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "failure_reasons": [
+          "mapping:no_valid_window_I1@J1"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UO_retained.pfmc2"
+        ],
+        "modes": []
+      },
+      {
+        "entity_id": "12UP_1",
+        "pdb": "12UP",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          2.83
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": null,
+        "failure_reasons": [
+          "mapping:no_valid_window_D1@E1"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/BCL11B_ID-3732/BCL11B_12UP_retained.pfmc2"
+        ],
+        "modes": []
+      }
+    ]
+  },
+  "shuffled_controls": [
+    {
+      "rep": 1,
+      "seed": 1373,
+      "status": "validated",
+      "structures_retained": 5,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": null
+    }
+  ]
+}

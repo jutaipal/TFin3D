@@ -1,0 +1,125 @@
+{
+  "tf": "FOXP3",
+  "motif_id": "ID-3398",
+  "family": "Forkhead",
+  "config": {
+    "row": {
+      "tf": "FOXP3",
+      "motif_id": "ID-3398",
+      "family": "Forkhead",
+      "pdb": ""
+    },
+    "max_candidates": 5,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "shuffles": 200,
+    "shuffle_seed": 42,
+    "shuffled_controls": 1,
+    "dnaprodb_json": null,
+    "generator_version": "0.4.0"
+  },
+  "status": "validated",
+  "returncode": 0,
+  "elapsed_s": 8.71,
+  "validated_pfmc2": 2,
+  "total_pfmc2": 2,
+  "validation_errors": [],
+  "summary": {
+    "tf": "FOXP3",
+    "motif_id": "ID-3398",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q9BZS1"
+    ],
+    "generator_version": "0.4.0",
+    "shuffled_pfm_control": false,
+    "shuffle_pfm_seed": null,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "candidate_entities_total": 2,
+    "structures_retained": 2,
+    "skipped_non_human_count": 0,
+    "retrieval_status": "retrieved",
+    "structures": [
+      {
+        "entity_id": "3QRF_2",
+        "pdb": "3QRF",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          2.8
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -8.604877790816499,
+        "failure_reasons": [
+          "mapping:best_score_-8.605_below_0.0"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/FOXP3_ID-3398/FOXP3_3QRF_retained.pfmc2"
+        ],
+        "modes": []
+      },
+      {
+        "entity_id": "4WK8_3",
+        "pdb": "4WK8",
+        "retrieved": true,
+        "identity_status": "uniprot_exact_human",
+        "resolution": [
+          3.4006
+        ],
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "dnaprodb_available": true,
+        "dnaprodb_status": "available",
+        "annotation_source": "DNAproDB",
+        "duplexes_inspected": 1,
+        "mapped": false,
+        "n_modes": 0,
+        "n_distinct_orientations": 0,
+        "orientation_ambiguity": "unmapped",
+        "any_partial": false,
+        "any_geometry_ok": false,
+        "any_annotated": false,
+        "any_calibrated_sig": false,
+        "best_score_bits": -8.604877790816499,
+        "failure_reasons": [
+          "mapping:best_score_-8.605_below_0.0"
+        ],
+        "written_files": [
+          "pfmc2/catalogue_v4/run/FOXP3_ID-3398/FOXP3_4WK8_retained.pfmc2"
+        ],
+        "modes": []
+      }
+    ]
+  },
+  "shuffled_controls": [
+    {
+      "rep": 1,
+      "seed": 1368,
+      "status": "validated",
+      "structures_retained": 2,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": -8.436570911385534
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "tf": "SOX18",
+  "motif_id": "ID-0767",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "P35713"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 0,
+  "structures_retained": 0,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "no_human_tf_dna_structures",
+  "structures": []
+}

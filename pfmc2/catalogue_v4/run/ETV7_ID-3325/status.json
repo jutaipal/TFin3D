@@ -1,0 +1,62 @@
+{
+  "tf": "ETV7",
+  "motif_id": "ID-3325",
+  "family": "Ets",
+  "config": {
+    "row": {
+      "tf": "ETV7",
+      "motif_id": "ID-3325",
+      "family": "Ets",
+      "pdb": ""
+    },
+    "max_candidates": 5,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "shuffles": 200,
+    "shuffle_seed": 42,
+    "shuffled_controls": 1,
+    "dnaprodb_json": null,
+    "generator_version": "0.4.0"
+  },
+  "status": "validated",
+  "returncode": 0,
+  "elapsed_s": 1.61,
+  "validated_pfmc2": 0,
+  "total_pfmc2": 0,
+  "validation_errors": [],
+  "summary": {
+    "tf": "ETV7",
+    "motif_id": "ID-3325",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q9Y603"
+    ],
+    "generator_version": "0.4.0",
+    "shuffled_pfm_control": false,
+    "shuffle_pfm_seed": null,
+    "min_score": 0.0,
+    "min_overlap": 6,
+    "min_info_fraction": 0.7,
+    "orientation_gap_bits": 0.5,
+    "candidate_entities_total": 0,
+    "structures_retained": 0,
+    "skipped_non_human_count": 0,
+    "retrieval_status": "no_human_tf_dna_structures",
+    "structures": []
+  },
+  "shuffled_controls": [
+    {
+      "rep": 1,
+      "seed": 1294,
+      "status": "validated",
+      "structures_retained": 0,
+      "structures_mapped": 0,
+      "structures_calibrated_sig": 0,
+      "structures_annotated": 0,
+      "modes_total": 0,
+      "best_score_bits": null
+    }
+  ]
+}

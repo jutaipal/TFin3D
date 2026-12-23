@@ -1,0 +1,89 @@
+{
+  "tf": "HIC2",
+  "motif_id": "ID-0015",
+  "motif_width": 9,
+  "uniprot_accessions": [
+    "Q96JB3"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 1,
+  "structures_retained": 1,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "7TXC_3",
+      "pdb": "7TXC",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        3.04
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": true,
+      "n_modes": 1,
+      "n_distinct_orientations": 1,
+      "orientation_ambiguity": "unique",
+      "any_partial": false,
+      "any_geometry_ok": true,
+      "any_annotated": true,
+      "any_calibrated_sig": true,
+      "best_score_bits": 9.879540847583135,
+      "failure_reasons": [],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/HIC2_ID-0015/HIC2_7TXC.pfmc2"
+      ],
+      "modes": [
+        {
+          "pfmc2_file": "HIC2_7TXC.pfmc2",
+          "mode_index": 1,
+          "protein_chain": "E",
+          "motif_chain": "A",
+          "partner_chain": "B",
+          "offset": 5,
+          "is_partial": false,
+          "overlap_bp": 9,
+          "information_fraction": 1.0,
+          "matched": "ATGCCAACA",
+          "matched_padded": "ATGCCAACA",
+          "score_bits": 9.879540847583135,
+          "score_gap_bits": 15.550991656583136,
+          "empirical_p": 0.014925373134328358,
+          "score_z": 3.021064749563424,
+          "min_heavy_dist_A": 2.241783937707597,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 5.339135144939723,
+          "phi": 113.14906346603466,
+          "r": 7.733957222092387,
+          "z": 13.665044595498232,
+          "anchor_offset_bp": 0,
+          "n_paired_bp": 16,
+          "axis_rms_A": 3.315562212096129,
+          "mean_rise_A": 3.2780982175909665,
+          "resolution_A": 3.04,
+          "annotation_source": "DNAproDB",
+          "annotation_status": "dnaprodb_annotated",
+          "known_base_cells": 36,
+          "possible_base_cells": 36,
+          "direct_base_hbonds": 12,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 1
+        }
+      ]
+    }
+  ]
+}

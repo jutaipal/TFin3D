@@ -1,0 +1,20 @@
+{
+  "tf": "BBX",
+  "motif_id": "ID-3403",
+  "motif_width": 13,
+  "uniprot_accessions": [
+    "Q8WY36"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 0,
+  "structures_retained": 0,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "no_human_tf_dna_structures",
+  "structures": []
+}

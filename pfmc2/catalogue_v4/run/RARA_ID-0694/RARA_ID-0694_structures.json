@@ -1,0 +1,83 @@
+{
+  "tf": "RARA",
+  "motif_id": "ID-0694",
+  "motif_width": 18,
+  "uniprot_accessions": [
+    "P10276"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 2,
+  "structures_retained": 2,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "1DSZ_3",
+      "pdb": "1DSZ",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        1.7
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -7.16224660182592,
+      "failure_reasons": [
+        "mapping:best_score_-7.162_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/RARA_ID-0694/RARA_1DSZ_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "6XWG_4",
+      "pdb": "6XWG",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": [
+        2.4
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -6.388171528057193,
+      "failure_reasons": [
+        "mapping:best_score_-6.388_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/RARA_ID-0694/RARA_6XWG_retained.pfmc2"
+      ],
+      "modes": []
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "tf": "NFATC1",
+  "motif_id": "ID-0187",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "O95644"
+  ],
+  "generator_version": "0.4.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 1,
+  "structures_retained": 1,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "1A66_3",
+      "pdb": "1A66",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_human",
+      "resolution": null,
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -33.20543469361484,
+      "failure_reasons": [
+        "mapping:best_score_-33.205_below_0.0"
+      ],
+      "written_files": [
+        "pfmc2/catalogue_v4/run/NFATC1_ID-0187/NFATC1_1A66_retained.pfmc2"
+      ],
+      "modes": []
+    }
+  ]
+}
