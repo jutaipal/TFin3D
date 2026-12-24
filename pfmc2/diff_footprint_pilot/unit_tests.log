@@ -9,6 +9,7 @@ test_pfm_and_strands (test_dna_motif_vector.Tests.test_pfm_and_strands) ... ok
 test_local (test_dnaprodb_io.Adapter.test_local) ... ok
 test_single_and_array (test_dnaprodb_io.Adapter.test_single_and_array) ... ok
 test_wrong_and_duplicate (test_dnaprodb_io.Adapter.test_wrong_and_duplicate) ... ok
+test_boltzmann_model_gradients_rc_and_partition_conservation (test_footprint.FootprintTests.test_boltzmann_model_gradients_rc_and_partition_conservation) ... ok
 test_diff_footprint_analytical_gradients_and_rc_equivariance (test_footprint.FootprintTests.test_diff_footprint_analytical_gradients_and_rc_equivariance) ... ok
 test_diff_footprint_exact_self_exclusion (test_footprint.FootprintTests.test_diff_footprint_exact_self_exclusion) ... ok
 test_diff_footprint_gradient_descent_learns_clash_and_opposite_groove_coop (test_footprint.FootprintTests.test_diff_footprint_gradient_descent_learns_clash_and_opposite_groove_coop) ... ok
@@ -33,6 +34,6 @@ test_pdb_fallback_detects_symmetry_duplex_and_mismatch (test_pfmc2_v3.SymmetryAn
 test_symmetry_assembly_chain_resolution (test_pfmc2_v3.SymmetryAndInventoryTests.test_symmetry_assembly_chain_resolution) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.932s
+Ran 34 tests in 0.972s
 
 OK (skipped=2)

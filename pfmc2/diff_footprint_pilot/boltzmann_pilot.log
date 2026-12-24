@@ -1,0 +1,30 @@
+Panel (8 TFs): ['SPI1', 'CREB1', 'FOXK1', 'ELK1', 'HNF4A', 'POU2F2', 'SOX4', 'SRF']; train_pairs=18, unseen_pairs=10
+
+=== N_train = 100 (mean over 3 seeds) ===
+  additive_baseline          | Seen R2= 0.059 | UNSEEN R2= 0.009±0.082 (RMSE=0.529; clash=0.551, opp=1.293, compat=0.404)
+  unconstrained_cnn          | Seen R2= 0.122 | UNSEEN R2= 0.040±0.051 (RMSE=0.521; clash=0.586, opp=1.215, compat=0.314)
+  meanfield_prior_frozen     | Seen R2= 0.411 | UNSEEN R2= 0.400±0.053 (RMSE=0.411; clash=0.402, opp=1.240, compat=0.220)
+  boltzmann_prior_frozen     | Seen R2= 0.492 | UNSEEN R2= 0.474±0.030 (RMSE=0.386; clash=0.331, opp=1.262, compat=0.261)
+  boltzmann_anchored_body6   | Seen R2= 0.504 | UNSEEN R2= 0.481±0.037 (RMSE=0.383; clash=0.329, opp=1.258, compat=0.255)
+  boltzmann_anchored_all     | Seen R2= 0.508 | UNSEEN R2= 0.481±0.040 (RMSE=0.383; clash=0.325, opp=1.266, compat=0.259)
+  boltzmann_denovo           | Seen R2= 0.091 | UNSEEN R2=-0.099±0.176 (RMSE=0.556; clash=0.565, opp=1.563, compat=0.367)
+
+=== N_train = 300 (mean over 3 seeds) ===
+  additive_baseline          | Seen R2= 0.114 | UNSEEN R2= 0.124±0.011 (RMSE=0.498; clash=0.504, opp=1.182, compat=0.429)
+  unconstrained_cnn          | Seen R2= 0.345 | UNSEEN R2= 0.203±0.144 (RMSE=0.473; clash=0.506, opp=1.254, compat=0.285)
+  meanfield_prior_frozen     | Seen R2= 0.576 | UNSEEN R2= 0.557±0.048 (RMSE=0.353; clash=0.422, opp=0.713, compat=0.197)
+  boltzmann_prior_frozen     | Seen R2= 0.578 | UNSEEN R2= 0.565±0.010 (RMSE=0.351; clash=0.365, opp=0.967, compat=0.211)
+  boltzmann_anchored_body6   | Seen R2= 0.577 | UNSEEN R2= 0.578±0.012 (RMSE=0.345; clash=0.366, opp=0.926, compat=0.207)
+  boltzmann_anchored_all     | Seen R2= 0.577 | UNSEEN R2= 0.574±0.009 (RMSE=0.347; clash=0.364, opp=0.948, compat=0.210)
+  boltzmann_denovo           | Seen R2= 0.516 | UNSEEN R2= 0.451±0.100 (RMSE=0.392; clash=0.394, opp=1.101, compat=0.251)
+
+=== N_train = 600 (mean over 3 seeds) ===
+  additive_baseline          | Seen R2= 0.111 | UNSEEN R2= 0.129±0.029 (RMSE=0.496; clash=0.514, opp=1.181, compat=0.405)
+  unconstrained_cnn          | Seen R2= 0.430 | UNSEEN R2= 0.236±0.110 (RMSE=0.464; clash=0.471, opp=1.352, compat=0.271)
+  meanfield_prior_frozen     | Seen R2= 0.567 | UNSEEN R2= 0.498±0.041 (RMSE=0.377; clash=0.443, opp=0.785, compat=0.205)
+  boltzmann_prior_frozen     | Seen R2= 0.576 | UNSEEN R2= 0.572±0.016 (RMSE=0.348; clash=0.336, opp=0.998, compat=0.234)
+  boltzmann_anchored_body6   | Seen R2= 0.598 | UNSEEN R2= 0.587±0.003 (RMSE=0.342; clash=0.340, opp=0.981, compat=0.215)
+  boltzmann_anchored_all     | Seen R2= 0.604 | UNSEEN R2= 0.592±0.004 (RMSE=0.340; clash=0.334, opp=0.995, compat=0.214)
+  boltzmann_denovo           | Seen R2= 0.490 | UNSEEN R2= 0.313±0.200 (RMSE=0.436; clash=0.425, opp=1.392, compat=0.214)
+
+Completed Boltzmann pilot in 494.1s.

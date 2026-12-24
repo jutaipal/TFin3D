@@ -618,3 +618,270 @@ def continuous_pair_clash_score(fp_a, g_start_a, strand_a, fp_b, g_start_b, stra
         body_overlap=body_ov,
         opposite_groove=opp_grv,
     )
+
+
+class BoltzmannFootprintCooccupancyModel:
+    """1-step differentiable Boltzmann partition-function 3D footprint CNN layer (pure NumPy).
+
+    Replaces iterative symmetric mean-field inhibition with exact statistical-mechanical
+    divisive partition normalization over a shell-L2-normalized C=10 DNA occupancy field:
+      z(b,u,x) = exp(a(b,u,x))
+      p(b,u,x) = z(b,u,x) / (1 + z(b,u,x) + Z_comp(b,u,x))
+    where Z_comp is the exact self-excluded competing Boltzmann weight from colliding TFs.
+    Guarantees p1 + p2 -> 1.0 for clashing pairs of arbitrary affinity ratio, p1 + p2 -> 2.0
+    for non-clashing pairs, zero oscillation, exact RC equivariance, and saturating
+    tanh(gamma * syn_raw) opposite-groove transcriptional synergy readout.
+    """
+
+    def __init__(
+        self,
+        K,
+        *,
+        half_window=10,
+        tau_z=0.5,
+        tau_phi=0.15,
+        init_footprints=None,
+        seed=0,
+    ):
+        self.K = int(K)
+        self.half_window = int(half_window)
+        self.k_len = 2 * self.half_window + 1
+        self.tau_z = float(tau_z)
+        self.tau_phi = float(tau_phi)
+        rng = np.random.default_rng(seed)
+
+        if init_footprints is not None:
+            assert len(init_footprints) == K
+            p_list = [params_from_pfmc2_footprint(fp, half_window=self.half_window) for fp in init_footprints]
+            self.groove_logits = np.stack([x["groove_logits"] for x in p_list], axis=0)
+            self.body_d_min = np.array([x["body_d_min"] for x in p_list], dtype=float)
+            self.body_d_max = np.array([x["body_d_max"] for x in p_list], dtype=float)
+            self.phi_cos = np.array([x["phi_cos"] for x in p_list], dtype=float)
+            self.phi_sin = np.array([x["phi_sin"] for x in p_list], dtype=float)
+            self.logit_h = np.array([x["logit_h"] for x in p_list], dtype=float)
+        else:
+            self.groove_logits = rng.normal(0.0, 0.3, size=(K, N_GROOVE_CH, self.k_len))
+            self.body_d_min = rng.uniform(-4.0, -1.5, size=K)
+            self.body_d_max = rng.uniform(1.5, 4.0, size=K)
+            angs = rng.uniform(0.0, 2.0 * math.pi, size=K)
+            self.phi_cos = np.cos(angs)
+            self.phi_sin = np.sin(angs)
+            self.logit_h = np.zeros(K, dtype=float)
+
+        # Snapshot initial structural priors for prior-anchored fine-tuning regularization
+        self.prior_init = dict(
+            groove_logits=self.groove_logits.copy(),
+            body_d_min=self.body_d_min.copy(),
+            body_d_max=self.body_d_max.copy(),
+            phi_cos=self.phi_cos.copy(),
+            phi_sin=self.phi_sin.copy(),
+            logit_h=self.logit_h.copy(),
+        )
+
+        # RC-symmetric clash weights: [lam_maj, lam_min, lam_bb, lam_body] (softplus >= 0)
+        self.raw_clash = np.array([0.8, 0.8, 0.0, 0.8], dtype=float)
+        # Saturating opposite-groove transcriptional synergy: w_syn_opp * tanh(softplus(raw_syn_gain) * syn_raw)
+        self.w_syn_opp = np.array(0.0, dtype=float)
+        self.raw_syn_gain = np.array(0.5, dtype=float)
+        # Per-TF affinity scale/bias and readout weights
+        self.aff_scale = np.ones(K, dtype=float)
+        self.aff_bias = np.zeros(K, dtype=float)
+        self.readout_w = np.ones(K, dtype=float)
+        self.readout_b = np.array(0.0, dtype=float)
+
+    def _expand_lam(self):
+        lam4 = _softplus(self.raw_clash)
+        lam_c = np.array([
+            lam4[0], lam4[1], lam4[2], lam4[2],
+            lam4[3], lam4[3], lam4[3], lam4[3], lam4[3], lam4[3],
+        ], dtype=float)
+        return lam_c, lam4
+
+    def forward(self, a_raw):
+        K = self.K
+        scale2 = np.concatenate([self.aff_scale, self.aff_scale])[None, :, None]
+        bias2 = np.concatenate([self.aff_bias, self.aff_bias])[None, :, None]
+        a = scale2 * a_raw + bias2
+        a_clip = np.clip(a, -25.0, 10.0)
+        z = np.exp(a_clip)  # [B, 2K, L]
+
+        F, k_cache = render_kernels_forward_and_cache(
+            self.groove_logits, self.body_d_min, self.body_d_max,
+            self.phi_cos, self.phi_sin, self.logit_h,
+            half_window=self.half_window, tau_z=self.tau_z, tau_phi=self.tau_phi,
+        )
+        # Per-TF, per-shell L2 normalization (Cauchy-Schwarz keeps pairwise overlap <= 1.0 across all motif widths!)
+        n_grv = np.sqrt(np.sum(F[:, :N_GROOVE_CH, :] ** 2, axis=(1, 2)) + 1e-8)  # [2K]
+        n_body = np.sqrt(np.sum(F[:, N_GROOVE_CH:, :] ** 2, axis=(1, 2)) + 1e-8)  # [2K]
+        F_tilde = np.empty_like(F)
+        F_tilde[:, :N_GROOVE_CH, :] = F[:, :N_GROOVE_CH, :] / n_grv[:, None, None]
+        F_tilde[:, N_GROOVE_CH:, :] = F[:, N_GROOVE_CH:, :] / n_body[:, None, None]
+
+        lam_c, lam4 = self._expand_lam()
+        lam_Ft = lam_c[None, :, None] * F_tilde  # [2K, 10, L_K]
+        S_self = np.einsum("ucj,ucj->u", F_tilde, lam_Ft)  # [2K]
+
+        # 1-step Boltzmann partition competition
+        Oz = _splat_forward(z, F_tilde)  # [B, 10, L]
+        lam_Oz = lam_c[None, :, None] * Oz  # [B, 10, L]
+        Z_raw = _correlate_forward(lam_Oz, F_tilde)  # [B, 2K, L]
+        Z_comp = Z_raw - z * S_self[None, :, None]  # exact self-exclusion (>= 0)
+        D = 1.0 + z + Z_comp
+        p = z / D  # [B, 2K, L]
+
+        # Saturating opposite-groove transcriptional synergy readout (Major ch 0 x Minor ch 1)
+        F01 = F[:, :2, :]  # [2K, 2, L_K]
+        O_p01 = _splat_forward(p, F01)  # [B, 2, L]
+        F01_self = np.einsum("uj,uj->u", F[:, 0, :], F[:, 1, :])  # [2K]
+        syn_raw = np.einsum("bl,bl->b", O_p01[:, 0, :], O_p01[:, 1, :]) - np.einsum("bul,u->b", p * p, F01_self)
+        gamma = float(_softplus(self.raw_syn_gain))
+        syn_sat = np.tanh(gamma * syn_raw)
+
+        p_sum_tf = p[:, :K, :].sum(axis=2) + p[:, K:, :].sum(axis=2)  # [B, K]
+        y_hat = p_sum_tf @ self.readout_w + float(self.readout_b) + float(self.w_syn_opp) * syn_sat
+
+        cache = dict(
+            a_raw=a_raw, a=a, z=z, F=F, k_cache=k_cache,
+            n_grv=n_grv, n_body=n_body, F_tilde=F_tilde,
+            lam_c=lam_c, lam_Ft=lam_Ft, S_self=S_self,
+            Oz=Oz, lam_Oz=lam_Oz, D=D, p=p,
+            O_p01=O_p01, F01_self=F01_self, syn_raw=syn_raw, gamma=gamma, syn_sat=syn_sat,
+            p_sum_tf=p_sum_tf,
+        )
+        return y_hat, p, cache
+
+    def backward(self, dy_hat, cache, *, train_footprints="all", dp_extra=None):
+        """Exact analytical backward pass. train_footprints: False | 'body_only' | 'all'."""
+        K = self.K
+        F = cache["F"]
+        F_tilde = cache["F_tilde"]
+        lam_c = cache["lam_c"]
+        z = cache["z"]
+        D = cache["D"]
+        p = cache["p"]
+
+        # Readout gradients
+        d_readout_w = dy_hat @ cache["p_sum_tf"]
+        d_readout_b = np.array(np.sum(dy_hat), dtype=float)
+        d_w_syn_opp = np.array(float(dy_hat @ cache["syn_sat"]), dtype=float)
+
+        w2 = np.concatenate([self.readout_w, self.readout_w])[None, :, None]
+        dp = dy_hat[:, None, None] * w2 * np.ones_like(z)
+        if dp_extra is not None:
+            dp = dp + dp_extra
+
+        dF = np.zeros_like(F)
+
+        # Backprop through saturating opposite-groove synergy: w_syn_opp * tanh(gamma * syn_raw)
+        dsyn_sat = dy_hat * float(self.w_syn_opp)
+        dtanh = dsyn_sat * (1.0 - cache["syn_sat"] ** 2)
+        d_raw_syn_gain = np.array(float(dtanh @ cache["syn_raw"]) * float(_softplus_grad(self.raw_syn_gain)), dtype=float)
+        dsyn_raw = dtanh * cache["gamma"]  # [B]
+
+        O_p01 = cache["O_p01"]
+        dO_p01 = np.empty_like(O_p01)
+        dO_p01[:, 0, :] = dsyn_raw[:, None] * O_p01[:, 1, :]
+        dO_p01[:, 1, :] = dsyn_raw[:, None] * O_p01[:, 0, :]
+        dp_syn, dF01_splat = _splat_backward(dO_p01, p, F[:, :2, :])
+        dp += dp_syn - 2.0 * dsyn_raw[:, None, None] * p * cache["F01_self"][None, :, None]
+        dF[:, :2, :] += dF01_splat
+        dF01_s = -np.einsum("b,bul->u", dsyn_raw, p * p)
+        dF[:, 0, :] += dF01_s[:, None] * F[:, 1, :]
+        dF[:, 1, :] += dF01_s[:, None] * F[:, 0, :]
+
+        # Backprop through p = z / (1 + z + Z_comp)
+        dz = dp * (1.0 - p) / D
+        dZ_comp = -dp * p / D
+
+        # Backprop through Z_comp = _correlate_forward(lam_Oz, F_tilde) - z * S_self
+        dz += dZ_comp * (-cache["S_self"][None, :, None])
+        dS_self = np.sum(dZ_comp * (-z), axis=(0, 2))  # [2K]
+
+        dlam_Oz, dFt_corr = _correlate_backward(dZ_comp, cache["lam_Oz"], F_tilde)
+        dFt = dFt_corr.copy()
+
+        # Backprop through lam_Oz = lam_c * Oz
+        d_lam_c = np.einsum("bcl,bcl->c", dlam_Oz, cache["Oz"])
+        dOz = lam_c[None, :, None] * dlam_Oz
+
+        # Backprop through Oz = _splat_forward(z, F_tilde)
+        dz_splat, dFt_splat = _splat_backward(dOz, z, F_tilde)
+        dz += dz_splat
+        dFt += dFt_splat
+
+        # Backprop through S_self[u] = sum_{c,j} lam_c * F_tilde[u,c,j]^2
+        dFt += 2.0 * dS_self[:, None, None] * cache["lam_Ft"]
+        d_lam_c += np.einsum("u,ucj->c", dS_self, F_tilde * F_tilde)
+
+        # Backprop through shell L2-normalization F_tilde -> F
+        n_grv = cache["n_grv"][:, None, None]
+        n_body = cache["n_body"][:, None, None]
+        Ft_g = F_tilde[:, :N_GROOVE_CH, :]
+        Ft_b = F_tilde[:, N_GROOVE_CH:, :]
+        dFt_g = dFt[:, :N_GROOVE_CH, :]
+        dFt_b = dFt[:, N_GROOVE_CH:, :]
+        proj_g = np.sum(dFt_g * Ft_g, axis=(1, 2), keepdims=True)
+        proj_b = np.sum(dFt_b * Ft_b, axis=(1, 2), keepdims=True)
+        dF[:, :N_GROOVE_CH, :] += (dFt_g - proj_g * Ft_g) / n_grv
+        dF[:, N_GROOVE_CH:, :] += (dFt_b - proj_b * Ft_b) / n_body
+
+        # Backprop through lam_c -> raw_clash
+        d_lam4 = np.array([
+            d_lam_c[0],
+            d_lam_c[1],
+            d_lam_c[2] + d_lam_c[3],
+            np.sum(d_lam_c[4:]),
+        ], dtype=float)
+        d_raw_clash = d_lam4 * _softplus_grad(self.raw_clash)
+
+        # Backprop through z = exp(clip(a, -25, 10))
+        a = cache["a"]
+        in_range = (a > -25.0) & (a < 10.0)
+        da = dz * z * in_range
+        d_aff_scale = np.sum(da[:, :K, :] * cache["a_raw"][:, :K, :] + da[:, K:, :] * cache["a_raw"][:, K:, :], axis=(0, 2))
+        d_aff_bias = np.sum(da[:, :K, :] + da[:, K:, :], axis=(0, 2))
+
+        grads = dict(
+            raw_clash=d_raw_clash,
+            w_syn_opp=d_w_syn_opp,
+            raw_syn_gain=d_raw_syn_gain,
+            aff_scale=d_aff_scale,
+            aff_bias=d_aff_bias,
+            readout_w=d_readout_w,
+            readout_b=d_readout_b,
+        )
+        if train_footprints:
+            fp_grads = render_kernels_backward(dF, cache["k_cache"])
+            if train_footprints == "body_only":
+                fp_grads.pop("groove_logits", None)
+            grads.update(fp_grads)
+        return grads
+
+    def param_dict(self, include_footprints="all"):
+        d = dict(
+            raw_clash=self.raw_clash,
+            w_syn_opp=self.w_syn_opp,
+            raw_syn_gain=self.raw_syn_gain,
+            aff_scale=self.aff_scale,
+            aff_bias=self.aff_bias,
+            readout_w=self.readout_w,
+            readout_b=self.readout_b,
+        )
+        if include_footprints == "body_only":
+            d.update(dict(
+                body_d_min=self.body_d_min,
+                body_d_max=self.body_d_max,
+                phi_cos=self.phi_cos,
+                phi_sin=self.phi_sin,
+                logit_h=self.logit_h,
+            ))
+        elif include_footprints:
+            d.update(dict(
+                groove_logits=self.groove_logits,
+                body_d_min=self.body_d_min,
+                body_d_max=self.body_d_max,
+                phi_cos=self.phi_cos,
+                phi_sin=self.phi_sin,
+                logit_h=self.logit_h,
+            ))
+        return d

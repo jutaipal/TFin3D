@@ -289,6 +289,57 @@ class FootprintTests(unittest.TestCase):
         self.assertGreater(y_pred[1], y_pred[2] + 0.1)
         self.assertGreater(float(model.w_opp_groove), 0.1)
 
+    def test_boltzmann_model_gradients_rc_and_partition_conservation(self):
+        from diff_footprint import BoltzmannFootprintCooccupancyModel
+
+        rng = np.random.default_rng(29)
+        B, K, L = 2, 2, 16
+        a_raw = rng.normal(-2.0, 2.0, size=(B, 2 * K, L))
+        y_true = rng.normal(1.0, 0.8, size=B)
+        m = BoltzmannFootprintCooccupancyModel(K, half_window=3, seed=9)
+        m.w_syn_opp = np.array(0.75)
+
+        def loss_fn():
+            yh, _, _ = m.forward(a_raw)
+            return 0.5 * float(np.mean((yh - y_true) ** 2))
+
+        yh, p_fin, cache = m.forward(a_raw)
+        grads = m.backward((yh - y_true) / B, cache, train_footprints="all")
+        eps = 1e-6
+        for name, arr in m.param_dict("all").items():
+            g_an = grads[name]
+            for idx in list(np.ndindex(arr.shape))[:10]:
+                orig = float(arr[idx])
+                arr[idx] = orig + eps
+                lp = loss_fn()
+                arr[idx] = orig - eps
+                lm = loss_fn()
+                arr[idx] = orig
+                gn = (lp - lm) / (2.0 * eps)
+                self.assertLess(abs(float(g_an[idx]) - gn), 1e-5, f"Boltzmann grad mismatch on {name}{idx}")
+
+        # Exact RC equivariance
+        a_rc = np.concatenate([a_raw[:, K:, ::-1], a_raw[:, :K, ::-1]], axis=1)
+        y_rc, p_rc, _ = m.forward(a_rc)
+        np.testing.assert_allclose(yh, y_rc, atol=1e-12)
+        np.testing.assert_allclose(p_rc, np.concatenate([p_fin[:, K:, ::-1], p_fin[:, :K, ::-1]], axis=1), atol=1e-12)
+
+        # Partition-function conservation: two identical clashing sites (equal OR unequal affinity) sum to ~1.0!
+        bp, c1, c2, ez, t_cols, df, dr, prot_maj = _make_ideal_duplex_and_protein(8, (3, 6), "major")
+        fp_maj = compute_structural_footprint(bp, c1, c2, ez, t_cols, df, dr, prot_maj, 8)
+        fp_maj["width"] = 8
+        mb = BoltzmannFootprintCooccupancyModel(2, half_window=5, init_footprints=[fp_maj, fp_maj])
+        # Set total normalized clash weight lambda = 1.0 (0.5 groove + 0.5 body)
+        mb.raw_clash = np.array([-0.43275, -0.43275, -0.43275, -0.43275])  # softplus(-0.43275) ~= 0.50
+        # Equal affinity clash (a1=4, a2=4) & unequal affinity clash (a1=5, a2=3) at identical pos 10
+        a_test = np.full((2, 4, 20), -25.0)
+        a_test[0, 0, 10] = 4.0; a_test[0, 1, 10] = 4.0
+        a_test[1, 0, 10] = 5.0; a_test[1, 1, 10] = 3.0
+        _, p_t, _ = mb.forward(a_test)
+        self.assertAlmostEqual(float(p_t[0, 0, 10] + p_t[0, 1, 10]), 1.0, delta=0.05)
+        self.assertAlmostEqual(float(p_t[1, 0, 10] + p_t[1, 1, 10]), 1.0, delta=0.05)
+        self.assertGreater(float(p_t[1, 0, 10]), 5.0 * float(p_t[1, 1, 10]))
+
 
 if __name__ == "__main__":
     unittest.main()
