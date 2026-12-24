@@ -204,6 +204,91 @@ class FootprintTests(unittest.TestCase):
             errs = validate_pfmc2_file(pf, 3, td)
             self.assertTrue(any("out of [0,15]" in e for e in errs), f"Expected range error, got {errs}")
 
+    def test_diff_footprint_analytical_gradients_and_rc_equivariance(self):
+        from diff_footprint import DifferentiableFootprintCooccupancyModel
+
+        rng = np.random.default_rng(13)
+        B, K, L = 2, 2, 16
+        a_raw = rng.normal(-1.5, 2.0, size=(B, 2 * K, L))
+        y_true = rng.normal(0.5, 1.0, size=B)
+        model = DifferentiableFootprintCooccupancyModel(K, half_window=3, n_steps=2, seed=5)
+        model.w_opp_groove = np.array(0.5)
+        model.w_adj_body = np.array(0.2)
+        model.w_syn_opp = np.array(0.4)
+
+        def loss_fn():
+            yh, _, _ = model.forward(a_raw)
+            return 0.5 * float(np.mean((yh - y_true) ** 2))
+
+        yh, p_fin, cache = model.forward(a_raw)
+        grads = model.backward((yh - y_true) / B, cache, train_footprints=True)
+        eps = 1e-6
+        for name, arr in model.param_dict(include_footprints=True).items():
+            g_an = grads[name]
+            for idx in list(np.ndindex(arr.shape))[:10]:
+                orig = float(arr[idx])
+                arr[idx] = orig + eps
+                lp = loss_fn()
+                arr[idx] = orig - eps
+                lm = loss_fn()
+                arr[idx] = orig
+                gn = (lp - lm) / (2.0 * eps)
+                ga = float(g_an[idx])
+                self.assertLess(abs(ga - gn), 1e-5, f"Gradient mismatch on {name}{idx}: an={ga}, num={gn}")
+
+        # Exact RC equivariance
+        a_rc = np.concatenate([a_raw[:, K:, ::-1], a_raw[:, :K, ::-1]], axis=1)
+        y_rc, p_rc, _ = model.forward(a_rc)
+        np.testing.assert_allclose(yh, y_rc, atol=1e-12)
+        p_exp = np.concatenate([p_fin[:, K:, ::-1], p_fin[:, :K, ::-1]], axis=1)
+        np.testing.assert_allclose(p_rc, p_exp, atol=1e-12)
+
+    def test_diff_footprint_exact_self_exclusion(self):
+        from diff_footprint import DifferentiableFootprintCooccupancyModel, _sigmoid
+
+        # A single isolated TF (even with BOTH Major and Minor bits set) MUST NOT self-clash or self-boost!
+        bp, c1, c2, ez, t_cols, df, dr, prot = _make_ideal_duplex_and_protein(8, (3, 6), "major")
+        fp = compute_structural_footprint(bp, c1, c2, ez, t_cols, df, dr, prot, 8)
+        fp["width"] = 8
+        fp["col_masks"] = [0, 0, 3, 3, 3, 3, 0, 0]  # both Major+Minor occupied simultaneously
+
+        model = DifferentiableFootprintCooccupancyModel(1, half_window=5, n_steps=3, init_footprints=[fp])
+        model.raw_clash = np.array([3.0, 3.0, 3.0, 3.0])
+        model.w_opp_groove = np.array(4.0)
+        a = np.full((1, 2, 20), -40.0)
+        a[0, 0, 10] = 2.0
+        _, p_fin, _ = model.forward(a)
+        self.assertAlmostEqual(float(p_fin[0, 0, 10]), float(_sigmoid(2.0)), places=10)
+
+    def test_diff_footprint_gradient_descent_learns_clash_and_opposite_groove_coop(self):
+        from diff_footprint import DifferentiableFootprintCooccupancyModel, _softplus
+        from pilot_diff_cooccupancy_cnn import adam_train
+
+        bp, c1, c2, ez, t_cols, df, dr, prot_maj = _make_ideal_duplex_and_protein(8, (3, 6), "major")
+        _, _, _, _, _, _, _, prot_min = _make_ideal_duplex_and_protein(8, (3, 6), "minor")
+        fp_maj = compute_structural_footprint(bp, c1, c2, ez, t_cols, df, dr, prot_maj, 8)
+        fp_maj["width"] = 8
+        fp_min = compute_structural_footprint(bp, c1, c2, ez, t_cols, df, dr, prot_min, 8)
+        fp_min["width"] = 8
+
+        # 3 clean archetypes: (0) Major+Major clash -> y=1.0, (1) Major+Minor coop -> y=2.6, (2) well-separated -> y=2.0
+        a = np.full((3, 4, 24), -10.0)
+        # 0: Major(+) at 10 & Major(+) at 11 (clash!)
+        a[0, 0, 10] = 3.0; a[0, 0, 11] = 3.0
+        # 1: Major(+) at 10 & Minor(+) at 10 (opposite-groove coop!)
+        a[1, 0, 10] = 3.0; a[1, 1, 10] = 3.0
+        # 2: Major(+) at 5 & Minor(+) at 19 (independent!)
+        a[2, 0, 5] = 3.0; a[2, 1, 19] = 3.0
+        y = np.array([1.0, 2.6, 2.0])
+
+        model = DifferentiableFootprintCooccupancyModel(2, half_window=5, n_steps=2, init_footprints=[fp_maj, fp_min], seed=1)
+        adam_train(model, a, y, epochs=120, batch_size=3, lr=0.05, weight_decay=0.0, train_footprints=False, seed=1)
+        y_pred, _, _ = model.forward(a)
+        # Model must recover clash < independent < opposite-groove coop!
+        self.assertLess(y_pred[0], y_pred[2] - 0.3)
+        self.assertGreater(y_pred[1], y_pred[2] + 0.1)
+        self.assertGreater(float(model.w_opp_groove), 0.1)
+
 
 if __name__ == "__main__":
     unittest.main()

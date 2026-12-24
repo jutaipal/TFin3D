@@ -37,6 +37,9 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 
 2026-12-24 (branch `pfmc2-footprint`):
 - "OK, I want to also add \"footprint\" to these, based on the structures. I want to later use that for motif matching to help the scoring (co-occupancy rules)"
+- "OK, think also how we can have simplified form that is end to end differentiable for CNNs, to allow learning the clashes and co-occupancy rules"
+- "OK, commit the idea and test"
+
 
 
 

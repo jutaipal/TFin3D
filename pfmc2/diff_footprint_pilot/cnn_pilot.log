@@ -1,0 +1,26 @@
+Panel (8 TFs): ['SPI1', 'CREB1', 'FOXK1', 'ELK1', 'HNF4A', 'POU2F2', 'SOX4', 'SRF']; train_pairs=18, heldout_unseen_pairs=10
+  Test composition (seen):   {'single': 42, 'clash': 130, 'opp_coop': 9, 'compatible': 119}
+  Test composition (unseen): {'single': 41, 'clash': 146, 'opp_coop': 13, 'compatible': 100}
+
+=== N_train = 100 (mean over 3 seeds) ===
+  additive_baseline          | Seen R2= 0.059 | UNSEEN R2= 0.009±0.082 (RMSE=0.529; clash=0.551, opp=1.293, compat=0.404)
+  unconstrained_cnn          | Seen R2= 0.122 | UNSEEN R2= 0.040±0.051 (RMSE=0.521; clash=0.586, opp=1.215, compat=0.314)
+  diff_fp_prior_frozen       | Seen R2= 0.411 | UNSEEN R2= 0.400±0.053 (RMSE=0.411; clash=0.402, opp=1.240, compat=0.220)
+  diff_fp_prior_finetuned    | Seen R2= 0.301 | UNSEEN R2= 0.189±0.058 (RMSE=0.479; clash=0.440, opp=1.516, compat=0.296)
+  diff_fp_denovo             | Seen R2= 0.130 | UNSEEN R2= 0.009±0.129 (RMSE=0.528; clash=0.480, opp=1.548, compat=0.390)
+
+=== N_train = 300 (mean over 3 seeds) ===
+  additive_baseline          | Seen R2= 0.114 | UNSEEN R2= 0.124±0.011 (RMSE=0.498; clash=0.504, opp=1.182, compat=0.429)
+  unconstrained_cnn          | Seen R2= 0.345 | UNSEEN R2= 0.203±0.144 (RMSE=0.473; clash=0.506, opp=1.254, compat=0.285)
+  diff_fp_prior_frozen       | Seen R2= 0.576 | UNSEEN R2= 0.557±0.048 (RMSE=0.353; clash=0.422, opp=0.713, compat=0.197)
+  diff_fp_prior_finetuned    | Seen R2= 0.305 | UNSEEN R2= 0.228±0.037 (RMSE=0.467; clash=0.497, opp=1.311, compat=0.249)
+  diff_fp_denovo             | Seen R2= 0.273 | UNSEEN R2= 0.212±0.048 (RMSE=0.472; clash=0.445, opp=1.383, compat=0.335)
+
+=== N_train = 600 (mean over 3 seeds) ===
+  additive_baseline          | Seen R2= 0.111 | UNSEEN R2= 0.129±0.029 (RMSE=0.496; clash=0.514, opp=1.181, compat=0.405)
+  unconstrained_cnn          | Seen R2= 0.430 | UNSEEN R2= 0.236±0.110 (RMSE=0.464; clash=0.471, opp=1.352, compat=0.271)
+  diff_fp_prior_frozen       | Seen R2= 0.567 | UNSEEN R2= 0.498±0.041 (RMSE=0.377; clash=0.443, opp=0.785, compat=0.205)
+  diff_fp_prior_finetuned    | Seen R2= 0.310 | UNSEEN R2= 0.184±0.040 (RMSE=0.480; clash=0.485, opp=1.371, compat=0.309)
+  diff_fp_denovo             | Seen R2= 0.300 | UNSEEN R2= 0.211±0.047 (RMSE=0.472; clash=0.443, opp=1.392, compat=0.337)
+
+Completed pilot in 530.2s.

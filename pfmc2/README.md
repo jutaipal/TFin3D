@@ -217,6 +217,14 @@ On branch `pfmc2-footprint`, generator v0.5.0 bumps `.pfmc2` Row 21 column 1 to 
 
 Benchmarked on 58 unique real co-bound crystal TF pairs (`638` native + screw-shifted placements): `F1 = 83.6%` (`Sens = 86.4%`, `Spec = 79.0%` in `balanced` mode; `Spec = 89.7%`, `Native Dimers OK = 72.4%` in `strict` mode) versus `F1 = 67.4%` (`0%` specificity) for 1D PFM overlap. All **415 / 415** Tier 1–3 `.pfmc2` v0.3 files (`159` motifs / `121` TFs) are validated in [atlas_v03/results.md](atlas_v03/results.md).
 
+### Differentiable 3D footprint CNN layer (`diff_footprint.py`)
+
+`diff_footprint.py` renders `.pfmc2` v0.3 Row 24 + Row 25 into a translation- and reverse-complement-equivariant `C = 10` local base-pair-frame `conv1d` kernel (`4` inner groove/backbone channels + `6` outer 60° helical-sector body channels) with exact analytical gradients, exact algebraic self-exclusion, unrolled competitive clash/cooperativity equilibrium updates, and an opposite-groove transcriptional synergy readout (`w_syn_opp`).
+
+- **Crystal-dimer continuous clash benchmark (`58` pairs / `638` placements):** `C = 6` outer helical-sector kernel achieves **`AUROC = 0.902`**, **`Best F1 = 83.5%`** (matching the discrete rule).
+- **Unseen-pair CNN pilot (`pilot_diff_cooccupancy_cnn.py`, `8` real TFs, `10` held-out unseen pairs, 3 seeds):** At `N = 100`, PFMC2-initialized `diff_fp_prior_frozen` reaches **`UNSEEN-PAIR R² = 0.400 ± 0.053`** vs `0.040 ± 0.051` for an unconstrained 2-layer 1D CNN (`10×` higher $R^2$); at `N = 300`, **`0.557 ± 0.048`** vs `0.203 ± 0.144` (`+0.354 R²`, cutting opposite-groove synergy RMSE from `1.254` to `0.713`). Unanchored fine-tuning of all 544 groove logits with zero-centered weight decay degraded unseen-pair transfer (`0.184–0.228`), showing that footprints should stay frozen during interaction warmup or use prior-centered regularization. See [diff_footprint_pilot/results.md](diff_footprint_pilot/results.md).
+
+
 
 
 
