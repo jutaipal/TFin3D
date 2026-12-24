@@ -1,0 +1,123 @@
+{
+  "tier": 3,
+  "evidence_flag": 3,
+  "com_scope_flag": 1,
+  "motif": {
+    "ID": "SOX14_HT-SELEX_TACCTA30NTCC_AH_ACAATANCATTG_1_4",
+    "old_ID": "SOX14_HT-SELEX_TACCTA30NTCC_AH_ACAATANCATTG_1_4",
+    "motif_ID": "ID-0761",
+    "symbol": "SOX14",
+    "Human_Ensemble_ID": "ENSG00000168875",
+    "clone": "DBD",
+    "family": "HMG",
+    "Lambert2018_families": "HMG/Sox",
+    "organism": "Homo_sapiens",
+    "study": "Jolma2013",
+    "experiment": "HT-SELEX",
+    "ligand": "TACCTA30NTCC",
+    "batch": "AH",
+    "seed": "ACAATANCATTG",
+    "multinomial": "1",
+    "cycle": "4",
+    "representative": "YES",
+    "short": "NA",
+    "type": "dimeric",
+    "comment": "possible binding to single stranded DNA",
+    "filename": "../../Data/PWMs/pfms_tab/SOX14_HT-SELEX_TACCTA30NTCC_AH_ACAATANCATTG_1_4.pfm",
+    "IC": "19.5457424360101",
+    "length": "12",
+    "consensus": "ACAMTAMCATTG",
+    "kld_between_revcomp": "105.677924781642",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "300636",
+    "threshold": "2.46344596206",
+    "phyloP_threshold": "1.80094358529685"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-24",
+  "uniprot_accessions": [
+    "O95416"
+  ],
+  "template_tier": 2,
+  "template_tf": "SOX18",
+  "template_motif_id": "ID-0767",
+  "template_pdb": "4Y60",
+  "template_entity": "4Y60_1",
+  "dbd_seq_id": 0.6027,
+  "dbd_aligned_len": 73,
+  "pfm_alignment": {
+    "strand": "+",
+    "offset": 1,
+    "overlap_bp": 12,
+    "q_width": 12,
+    "t_width": 15,
+    "q_ic_fraction": 1.0,
+    "t_ic_fraction": 0.7762895140311913,
+    "score": 0.829836925108247,
+    "mean_col_pearson": 0.949540166256247,
+    "top_gap": 0.09537366373778633
+  },
+  "pfm_alignment_emp_p": 0.005,
+  "symmetry_group_id": 1,
+  "symmetry_group_size": 1,
+  "is_symmetry_representative": true,
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": 0.829836925108247,
+      "score_gap_bits": 0.09537366373778633,
+      "empirical_p": 0.004975124378109453,
+      "motif_start": 1,
+      "overlap_bp": 12,
+      "min_heavy_dist_A": 2.630146094801143
+    },
+    "struct_fit": {
+      "resolution_A": 1.75,
+      "n_paired_bp": 15,
+      "axis_rms_A": 5.912347530258834,
+      "mean_rise_A": 2.768748014103687,
+      "symmetry_flag": 0,
+      "total_modes": 1,
+      "symmetry_group_size": 1
+    }
+  },
+  "pfmc2_format_version": "0.3",
+  "geometry_version": "0.4.0",
+  "footprint_version": "0.5.0",
+  "footprint": {
+    "envelope": {
+      "dna_pos_min": 3.7369629825315056,
+      "dna_pos_max": 15.186501455855346,
+      "body_pos_min": 3.163044908230288,
+      "body_pos_max": 14.76184150940152,
+      "phi_start": 168.2567453253029,
+      "phi_span": 93.25955786104609,
+      "r_min_A": 0.47687738135790503,
+      "r_max_A": 37.466766448064746
+    },
+    "envelope_raw": {
+      "body_pos_min_raw": 2.2924595286003533,
+      "body_pos_max_raw": 15.240561437384878,
+      "phi_start_raw": 63.6395524395811,
+      "phi_span_raw": 226.1316878938601,
+      "contact_phi_start": 157.35605538661102,
+      "contact_phi_span": 109.95479993203855,
+      "r_max_raw_A": 39.76359422822354
+    },
+    "col_masks": [
+      "ND",
+      "ND",
+      "ND",
+      0,
+      0,
+      8,
+      0,
+      14,
+      14,
+      15,
+      15,
+      14
+    ],
+    "n_prot_atoms": 625,
+    "n_contact_atoms": 132
+  }
+}

@@ -26,6 +26,7 @@ from Bio.Align import PairwiseAligner, substitution_matrices
 from batch_pfmc2 import _load_cached_chains
 from benchmark_paralog_transfer import _project_com_in_mapping_frame, _reconstruct_duplex_geom
 from dna_motif_vector import B_RISE, B_TWIST, read_pfm
+from footprint import compute_structural_footprint
 from generate_pfmc2 import (
     FORMAT_VERSION,
     ROOT,
@@ -51,11 +52,11 @@ from pilot_orthologs import fetch_human_uniprot_seq
 def align_query_seq_to_template_chain(query_seq, t_chain_dict):
     """Align full human query UniProt sequence to observed template PDB chain.
 
-    Returns (seq_identity, aligned_len, t_dbd_core_com, t_full_com).
+    Returns (seq_identity, aligned_len, t_dbd_core_com, t_full_com, core_res_keys).
     """
     t_res = _ca_residues(t_chain_dict)
     if len(t_res) < 20 or len(query_seq) < 20:
-        return 0.0, 0, None, None
+        return 0.0, 0, None, None, []
     t_seq = "".join(r[2] for r in t_res)
     aligner = PairwiseAligner()
     aligner.mode = "local"
@@ -64,7 +65,7 @@ def align_query_seq_to_template_chain(query_seq, t_chain_dict):
     aligner.extend_gap_score = -0.5
     alns = aligner.align(query_seq, t_seq)
     if not len(alns):
-        return 0.0, 0, None, None
+        return 0.0, 0, None, None, []
     best = alns[0]
     qb, tb = best.aligned
     matched = ident = 0
@@ -76,9 +77,10 @@ def align_query_seq_to_template_chain(query_seq, t_chain_dict):
             if query_seq[qi] == t_seq[ti]:
                 ident += 1
     if matched < 20:
-        return 0.0, matched, None, None
+        return 0.0, matched, None, None, []
     core_res = [t_res[i] for i in sorted(set(t_idx))]
-    return float(ident / matched), int(matched), mass_weighted_com(core_res), mass_weighted_com(t_res)
+    core_keys = [r[0] for r in core_res]
+    return float(ident / matched), int(matched), mass_weighted_com(core_res), mass_weighted_com(t_res), core_keys
 
 
 def load_clean_templates(tier1_run, tier2_dir, cache_dir):
@@ -140,6 +142,8 @@ def load_clean_templates(tier1_run, tier2_dir, cache_dir):
                     dict(
                         meta=m, mapping=mapping, prov=prov,
                         prot_chain_dict=chains[aprot],
+                        dna_fwd_chain=chains.get(mapping["asm_motif_chain"]),
+                        dna_rev_chain=chains.get(mapping["asm_partner_chain"]),
                         duplex_geom=_reconstruct_duplex_geom(mapping, chains),
                     )
                 )
@@ -195,6 +199,8 @@ def load_clean_templates(tier1_run, tier2_dir, cache_dir):
                         dict(
                             meta=m, mapping=mapping, prov=prov,
                             prot_chain_dict=chains[aprot],
+                            dna_fwd_chain=chains.get(mapping["asm_motif_chain"]),
+                            dna_rev_chain=chains.get(mapping["asm_partner_chain"]),
                             duplex_geom=_reconstruct_duplex_geom(mapping, chains),
                         )
                     )
@@ -252,7 +258,7 @@ def transfer_one_motif(
         skey = (t["pdb"], tm0["mapping"]["asm_protein_chain"])
         if skey not in seq_cache:
             seq_cache[skey] = align_query_seq_to_template_chain(q_seq, tm0["prot_chain_dict"])
-        seq_id, aln_len, _, _ = seq_cache[skey]
+        seq_id, aln_len, _, _, _ = seq_cache[skey]
         if aln_len < min_dbd_len or seq_id < min_dbd_id:
             continue
         alns = align_pfms(q_pfm, t["pfm"], min_overlap=5, min_ic_fraction=0.5)
@@ -303,7 +309,7 @@ def transfer_one_motif(
 
     transferred = []
     for tm in valid_tmodes:
-        sid_m, aln_len_m, t_dbd_com, _ = align_query_seq_to_template_chain(q_seq, tm["prot_chain_dict"])
+        sid_m, aln_len_m, t_dbd_com, _, core_keys_m = align_query_seq_to_template_chain(q_seq, tm["prot_chain_dict"])
         if t_dbd_com is None:
             continue
         t_dbd_proj = _project_com_in_mapping_frame(tm["mapping"], t_dbd_com, tm["duplex_geom"])
@@ -330,7 +336,7 @@ def transfer_one_motif(
             q_lo = max(0, -a_use["offset"]) if a_use["strand"] == "+" else max(0, (a_use["offset"] + q_width) - t["width"])
             transferred.append(
                 dict(
-                    tm=tm, aln=a_use, seq_id=sid_m, aln_len=aln_len_m,
+                    tm=tm, aln=a_use, seq_id=sid_m, aln_len=aln_len_m, core_res_keys=core_keys_m,
                     q_start_1based=int(q_lo) + 1,
                     geometry={k: float(pred[k]) if np.isfinite(pred[k]) else None for k in ("pfm_position", "phi", "r", "z")},
                     anchor_offset_bp=int(pred.get("anchor_offset_bp", 0)),
@@ -341,7 +347,7 @@ def transfer_one_motif(
         return dict(tf=tf, motif_id=mid, family=fam, tier=3, status="no_in_motif_transferred_mode", n_modes=0)
 
     n_clusters = _cluster_symmetry_modes(transferred)
-    # Emit validated PFMC2 v0.2 files (only for real runs, not shuffled controls!)
+    # Emit validated PFMC2 v0.3 files (only for real runs, not shuffled controls!)
     mode_summaries = []
     if shuffle_seed is None and out_root is not None:
         out = out_root / f"{tf}_{mid}"
@@ -371,6 +377,20 @@ def transfer_one_motif(
                 total_modes=len(transferred),
                 symmetry_group_size=item["symmetry_group_size"],
             )
+            fp_obj = None
+            if tm["duplex_geom"] is not None and tm.get("dna_fwd_chain") and tm.get("dna_rev_chain"):
+                try:
+                    fp_obj = compute_structural_footprint(
+                        *tm["duplex_geom"],
+                        tm["dna_fwd_chain"],
+                        tm["dna_rev_chain"],
+                        tm["prot_chain_dict"],
+                        q_width,
+                        prot_res_keys=item["core_res_keys"],
+                        q_aln=a_use,
+                    )
+                except Exception:
+                    fp_obj = None
             _write_pfmc2(
                 prefix.with_suffix(".pfmc2"),
                 q_pfm,
@@ -391,6 +411,7 @@ def transfer_one_motif(
                 geom_prog_line=f"homology_transfer\t{VERSION}",
                 motif_fit=mf,
                 struct_fit=sf,
+                footprint=fp_obj,
             )
             prov = {
                 "tier": 3,
@@ -413,6 +434,7 @@ def transfer_one_motif(
                 "symmetry_group_size": item["symmetry_group_size"],
                 "is_symmetry_representative": item["is_symmetry_representative"],
                 "fit_stats": {"motif_fit": mf, "struct_fit": sf},
+                "footprint": fp_obj,
                 "pfmc2_format_version": FORMAT_VERSION,
                 "geometry_version": VERSION,
             }

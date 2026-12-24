@@ -1,0 +1,252 @@
+{
+  "elapsed_s": 76.97,
+  "motifs_covered": {
+    "tier1": 66,
+    "tier2": 13,
+    "tier3": 80,
+    "total": 159
+  },
+  "files_emitted": {
+    "tier1": 227,
+    "tier2": 31,
+    "tier3": 157,
+    "total": 415
+  },
+  "validation_errors": 0,
+  "validation_error_sample": [],
+  "rep_footprint_summary": {
+    "n_reps": 355,
+    "med_dna_span_bp": 8.22,
+    "med_body_span_bp": 8.64,
+    "med_phi_span_deg": 135.6,
+    "med_r_max_A": 29.1,
+    "overhang_beyond_pfm_reps": 227,
+    "overhang_beyond_pfm_pct": 63.9
+  },
+  "family_footprint_summary": {
+    "Nuclear receptor": {
+      "n_reps": 67,
+      "med_dna_span_bp": 7.6,
+      "med_phi_span_deg": 130.3,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 0.0
+    },
+    "Homeodomain": {
+      "n_reps": 58,
+      "med_dna_span_bp": 7.95,
+      "med_phi_span_deg": 135.6,
+      "med_major_cols": 5.0,
+      "med_minor_cols": 3.0
+    },
+    "POU": {
+      "n_reps": 35,
+      "med_dna_span_bp": 7.86,
+      "med_phi_span_deg": 136.8,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 0.0
+    },
+    "Ets": {
+      "n_reps": 29,
+      "med_dna_span_bp": 8.98,
+      "med_phi_span_deg": 148.0,
+      "med_major_cols": 7.0,
+      "med_minor_cols": 0.0
+    },
+    "bZIP": {
+      "n_reps": 21,
+      "med_dna_span_bp": 7.1,
+      "med_phi_span_deg": 169.6,
+      "med_major_cols": 8.0,
+      "med_minor_cols": 0.0
+    },
+    "IRF": {
+      "n_reps": 18,
+      "med_dna_span_bp": 12.24,
+      "med_phi_span_deg": 113.7,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 0.0
+    },
+    "Forkhead": {
+      "n_reps": 14,
+      "med_dna_span_bp": 9.89,
+      "med_phi_span_deg": 110.7,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 0.0
+    },
+    "MADS": {
+      "n_reps": 14,
+      "med_dna_span_bp": 8.04,
+      "med_phi_span_deg": 134.3,
+      "med_major_cols": 2.0,
+      "med_minor_cols": 5.0
+    },
+    "TBX": {
+      "n_reps": 9,
+      "med_dna_span_bp": 9.68,
+      "med_phi_span_deg": 149.0,
+      "med_major_cols": 3.0,
+      "med_minor_cols": 5.0
+    },
+    "EBF": {
+      "n_reps": 8,
+      "med_dna_span_bp": 15.09,
+      "med_phi_span_deg": 121.1,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 5.0
+    },
+    "HMG": {
+      "n_reps": 7,
+      "med_dna_span_bp": 11.45,
+      "med_phi_span_deg": 168.1,
+      "med_major_cols": 2.0,
+      "med_minor_cols": 7.0
+    },
+    "HSF": {
+      "n_reps": 7,
+      "med_dna_span_bp": 8.35,
+      "med_phi_span_deg": 95.2,
+      "med_major_cols": 7.0,
+      "med_minor_cols": 0.0
+    },
+    "MEIS": {
+      "n_reps": 7,
+      "med_dna_span_bp": 6.65,
+      "med_phi_span_deg": 117.1,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 0.0
+    },
+    "C2H2 ZF": {
+      "n_reps": 6,
+      "med_dna_span_bp": 9.9,
+      "med_phi_span_deg": 302.1,
+      "med_major_cols": 11.0,
+      "med_minor_cols": 1.0
+    },
+    "MAD": {
+      "n_reps": 6,
+      "med_dna_span_bp": 9.32,
+      "med_phi_span_deg": 98.9,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 0.0
+    },
+    "NRF": {
+      "n_reps": 6,
+      "med_dna_span_bp": 8.2,
+      "med_phi_span_deg": 163.6,
+      "med_major_cols": 5.0,
+      "med_minor_cols": 0.0
+    },
+    "PAX Homeodomain": {
+      "n_reps": 6,
+      "med_dna_span_bp": 7.95,
+      "med_phi_span_deg": 153.3,
+      "med_major_cols": 5.0,
+      "med_minor_cols": 3.0
+    },
+    "bHLH": {
+      "n_reps": 6,
+      "med_dna_span_bp": 8.3,
+      "med_phi_span_deg": 164.9,
+      "med_major_cols": 5.5,
+      "med_minor_cols": 0.0
+    },
+    "DM": {
+      "n_reps": 4,
+      "med_dna_span_bp": 6.72,
+      "med_phi_span_deg": 216.3,
+      "med_major_cols": 3.5,
+      "med_minor_cols": 1.0
+    },
+    "NFI": {
+      "n_reps": 4,
+      "med_dna_span_bp": 8.81,
+      "med_phi_span_deg": 126.5,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 0.0
+    },
+    "E2F": {
+      "n_reps": 3,
+      "med_dna_span_bp": 11.62,
+      "med_phi_span_deg": 187.0,
+      "med_major_cols": 8.0,
+      "med_minor_cols": 4.0
+    },
+    "NA": {
+      "n_reps": 3,
+      "med_dna_span_bp": 7.29,
+      "med_phi_span_deg": 120.7,
+      "med_major_cols": 5.0,
+      "med_minor_cols": 0.0
+    },
+    "RHD IPT": {
+      "n_reps": 3,
+      "med_dna_span_bp": 7.92,
+      "med_phi_span_deg": 184.0,
+      "med_major_cols": 5.0,
+      "med_minor_cols": 0.0
+    },
+    "Znf GATA": {
+      "n_reps": 3,
+      "med_dna_span_bp": 10.59,
+      "med_phi_span_deg": 187.1,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 5.0
+    },
+    "BTB aka POZ Znf C2H2 ZF": {
+      "n_reps": 2,
+      "med_dna_span_bp": 9.34,
+      "med_phi_span_deg": 316.0,
+      "med_major_cols": 10.0,
+      "med_minor_cols": 0.0
+    },
+    "CP2": {
+      "n_reps": 2,
+      "med_dna_span_bp": 7.0,
+      "med_phi_span_deg": 106.6,
+      "med_major_cols": 5.0,
+      "med_minor_cols": 2.0
+    },
+    "NFAT": {
+      "n_reps": 2,
+      "med_dna_span_bp": 11.25,
+      "med_phi_span_deg": 144.4,
+      "med_major_cols": 7.0,
+      "med_minor_cols": 0.0
+    },
+    "CENPB": {
+      "n_reps": 1,
+      "med_dna_span_bp": 17.76,
+      "med_phi_span_deg": 192.3,
+      "med_major_cols": 10.0,
+      "med_minor_cols": 6.0
+    },
+    "CUT": {
+      "n_reps": 1,
+      "med_dna_span_bp": 10.76,
+      "med_phi_span_deg": 227.3,
+      "med_major_cols": 9.0,
+      "med_minor_cols": 2.0
+    },
+    "Irf": {
+      "n_reps": 1,
+      "med_dna_span_bp": 11.99,
+      "med_phi_span_deg": 135.7,
+      "med_major_cols": 6.0,
+      "med_minor_cols": 0.0
+    },
+    "T box": {
+      "n_reps": 1,
+      "med_dna_span_bp": 9.68,
+      "med_phi_span_deg": 149.0,
+      "med_major_cols": 3.0,
+      "med_minor_cols": 5.0
+    },
+    "Znf LIM Homeodomain": {
+      "n_reps": 1,
+      "med_dna_span_bp": 7.48,
+      "med_phi_span_deg": 131.3,
+      "med_major_cols": 5.0,
+      "med_minor_cols": 0.0
+    }
+  }
+}

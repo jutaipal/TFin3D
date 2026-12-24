@@ -24,6 +24,7 @@ import numpy as np
 
 from dna_motif_vector import BASES, calculate_paired_geometry, pwm_from_pfm, read_pfm
 from dnaprodb_inventory import extract_interface_duplexes, inventory, parse_dnaprodb_id
+from footprint import compute_structural_footprint
 from generate_pfmc2 import (
     FORMAT_VERSION,
     RCSB,
@@ -343,6 +344,16 @@ def process_ortholog_motif(row, cache, out_root, known_tf_symbols, args):
                     symmetry_flag=sym_flag, total_modes=len(modes),
                     symmetry_group_size=m["symmetry_group_size"],
                 )
+                fp_obj = None
+                if geom is not None and m["asm_motif_chain"] in chains and m["asm_partner_chain"] in chains and m["asm_protein_chain"] in chains:
+                    try:
+                        fp_obj = compute_structural_footprint(
+                            geom["bp"], geom["c1"], geom["c2"], geom["basis"][2], geom["paired_columns"],
+                            chains[m["asm_motif_chain"]], chains[m["asm_partner_chain"]], chains[m["asm_protein_chain"]],
+                            width,
+                        )
+                    except Exception:
+                        fp_obj = None
                 _write_pfmc2(
                     prefix.with_suffix(".pfmc2"), matrix, m["rows"], m["geometry"], motif, pmid, pdb,
                     contact_prog_line, 1, m["motif_chain"], m["partner_chain"], m["protein_chain"],
@@ -351,7 +362,7 @@ def process_ortholog_motif(row, cache, out_root, known_tf_symbols, args):
                     int(geom["pfm_position_reference"] != "observed_interpolation") if geom else "ND",
                     0,
                     geom_prog_line=f"dna_motif_vector\t{VERSION}" if geom else "ND\tND",
-                    motif_fit=mf, struct_fit=sf,
+                    motif_fit=mf, struct_fit=sf, footprint=fp_obj,
                 )
                 prov = {
                     "tier": 2, "evidence_flag": 2, "motif": motif, "motif_source": ROOT,
@@ -368,6 +379,7 @@ def process_ortholog_motif(row, cache, out_root, known_tf_symbols, args):
                     "score_bits": m["hit"]["score"], "score_gap_bits": m["score_gap_bits"],
                     "shuffled_calibration": m["cal"], "geometry_status": m["geom_status"],
                     "fit_stats": {"motif_fit": mf, "struct_fit": sf},
+                    "footprint": fp_obj,
                     "chains": {
                         "motif_chain": m["motif_chain"], "partner_chain": m["partner_chain"],
                         "protein_chain": m["protein_chain"], "author_protein_chain": m["author_protein_chain"],

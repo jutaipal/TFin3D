@@ -206,5 +206,17 @@ On branch `pfmc2-homology-transfer`, we benchmarked paralog transfer via leave-o
 - **Tier 3 (`evidence_flag = 3`, `com_scope_flag = 1`):** Gated paralog DBD-core coordinate transfers (`tier3_paralogs.py`, `80` motifs / `55` additional TFs; `157/157` `.pfmc2` files validated) for non-C2H2 families (`dbd_seq_id >= 0.40` over `>= 35 aa`, PFM alignment `score >= 0.65`, 200-shuffle `p <= 0.05`, in-aligned-window guard, all 12 contact rows strictly `ND`). End-to-end column-shuffled PFM negative control FP rate: `3/225` (`1.33%`).
 - **Combined clean coverage:** `159/401` motifs (`39.7%`; `154/299 = 51.5%` non-C2H2) and `121/297` human TFs (`40.7%`; `116/214 = 54.2%` non-C2H2), with `97` C2H2 ZF motifs (`78` TFs) explicitly reserved for Tier-4 co-folding. See [tiered_atlas/results.md](tiered_atlas/results.md).
 
+## PFMC2 format revision 0.3 (25 rows): Dual-shell 3D structural footprints (24 December 2026)
+
+On branch `pfmc2-footprint`, generator v0.5.0 bumps `.pfmc2` Row 21 column 1 to `0.3` and appends two numbers-only structural footprint rows (`footprint.py`) for downstream motif-matching co-occupancy and steric-clash scoring:
+
+| Row | Content (tab-separated, numbers or `ND`) |
+|---:|---|
+|24|Dual-shell 3D cylindrical envelope (8 numbers, `p02–p98` core): `dna_pos_min`, `dna_pos_max` (DNA-contacting protein heavy atoms `<= 5.0 Å` to bound duplex, capturing overhangs `< 1` or `> W`), `body_pos_min`, `body_pos_max`, `phi_start`, `phi_span` (global PFM base-1 azimuthal wedge in degrees matching Row 17), `r_min_A`, `r_max_A`|
+|25|Per-motif-column chemical DNA groove/backbone occupancy (`W` integers `0..15` or `ND` if unobserved, `<= 4.5 Å` heavy-atom cutoff): `+1` major-groove base, `+2` minor-groove base, `+4` forward-strand backbone, `+8` reverse-strand backbone|
+
+Benchmarked on 58 unique real co-bound crystal TF pairs (`638` native + screw-shifted placements): `F1 = 83.6%` (`Sens = 86.4%`, `Spec = 79.0%` in `balanced` mode; `Spec = 89.7%`, `Native Dimers OK = 72.4%` in `strict` mode) versus `F1 = 67.4%` (`0%` specificity) for 1D PFM overlap. All **415 / 415** Tier 1–3 `.pfmc2` v0.3 files (`159` motifs / `121` TFs) are validated in [atlas_v03/results.md](atlas_v03/results.md).
+
+
 
 

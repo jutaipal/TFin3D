@@ -45,14 +45,15 @@ from dnaprodb_inventory import (
     resolve_assembly_chains,
 )
 from dnaprodb_io import load_local, select_record
+from footprint import compute_structural_footprint
 from partial_alignment import (
     calibrate_with_shuffled_pfms,
     partial_hits,
     shuffle_pfm_columns,
 )
 
-VERSION = "0.4.0"
-FORMAT_VERSION = "0.2"
+VERSION = "0.5.0"
+FORMAT_VERSION = "0.3"
 ROOT = "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/"
 RCSB = "https://data.rcsb.org/rest/v1/core/"
 UNIPROT = "https://rest.uniprot.org/uniprotkb/search"
@@ -733,7 +734,9 @@ def _write_pfmc2(
     geom_prog_line=None,
     motif_fit=None,
     struct_fit=None,
+    footprint=None,
 ):
+    width = matrix.shape[1]
     lines = ["\t".join(f"{x:g}" for x in row) for row in matrix]
     lines += ["\t".join(row) for row in rows]
     if geom is not None:
@@ -745,6 +748,9 @@ def _write_pfmc2(
         g_line = "ND\tND\tND\tND"
     mf = motif_fit or {}
     sf = struct_fit or {}
+    fp = footprint or {}
+    env = fp.get("envelope") or {}
+    col_masks = fp.get("col_masks")
     row22 = "\t".join(
         (
             _fmt_num(mf.get("score_bits"), 4),
@@ -766,6 +772,22 @@ def _write_pfmc2(
             _fmt_num(sf.get("symmetry_group_size"), 0),
         )
     )
+    row24 = "\t".join(
+        (
+            _fmt_num(env.get("dna_pos_min"), 2),
+            _fmt_num(env.get("dna_pos_max"), 2),
+            _fmt_num(env.get("body_pos_min"), 2),
+            _fmt_num(env.get("body_pos_max"), 2),
+            _fmt_num(env.get("phi_start"), 2),
+            _fmt_num(env.get("phi_span"), 2),
+            _fmt_num(env.get("r_min_A"), 2),
+            _fmt_num(env.get("r_max_A"), 2),
+        )
+    )
+    if col_masks is not None and len(col_masks) == width:
+        row25 = "\t".join("ND" if x == "ND" or x is None else str(int(x)) for x in col_masks)
+    else:
+        row25 = "\t".join(["ND"] * width)
     lines += [
         g_line,
         "\t".join(map(str, (PMIDS.get(motif["study"], "ND"), pmid, pdb, motif["motif_ID"]))),
@@ -789,6 +811,8 @@ def _write_pfmc2(
         ),
         row22,
         row23,
+        row24,
+        row25,
     ]
     path.write_text("\n".join(lines) + "\n")
 
@@ -1422,6 +1446,28 @@ def _process_structure(
                 total_modes=len(modes),
                 symmetry_group_size=m["symmetry_group_size"],
             )
+            fp_obj = None
+            if (
+                geom is not None
+                and chains is not None
+                and m.get("asm_motif_chain") in chains
+                and m.get("asm_partner_chain") in chains
+                and m.get("asm_protein_chain") in chains
+            ):
+                try:
+                    fp_obj = compute_structural_footprint(
+                        geom["bp"],
+                        geom["c1"],
+                        geom["c2"],
+                        geom["basis"][2],
+                        geom["paired_columns"],
+                        chains[m["asm_motif_chain"]],
+                        chains[m["asm_partner_chain"]],
+                        chains[m["asm_protein_chain"]],
+                        width,
+                    )
+                except Exception:
+                    fp_obj = None
             _write_pfmc2(
                 prefix.with_suffix(".pfmc2"),
                 matrix,
@@ -1442,6 +1488,7 @@ def _process_structure(
                 geom_prog_line=f"dna_motif_vector\t{VERSION}" if geom is not None else "ND\tND",
                 motif_fit=motif_fit,
                 struct_fit=struct_fit,
+                footprint=fp_obj,
             )
             with prefix.with_name(prefix.name + "_backbone.tsv").open("w") as f:
                 f.write("column\tnucleotide\tphosphate_hbonds\tsugar_hbonds\n")
@@ -1500,6 +1547,7 @@ def _process_structure(
                 "geometry_status": m["geometry_status"],
                 "geometry_error": m["geometry_error"],
                 "fit_stats": {"motif_fit": motif_fit, "struct_fit": struct_fit},
+                "footprint": fp_obj,
                 "structure_Pmid": pmid,
                 "geometry_version": VERSION,
                 "pfmc2_format_version": FORMAT_VERSION,

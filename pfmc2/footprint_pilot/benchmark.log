@@ -1,0 +1,22 @@
+Loaded 58 unique crystal co-bound TF chain pairs across 19 families.
+
+=== BENCHMARK (body_trim_frac=0.02, n_pairs=58, pos=301, neg=291, native=58) ===
+  Baseline 1a: 1D PFM overlap >=1bp      | Sens=100.0% (301/301) | Spec=  0.0% (  0/291) | NativeDimersOK=  0.0% ( 0/58) | F1= 67.4%
+  Baseline 1b: 1D PFM overlap >=3bp      | Sens=100.0% (301/301) | Spec=  0.0% (  0/291) | NativeDimersOK=  0.0% ( 0/58) | F1= 67.4%
+  Baseline 2:  1D DNA-contact >=2bp      | Sens= 83.1% (250/301) | Spec= 57.4% (167/291) | NativeDimersOK= 37.9% (22/58) | F1= 74.1%
+  PFMC2 v0.3 Hybrid (balanced)           | Sens= 86.4% (260/301) | Spec= 79.0% (230/291) | NativeDimersOK= 60.3% (35/58) | F1= 83.6%
+  PFMC2 v0.3 Hybrid (strict)             | Sens= 74.1% (223/301) | Spec= 89.7% (261/291) | NativeDimersOK= 72.4% (42/58) | F1= 80.5%
+
+=== BENCHMARK (body_trim_frac=0.05, n_pairs=58, pos=301, neg=291, native=58) ===
+  Baseline 1a: 1D PFM overlap >=1bp      | Sens=100.0% (301/301) | Spec=  0.0% (  0/291) | NativeDimersOK=  0.0% ( 0/58) | F1= 67.4%
+  Baseline 1b: 1D PFM overlap >=3bp      | Sens=100.0% (301/301) | Spec=  0.0% (  0/291) | NativeDimersOK=  0.0% ( 0/58) | F1= 67.4%
+  Baseline 2:  1D DNA-contact >=2bp      | Sens= 83.1% (250/301) | Spec= 57.4% (167/291) | NativeDimersOK= 37.9% (22/58) | F1= 74.1%
+  PFMC2 v0.3 Hybrid (balanced)           | Sens= 80.4% (242/301) | Spec= 84.9% (247/291) | NativeDimersOK= 62.1% (36/58) | F1= 82.5%
+  PFMC2 v0.3 Hybrid (strict)             | Sens= 60.1% (181/301) | Spec= 94.5% (275/291) | NativeDimersOK= 75.9% (44/58) | F1= 72.7%
+
+=== BENCHMARK (body_trim_frac=0.0, n_pairs=58, pos=301, neg=291, native=58) ===
+  Baseline 1a: 1D PFM overlap >=1bp      | Sens=100.0% (301/301) | Spec=  0.0% (  0/291) | NativeDimersOK=  0.0% ( 0/58) | F1= 67.4%
+  Baseline 1b: 1D PFM overlap >=3bp      | Sens=100.0% (301/301) | Spec=  0.0% (  0/291) | NativeDimersOK=  0.0% ( 0/58) | F1= 67.4%
+  Baseline 2:  1D DNA-contact >=2bp      | Sens= 83.1% (250/301) | Spec= 57.4% (167/291) | NativeDimersOK= 37.9% (22/58) | F1= 74.1%
+  PFMC2 v0.3 Hybrid (balanced)           | Sens= 96.3% (290/301) | Spec= 52.6% (153/291) | NativeDimersOK= 27.6% (16/58) | F1= 79.6%
+  PFMC2 v0.3 Hybrid (strict)             | Sens= 94.4% (284/301) | Spec= 60.1% (175/291) | NativeDimersOK= 34.5% (20/58) | F1= 81.0%

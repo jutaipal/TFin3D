@@ -44,8 +44,13 @@ def validate_pfmc2_file(pf_path, expected_tier, cache_dir):
     prov = json.loads(prov_path.read_text())
 
     lines = pf_path.read_text().splitlines()
-    if len(lines) != 23:
-        return [f"{pf_path.name}: expected 23 lines, got {len(lines)}"]
+    if len(lines) not in (23, 25):
+        return [f"{pf_path.name}: expected 23 (v0.2) or 25 (v0.3) lines, got {len(lines)}"]
+    fmt_ver = lines[20].split("\t")[0] if len(lines) >= 21 else ""
+    if fmt_ver == "0.3" and len(lines) != 25:
+        return [f"{pf_path.name}: v0.3 requires 25 lines, got {len(lines)}"]
+    if fmt_ver == "0.2" and len(lines) != 23:
+        return [f"{pf_path.name}: v0.2 requires 23 lines, got {len(lines)}"]
 
     # Check PFM rows 1-4 against cached PFM file
     pfm_file = cache_dir / Path(prov["motif"]["filename"]).name
@@ -100,8 +105,8 @@ def validate_pfmc2_file(pf_path, expected_tier, cache_dir):
     if len(r21) != 9:
         errors.append(f"row 21: expected 9 fields, got {len(r21)}")
     else:
-        if r21[0] != FORMAT_VERSION:
-            errors.append(f"row 21: version {r21[0]} != {FORMAT_VERSION}")
+        if r21[0] not in ("0.2", "0.3"):
+            errors.append(f"row 21: unsupported version {r21[0]}")
         if int(r21[6]) != expected_tier:
             errors.append(f"row 21: evidence_flag {r21[6]} != {expected_tier}")
         exp_com = 1 if expected_tier == 3 else 0
@@ -143,6 +148,48 @@ def validate_pfmc2_file(pf_path, expected_tier, cache_dir):
         for idx, (k, pl) in enumerate(checks23):
             if not _fmt_check(r23[idx], sf.get(k), pl):
                 errors.append(f"row 23[{idx}] ({k}): '{r23[idx]}' != prov {sf.get(k)}")
+
+    # Row 24 (8-number cylindrical footprint envelope) & Row 25 (W-column 4-bit groove occupancy) for v0.3
+    if fmt_ver == "0.3":
+        r24 = lines[23].split("\t")
+        r25 = lines[24].split("\t")
+        if len(r24) != 8 or not all(_is_num_or_nd(t) for t in r24):
+            errors.append(f"row 24: expected 8 numeric/ND fields, got '{lines[23]}'")
+        else:
+            if r24[0] != "ND" and r24[1] != "ND" and float(r24[0]) > float(r24[1]) + 1e-6:
+                errors.append(f"row 24: dna_pos_min > dna_pos_max ({r24[0]} > {r24[1]})")
+            if r24[2] != "ND" and r24[3] != "ND" and float(r24[2]) > float(r24[3]) + 1e-6:
+                errors.append(f"row 24: body_pos_min > body_pos_max ({r24[2]} > {r24[3]})")
+            if r24[4] != "ND" and not (0.0 <= float(r24[4]) <= 360.0):
+                errors.append(f"row 24: phi_start out of [0,360]: {r24[4]}")
+            if r24[5] != "ND" and not (0.0 <= float(r24[5]) <= 360.0):
+                errors.append(f"row 24: phi_span out of [0,360]: {r24[5]}")
+            if r24[6] != "ND" and r24[7] != "ND" and (float(r24[6]) < 0.0 or float(r24[6]) > float(r24[7]) + 1e-6):
+                errors.append(f"row 24: invalid radial bounds ({r24[6]}, {r24[7]})")
+            fp_prov = prov.get("footprint") or {}
+            env = fp_prov.get("envelope") or {}
+            if env:
+                r24_keys = ("dna_pos_min", "dna_pos_max", "body_pos_min", "body_pos_max", "phi_start", "phi_span", "r_min_A", "r_max_A")
+                for idx, k in enumerate(r24_keys):
+                    if not _fmt_check(r24[idx], env.get(k), 2):
+                        errors.append(f"row 24[{idx}] ({k}): '{r24[idx]}' != prov {env.get(k)}")
+        if len(r25) != width:
+            errors.append(f"row 25: width {len(r25)} != {width}")
+        else:
+            for t in r25:
+                if t != "ND":
+                    try:
+                        iv = int(t)
+                        if not (0 <= iv <= 15):
+                            errors.append(f"row 25: bitmask out of [0,15]: {t}")
+                    except ValueError:
+                        errors.append(f"row 25: non-integer token {t}")
+            cm = (prov.get("footprint") or {}).get("col_masks")
+            if cm is not None and len(cm) == width:
+                for idx, (t, exp) in enumerate(zip(r25, cm)):
+                    exp_s = "ND" if exp == "ND" or exp is None else str(int(exp))
+                    if t != exp_s:
+                        errors.append(f"row 25[{idx}]: '{t}' != prov '{exp_s}'")
 
     # Tier-specific provenance checks
     if expected_tier == 2:

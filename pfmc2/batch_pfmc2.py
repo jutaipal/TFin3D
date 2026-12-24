@@ -60,13 +60,25 @@ def validate(pf, cache):
             raise ValueError(message)
 
     rows = [x.split("\t") for x in pf.read_text().splitlines()]
-    require(len(rows) in (21, 23) and len(rows[0]) > 0, "Wrong PFMC2 dimensions")
+    require(len(rows) in (21, 23, 25) and len(rows[0]) > 0, "Wrong PFMC2 dimensions")
     fmt_ver = rows[20][0] if len(rows) >= 21 and rows[20] else ""
-    if fmt_ver == "0.2":
-        require(len(rows) == 23, "PFMC2 0.2 requires 23 rows")
+    if fmt_ver in ("0.2", "0.3"):
+        exp_rows = 25 if fmt_ver == "0.3" else 23
+        require(len(rows) == exp_rows, f"PFMC2 {fmt_ver} requires {exp_rows} rows")
         require(len(rows[21]) == 6, "Row 22 requires 6 numeric fields")
         require(len(rows[22]) == 7, "Row 23 requires 7 numeric fields")
-        for r_idx in (21, 22):
+        num_rows = (21, 22, 23) if fmt_ver == "0.3" else (21, 22)
+        if fmt_ver == "0.3":
+            require(len(rows[23]) == 8, "Row 24 requires 8 numeric fields")
+            require(len(rows[24]) == len(rows[0]), "Row 25 width mismatch")
+            for val in rows[24]:
+                if val != "ND":
+                    try:
+                        iv = int(val)
+                        require(0 <= iv <= 15, f"Row 25 bitmask out of 0..15: {val}")
+                    except ValueError:
+                        raise ValueError(f"Non-integer value {val!r} in row 25")
+        for r_idx in num_rows:
             for val in rows[r_idx]:
                 if val != "ND":
                     try:
@@ -94,7 +106,7 @@ def validate(pf, cache):
     pdb = rows[17][2]
     require(rows[17][3] == motif["motif_ID"], "Motif ID mismatch")
 
-    if fmt_ver == "0.2" and "fit_stats" in prov:
+    if fmt_ver in ("0.2", "0.3") and "fit_stats" in prov:
         mf = prov["fit_stats"]["motif_fit"]
         sf = prov["fit_stats"]["struct_fit"]
         r22_keys = ("score_bits", "score_gap_bits", "empirical_p", "motif_start", "overlap_bp", "min_heavy_dist_A")
@@ -111,6 +123,19 @@ def validate(pf, cache):
                 require(cell == "ND", f"Row 23 {k} expected ND, got {cell}")
             else:
                 require(cell != "ND" and abs(float(cell) - float(v)) < 1e-2, f"Row 23 {k} mismatch")
+    if fmt_ver == "0.3" and prov.get("footprint"):
+        env = prov["footprint"].get("envelope") or {}
+        r24_keys = ("dna_pos_min", "dna_pos_max", "body_pos_min", "body_pos_max", "phi_start", "phi_span", "r_min_A", "r_max_A")
+        for cell, k in zip(rows[23], r24_keys):
+            v = env.get(k)
+            if v is None:
+                require(cell == "ND", f"Row 24 {k} expected ND, got {cell}")
+            else:
+                require(cell != "ND" and abs(float(cell) - float(v)) < 0.02, f"Row 24 {k} mismatch")
+        cm = prov["footprint"].get("col_masks") or []
+        if len(cm) == m:
+            for cell, exp in zip(rows[24], cm):
+                require(cell == ("ND" if exp == "ND" or exp is None else str(int(exp))), "Row 25 mismatch")
 
     # Verify exact human TF entity identity from cached polymer entity JSON.
     entity = json.loads((cache / f"{prov['PDB_entity']}.json").read_text())
