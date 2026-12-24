@@ -1,0 +1,14 @@
+{
+  "tf": "ZNF396",
+  "motif_id": "ID-3771",
+  "family": "SCAN_Znf_C2H2 ZF",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "Q96N95"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

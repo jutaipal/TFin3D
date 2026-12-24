@@ -1,0 +1,14 @@
+{
+  "tf": "FOXA1",
+  "motif_id": "ID-1391",
+  "family": "Forkhead",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "P55317"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

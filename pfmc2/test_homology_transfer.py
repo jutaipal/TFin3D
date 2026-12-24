@@ -98,6 +98,88 @@ class HomologyTransferTests(unittest.TestCase):
         q_full_in_t = res["R_q_to_t"] @ res["q_full_com"] + res["t_q_to_t"]
         self.assertGreater(np.linalg.norm(q_full_in_t - res["t_full_com"]), 50.0)
 
+    def test_bystander_chain_filter(self):
+        from generate_pfmc2 import _filter_bystander_modes
+
+        modes = [
+            # Genuine in-motif binder (kept)
+            {"geometry": {"pfm_position": 4.2}, "annotation_source": "DNAproDB", "direct_base_hbonds": 3},
+            # Bystander grazing chain outside motif with 0 direct base H bonds (filtered)
+            {"geometry": {"pfm_position": -0.76}, "annotation_source": "DNAproDB", "direct_base_hbonds": 0},
+            {"geometry": {"pfm_position": 12.1}, "annotation_source": "DNAproDB", "direct_base_hbonds": 0},
+            # Out-of-motif chain WITH direct base H bonds (kept)
+            {"geometry": {"pfm_position": 0.2}, "annotation_source": "DNAproDB", "direct_base_hbonds": 2},
+            # In-motif chain with 0 direct base H bonds (e.g. shape/backbone binder, kept)
+            {"geometry": {"pfm_position": 5.0}, "annotation_source": "DNAproDB", "direct_base_hbonds": 0},
+            # PDB fallback (contacts unknown -> ND, must not be filtered)
+            {"geometry": {"pfm_position": -1.5}, "annotation_source": "PDB_fallback", "direct_base_hbonds": 0},
+        ]
+        kept, n_filt = _filter_bystander_modes(modes, width=10)
+        self.assertEqual(n_filt, 2)
+        self.assertEqual(len(kept), 4)
+        self.assertEqual([m["geometry"]["pfm_position"] for m in kept], [4.2, 0.2, 5.0, -1.5])
+
+    def test_verify_ortholog_entity_rejects_human_and_paralogs(self):
+        from tier2_orthologs import verify_ortholog_entity
+
+        known = {"SOX4", "SOX9", "SOX10", "RUNX1", "RUNX2"}
+        # Human entity -> rejected for Tier 2
+        e_human = {"rcsb_entity_source_organism": [{"ncbi_taxonomy_id": 9606, "rcsb_gene_name": [{"value": "SOX4"}]}]}
+        ok, reason, _, _ = verify_ortholog_entity(e_human, "SOX4", known)
+        self.assertFalse(ok)
+        self.assertEqual(reason, "human_entity_not_tier2")
+
+        # Mouse SOX4 querying SOX4 -> accepted with gene match
+        e_ortho = {"rcsb_entity_source_organism": [{"ncbi_taxonomy_id": 10090, "rcsb_gene_name": [{"value": "Sox4"}]}]}
+        ok, reason, _, gmatch = verify_ortholog_entity(e_ortho, "SOX4", known)
+        self.assertTrue(ok)
+        self.assertTrue(gmatch)
+        self.assertEqual(reason, "ortholog_gene_match")
+
+        # Mouse SOX9 querying SOX10 -> rejected as explicit paralog conflict
+        e_para = {"rcsb_entity_source_organism": [{"ncbi_taxonomy_id": 10090, "rcsb_gene_name": [{"value": "Sox9"}]}]}
+        ok, reason, _, _ = verify_ortholog_entity(e_para, "SOX10", known)
+        self.assertFalse(ok)
+        self.assertTrue(reason.startswith("paralog_gene_conflict"))
+
+    def test_tier3_pfmc2_validator_enforces_nd_contacts_and_gates(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from audit_tiered_atlas import validate_pfmc2_file
+        from generate_pfmc2 import _write_pfmc2
+
+        pfm = _make_pfm("AACAAT", hi=97.0, lo=1.0)
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            pf = td / "SOX8_3U2B_t3.pfmc2"
+            mf = dict(score_bits=0.64, score_gap_bits=0.02, empirical_p=0.01, motif_start=1, overlap_bp=6, min_heavy_dist_A=2.7)
+            sf = dict(resolution_A=2.4, n_paired_bp=16, axis_rms_A=1.2, mean_rise_A=3.3, symmetry_flag=0, total_modes=2, symmetry_group_size=1)
+            _write_pfmc2(
+                pf, pfm, [["ND"] * 6 for _ in range(12)],
+                dict(pfm_position=3.5, phi=270.0, r=16.0, z=10.0),
+                {"study": "ND", "motif_ID": "ID-TEST", "filename": "missing_ok.pfm"},
+                "12345", "3U2B", "ND\tND", 1, "B", "A", "C", 0, 3, 0, 1,
+                geom_prog_line="homology_transfer\t0.4.0", motif_fit=mf, struct_fit=sf,
+            )
+            prov = {
+                "motif": {"filename": "missing_ok.pfm"},
+                "dbd_seq_id": 0.64,
+                "dbd_aligned_len": 75,
+                "pfm_alignment": {"score": 0.64, "top_gap": 0.02},  # near-tied secondary mode (top=0.66 >= 0.65)
+                "pfm_alignment_emp_p": 0.01,
+                "fit_stats": {"motif_fit": mf, "struct_fit": sf},
+            }
+            (td / "SOX8_3U2B_t3_provenance.json").write_text(json.dumps(prov))
+            self.assertEqual(validate_pfmc2_file(pf, 3, td), [])
+
+            # Inject a non-ND contact cell -> validator MUST reject Tier-3 contact copying!
+            lines = pf.read_text().splitlines()
+            lines[4] = "1\tND\tND\tND\tND\tND"
+            pf.write_text("\n".join(lines) + "\n")
+            errs = validate_pfmc2_file(pf, 3, td)
+            self.assertTrue(any("all ND" in e for e in errs), f"Expected all ND error, got {errs}")
+
 
 if __name__ == "__main__":
     unittest.main()

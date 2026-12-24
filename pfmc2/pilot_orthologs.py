@@ -34,10 +34,23 @@ from partial_alignment import calibrate_with_shuffled_pfms, partial_hits
 
 
 def fetch_human_uniprot_seq(acc, cache):
+    import os, threading, time
+    from urllib.error import HTTPError
     p = cache / f"uniprot_seq_{acc}.fasta"
     if not p.exists():
         url = f"https://rest.uniprot.org/uniprotkb/{acc}.fasta"
-        p.write_bytes(urlopen(url, timeout=30).read())
+        for attempt in range(5):
+            try:
+                data = urlopen(url, timeout=30).read()
+                tmp = p.with_name(f".{p.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+                tmp.write_bytes(data)
+                os.replace(tmp, p)
+                break
+            except HTTPError as ex:
+                if ex.code in (429, 500, 502, 503) and attempt < 4:
+                    time.sleep(1.5 * (attempt + 1))
+                    continue
+                raise
     lines = [l.strip() for l in p.read_text().splitlines() if l.strip() and not l.startswith(">")]
     return "".join(lines)
 

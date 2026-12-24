@@ -1,0 +1,83 @@
+{
+  "tf": "NR6A1",
+  "motif_id": "ID-3556",
+  "family": "Nuclear_receptor",
+  "motif_width": 17,
+  "uniprot_accessions": [
+    "Q15406"
+  ],
+  "tier": 2,
+  "status": "mapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": true,
+  "structures": [
+    {
+      "entity_id": "5KRB_2",
+      "pdb": "5KRB",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 2,
+      "n_clusters": 2,
+      "any_calibrated_sig": true,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "NR6A1_5KRB_t2_mode01.pfmc2",
+          "pdb": "5KRB",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 0.9865,
+          "dbd_aln_len": 74,
+          "protein_chain": "B",
+          "motif_chain": "A",
+          "partner_chain": "E",
+          "score_bits": 10.829118527523018,
+          "empirical_p": 0.004975124378109453,
+          "is_partial": true,
+          "geometry_status": "ok",
+          "pfm_position": 8.46307037137174,
+          "phi": 289.7642392024017,
+          "r": 13.055738881487335,
+          "z": 24.423351292561915,
+          "resolution_A": 2.101,
+          "axis_rms_A": 3.0728622146325537,
+          "mean_rise_A": 3.3613034111523707,
+          "known_base_cells": 60,
+          "possible_base_cells": 68,
+          "direct_base_hbonds": 3,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        },
+        {
+          "pfmc2_file": "NR6A1_5KRB_t2_mode02.pfmc2",
+          "pdb": "5KRB",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 0.9878,
+          "dbd_aln_len": 82,
+          "protein_chain": "G",
+          "motif_chain": "A",
+          "partner_chain": "E",
+          "score_bits": 10.829118527523018,
+          "empirical_p": 0.004975124378109453,
+          "is_partial": true,
+          "geometry_status": "ok",
+          "pfm_position": 14.379916470149418,
+          "phi": 165.9373346115952,
+          "r": 17.74926022974817,
+          "z": 44.53105811837941,
+          "resolution_A": 2.101,
+          "axis_rms_A": 3.0728622146325537,
+          "mean_rise_A": 3.3613034111523707,
+          "known_base_cells": 60,
+          "possible_base_cells": 68,
+          "direct_base_hbonds": 8,
+          "symmetry_group_id": 2,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    }
+  ]
+}

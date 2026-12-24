@@ -1,0 +1,14 @@
+{
+  "tf": "ID4",
+  "motif_id": "ID-0324",
+  "family": "bHLH",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "P47928"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

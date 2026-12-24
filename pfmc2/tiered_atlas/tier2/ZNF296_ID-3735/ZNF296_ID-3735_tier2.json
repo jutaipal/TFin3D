@@ -1,0 +1,14 @@
+{
+  "tf": "ZNF296",
+  "motif_id": "ID-3735",
+  "family": "Znf_C2H2 ZF",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "Q8WUU4"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

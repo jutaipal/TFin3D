@@ -1,0 +1,14 @@
+{
+  "tf": "TEAD1",
+  "motif_id": "ID-0288",
+  "family": "TEA",
+  "motif_width": 17,
+  "uniprot_accessions": [
+    "P28347"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

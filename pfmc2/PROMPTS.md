@@ -32,4 +32,8 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, can we extend the pfme2 to related TFs using structural alignment? so that it would cover all or most human TFs? would that be the best future direction for the repo?"
 - "OK, please go on. try also the ones we already have to see if the paralog approach gives wrong angles for known cases"
 
+2026-12-23 (branch `pfmc2-homology-transfer`):
+- "please go on"
+
+
 

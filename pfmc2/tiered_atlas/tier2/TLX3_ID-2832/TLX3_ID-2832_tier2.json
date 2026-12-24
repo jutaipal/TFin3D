@@ -1,0 +1,14 @@
+{
+  "tf": "TLX3",
+  "motif_id": "ID-2832",
+  "family": "Homeodomain",
+  "motif_width": 22,
+  "uniprot_accessions": [
+    "O43711"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

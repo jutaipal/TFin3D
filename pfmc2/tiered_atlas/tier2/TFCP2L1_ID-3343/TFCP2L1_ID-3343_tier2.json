@@ -1,0 +1,14 @@
+{
+  "tf": "TFCP2L1",
+  "motif_id": "ID-3343",
+  "family": "CP2",
+  "motif_width": 16,
+  "uniprot_accessions": [
+    "Q9NZI6"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

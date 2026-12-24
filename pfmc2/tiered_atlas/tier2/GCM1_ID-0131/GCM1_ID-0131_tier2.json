@@ -1,0 +1,14 @@
+{
+  "tf": "GCM1",
+  "motif_id": "ID-0131",
+  "family": "GCM",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "Q9NP62"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

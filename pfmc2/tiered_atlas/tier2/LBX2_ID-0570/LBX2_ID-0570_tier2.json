@@ -1,0 +1,14 @@
+{
+  "tf": "LBX2",
+  "motif_id": "ID-0570",
+  "family": "Homeodomain",
+  "motif_width": 13,
+  "uniprot_accessions": [
+    "Q6XYB7"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

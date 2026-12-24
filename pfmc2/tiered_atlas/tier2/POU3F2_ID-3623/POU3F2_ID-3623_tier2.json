@@ -1,0 +1,41 @@
+{
+  "tf": "POU3F2",
+  "motif_id": "ID-3623",
+  "family": "POU",
+  "motif_width": 18,
+  "uniprot_accessions": [
+    "P20265"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 2,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "7XRC_1",
+      "pdb": "7XRC",
+      "organism": "Mus",
+      "coordinate_source": "rcsb_assembly1_cif",
+      "symmetry_remapped": true,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    },
+    {
+      "entity_id": "2XSD_3",
+      "pdb": "2XSD",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

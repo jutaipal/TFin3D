@@ -1,0 +1,14 @@
+{
+  "tf": "TFAP2A",
+  "motif_id": "ID-0294",
+  "family": "TFAP",
+  "motif_width": 13,
+  "uniprot_accessions": [
+    "P05549"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

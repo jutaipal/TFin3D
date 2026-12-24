@@ -1,0 +1,14 @@
+{
+  "tf": "TBX20",
+  "motif_id": "ID-0270",
+  "family": "TBX",
+  "motif_width": 16,
+  "uniprot_accessions": [
+    "Q9UMR3"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

@@ -1,0 +1,14 @@
+{
+  "tf": "ZBTB43",
+  "motif_id": "ID-3918",
+  "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+  "motif_width": 20,
+  "uniprot_accessions": [
+    "O43298"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

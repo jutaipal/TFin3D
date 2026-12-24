@@ -1,0 +1,14 @@
+{
+  "tf": "CUX2",
+  "motif_id": "ID-3353",
+  "family": "CUT_Homeodomain",
+  "motif_width": 12,
+  "uniprot_accessions": [
+    "O14529"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

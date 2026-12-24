@@ -1,0 +1,14 @@
+{
+  "tf": "CREB3L1",
+  "motif_id": "ID-3200",
+  "family": "bZIP",
+  "motif_width": 13,
+  "uniprot_accessions": [
+    "Q96BA8"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

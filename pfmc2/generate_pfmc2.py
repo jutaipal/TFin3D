@@ -793,6 +793,28 @@ def _write_pfmc2(
     path.write_text("\n".join(lines) + "\n")
 
 
+def _filter_bystander_modes(modes, width):
+    """Filter out bystander grazing contacts (COM outside motif window with 0 direct base H bonds)."""
+    if not modes:
+        return [], 0
+    non_bystander = []
+    n_bystander = 0
+    for m in modes:
+        g = m.get("geometry")
+        pos = g.get("pfm_position") if g else None
+        is_bystander = (
+            pos is not None
+            and (pos < 0.5 or pos > width + 0.5)
+            and m.get("annotation_source") == "DNAproDB"
+            and m.get("direct_base_hbonds", 0) == 0
+        )
+        if is_bystander:
+            n_bystander += 1
+        else:
+            non_bystander.append(m)
+    return non_bystander, n_bystander
+
+
 def _process_structure(
     eid,
     tf,
@@ -1322,6 +1344,11 @@ def _process_structure(
                             chemical_modifications={},
                         )
                     )
+
+    # Filter out bystander grazing contacts (COM outside motif window with 0 direct base H bonds).
+    modes, n_bystander = _filter_bystander_modes(modes, width)
+    if n_bystander:
+        failure_reasons.append(f"mapping:filtered_{n_bystander}_bystander_out_of_motif_0hb")
 
     # Sort modes deterministically and cluster symmetry-equivalent binding modes.
     modes.sort(

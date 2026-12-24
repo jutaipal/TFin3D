@@ -1,0 +1,14 @@
+{
+  "tf": "XPA",
+  "motif_id": "ID-3863",
+  "family": "Znf_XPA",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "P23025"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

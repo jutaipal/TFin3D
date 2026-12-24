@@ -1,0 +1,310 @@
+{
+  "schema_version": "0.2",
+  "generator_version": "0.4.0",
+  "structure_id": "1cit",
+  "model": 1,
+  "protein_chain": "A",
+  "asm_protein_chain": "A",
+  "motif_chain": "B",
+  "partner_chain": "C",
+  "asm_motif_chain": "B",
+  "asm_partner_chain": "C",
+  "coordinate_source": "rcsb_asu_cif",
+  "annotation_source": "DNAproDB",
+  "geometry_status": "ok",
+  "motif_id": "ID-3520",
+  "motif_match": "AAAAGGTCAT",
+  "motif_start_0based": 0,
+  "motif_end_0based": 10,
+  "nucleotide_mapping": [
+    {
+      "column": 1,
+      "forward": "B.405. ",
+      "reverse": "C.431. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 2,
+      "forward": "B.406. ",
+      "reverse": "C.430. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 3,
+      "forward": "B.407. ",
+      "reverse": "C.429. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 4,
+      "forward": "B.408. ",
+      "reverse": "C.428. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 5,
+      "forward": "B.409. ",
+      "reverse": "C.427. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 6,
+      "forward": "B.410. ",
+      "reverse": "C.426. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 7,
+      "forward": "B.411. ",
+      "reverse": "C.425. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 8,
+      "forward": "B.412. ",
+      "reverse": "C.424. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 9,
+      "forward": "B.413. ",
+      "reverse": "C.423. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    },
+    {
+      "column": 10,
+      "forward": "B.414. ",
+      "reverse": "C.422. ",
+      "observed": true,
+      "paired": true,
+      "mismatched": false
+    }
+  ],
+  "geometry": {
+    "pfm_position": 6.581270764110774,
+    "phi": 266.194993922321,
+    "r": 10.768920148323033,
+    "z": 18.994014769208018,
+    "z_DNA": 27.9479942482387
+  },
+  "origin_A": [
+    -0.5015000179409981,
+    4.468499958515167,
+    11.91450023651123
+  ],
+  "com_A": [
+    -19.654692838186797,
+    -3.3541768835040475,
+    18.89326588880757
+  ],
+  "basis": [
+    [
+      -0.012854234763010711,
+      0.7312461935679233,
+      0.6819925021883163
+    ],
+    [
+      0.016042344670581205,
+      0.6821118840338407,
+      -0.7310718301489085
+    ],
+    [
+      -0.9997886835857505,
+      0.001543389849499146,
+      -0.020498929768277663
+    ]
+  ],
+  "anchor_offset_bp": 0,
+  "dnaprodb_source": "API/cache",
+  "symmetry_group_id": 1,
+  "symmetry_group_size": 1,
+  "is_symmetry_representative": true,
+  "direct_hbonds": [
+    {
+      "nucleotide": "B.407. ",
+      "residue": "A.242. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "N",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "B.408. ",
+      "residue": "A.244. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "N",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "B.408. ",
+      "residue": "A.312. ",
+      "nucleotide_atom": "N3",
+      "protein_atom": "N",
+      "moiety": "sg"
+    },
+    {
+      "nucleotide": "B.409. ",
+      "residue": "A.244. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "OH",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "B.409. ",
+      "residue": "A.253. ",
+      "nucleotide_atom": "O6",
+      "protein_atom": "NZ",
+      "moiety": "wg"
+    },
+    {
+      "nucleotide": "B.409. ",
+      "residue": "A.303. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "N",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.423. ",
+      "residue": "A.258. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "NE",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.423. ",
+      "residue": "A.258. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "NH2",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.423. ",
+      "residue": "A.282. ",
+      "nucleotide_atom": "O3'",
+      "protein_atom": "OD1",
+      "moiety": "sr"
+    },
+    {
+      "nucleotide": "C.424. ",
+      "residue": "A.258. ",
+      "nucleotide_atom": "N7",
+      "protein_atom": "NH1",
+      "moiety": "wg"
+    },
+    {
+      "nucleotide": "C.424. ",
+      "residue": "A.281. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "NE",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.424. ",
+      "residue": "A.281. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "NH2",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.424. ",
+      "residue": "A.282. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "ND2",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.424. ",
+      "residue": "A.288. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "NH1",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.424. ",
+      "residue": "A.288. ",
+      "nucleotide_atom": "OP2",
+      "protein_atom": "NH2",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.426. ",
+      "residue": "A.250. ",
+      "nucleotide_atom": "N4",
+      "protein_atom": "OE1",
+      "moiety": "wg"
+    },
+    {
+      "nucleotide": "C.428. ",
+      "residue": "A.311. ",
+      "nucleotide_atom": "O2",
+      "protein_atom": "NH1",
+      "moiety": "sg"
+    },
+    {
+      "nucleotide": "C.429. ",
+      "residue": "A.312. ",
+      "nucleotide_atom": "O2",
+      "protein_atom": "N",
+      "moiety": "sg"
+    },
+    {
+      "nucleotide": "C.430. ",
+      "residue": "A.313. ",
+      "nucleotide_atom": "O2",
+      "protein_atom": "N",
+      "moiety": "sg"
+    },
+    {
+      "nucleotide": "C.431. ",
+      "residue": "A.310. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "NH2",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.432. ",
+      "residue": "A.313. ",
+      "nucleotide_atom": "O4'",
+      "protein_atom": "NH1",
+      "moiety": "sr"
+    },
+    {
+      "nucleotide": "C.432. ",
+      "residue": "A.316. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "N",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.432. ",
+      "residue": "A.316. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "OG",
+      "moiety": "pp"
+    },
+    {
+      "nucleotide": "C.432. ",
+      "residue": "A.317. ",
+      "nucleotide_atom": "OP1",
+      "protein_atom": "N",
+      "moiety": "pp"
+    }
+  ]
+}

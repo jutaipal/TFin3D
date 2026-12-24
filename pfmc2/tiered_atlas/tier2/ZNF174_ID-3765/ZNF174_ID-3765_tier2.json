@@ -1,0 +1,14 @@
+{
+  "tf": "ZNF174",
+  "motif_id": "ID-3765",
+  "family": "SCAN_Znf_C2H2 ZF",
+  "motif_width": 16,
+  "uniprot_accessions": [
+    "Q15697"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

@@ -1,0 +1,14 @@
+{
+  "tf": "E2F3",
+  "motif_id": "ID-0075",
+  "family": "E2F",
+  "motif_width": 18,
+  "uniprot_accessions": [
+    "O00716"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

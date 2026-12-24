@@ -1,0 +1,14 @@
+{
+  "tf": "YBX1",
+  "motif_id": "ID-3344",
+  "family": "CSP",
+  "motif_width": 9,
+  "uniprot_accessions": [
+    "P67809"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

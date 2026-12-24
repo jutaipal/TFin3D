@@ -1,0 +1,28 @@
+{
+  "tf": "TBX21",
+  "motif_id": "ID-0276",
+  "family": "TBX",
+  "motif_width": 19,
+  "uniprot_accessions": [
+    "Q9UL17"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "5T1J_1",
+      "pdb": "5T1J",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

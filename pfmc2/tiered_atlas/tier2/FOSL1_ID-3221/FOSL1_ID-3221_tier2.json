@@ -1,0 +1,14 @@
+{
+  "tf": "FOSL1",
+  "motif_id": "ID-3221",
+  "family": "bZIP",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "P15407"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

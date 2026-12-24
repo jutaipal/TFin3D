@@ -1,0 +1,1828 @@
+[
+  {
+    "tf": "ARNT2",
+    "motif_id": "ID-3099",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ASCL2",
+    "motif_id": "ID-3163",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ATF6B",
+    "motif_id": "ID-3190",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ATF7",
+    "motif_id": "ID-3238",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "BACH2",
+    "motif_id": "ID-3208",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "BACH2",
+    "motif_id": "ID-3209",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "BARHL2",
+    "motif_id": "ID-0461",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "BARX1",
+    "motif_id": "ID-0465",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "BARX2",
+    "motif_id": "ID-2792",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "BATF",
+    "motif_id": "ID-3231",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "BBX",
+    "motif_id": "ID-3403",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "BSX",
+    "motif_id": "ID-2794",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CEBPG",
+    "motif_id": "ID-0362",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CPSF4",
+    "motif_id": "ID-3779",
+    "family": "Znf CCCH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CREB1",
+    "motif_id": "ID-3185",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CREB3",
+    "motif_id": "ID-3203",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CREB3L1",
+    "motif_id": "ID-3200",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CRX",
+    "motif_id": "ID-3006",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CUX1",
+    "motif_id": "ID-0064",
+    "family": "CUT",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CUX1",
+    "motif_id": "ID-0065",
+    "family": "CUT",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CUX1",
+    "motif_id": "ID-3351",
+    "family": "CUT Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "CUX2",
+    "motif_id": "ID-3353",
+    "family": "CUT Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "DLX2",
+    "motif_id": "ID-2812",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "transferred",
+    "template_tf": "HOXA7",
+    "template_tier": 2,
+    "template_pdb": "9ANT",
+    "dbd_seq_id": 0.463,
+    "pfm_aln_score": 0.7305,
+    "pfm_emp_p": 0.0448,
+    "n_modes": 1,
+    "n_clusters": 1,
+    "modes": []
+  },
+  {
+    "tf": "DMRTC2",
+    "motif_id": "ID-3359",
+    "family": "DM",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "DPF1",
+    "motif_id": "ID-3858",
+    "family": "Znf PHD",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "DPRX",
+    "motif_id": "ID-0482",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "DUXA",
+    "motif_id": "ID-0484",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "E2F2",
+    "motif_id": "ID-3364",
+    "family": "E2F",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "E2F3",
+    "motif_id": "ID-0075",
+    "family": "E2F",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "E2F7",
+    "motif_id": "ID-0078",
+    "family": "E2F",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "E2F7",
+    "motif_id": "ID-3368",
+    "family": "E2F",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "EHF",
+    "motif_id": "ID-0080",
+    "family": "Ets",
+    "tier": 3,
+    "status": "transferred",
+    "template_tf": "SPDEF",
+    "template_tier": 1,
+    "template_pdb": "1YO5",
+    "dbd_seq_id": 0.4444,
+    "pfm_aln_score": 0.6533,
+    "pfm_emp_p": 0.01,
+    "n_modes": 1,
+    "n_clusters": 1,
+    "modes": []
+  },
+  {
+    "tf": "ELF2",
+    "motif_id": "ID-3322",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3280",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3281",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3284",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ELK1",
+    "motif_id": "ID-0090",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ELK3",
+    "motif_id": "ID-3312",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "EMX1",
+    "motif_id": "ID-0488",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "EN1",
+    "motif_id": "ID-0494",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "EN1",
+    "motif_id": "ID-2981",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "EOMES",
+    "motif_id": "ID-0255",
+    "family": "TBX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "EOMES",
+    "motif_id": "ID-0256",
+    "family": "TBX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ESR2",
+    "motif_id": "ID-2762",
+    "family": "NA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ESRRA",
+    "motif_id": "ID-0661",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ESRRA",
+    "motif_id": "ID-0662",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ETV3",
+    "motif_id": "ID-3296",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ETV7",
+    "motif_id": "ID-3325",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ETV7",
+    "motif_id": "ID-3326",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FERD3L",
+    "motif_id": "ID-3154",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FIGLA",
+    "motif_id": "ID-0318",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOSL1",
+    "motif_id": "ID-3221",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXA1",
+    "motif_id": "ID-1391",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXA2",
+    "motif_id": "ID-3381",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXB1",
+    "motif_id": "ID-0399",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXD2",
+    "motif_id": "ID-3375",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXD3",
+    "motif_id": "ID-3376",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXI1",
+    "motif_id": "ID-0416",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-0417",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-0418",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-0419",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-3393",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXK1",
+    "motif_id": "ID-0423",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXM1",
+    "motif_id": "ID-2766",
+    "family": "NA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXN2",
+    "motif_id": "ID-3369",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXO1",
+    "motif_id": "ID-0428",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXP1",
+    "motif_id": "ID-3397",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXP3",
+    "motif_id": "ID-3398",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "FOXR2",
+    "motif_id": "ID-3370",
+    "family": "Forkhead",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GATA1",
+    "motif_id": "ID-3824",
+    "family": "Znf GATA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GATA2",
+    "motif_id": "ID-3820",
+    "family": "Znf GATA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GATA3",
+    "motif_id": "ID-3822",
+    "family": "Znf GATA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GATA5",
+    "motif_id": "ID-3826",
+    "family": "Znf GATA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GCM1",
+    "motif_id": "ID-0131",
+    "family": "GCM",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GCM1",
+    "motif_id": "ID-0132",
+    "family": "GCM",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GMEB1",
+    "motif_id": "ID-3691",
+    "family": "SAND",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GMEB2",
+    "motif_id": "ID-0253",
+    "family": "SAND",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GRHL1",
+    "motif_id": "ID-0059",
+    "family": "CP2",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "GSC2",
+    "motif_id": "ID-3017",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HES1",
+    "motif_id": "ID-1394",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HESX1",
+    "motif_id": "ID-0513",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HMBOX1",
+    "motif_id": "ID-0514",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HMBOX1",
+    "motif_id": "ID-3093",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HMX2",
+    "motif_id": "ID-2830",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HOMEZ",
+    "motif_id": "ID-0139",
+    "family": "HOMEZ",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HOXA13",
+    "motif_id": "ID-2957",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HOXA13",
+    "motif_id": "ID-2958",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HOXD11",
+    "motif_id": "ID-2950",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HSF5",
+    "motif_id": "ID-3426",
+    "family": "HSF",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HSFY1",
+    "motif_id": "ID-3428",
+    "family": "HSF",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "HSFY2",
+    "motif_id": "ID-0145",
+    "family": "HSF",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ID4",
+    "motif_id": "ID-0324",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "IRF2",
+    "motif_id": "ID-1400",
+    "family": "Irf",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "IRF3",
+    "motif_id": "ID-3451",
+    "family": "IRF",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "IRF5",
+    "motif_id": "ID-0150",
+    "family": "IRF",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "IRF6",
+    "motif_id": "ID-3445",
+    "family": "IRF",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "IRF8",
+    "motif_id": "ID-0153",
+    "family": "IRF",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "IRX1",
+    "motif_id": "ID-3077",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "IRX2",
+    "motif_id": "ID-0563",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "IRX5",
+    "motif_id": "ID-3081",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ISL1",
+    "motif_id": "ID-3072",
+    "family": "Znf LIM Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "JUND",
+    "motif_id": "ID-3213",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "LBX2",
+    "motif_id": "ID-0570",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "LEF1",
+    "motif_id": "ID-3407",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "LHX2",
+    "motif_id": "ID-0573",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "LHX6",
+    "motif_id": "ID-0574",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "LHX6",
+    "motif_id": "ID-0575",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "LHX6",
+    "motif_id": "ID-0576",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "LIN28B",
+    "motif_id": "ID-3864",
+    "family": "CSP znf CCHC",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "LMX1B",
+    "motif_id": "ID-0580",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "failed_pfm_calibration",
+    "best_pfm_score": 0.6545,
+    "best_dbd_id": 0.4237,
+    "n_modes": 0
+  },
+  {
+    "tf": "MAFF",
+    "motif_id": "ID-0383",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MAFF",
+    "motif_id": "ID-3260",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MBNL2",
+    "motif_id": "ID-3778",
+    "family": "Znf CCCH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MEF2B",
+    "motif_id": "ID-3469",
+    "family": "MADS",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MEOX2",
+    "motif_id": "ID-0589",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MGA",
+    "motif_id": "ID-0258",
+    "family": "TBX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MGA",
+    "motif_id": "ID-0259",
+    "family": "TBX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MIXL1",
+    "motif_id": "ID-3023",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MLX",
+    "motif_id": "ID-3176",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MSC",
+    "motif_id": "ID-3148",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MSX1",
+    "motif_id": "ID-0592",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0177",
+    "family": "MYB",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0178",
+    "family": "MYB",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0179",
+    "family": "MYB",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0180",
+    "family": "MYB",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MYBL2",
+    "motif_id": "ID-0182",
+    "family": "MYB",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "MYF6",
+    "motif_id": "ID-3174",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NEUROG1",
+    "motif_id": "ID-3138",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-0186",
+    "family": "NFAT",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-0187",
+    "family": "NFAT",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-3671",
+    "family": "RHD IPT",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-3672",
+    "family": "RHD IPT",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NFATC3",
+    "motif_id": "ID-3680",
+    "family": "RHD IPT",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NFATC3",
+    "motif_id": "ID-3682",
+    "family": "RHD IPT",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NHLH1",
+    "motif_id": "ID-3158",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NKX2-8",
+    "motif_id": "ID-0603",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NKX3-1",
+    "motif_id": "ID-2818",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR1I2",
+    "motif_id": "ID-1422",
+    "family": "NA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR1I3",
+    "motif_id": "ID-1423",
+    "family": "NA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR1I3",
+    "motif_id": "ID-3498",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR2C1",
+    "motif_id": "ID-3517",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR2C1",
+    "motif_id": "ID-3518",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR2E1",
+    "motif_id": "ID-0677",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR2E1",
+    "motif_id": "ID-0678",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR2F1",
+    "motif_id": "ID-0680",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR2F1",
+    "motif_id": "ID-3502",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR5A2",
+    "motif_id": "ID-3560",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "NR5A2",
+    "motif_id": "ID-3561",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "OTX1",
+    "motif_id": "ID-0613",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PAX3",
+    "motif_id": "ID-1413",
+    "family": "PAX+Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PAX3",
+    "motif_id": "ID-3589",
+    "family": "PAX Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PAX3",
+    "motif_id": "ID-3590",
+    "family": "PAX Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3604",
+    "family": "PAX Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3605",
+    "family": "PAX Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3606",
+    "family": "PAX Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3607",
+    "family": "PAX Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PAX5",
+    "motif_id": "ID-0200",
+    "family": "PAX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PAX7",
+    "motif_id": "ID-0203",
+    "family": "PAX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "POU1F1",
+    "motif_id": "ID-3651",
+    "family": "POU",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "POU2F2",
+    "motif_id": "ID-3611",
+    "family": "POU",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "POU3F1",
+    "motif_id": "ID-3637",
+    "family": "POU",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "POU3F2",
+    "motif_id": "ID-3623",
+    "family": "POU",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "POU3F4",
+    "motif_id": "ID-3630",
+    "family": "POU",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "POU4F1",
+    "motif_id": "ID-0222",
+    "family": "POU",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "POU6F1",
+    "motif_id": "ID-3654",
+    "family": "POU",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "POU6F1",
+    "motif_id": "ID-3656",
+    "family": "POU",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "POU6F1",
+    "motif_id": "ID-3657",
+    "family": "POU",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PROX1",
+    "motif_id": "ID-0233",
+    "family": "PROX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "PRRX2",
+    "motif_id": "ID-2997",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RARA",
+    "motif_id": "ID-0694",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RARA",
+    "motif_id": "ID-0695",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RFX1",
+    "motif_id": "ID-3658",
+    "family": "RFX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RFX3",
+    "motif_id": "ID-3661",
+    "family": "RFX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RFX5",
+    "motif_id": "ID-3664",
+    "family": "RFX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RFX5",
+    "motif_id": "ID-3665",
+    "family": "RFX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RFX7",
+    "motif_id": "ID-3666",
+    "family": "RFX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RHOXF1",
+    "motif_id": "ID-0639",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RORB",
+    "motif_id": "ID-1407",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RUNX2",
+    "motif_id": "ID-0245",
+    "family": "RUNX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RUNX2",
+    "motif_id": "ID-0246",
+    "family": "RUNX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "RUNX2",
+    "motif_id": "ID-0247",
+    "family": "RUNX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SIX1",
+    "motif_id": "ID-3083",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-0757",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-0760",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-3420",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-3421",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX12",
+    "motif_id": "ID-3422",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX14",
+    "motif_id": "ID-0761",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX14",
+    "motif_id": "ID-3413",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX18",
+    "motif_id": "ID-0768",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX7",
+    "motif_id": "ID-0781",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX8",
+    "motif_id": "ID-3418",
+    "family": "HMG",
+    "tier": 3,
+    "status": "transferred",
+    "template_tf": "SOX4",
+    "template_tier": 2,
+    "template_pdb": "3U2B",
+    "dbd_seq_id": 0.64,
+    "pfm_aln_score": 0.8168,
+    "pfm_emp_p": 0.005,
+    "n_modes": 1,
+    "n_clusters": 1,
+    "modes": []
+  },
+  {
+    "tf": "SOX9",
+    "motif_id": "ID-0793",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SOX9",
+    "motif_id": "ID-0794",
+    "family": "HMG",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SPDEF",
+    "motif_id": "ID-0121",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "SPDEF",
+    "motif_id": "ID-0122",
+    "family": "Ets",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TBX1",
+    "motif_id": "ID-0265",
+    "family": "TBX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TBX15",
+    "motif_id": "ID-0262",
+    "family": "TBX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TBX19",
+    "motif_id": "ID-0264",
+    "family": "TBX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TBX2",
+    "motif_id": "ID-3701",
+    "family": "T box",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TBX20",
+    "motif_id": "ID-0270",
+    "family": "TBX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TBX21",
+    "motif_id": "ID-0276",
+    "family": "TBX",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TCF12",
+    "motif_id": "ID-3152",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TCFL5",
+    "motif_id": "ID-3112",
+    "family": "bHLH",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TEAD1",
+    "motif_id": "ID-0288",
+    "family": "TEA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TEAD3",
+    "motif_id": "ID-0290",
+    "family": "TEA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TEF",
+    "motif_id": "ID-3256",
+    "family": "bZIP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TFAP2A",
+    "motif_id": "ID-0292",
+    "family": "TFAP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TFAP2A",
+    "motif_id": "ID-0294",
+    "family": "TFAP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TFAP2B",
+    "motif_id": "ID-3331",
+    "family": "TFAP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TFCP2L1",
+    "motif_id": "ID-3343",
+    "family": "CP2",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TGIF2",
+    "motif_id": "ID-3484",
+    "family": "MEIS",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "THHEX",
+    "motif_id": "ID-2772",
+    "family": "NA",
+    "tier": 3,
+    "status": "no_uniprot",
+    "n_modes": 0
+  },
+  {
+    "tf": "THRA",
+    "motif_id": "ID-0728",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "THRB",
+    "motif_id": "ID-0730",
+    "family": "Nuclear receptor",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TLX3",
+    "motif_id": "ID-2831",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TLX3",
+    "motif_id": "ID-2832",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "TP63",
+    "motif_id": "ID-0734",
+    "family": "p53",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "VENTX",
+    "motif_id": "ID-0650",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "VENTX",
+    "motif_id": "ID-0651",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "VENTX",
+    "motif_id": "ID-2847",
+    "family": "Homeodomain",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "XPA",
+    "motif_id": "ID-3863",
+    "family": "Znf XPA",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "YBX1",
+    "motif_id": "ID-3344",
+    "family": "CSP",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ZBED1",
+    "motif_id": "ID-0036",
+    "family": "znf BED",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  },
+  {
+    "tf": "ZNF385D",
+    "motif_id": "ID-3878",
+    "family": "Znf U1",
+    "tier": 3,
+    "status": "no_gated_template",
+    "n_modes": 0
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "tf": "ATF7",
+  "motif_id": "ID-3238",
+  "family": "bZIP",
+  "motif_width": 12,
+  "uniprot_accessions": [
+    "P17544"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

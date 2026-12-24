@@ -1,0 +1,14 @@
+{
+  "tf": "BARX1",
+  "motif_id": "ID-0465",
+  "family": "Homeodomain",
+  "motif_width": 17,
+  "uniprot_accessions": [
+    "Q9HBU1"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

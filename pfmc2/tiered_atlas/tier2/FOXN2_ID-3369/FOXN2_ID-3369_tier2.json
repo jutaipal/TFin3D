@@ -1,0 +1,14 @@
+{
+  "tf": "FOXN2",
+  "motif_id": "ID-3369",
+  "family": "Forkhead",
+  "motif_width": 19,
+  "uniprot_accessions": [
+    "P32314"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

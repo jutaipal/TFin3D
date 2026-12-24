@@ -1,0 +1,110 @@
+{
+  "tf": "ETV6",
+  "motif_id": "ID-0107",
+  "family": "Ets",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "P41212"
+  ],
+  "tier": 2,
+  "status": "mapped",
+  "structures_retained": 3,
+  "any_calibrated_sig": true,
+  "structures": [
+    {
+      "entity_id": "4MHG_3",
+      "pdb": "4MHG",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 1,
+      "n_clusters": 1,
+      "any_calibrated_sig": true,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "ETV6_4MHG_t2.pfmc2",
+          "pdb": "4MHG",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 1.0,
+          "dbd_aln_len": 90,
+          "protein_chain": "A",
+          "motif_chain": "B",
+          "partner_chain": "C",
+          "score_bits": 10.36501525544365,
+          "empirical_p": 0.004975124378109453,
+          "is_partial": true,
+          "geometry_status": "ok",
+          "pfm_position": 10.438326146392802,
+          "phi": 45.88282349373587,
+          "r": 10.304062873441433,
+          "z": 29.74887482694119,
+          "resolution_A": 2.199,
+          "axis_rms_A": 3.7789643865617637,
+          "mean_rise_A": 3.1429074362394154,
+          "known_base_cells": 44,
+          "possible_base_cells": 60,
+          "direct_base_hbonds": 6,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    },
+    {
+      "entity_id": "8E67_3",
+      "pdb": "8E67",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    },
+    {
+      "entity_id": "8E66_3",
+      "pdb": "8E66",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 1,
+      "n_clusters": 1,
+      "any_calibrated_sig": true,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "ETV6_8E66_t2.pfmc2",
+          "pdb": "8E66",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 0.9783,
+          "dbd_aln_len": 92,
+          "protein_chain": "A",
+          "motif_chain": "B",
+          "partner_chain": "C",
+          "score_bits": 5.1242129867064605,
+          "empirical_p": 0.03482587064676617,
+          "is_partial": true,
+          "geometry_status": "ok",
+          "pfm_position": 10.552530613077117,
+          "phi": 65.4335111745745,
+          "r": 12.812036695717936,
+          "z": 30.24166977421391,
+          "resolution_A": 2.35,
+          "axis_rms_A": 3.752054749721537,
+          "mean_rise_A": 3.1466018634753343,
+          "known_base_cells": 48,
+          "possible_base_cells": 60,
+          "direct_base_hbonds": 4,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tf": "CUX1",
+  "motif_id": "ID-3351",
+  "family": "CUT_Homeodomain",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "P39880",
+    "Q13948"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

@@ -1,0 +1,14 @@
+{
+  "tf": "SCRT1",
+  "motif_id": "ID-0026",
+  "family": "C2H2 ZF",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "Q9BWW7"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

@@ -1,0 +1,14 @@
+{
+  "tf": "RFX5",
+  "motif_id": "ID-3665",
+  "family": "RFX",
+  "motif_width": 17,
+  "uniprot_accessions": [
+    "P48382"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

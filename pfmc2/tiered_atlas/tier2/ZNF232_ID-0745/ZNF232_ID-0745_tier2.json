@@ -1,0 +1,14 @@
+{
+  "tf": "ZNF232",
+  "motif_id": "ID-0745",
+  "family": "C2H2 ZF",
+  "motif_width": 19,
+  "uniprot_accessions": [
+    "Q9UNY5"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

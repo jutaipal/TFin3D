@@ -1,0 +1,14 @@
+{
+  "tf": "BCL6B",
+  "motif_id": "ID-0001",
+  "family": "C2H2 ZF",
+  "motif_width": 17,
+  "uniprot_accessions": [
+    "Q8N143"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

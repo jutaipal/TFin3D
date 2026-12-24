@@ -1,0 +1,14 @@
+{
+  "tf": "SOX7",
+  "motif_id": "ID-0781",
+  "family": "HMG",
+  "motif_width": 16,
+  "uniprot_accessions": [
+    "Q9BT81"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

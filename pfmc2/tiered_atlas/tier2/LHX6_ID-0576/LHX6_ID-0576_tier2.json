@@ -1,0 +1,14 @@
+{
+  "tf": "LHX6",
+  "motif_id": "ID-0576",
+  "family": "Homeodomain",
+  "motif_width": 12,
+  "uniprot_accessions": [
+    "Q9UPM6"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

@@ -1,0 +1,402 @@
+tf	motif_id	family	tier_category	evidence_flag	primary_source	detail
+ALX4	ID-2993	Homeodomain	tier1_human_clean	1	8OSB	n_clean=2
+AR	ID-0657	Nuclear receptor	tier1_human_clean	1	8RM6	n_clean=4
+ARNT2	ID-3099	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+ASCL2	ID-3163	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+ATF6B	ID-3190	bZIP	tier3_paralog_dbd	3	CREB1:5ZKO(T1)	pfm=0.8204;p=0.005;id=0.4694;modes=4
+ATF7	ID-3238	bZIP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+BACH2	ID-3208	bZIP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+BACH2	ID-3209	bZIP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+BARHL2	ID-0461	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+BARHL2	ID-2788	Homeodomain	tier1_human_clean	1	8PM5	n_clean=5
+BARX1	ID-0465	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+BARX2	ID-2792	Homeodomain	tier3_paralog_dbd	3	HOXA7:9ANT(T2)	pfm=0.7709;p=0.005;id=0.4815;modes=1
+BATF	ID-3231	bZIP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+BBX	ID-3403	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+BCL11B	ID-3732	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+BCL6B	ID-0001	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+BCL6B	ID-3924	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+BCL6B	ID-3925	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+BSX	ID-2794	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+CDX2	ID-2972	Homeodomain	tier1_human_clean	1	6ES2	n_clean=2
+CEBPG	ID-0362	bZIP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+CENPB	ID-0058	CENPB	tier1_human_clean	1	1HLV	n_clean=1
+CLOCK	ID-3097	bHLH	tier1_human_clean	1	4H10	n_clean=2
+CPSF4	ID-3779	Znf CCCH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+CREB1	ID-3183	bZIP	tier1_human_clean	1	5ZKO	n_clean=4
+CREB1	ID-3185	bZIP	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+CREB3	ID-3203	bZIP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+CREB3L1	ID-3200	bZIP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+CRX	ID-3006	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.6666;p=0.0348;id=0.6441;modes=2
+CTCF	ID-0002	C2H2 ZF	tier1_human_clean	1	5K5H	n_clean=2
+CUX1	ID-0064	CUT	uncovered_non_c2h2	0	ND	t3=no_gated_template
+CUX1	ID-0065	CUT	uncovered_non_c2h2	0	ND	t3=no_gated_template
+CUX1	ID-3351	CUT Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+CUX2	ID-3353	CUT Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+DLX2	ID-2812	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.961;p=0.005;id=0.4333;modes=2
+DMRT1	ID-3356	DM	tier1_human_clean	1	4YJ0	n_clean=2
+DMRTC2	ID-3359	DM	tier3_paralog_dbd	3	DMRT1:4YJ0(T1)	pfm=0.802;p=0.005;id=0.7037;modes=2
+DPF1	ID-3858	Znf PHD	uncovered_non_c2h2	0	ND	t3=no_gated_template
+DPRX	ID-0482	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+DUXA	ID-0484	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.6613;p=0.0498;id=0.5172;modes=4
+E2F2	ID-3364	E2F	uncovered_non_c2h2	0	ND	t3=no_gated_template
+E2F3	ID-0075	E2F	uncovered_non_c2h2	0	ND	t3=no_gated_template
+E2F7	ID-0078	E2F	tier3_paralog_dbd	3	E2F8:4YO2(T1)	pfm=0.9697;p=0.005;id=0.7297;modes=1
+E2F7	ID-3368	E2F	tier3_paralog_dbd	3	E2F8:4YO2(T1)	pfm=0.9747;p=0.005;id=0.7297;modes=1
+E2F8	ID-0755	E2F	tier1_human_clean	1	4YO2	n_clean=1
+EBF1	ID-0079	EBF	tier2_ortholog_clean	2	3MLP	org=Mus musculus;id=0.997;p=0.004975124378109453
+EGR1	ID-0003	C2H2 ZF	tier2_ortholog_clean	2	1A1L	org=Mus musculus;id=1.0;p=0.014925373134328358
+EHF	ID-0080	Ets	tier3_paralog_dbd	3	ELK1:1DUX(T1)	pfm=0.8864;p=0.005;id=0.4684;modes=1
+ELF2	ID-3322	Ets	tier3_paralog_dbd	3	ELK1:1DUX(T1)	pfm=0.9355;p=0.005;id=0.5119;modes=1
+ELF3	ID-3280	Ets	tier3_paralog_dbd	3	SPDEF:1YO5(T1)	pfm=0.7084;p=0.005;id=0.4321;modes=1
+ELF3	ID-3281	Ets	tier3_paralog_dbd	3	SPDEF:1YO5(T1)	pfm=0.6506;p=0.01;id=0.4321;modes=1
+ELF3	ID-3282	Ets	tier1_human_clean	1	9SNL	n_clean=1
+ELF3	ID-3284	Ets	uncovered_non_c2h2	0	ND	t3=no_gated_template
+ELK1	ID-0088	Ets	tier1_human_clean	1	1DUX	n_clean=2
+ELK1	ID-0090	Ets	uncovered_non_c2h2	0	ND	t3=no_gated_template
+ELK3	ID-3312	Ets	uncovered_non_c2h2	0	ND	t3=no_gated_template
+EMX1	ID-0488	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.6685;p=0.0299;id=0.4655;modes=4
+EN1	ID-0494	Homeodomain	tier3_paralog_dbd	3	HOXA7:9ANT(T2)	pfm=0.6827;p=0.005;id=0.537;modes=1
+EN1	ID-2981	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.9623;p=0.005;id=0.4286;modes=2
+EOMES	ID-0255	TBX	tier3_paralog_dbd	3	TBX3:1H6F(T1)	pfm=0.8583;p=0.005;id=0.5167;modes=1
+EOMES	ID-0256	TBX	tier3_paralog_dbd	3	TBX3:1H6F(T1)	pfm=0.6535;p=0.005;id=0.5167;modes=2
+ERG	ID-3288	Ets	tier1_human_clean	1	31CY	n_clean=3
+ESR1	ID-0659	Nuclear receptor	tier1_human_clean	1	1HCQ	n_clean=4
+ESR2	ID-2762	NA	tier3_paralog_dbd	3	NR2C2:7XV6(T1)	pfm=0.6883;p=0.005;id=0.5522;modes=2
+ESRRA	ID-0661	Nuclear receptor	tier3_paralog_dbd	3	THRB:2NLL(T1)	pfm=0.8195;p=0.005;id=0.5111;modes=1
+ESRRA	ID-0662	Nuclear receptor	tier3_paralog_dbd	3	RARA:6XWG(T1)	pfm=0.8833;p=0.005;id=0.5405;modes=1
+ESRRA	ID-3562	Nuclear receptor	tier1_human_clean	1	9LVP	n_clean=2
+ETS1	ID-0101	Ets	tier1_human_clean	1	2NNY	n_clean=8
+ETV3	ID-3296	Ets	tier3_paralog_dbd	3	ELK1:1DUX(T1)	pfm=0.6678;p=0.005;id=0.5556;modes=2
+ETV6	ID-0107	Ets	tier2_ortholog_clean	2	4MHG	org=Mus musculus;id=1.0;p=0.004975124378109453
+ETV7	ID-3325	Ets	tier3_paralog_dbd	3	ELK1:1DUX(T1)	pfm=0.6748;p=0.005;id=0.4578;modes=2
+ETV7	ID-3326	Ets	tier3_paralog_dbd	3	ELK1:1DUX(T1)	pfm=0.6886;p=0.005;id=0.4578;modes=2
+FERD3L	ID-3154	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FIGLA	ID-0318	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOSL1	ID-3221	bZIP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOXA1	ID-1391	Forkhead	tier3_paralog_dbd	3	FOXK1:8BZM(T1)	pfm=0.9446;p=0.005;id=0.5366;modes=1
+FOXA2	ID-3381	Forkhead	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+FOXB1	ID-0399	Forkhead	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOXC2	ID-0407	Forkhead	tier1_human_clean	1	6O3T	n_clean=1
+FOXC2	ID-3378	Forkhead	tier1_human_clean	1	6AKO	n_clean=4
+FOXD2	ID-3375	Forkhead	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOXD3	ID-3376	Forkhead	tier3_paralog_dbd	3	FOXK1:8BZM(T1)	pfm=0.8851;p=0.005;id=0.5106;modes=1
+FOXG1	ID-0413	Forkhead	tier1_human_clean	1	7CBY	n_clean=1
+FOXI1	ID-0416	Forkhead	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOXJ2	ID-0417	Forkhead	tier3_paralog_dbd	3	FOXK1:8BZM(T1)	pfm=0.7249;p=0.005;id=0.5568;modes=1
+FOXJ2	ID-0418	Forkhead	tier3_paralog_dbd	3	FOXK1:8BZM(T1)	pfm=0.9524;p=0.005;id=0.5568;modes=1
+FOXJ2	ID-0419	Forkhead	tier3_paralog_dbd	3	FOXK1:8BZM(T1)	pfm=0.758;p=0.005;id=0.5568;modes=1
+FOXJ2	ID-3393	Forkhead	tier3_paralog_dbd	3	FOXK1:8BZM(T1)	pfm=0.7492;p=0.005;id=0.5568;modes=1
+FOXK1	ID-0423	Forkhead	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOXK1	ID-3396	Forkhead	tier1_human_clean	1	8BZM	n_clean=1
+FOXM1	ID-2766	NA	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+FOXN2	ID-3369	Forkhead	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOXO1	ID-0427	Forkhead	tier1_human_clean	1	3CO7	n_clean=1
+FOXO1	ID-0428	Forkhead	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOXP1	ID-3397	Forkhead	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOXP3	ID-3398	Forkhead	uncovered_non_c2h2	0	ND	t3=no_gated_template
+FOXR2	ID-3370	Forkhead	uncovered_non_c2h2	0	ND	t3=no_gated_template
+GATA1	ID-3824	Znf GATA	uncovered_non_c2h2	0	ND	t3=no_gated_template
+GATA2	ID-3820	Znf GATA	tier3_paralog_dbd	3	GATA3:4HCA(T1)	pfm=0.7694;p=0.005;id=0.9694;modes=1
+GATA3	ID-3822	Znf GATA	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+GATA3	ID-3823	Znf GATA	tier1_human_clean	1	4HCA	n_clean=1
+GATA5	ID-3826	Znf GATA	tier3_paralog_dbd	3	GATA3:4HCA(T1)	pfm=0.8034;p=0.005;id=0.8041;modes=1
+GCM1	ID-0131	GCM	uncovered_non_c2h2	0	ND	t3=no_gated_template
+GCM1	ID-0132	GCM	uncovered_non_c2h2	0	ND	t3=no_gated_template
+GFI1B	ID-3724	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+GLI2	ID-0010	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+GLI2	ID-0011	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+GLIS1	ID-0012	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+GLIS1	ID-3837	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+GMEB1	ID-3691	SAND	uncovered_non_c2h2	0	ND	t3=no_gated_template
+GMEB2	ID-0253	SAND	uncovered_non_c2h2	0	ND	t3=no_gated_template
+GRHL1	ID-0059	CP2	uncovered_non_c2h2	0	ND	t3=no_gated_template
+GRHL1	ID-0060	CP2	tier1_human_clean	1	5MPF	n_clean=4
+GSC2	ID-3017	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.8056;p=0.0299;id=0.5593;modes=2
+HES1	ID-1394	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+HESX1	ID-0513	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.7022;p=0.01;id=0.5;modes=2
+HIC1	ID-3932	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+HIC2	ID-0015	C2H2 ZF	tier1_human_clean	1	7TXC	n_clean=1
+HINFP1	ID-0016	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+HINFP1	ID-0017	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+HINFP1	ID-0018	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+HMBOX1	ID-0514	Homeodomain	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+HMBOX1	ID-3093	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+HMX2	ID-2830	Homeodomain	tier3_paralog_dbd	3	HOXA7:9ANT(T2)	pfm=0.7461;p=0.01;id=0.4727;modes=1
+HNF1A	ID-0518	Homeodomain	tier1_human_clean	1	1IC8	n_clean=10
+HNF4A	ID-0673	Nuclear receptor	tier1_human_clean	1	3CBB	n_clean=4
+HNF4A	ID-3514	Nuclear receptor	tier1_human_clean	1	3CBB	n_clean=4
+HNF4A	ID-3515	Nuclear receptor	tier1_human_clean	1	3CBB	n_clean=4
+HOMEZ	ID-0139	HOMEZ	uncovered_non_c2h2	0	ND	t3=no_gated_template
+HOXA13	ID-2957	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+HOXA13	ID-2958	Homeodomain	tier3_paralog_dbd	3	CDX2:6ES3(T1)	pfm=0.7811;p=0.005;id=0.5574;modes=1
+HOXA7	ID-1398	Homeodomain	tier2_ortholog_clean	2	9ANT	org=Drosophila melanogaster;id=0.9643;p=0.014925373134328358
+HOXA7	ID-2854	Homeodomain	tier2_ortholog_clean	2	9ANT	org=Drosophila melanogaster;id=0.9643;p=0.014925373134328358
+HOXD11	ID-2950	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+HSF1	ID-3433	HSF	tier1_human_clean	1	7DCJ	n_clean=5
+HSF5	ID-3426	HSF	uncovered_non_c2h2	0	ND	t3=no_gated_template
+HSF5	ID-3427	HSF	tier1_human_clean	1	8ZYS	n_clean=2
+HSFY1	ID-3428	HSF	uncovered_non_c2h2	0	ND	t3=no_gated_template
+HSFY2	ID-0145	HSF	uncovered_non_c2h2	0	ND	t3=no_gated_template
+ID4	ID-0324	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+IRF2	ID-1400	Irf	tier3_paralog_dbd	3	IRF4:7OOT(T1)	pfm=0.777;p=0.005;id=0.4673;modes=1
+IRF3	ID-3451	IRF	tier3_paralog_dbd	3	IRF4:7OOT(T1)	pfm=0.6929;p=0.005;id=0.4299;modes=2
+IRF3	ID-3453	IRF	tier1_human_clean	1	2O6G	n_clean=6
+IRF4	ID-0148	IRF	tier1_human_clean	1	7O56	n_clean=6
+IRF5	ID-0150	IRF	tier3_paralog_dbd	3	IRF4:7OOT(T1)	pfm=0.8314;p=0.005;id=0.4495;modes=1
+IRF6	ID-3445	IRF	uncovered_non_c2h2	0	ND	t3=no_gated_template
+IRF7	ID-0152	IRF	tier1_human_clean	1	2O61	n_clean=3
+IRF8	ID-0153	IRF	tier3_paralog_dbd	3	IRF4:7OOT(T1)	pfm=0.9788;p=0.005;id=0.8131;modes=2
+IRX1	ID-3077	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+IRX2	ID-0563	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+IRX5	ID-3081	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+ISL1	ID-3072	Znf LIM Homeodomain	tier3_paralog_dbd	3	CDX2:6ES3(T1)	pfm=0.6581;p=0.0398;id=0.5;modes=1
+JUND	ID-3213	bZIP	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+KLF10	ID-3807	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+KLF13	ID-0021	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+KLF13	ID-3813	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+KLF17	ID-3819	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+LBX2	ID-0570	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.7068;p=0.0199;id=0.5185;modes=2
+LEF1	ID-3407	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+LHX2	ID-0573	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.6824;p=0.0149;id=0.4643;modes=4
+LHX6	ID-0574	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.9148;p=0.005;id=0.4107;modes=4
+LHX6	ID-0575	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.6678;p=0.01;id=0.4107;modes=4
+LHX6	ID-0576	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+LIN28B	ID-3864	CSP znf CCHC	uncovered_non_c2h2	0	ND	t3=no_gated_template
+LMX1B	ID-0580	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.9404;p=0.005;id=0.4237;modes=2
+MAFF	ID-0383	bZIP	tier3_paralog_dbd	3	MAFG:7X5E(T1)	pfm=0.8314;p=0.005;id=0.7653;modes=2
+MAFF	ID-3260	bZIP	tier3_paralog_dbd	3	MAFG:7X5G(T1)	pfm=0.7359;p=0.005;id=0.7677;modes=2
+MAFG	ID-3265	bZIP	tier1_human_clean	1	7X5E	n_clean=3
+MAFG	ID-3266	bZIP	tier1_human_clean	1	7X5E	n_clean=3
+MAFG	ID-3267	bZIP	tier1_human_clean	1	7X5E	n_clean=1
+MAX	ID-0325	bHLH	tier1_human_clean	1	1AN2	n_clean=4
+MBNL2	ID-3778	Znf CCCH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MEF2A	ID-0156	MADS	tier1_human_clean	1	1C7U	n_clean=16
+MEF2B	ID-3469	MADS	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+MEIS2	ID-0164	MEIS	tier1_human_clean	1	4XRM	n_clean=3
+MEIS2	ID-3473	MEIS	tier1_human_clean	1	4XRM	n_clean=5
+MEOX2	ID-0589	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MGA	ID-0258	TBX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MGA	ID-0259	TBX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MIXL1	ID-3023	Homeodomain	uncovered_non_c2h2	0	ND	t3=failed_pfm_calibration
+MLX	ID-3176	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MSC	ID-3148	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MSX1	ID-0592	Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.6638;p=0.005;id=0.4259;modes=4
+MTF1	ID-0742	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+MTF1	ID-3887	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+MYBL1	ID-0177	MYB	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MYBL1	ID-0178	MYB	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MYBL1	ID-0179	MYB	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MYBL1	ID-0180	MYB	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MYBL2	ID-0182	MYB	uncovered_non_c2h2	0	ND	t3=no_gated_template
+MYF6	ID-3174	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NEUROG1	ID-3138	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NFAT5	ID-3668	RHD IPT	tier1_human_clean	1	1IMH	n_clean=2
+NFATC1	ID-0186	NFAT	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NFATC1	ID-0187	NFAT	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NFATC1	ID-3671	RHD IPT	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NFATC1	ID-3672	RHD IPT	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NFATC3	ID-3680	RHD IPT	tier3_paralog_dbd	3	NFAT5:1IMH(T1)	pfm=0.7535;p=0.005;id=0.4733;modes=1
+NFATC3	ID-3682	RHD IPT	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NFIA	ID-0191	NFI	tier1_human_clean	1	9LC2	n_clean=6
+NFKB1	ID-0189	NFAT	tier1_human_clean	1	1SVC	n_clean=4
+NHLH1	ID-3158	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NKX2-8	ID-0603	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NKX3-1	ID-2818	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NR1I2	ID-1422	NA	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NR1I3	ID-1423	NA	tier3_paralog_dbd	3	THRB:2NLL(T1)	pfm=0.6661;p=0.005;id=0.5;modes=1
+NR1I3	ID-3498	Nuclear receptor	tier3_paralog_dbd	3	NR4A1:1CIT(T2)	pfm=0.7603;p=0.005;id=0.4756;modes=1
+NR2C1	ID-3517	Nuclear receptor	tier3_paralog_dbd	3	NR2C2:7XV6(T1)	pfm=0.9782;p=0.005;id=0.7763;modes=2
+NR2C1	ID-3518	Nuclear receptor	tier3_paralog_dbd	3	NR2C2:7XV6(T1)	pfm=0.7187;p=0.005;id=0.7763;modes=2
+NR2C2	ID-0676	Nuclear receptor	tier1_human_clean	1	7XV6	n_clean=4
+NR2C2	ID-3519	Nuclear receptor	tier1_human_clean	1	7XV6	n_clean=4
+NR2E1	ID-0677	Nuclear receptor	tier3_paralog_dbd	3	NR4A1:1CIT(T2)	pfm=0.7634;p=0.005;id=0.5065;modes=1
+NR2E1	ID-0678	Nuclear receptor	uncovered_non_c2h2	0	ND	t3=no_gated_template
+NR2F1	ID-0680	Nuclear receptor	tier3_paralog_dbd	3	HNF4A:3CBB(T1)	pfm=0.8148;p=0.005;id=0.5972;modes=2
+NR2F1	ID-3502	Nuclear receptor	tier3_paralog_dbd	3	NR2C2:7XV6(T1)	pfm=0.7312;p=0.005;id=0.7083;modes=2
+NR4A1	ID-3520	Nuclear receptor	tier2_ortholog_clean	2	1CIT	org=Rattus norvegicus;id=0.9888;p=0.004975124378109453
+NR4A2	ID-0687	Nuclear receptor	tier1_human_clean	1	6L6L	n_clean=2
+NR4A2	ID-0688	Nuclear receptor	tier1_human_clean	1	6L6Q	n_clean=4
+NR5A2	ID-3560	Nuclear receptor	tier3_paralog_dbd	3	ESRRA:9LVP(T1)	pfm=0.6965;p=0.005;id=0.5909;modes=4
+NR5A2	ID-3561	Nuclear receptor	tier3_paralog_dbd	3	ESRRA:9LVP(T1)	pfm=0.7169;p=0.005;id=0.5909;modes=4
+NR6A1	ID-3556	Nuclear receptor	tier2_ortholog_clean	2	5KRB	org=Mus musculus;id=0.9865;p=0.004975124378109453
+NRF1	ID-0194	NRF	tier1_human_clean	1	8K3D	n_clean=8
+ONECUT1	ID-0069	CUT	tier2_ortholog_clean	2	2D5V	org=Rattus norvegicus;id=1.0;p=0.03980099502487562
+OSR1	ID-3720	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+OTX1	ID-0613	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+OVOL1	ID-3879	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+PAX3	ID-1413	PAX+Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+PAX3	ID-3589	PAX Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+PAX3	ID-3590	PAX Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+PAX4	ID-3604	PAX Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+PAX4	ID-3605	PAX Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.763;p=0.005;id=0.5763;modes=4
+PAX4	ID-3606	PAX Homeodomain	tier3_paralog_dbd	3	ALX4:8OSB(T1)	pfm=0.6671;p=0.0149;id=0.5763;modes=4
+PAX4	ID-3607	PAX Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+PAX5	ID-0200	PAX	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+PAX7	ID-0203	PAX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+PBX1	ID-3090	Homeodomain	tier1_human_clean	1	1B72	n_clean=1
+POU1F1	ID-3651	POU	tier3_paralog_dbd	3	POU2F3:9PFP(T1)	pfm=0.7486;p=0.005;id=0.6107;modes=1
+POU2F1	ID-0208	POU	tier1_human_clean	1	1CQT	n_clean=5
+POU2F2	ID-3610	POU	tier1_human_clean	1	9DZM	n_clean=12
+POU2F2	ID-3611	POU	tier3_paralog_dbd	3	POU3F1:7XRC(T2)	pfm=0.9179;p=0.005;id=0.7244;modes=1
+POU2F2	ID-3613	POU	tier1_human_clean	1	9DZM	n_clean=3
+POU2F3	ID-3615	POU	tier1_human_clean	1	9PFN	n_clean=3
+POU3F1	ID-3636	POU	tier2_ortholog_clean	2	2XSD	org=Mus musculus;id=1.0;p=0.03482587064676617
+POU3F1	ID-3637	POU	uncovered_non_c2h2	0	ND	t3=no_gated_template
+POU3F2	ID-0215	POU	tier2_ortholog_clean	2	7XRC	org=Mus;id=1.0;p=0.01990049751243781
+POU3F2	ID-3623	POU	uncovered_non_c2h2	0	ND	t3=no_gated_template
+POU3F4	ID-3630	POU	tier3_paralog_dbd	3	POU2F2:9DZM(T1)	pfm=0.904;p=0.005;id=0.75;modes=8
+POU4F1	ID-0222	POU	tier3_paralog_dbd	3	POU3F2:7XRC(T2)	pfm=0.8469;p=0.005;id=0.6016;modes=1
+POU6F1	ID-3654	POU	tier3_paralog_dbd	3	POU2F2:9DZM(T1)	pfm=0.6735;p=0.0149;id=0.5067;modes=4
+POU6F1	ID-3656	POU	uncovered_non_c2h2	0	ND	t3=no_gated_template
+POU6F1	ID-3657	POU	uncovered_non_c2h2	0	ND	t3=no_gated_template
+PRDM1	ID-0025	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+PRDM1	ID-3859	SET Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+PRDM4	ID-0743	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+PROX1	ID-0233	PROX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+PRRX2	ID-2997	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+RARA	ID-0694	Nuclear receptor	tier3_paralog_dbd	3	THRB:2NLL(T1)	pfm=0.8647;p=0.005;id=0.5679;modes=1
+RARA	ID-0695	Nuclear receptor	tier3_paralog_dbd	3	HNF4A:3CBB(T1)	pfm=0.7698;p=0.005;id=0.5405;modes=2
+RARA	ID-0696	Nuclear receptor	tier1_human_clean	1	6XWG	n_clean=1
+RARA	ID-3538	Nuclear receptor	tier1_human_clean	1	6XWG	n_clean=1
+RFX1	ID-3658	RFX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+RFX3	ID-3661	RFX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+RFX5	ID-3664	RFX	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+RFX5	ID-3665	RFX	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+RFX7	ID-3666	RFX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+RHOXF1	ID-0639	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+RORB	ID-1407	Nuclear receptor	uncovered_non_c2h2	0	ND	t3=no_gated_template
+RUNX2	ID-0245	RUNX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+RUNX2	ID-0246	RUNX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+RUNX2	ID-0247	RUNX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SCRT1	ID-0026	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+SIX1	ID-3083	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SMAD3	ID-0161	MAD	tier1_human_clean	1	1MHD	n_clean=6
+SOX10	ID-0757	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SOX10	ID-0760	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SOX10	ID-3420	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SOX10	ID-3421	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SOX12	ID-3422	HMG	tier3_paralog_dbd	3	SOX4:3U2B(T2)	pfm=0.7424;p=0.01;id=0.8816;modes=1
+SOX14	ID-0761	HMG	tier3_paralog_dbd	3	SOX18:4Y60(T2)	pfm=0.8298;p=0.005;id=0.6027;modes=1
+SOX14	ID-3413	HMG	tier3_paralog_dbd	3	SOX18:4Y60(T2)	pfm=0.8448;p=0.005;id=0.6027;modes=1
+SOX18	ID-0767	HMG	tier2_ortholog_clean	2	4Y60	org=Mus musculus;id=0.9865;p=0.004975124378109453
+SOX18	ID-0768	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SOX18	ID-3415	HMG	tier2_ortholog_clean	2	4Y60	org=Mus musculus;id=0.9865;p=0.004975124378109453
+SOX4	ID-3423	HMG	tier2_ortholog_clean	2	3U2B	org=Mus musculus;id=0.9868;p=0.029850746268656716
+SOX7	ID-0781	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SOX8	ID-3418	HMG	tier3_paralog_dbd	3	SOX4:3U2B(T2)	pfm=0.8875;p=0.005;id=0.64;modes=1
+SOX9	ID-0793	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SOX9	ID-0794	HMG	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SP2	ID-3791	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+SPDEF	ID-0121	Ets	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SPDEF	ID-0122	Ets	uncovered_non_c2h2	0	ND	t3=no_gated_template
+SPDEF	ID-3327	Ets	tier1_human_clean	1	1YO5	n_clean=1
+SPI1	ID-0123	Ets	tier1_human_clean	1	40NP	n_clean=5
+SREBF1	ID-3114	bHLH	tier1_human_clean	1	1AM9	n_clean=4
+SRF	ID-0159	MADS	tier1_human_clean	1	1SRS	n_clean=2
+TBX1	ID-0265	TBX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TBX1	ID-0269	TBX	tier1_human_clean	1	4A04	n_clean=4
+TBX15	ID-0262	TBX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TBX19	ID-0264	TBX	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TBX2	ID-3701	T box	tier3_paralog_dbd	3	TBX3:1H6F(T1)	pfm=0.9443;p=0.005;id=0.9511;modes=1
+TBX20	ID-0270	TBX	tier3_paralog_dbd	3	TBX3:1H6F(T1)	pfm=0.6874;p=0.005;id=0.6536;modes=1
+TBX21	ID-0276	TBX	tier3_paralog_dbd	3	TBX3:1H6F(T1)	pfm=0.6605;p=0.005;id=0.5;modes=2
+TBX3	ID-1411	TBX	tier1_human_clean	1	1H6F	n_clean=2
+TCF12	ID-3152	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TCFL5	ID-3112	bHLH	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TEAD1	ID-0288	TEA	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TEAD3	ID-0290	TEA	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TEF	ID-3256	bZIP	tier3_paralog_dbd	3	CREB1:5ZKO(T1)	pfm=0.6814;p=0.0149;id=0.4048;modes=8
+TFAP2A	ID-0292	TFAP	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+TFAP2A	ID-0294	TFAP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TFAP2B	ID-3331	TFAP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TFCP2L1	ID-3343	CP2	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TGIF2	ID-3484	MEIS	tier3_paralog_dbd	3	MEIS2:5EG0(T1)	pfm=0.9406;p=0.005;id=0.4909;modes=1
+THHEX	ID-2772	NA	uncovered_non_c2h2	0	ND	t3=no_uniprot
+THRA	ID-0728	Nuclear receptor	tier3_paralog_dbd	3	NR4A2:6L6Q(T1)	pfm=0.7659;p=0.005;id=0.5301;modes=4
+THRB	ID-0730	Nuclear receptor	tier3_paralog_dbd	3	RARA:6XWG(T1)	pfm=0.6507;p=0.005;id=0.5811;modes=2
+THRB	ID-0731	Nuclear receptor	tier1_human_clean	1	2NLL	n_clean=1
+THRB	ID-3555	Nuclear receptor	tier1_human_clean	1	2NLL	n_clean=1
+TLX3	ID-2831	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TLX3	ID-2832	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+TP63	ID-0734	p53	uncovered_non_c2h2	0	ND	t3=no_gated_template
+VENTX	ID-0650	Homeodomain	tier3_paralog_dbd	3	HOXA7:9ANT(T2)	pfm=0.8437;p=0.01;id=0.4364;modes=1
+VENTX	ID-0651	Homeodomain	uncovered_non_c2h2	0	ND	t3=no_gated_template
+VENTX	ID-2847	Homeodomain	tier3_paralog_dbd	3	HOXA7:9ANT(T2)	pfm=0.7696;p=0.005;id=0.4364;modes=1
+XPA	ID-3863	Znf XPA	tier1_2_uncalibrated_or_partial	0	ND	t3=no_gated_template
+YBX1	ID-3344	CSP	uncovered_non_c2h2	0	ND	t3=no_gated_template
+YY1	ID-3884	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+YY2	ID-0034	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBED1	ID-0036	znf BED	uncovered_non_c2h2	0	ND	t3=no_gated_template
+ZBTB12	ID-3916	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB12	ID-3917	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB14	ID-3913	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB18	ID-3929	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB2	ID-3933	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB20	ID-3922	BTB aka POZ Znf C2H2 ZF	tier1_human_clean	1	9JZT	n_clean=2
+ZBTB22	ID-3920	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB26	ID-3754	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB32	ID-3914	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB37	ID-3931	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB43	ID-3918	BTB aka POZ Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB49	ID-0744	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZBTB7A	ID-0037	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZFP1	ID-3898	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZFP41	ID-3728	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZIC1	ID-3842	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF12	ID-3904	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF140	ID-3897	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF143	ID-0043	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF174	ID-3765	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF177	ID-3906	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF23	ID-3902	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF232	ID-0745	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF250	ID-3890	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF263	ID-3766	SCAN KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF274	ID-3777	KRAB SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF276	ID-3742	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF281	ID-3722	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF282	ID-0746	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF282	ID-3896	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF296	ID-3735	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF306	ID-0046	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF32	ID-3730	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF343	ID-3900	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF345	ID-3734	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF384	ID-3731	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF385D	ID-3878	Znf U1	uncovered_non_c2h2	0	ND	t3=no_gated_template
+ZNF396	ID-3771	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF410	ID-0047	C2H2 ZF	tier1_human_clean	1	6WMI	n_clean=1
+ZNF435	ID-0747	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF444	ID-3775	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF449	ID-3767	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF449	ID-3768	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF454	ID-3888	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF454	ID-3889	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF460	ID-3911	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF501	ID-3743	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF524	ID-0048	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF524	ID-0049	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF580	ID-3715	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF580	ID-3716	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF580	ID-3717	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF660	ID-3748	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF684	ID-3910	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF704	ID-3749	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF713	ID-0748	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF713	ID-3894	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF713	ID-3895	KRAB Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF740	ID-0050	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF75A	ID-0052	C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF771	ID-3737	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF784	ID-3745	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF787	ID-3746	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF787	ID-3747	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZNF821	ID-3751	Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZSCAN1	ID-3756	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZSCAN16	ID-3762	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZSCAN23	ID-3761	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZSCAN29	ID-3773	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZSCAN31	ID-3770	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZSCAN5A	ID-3759	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed
+ZSCAN9	ID-3760	SCAN Znf C2H2 ZF	excluded_c2h2_zf	0	ND	tier4_cofolding_needed

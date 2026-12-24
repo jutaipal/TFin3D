@@ -1,0 +1,14 @@
+{
+  "tf": "DPF1",
+  "motif_id": "ID-3858",
+  "family": "Znf_PHD",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "Q92782"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

@@ -1,0 +1,14 @@
+{
+  "tf": "ZNF385D",
+  "motif_id": "ID-3878",
+  "family": "Znf_U1",
+  "motif_width": 12,
+  "uniprot_accessions": [
+    "Q9H6B1"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

@@ -1,0 +1,14 @@
+{
+  "tf": "LIN28B",
+  "motif_id": "ID-3864",
+  "family": "CSP_znf_CCHC",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "Q6ZN17"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

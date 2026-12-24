@@ -1,0 +1,14 @@
+{
+  "tf": "NKX3-1",
+  "motif_id": "ID-2818",
+  "family": "Homeodomain",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "Q99801"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

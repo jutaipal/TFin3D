@@ -1,0 +1,14 @@
+{
+  "tf": "HES1",
+  "motif_id": "ID-1394",
+  "family": "bHLH",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "Q14469"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

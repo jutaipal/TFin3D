@@ -1,0 +1,14 @@
+{
+  "tf": "NFATC3",
+  "motif_id": "ID-3680",
+  "family": "RHD_IPT",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "Q12968"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

@@ -1,0 +1,14 @@
+{
+  "tf": "SPDEF",
+  "motif_id": "ID-0121",
+  "family": "Ets",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "O95238"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

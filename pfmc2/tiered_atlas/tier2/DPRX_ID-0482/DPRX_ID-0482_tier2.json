@@ -1,0 +1,14 @@
+{
+  "tf": "DPRX",
+  "motif_id": "ID-0482",
+  "family": "Homeodomain",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "A6NFQ7"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

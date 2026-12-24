@@ -1,0 +1,14 @@
+{
+  "tf": "MEF2B",
+  "motif_id": "ID-3469",
+  "family": "MADS",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "Q02080"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

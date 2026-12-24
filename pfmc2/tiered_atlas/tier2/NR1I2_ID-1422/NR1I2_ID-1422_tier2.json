@@ -1,0 +1,14 @@
+{
+  "tf": "NR1I2",
+  "motif_id": "ID-1422",
+  "family": "NA",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "O75469"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

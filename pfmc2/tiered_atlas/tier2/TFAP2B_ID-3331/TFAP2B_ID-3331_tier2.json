@@ -1,0 +1,14 @@
+{
+  "tf": "TFAP2B",
+  "motif_id": "ID-3331",
+  "family": "TFAP",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "Q92481"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

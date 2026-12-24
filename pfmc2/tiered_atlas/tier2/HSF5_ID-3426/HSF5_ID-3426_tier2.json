@@ -1,0 +1,14 @@
+{
+  "tf": "HSF5",
+  "motif_id": "ID-3426",
+  "family": "HSF",
+  "motif_width": 27,
+  "uniprot_accessions": [
+    "Q4G112"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

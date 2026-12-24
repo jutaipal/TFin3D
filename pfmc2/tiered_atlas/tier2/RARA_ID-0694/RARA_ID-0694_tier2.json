@@ -1,0 +1,14 @@
+{
+  "tf": "RARA",
+  "motif_id": "ID-0694",
+  "family": "Nuclear receptor",
+  "motif_width": 18,
+  "uniprot_accessions": [
+    "P10276"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

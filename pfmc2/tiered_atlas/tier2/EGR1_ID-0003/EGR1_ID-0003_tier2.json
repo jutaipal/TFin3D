@@ -1,0 +1,110 @@
+{
+  "tf": "EGR1",
+  "motif_id": "ID-0003",
+  "family": "C2H2 ZF",
+  "motif_width": 14,
+  "uniprot_accessions": [
+    "P18146"
+  ],
+  "tier": 2,
+  "status": "mapped",
+  "structures_retained": 3,
+  "any_calibrated_sig": true,
+  "structures": [
+    {
+      "entity_id": "1A1L_3",
+      "pdb": "1A1L",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 1,
+      "n_clusters": 1,
+      "any_calibrated_sig": true,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "EGR1_1A1L_t2.pfmc2",
+          "pdb": "1A1L",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 1.0,
+          "dbd_aln_len": 85,
+          "protein_chain": "A",
+          "motif_chain": "C",
+          "partner_chain": "B",
+          "score_bits": 8.862473184047337,
+          "empirical_p": 0.014925373134328358,
+          "is_partial": true,
+          "geometry_status": "ok",
+          "pfm_position": 7.039702562753646,
+          "phi": 40.43629223104642,
+          "r": 1.3120737437547862,
+          "z": 19.798158184082094,
+          "resolution_A": 2.3,
+          "axis_rms_A": 3.160243747997084,
+          "mean_rise_A": 3.2968227575551823,
+          "known_base_cells": 40,
+          "possible_base_cells": 56,
+          "direct_base_hbonds": 11,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    },
+    {
+      "entity_id": "1AAY_3",
+      "pdb": "1AAY",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 1,
+      "n_clusters": 1,
+      "any_calibrated_sig": true,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "EGR1_1AAY_t2.pfmc2",
+          "pdb": "1AAY",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 1.0,
+          "dbd_aln_len": 85,
+          "protein_chain": "A",
+          "motif_chain": "C",
+          "partner_chain": "B",
+          "score_bits": 18.300108426206577,
+          "empirical_p": 0.004975124378109453,
+          "is_partial": true,
+          "geometry_status": "ok",
+          "pfm_position": 7.040401032194514,
+          "phi": 7.937318964093288,
+          "r": 1.164111981989951,
+          "z": 19.751523923794007,
+          "resolution_A": 1.6,
+          "axis_rms_A": 3.003238588971477,
+          "mean_rise_A": 3.2943607109360507,
+          "known_base_cells": 40,
+          "possible_base_cells": 56,
+          "direct_base_hbonds": 13,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    },
+    {
+      "entity_id": "9RI6_4",
+      "pdb": "9RI6",
+      "organism": "Monticola solitarius philippensis",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

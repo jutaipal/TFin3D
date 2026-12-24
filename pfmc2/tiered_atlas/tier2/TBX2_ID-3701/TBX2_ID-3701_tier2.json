@@ -1,0 +1,14 @@
+{
+  "tf": "TBX2",
+  "motif_id": "ID-3701",
+  "family": "T_box",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "Q13207"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

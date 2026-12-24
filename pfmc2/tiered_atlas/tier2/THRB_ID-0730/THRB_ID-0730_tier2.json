@@ -1,0 +1,28 @@
+{
+  "tf": "THRB",
+  "motif_id": "ID-0730",
+  "family": "Nuclear receptor",
+  "motif_width": 19,
+  "uniprot_accessions": [
+    "P10828"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "3M9E_1",
+      "pdb": "3M9E",
+      "organism": "Rattus norvegicus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

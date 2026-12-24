@@ -1,0 +1,28 @@
+{
+  "tf": "IRF2",
+  "motif_id": "ID-1400",
+  "family": "Irf",
+  "motif_width": 12,
+  "uniprot_accessions": [
+    "P14316"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "2IRF_3",
+      "pdb": "2IRF",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

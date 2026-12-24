@@ -1,0 +1,97 @@
+{
+  "tf": "MYBL1",
+  "motif_id": "ID-0177",
+  "family": "MYB",
+  "motif_width": 12,
+  "uniprot_accessions": [
+    "P10243"
+  ],
+  "tier": 2,
+  "status": "mapped",
+  "structures_retained": 2,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "1MSE_3",
+      "pdb": "1MSE",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 1,
+      "n_clusters": 1,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "MYBL1_1MSE_t2.pfmc2",
+          "pdb": "1MSE",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 0.9519,
+          "dbd_aln_len": 104,
+          "protein_chain": "C",
+          "motif_chain": "B",
+          "partner_chain": "A",
+          "score_bits": 2.9999044650123383,
+          "empirical_p": 0.13432835820895522,
+          "is_partial": true,
+          "geometry_status": "ok",
+          "pfm_position": 4.2196997657676345,
+          "phi": 180.49802003786513,
+          "r": 8.856329151976418,
+          "z": 10.723756980481026,
+          "resolution_A": null,
+          "axis_rms_A": 3.2047036054426608,
+          "mean_rise_A": 3.1798311202995837,
+          "known_base_cells": 36,
+          "possible_base_cells": 48,
+          "direct_base_hbonds": 8,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    },
+    {
+      "entity_id": "1MSF_3",
+      "pdb": "1MSF",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 1,
+      "n_clusters": 1,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "MYBL1_1MSF_t2.pfmc2",
+          "pdb": "1MSF",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 0.9519,
+          "dbd_aln_len": 104,
+          "protein_chain": "C",
+          "motif_chain": "B",
+          "partner_chain": "A",
+          "score_bits": 2.9999044650123383,
+          "empirical_p": 0.13432835820895522,
+          "is_partial": true,
+          "geometry_status": "ok",
+          "pfm_position": 4.565756131358368,
+          "phi": 178.73927513543774,
+          "r": 8.696890579354601,
+          "z": 12.346400867400753,
+          "resolution_A": null,
+          "axis_rms_A": 3.0730087234333894,
+          "mean_rise_A": 3.2248210737854803,
+          "known_base_cells": 36,
+          "possible_base_cells": 48,
+          "direct_base_hbonds": 1,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    }
+  ]
+}

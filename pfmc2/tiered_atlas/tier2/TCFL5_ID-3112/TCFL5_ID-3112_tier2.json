@@ -1,0 +1,14 @@
+{
+  "tf": "TCFL5",
+  "motif_id": "ID-3112",
+  "family": "bHLH",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "Q9UL49"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

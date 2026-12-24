@@ -197,4 +197,14 @@ Generator v0.4.0 bumps `.pfmc2` Row 21 column 1 to `0.2` and appends two compact
 
 All 401 representative human HT-SELEX motifs (297 unique human TFs) were extracted with `--max-candidates 5`, `--shuffles 200`, and `--shuffled-controls 1` (atomic shared cache): 401/401 jobs and 492/492 `.pfmc2` files validated. See [catalogue_v4/results.md](catalogue_v4/results.md).
 
+## Tiered extension: Tier-2 orthologs & Tier-3 gated paralog DBD-core transfer (23 December 2026)
+
+On branch `pfmc2-homology-transfer`, we benchmarked paralog transfer via leave-one-TF-out cross-validation on known calibrated human TFs ([homology_pilot/results.md](homology_pilot/results.md)), added a bystander-chain filter (`pos ∉ [0.5, width+0.5]` with `0` direct base H bonds) to `generate_pfmc2.py`, and built a strictly provenance-tagged tiered atlas across all 401 representative motifs (297 human TFs):
+
+- **Tier 1 (`evidence_flag = 1`, `com_scope_flag = 0`):** Clean calibrated exact human experimental structures (`66` motifs / `55` TFs).
+- **Tier 2 (`evidence_flag = 2`, `com_scope_flag = 0`):** Verified non-human ortholog experimental structures (`tier2_orthologs.py`, `13` clean calibrated motifs / `11` TFs; `40/40` `.pfmc2` files validated).
+- **Tier 3 (`evidence_flag = 3`, `com_scope_flag = 1`):** Gated paralog DBD-core coordinate transfers (`tier3_paralogs.py`, `80` motifs / `55` additional TFs; `157/157` `.pfmc2` files validated) for non-C2H2 families (`dbd_seq_id >= 0.40` over `>= 35 aa`, PFM alignment `score >= 0.65`, 200-shuffle `p <= 0.05`, in-aligned-window guard, all 12 contact rows strictly `ND`). End-to-end column-shuffled PFM negative control FP rate: `3/225` (`1.33%`).
+- **Combined clean coverage:** `159/401` motifs (`39.7%`; `154/299 = 51.5%` non-C2H2) and `121/297` human TFs (`40.7%`; `116/214 = 54.2%` non-C2H2), with `97` C2H2 ZF motifs (`78` TFs) explicitly reserved for Tier-4 co-folding. See [tiered_atlas/results.md](tiered_atlas/results.md).
+
+
 

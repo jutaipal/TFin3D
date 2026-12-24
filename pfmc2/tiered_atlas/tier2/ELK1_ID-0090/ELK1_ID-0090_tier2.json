@@ -1,0 +1,28 @@
+{
+  "tf": "ELK1",
+  "motif_id": "ID-0090",
+  "family": "Ets",
+  "motif_width": 17,
+  "uniprot_accessions": [
+    "P19419"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "8ZH9_3",
+      "pdb": "8ZH9",
+      "organism": "Sus scrofa",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

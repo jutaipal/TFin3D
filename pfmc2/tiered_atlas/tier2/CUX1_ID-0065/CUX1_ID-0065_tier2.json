@@ -1,0 +1,15 @@
+{
+  "tf": "CUX1",
+  "motif_id": "ID-0065",
+  "family": "CUT",
+  "motif_width": 18,
+  "uniprot_accessions": [
+    "P39880",
+    "Q13948"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

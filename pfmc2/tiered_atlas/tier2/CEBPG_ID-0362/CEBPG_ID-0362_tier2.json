@@ -1,0 +1,14 @@
+{
+  "tf": "CEBPG",
+  "motif_id": "ID-0362",
+  "family": "bZIP",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "P53567"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

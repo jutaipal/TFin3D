@@ -1,0 +1,56 @@
+{
+  "tf": "HOXA7",
+  "motif_id": "ID-1398",
+  "family": "Homeodomain",
+  "motif_width": 8,
+  "uniprot_accessions": [
+    "P31268"
+  ],
+  "tier": 2,
+  "status": "mapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": true,
+  "structures": [
+    {
+      "entity_id": "9ANT_3",
+      "pdb": "9ANT",
+      "organism": "Drosophila melanogaster",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 1,
+      "n_clusters": 1,
+      "any_calibrated_sig": true,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "HOXA7_9ANT_t2.pfmc2",
+          "pdb": "9ANT",
+          "organism": "Drosophila melanogaster",
+          "dbd_seq_id": 0.9643,
+          "dbd_aln_len": 56,
+          "protein_chain": "A",
+          "motif_chain": "C",
+          "partner_chain": "D",
+          "score_bits": 9.425432787156248,
+          "empirical_p": 0.014925373134328358,
+          "is_partial": false,
+          "geometry_status": "ok",
+          "pfm_position": 3.7464715429262814,
+          "phi": 166.33895110249483,
+          "r": 15.551961358446526,
+          "z": 9.791567648778358,
+          "resolution_A": 2.4,
+          "axis_rms_A": 3.492900484882365,
+          "mean_rise_A": 3.2778275252180338,
+          "known_base_cells": 32,
+          "possible_base_cells": 32,
+          "direct_base_hbonds": 3,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    }
+  ]
+}

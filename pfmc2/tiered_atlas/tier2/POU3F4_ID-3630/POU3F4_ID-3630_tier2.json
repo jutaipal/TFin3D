@@ -1,0 +1,14 @@
+{
+  "tf": "POU3F4",
+  "motif_id": "ID-3630",
+  "family": "POU",
+  "motif_width": 12,
+  "uniprot_accessions": [
+    "P49335"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

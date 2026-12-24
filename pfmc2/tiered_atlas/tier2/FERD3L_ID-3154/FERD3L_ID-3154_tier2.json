@@ -1,0 +1,14 @@
+{
+  "tf": "FERD3L",
+  "motif_id": "ID-3154",
+  "family": "bHLH",
+  "motif_width": 14,
+  "uniprot_accessions": [
+    "Q96RJ6"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

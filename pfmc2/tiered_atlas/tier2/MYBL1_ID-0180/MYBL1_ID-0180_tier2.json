@@ -1,0 +1,41 @@
+{
+  "tf": "MYBL1",
+  "motif_id": "ID-0180",
+  "family": "MYB",
+  "motif_width": 17,
+  "uniprot_accessions": [
+    "P10243"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 2,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "1MSE_3",
+      "pdb": "1MSE",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    },
+    {
+      "entity_id": "1MSF_3",
+      "pdb": "1MSF",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

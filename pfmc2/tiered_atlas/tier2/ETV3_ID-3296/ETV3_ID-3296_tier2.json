@@ -1,0 +1,14 @@
+{
+  "tf": "ETV3",
+  "motif_id": "ID-3296",
+  "family": "Ets",
+  "motif_width": 21,
+  "uniprot_accessions": [
+    "P41162"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

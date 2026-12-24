@@ -1,0 +1,14 @@
+{
+  "tf": "FOXJ2",
+  "motif_id": "ID-0418",
+  "family": "Forkhead",
+  "motif_width": 8,
+  "uniprot_accessions": [
+    "Q9P0K8"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

@@ -1,0 +1,56 @@
+{
+  "tf": "SOX4",
+  "motif_id": "ID-3423",
+  "family": "HMG",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "Q06945"
+  ],
+  "tier": 2,
+  "status": "mapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": true,
+  "structures": [
+    {
+      "entity_id": "3U2B_3",
+      "pdb": "3U2B",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 1,
+      "n_clusters": 1,
+      "any_calibrated_sig": true,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "SOX4_3U2B_t2.pfmc2",
+          "pdb": "3U2B",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 0.9868,
+          "dbd_aln_len": 76,
+          "protein_chain": "C",
+          "motif_chain": "B",
+          "partner_chain": "A",
+          "score_bits": 9.571369786600155,
+          "empirical_p": 0.029850746268656716,
+          "is_partial": false,
+          "geometry_status": "ok",
+          "pfm_position": 5.3897666131001145,
+          "phi": 72.71080073353417,
+          "r": 16.513518209762797,
+          "z": 10.921530673792732,
+          "resolution_A": 2.402,
+          "axis_rms_A": 6.3989407766652935,
+          "mean_rise_A": 2.828160978582124,
+          "known_base_cells": 40,
+          "possible_base_cells": 40,
+          "direct_base_hbonds": 8,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    }
+  ]
+}

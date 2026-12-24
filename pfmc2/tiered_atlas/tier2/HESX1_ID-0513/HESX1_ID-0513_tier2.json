@@ -1,0 +1,14 @@
+{
+  "tf": "HESX1",
+  "motif_id": "ID-0513",
+  "family": "Homeodomain",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "Q9UBX0"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

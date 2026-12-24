@@ -1,0 +1,14 @@
+{
+  "tf": "IRX5",
+  "motif_id": "ID-3081",
+  "family": "Homeodomain",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "P78411"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

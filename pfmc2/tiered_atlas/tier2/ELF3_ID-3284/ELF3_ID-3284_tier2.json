@@ -1,0 +1,28 @@
+{
+  "tf": "ELF3",
+  "motif_id": "ID-3284",
+  "family": "Ets",
+  "motif_width": 13,
+  "uniprot_accessions": [
+    "P78545"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "3JTG_1",
+      "pdb": "3JTG",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

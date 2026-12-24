@@ -1,0 +1,56 @@
+{
+  "tf": "HOXA13",
+  "motif_id": "ID-2958",
+  "family": "Homeodomain",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "P31271"
+  ],
+  "tier": 2,
+  "status": "mapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "2LD5_1",
+      "pdb": "2LD5",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": true,
+      "n_modes": 1,
+      "n_clusters": 1,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": true,
+      "modes": [
+        {
+          "pfmc2_file": "HOXA13_2LD5_t2.pfmc2",
+          "pdb": "2LD5",
+          "organism": "Mus musculus",
+          "dbd_seq_id": 1.0,
+          "dbd_aln_len": 67,
+          "protein_chain": "A",
+          "motif_chain": "B",
+          "partner_chain": "C",
+          "score_bits": 4.913018241345439,
+          "empirical_p": 0.14925373134328357,
+          "is_partial": true,
+          "geometry_status": "ok",
+          "pfm_position": 5.858608443406272,
+          "phi": 218.39232301532778,
+          "r": 10.975014489945654,
+          "z": 17.443549682317823,
+          "resolution_A": null,
+          "axis_rms_A": 2.098826058688579,
+          "mean_rise_A": 3.3949947505070313,
+          "known_base_cells": 40,
+          "possible_base_cells": 44,
+          "direct_base_hbonds": 7,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "tf": "MYF6",
+  "motif_id": "ID-3174",
+  "family": "bHLH",
+  "motif_width": 12,
+  "uniprot_accessions": [
+    "P23409"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

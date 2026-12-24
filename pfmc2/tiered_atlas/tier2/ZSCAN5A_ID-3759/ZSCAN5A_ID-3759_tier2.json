@@ -1,0 +1,14 @@
+{
+  "tf": "ZSCAN5A",
+  "motif_id": "ID-3759",
+  "family": "SCAN_Znf_C2H2 ZF",
+  "motif_width": 18,
+  "uniprot_accessions": [
+    "Q9BUG6"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

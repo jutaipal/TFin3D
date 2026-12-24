@@ -1,0 +1,14 @@
+{
+  "tf": "ISL1",
+  "motif_id": "ID-3072",
+  "family": "Znf_LIM_Homeodomain",
+  "motif_width": 8,
+  "uniprot_accessions": [
+    "P61371"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

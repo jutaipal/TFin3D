@@ -1,0 +1,14 @@
+{
+  "tf": "BACH2",
+  "motif_id": "ID-3208",
+  "family": "bZIP",
+  "motif_width": 19,
+  "uniprot_accessions": [
+    "Q9BYV9"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

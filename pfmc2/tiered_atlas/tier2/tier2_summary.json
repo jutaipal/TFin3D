@@ -1,0 +1,6508 @@
+[
+  {
+    "tf": "ARNT2",
+    "motif_id": "ID-3099",
+    "family": "bHLH",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q9HBZ2"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "7XI3_1",
+        "pdb": "7XI3",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "ASCL2",
+    "motif_id": "ID-3163",
+    "family": "bHLH",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q99929"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ATF6B",
+    "motif_id": "ID-3190",
+    "family": "bZIP",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q99941"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ATF7",
+    "motif_id": "ID-3238",
+    "family": "bZIP",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P17544"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BACH2",
+    "motif_id": "ID-3208",
+    "family": "bZIP",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q9BYV9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BACH2",
+    "motif_id": "ID-3209",
+    "family": "bZIP",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "Q9BYV9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BARHL2",
+    "motif_id": "ID-0461",
+    "family": "Homeodomain",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q9NY43"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BARX1",
+    "motif_id": "ID-0465",
+    "family": "Homeodomain",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q9HBU1"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BARX2",
+    "motif_id": "ID-2792",
+    "family": "Homeodomain",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q9UMQ3"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BATF",
+    "motif_id": "ID-3231",
+    "family": "bZIP",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q16520"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BBX",
+    "motif_id": "ID-3403",
+    "family": "HMG",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q8WY36"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BCL11B",
+    "motif_id": "ID-3732",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q9C0K0"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BCL6B",
+    "motif_id": "ID-0001",
+    "family": "C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q8N143"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BCL6B",
+    "motif_id": "ID-3924",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q8N143"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BCL6B",
+    "motif_id": "ID-3925",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q8N143"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "BSX",
+    "motif_id": "ID-2794",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q3C1V8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CEBPG",
+    "motif_id": "ID-0362",
+    "family": "bZIP",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "P53567"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CPSF4",
+    "motif_id": "ID-3779",
+    "family": "Znf_CCCH",
+    "motif_width": 25,
+    "uniprot_accessions": [
+      "O95639"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CREB1",
+    "motif_id": "ID-3185",
+    "family": "bZIP",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P16220"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CREB3",
+    "motif_id": "ID-3203",
+    "family": "bZIP",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "O43889"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CREB3L1",
+    "motif_id": "ID-3200",
+    "family": "bZIP",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q96BA8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CRX",
+    "motif_id": "ID-3006",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "O43186"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CUX1",
+    "motif_id": "ID-0064",
+    "family": "CUT",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "P39880",
+      "Q13948"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CUX1",
+    "motif_id": "ID-0065",
+    "family": "CUT",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "P39880",
+      "Q13948"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CUX1",
+    "motif_id": "ID-3351",
+    "family": "CUT_Homeodomain",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "P39880",
+      "Q13948"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "CUX2",
+    "motif_id": "ID-3353",
+    "family": "CUT_Homeodomain",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "O14529"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "DLX2",
+    "motif_id": "ID-2812",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q07687"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "DMRTC2",
+    "motif_id": "ID-3359",
+    "family": "DM",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q8IXT2"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "DPF1",
+    "motif_id": "ID-3858",
+    "family": "Znf_PHD",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "Q92782"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "DPRX",
+    "motif_id": "ID-0482",
+    "family": "Homeodomain",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "A6NFQ7"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "DUXA",
+    "motif_id": "ID-0484",
+    "family": "Homeodomain",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "A6NLW8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "E2F2",
+    "motif_id": "ID-3364",
+    "family": "E2F",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "Q14209"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "E2F3",
+    "motif_id": "ID-0075",
+    "family": "E2F",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "O00716"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "E2F7",
+    "motif_id": "ID-0078",
+    "family": "E2F",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q96AV8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "E2F7",
+    "motif_id": "ID-3368",
+    "family": "E2F",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q96AV8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "EBF1",
+    "motif_id": "ID-0079",
+    "family": "EBF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9UH73"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 3,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "3MLP_1",
+        "pdb": "3MLP",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 4,
+        "n_clusters": 4,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "EBF1_3MLP_t2_mode01.pfmc2",
+            "pdb": "3MLP",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.997,
+            "dbd_aln_len": 337,
+            "protein_chain": "A",
+            "motif_chain": "C",
+            "partner_chain": "D",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 10.610174602251389,
+            "phi": 83.21972887092444,
+            "r": 7.4600243655971,
+            "z": 31.30918950728363,
+            "resolution_A": 2.8,
+            "axis_rms_A": 4.347388786271351,
+            "mean_rise_A": 3.1657415009441183,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 10,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "EBF1_3MLP_t2_mode02.pfmc2",
+            "pdb": "3MLP",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.997,
+            "dbd_aln_len": 337,
+            "protein_chain": "A",
+            "motif_chain": "D",
+            "partner_chain": "C",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 4.389825397748611,
+            "phi": 162.3706471205151,
+            "r": 5.86571234502245,
+            "z": 10.30813924922109,
+            "resolution_A": 2.8,
+            "axis_rms_A": 4.347388786271351,
+            "mean_rise_A": 3.1657415009441174,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 10,
+            "symmetry_group_id": 2,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "EBF1_3MLP_t2_mode03.pfmc2",
+            "pdb": "3MLP",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.997,
+            "dbd_aln_len": 332,
+            "protein_chain": "B",
+            "motif_chain": "C",
+            "partner_chain": "D",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 8.300578011939505,
+            "phi": 211.91176643341564,
+            "r": 27.110811732316463,
+            "z": 23.509569254521413,
+            "resolution_A": 2.8,
+            "axis_rms_A": 4.347388786271351,
+            "mean_rise_A": 3.1657415009441183,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 8,
+            "symmetry_group_id": 3,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "EBF1_3MLP_t2_mode04.pfmc2",
+            "pdb": "3MLP",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.997,
+            "dbd_aln_len": 332,
+            "protein_chain": "B",
+            "motif_chain": "D",
+            "partner_chain": "C",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 6.699421988060495,
+            "phi": 51.90105312661808,
+            "r": 29.781273990701724,
+            "z": 18.10775950198331,
+            "resolution_A": 2.8,
+            "axis_rms_A": 4.347388786271351,
+            "mean_rise_A": 3.1657415009441174,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 8,
+            "symmetry_group_id": 4,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      },
+      {
+        "entity_id": "3MLN_1",
+        "pdb": "3MLN",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 4,
+        "n_clusters": 2,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "EBF1_3MLN_t2_mode01.pfmc2",
+            "pdb": "3MLN",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 206,
+            "protein_chain": "A",
+            "motif_chain": "C",
+            "partner_chain": "D",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 8.16130618376748,
+            "phi": 14.098083422975469,
+            "r": 25.850814523086328,
+            "z": 23.311649376523558,
+            "resolution_A": 2.4,
+            "axis_rms_A": 3.8160285104484792,
+            "mean_rise_A": 3.2146155124562714,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 9,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "EBF1_3MLN_t2_mode02.pfmc2",
+            "pdb": "3MLN",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 206,
+            "protein_chain": "A",
+            "motif_chain": "D",
+            "partner_chain": "C",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 6.83869381623252,
+            "phi": 247.95701909855674,
+            "r": 23.307259452747502,
+            "z": 18.89245635303902,
+            "resolution_A": 2.4,
+            "axis_rms_A": 3.8160285104484792,
+            "mean_rise_A": 3.2146155124562714,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 9,
+            "symmetry_group_id": 2,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "EBF1_3MLN_t2_mode03.pfmc2",
+            "pdb": "3MLN",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 207,
+            "protein_chain": "B",
+            "motif_chain": "C",
+            "partner_chain": "D",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 6.749533136417392,
+            "phi": 247.09836298963526,
+            "r": 22.719356652050372,
+            "z": 18.699839509887944,
+            "resolution_A": 2.4,
+            "axis_rms_A": 3.8160285104484792,
+            "mean_rise_A": 3.2146155124562714,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 9,
+            "symmetry_group_id": 2,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": false
+          },
+          {
+            "pfmc2_file": "EBF1_3MLN_t2_mode04.pfmc2",
+            "pdb": "3MLN",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 207,
+            "protein_chain": "B",
+            "motif_chain": "D",
+            "partner_chain": "C",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 8.25046686358261,
+            "phi": 14.718581799007005,
+            "r": 25.327968786926736,
+            "z": 23.504266219674637,
+            "resolution_A": 2.4,
+            "axis_rms_A": 3.8160285104484792,
+            "mean_rise_A": 3.2146155124562714,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 9,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": false
+          }
+        ]
+      },
+      {
+        "entity_id": "3MLO_1",
+        "pdb": "3MLO",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 4,
+        "n_clusters": 2,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "EBF1_3MLO_t2_mode01.pfmc2",
+            "pdb": "3MLO",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 207,
+            "protein_chain": "A",
+            "motif_chain": "C",
+            "partner_chain": "D",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 8.139444208149385,
+            "phi": 16.57459224720984,
+            "r": 25.853096769653586,
+            "z": 23.17074381870975,
+            "resolution_A": 3.01,
+            "axis_rms_A": 4.042505586701736,
+            "mean_rise_A": 3.2187834242667206,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 8,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "EBF1_3MLO_t2_mode02.pfmc2",
+            "pdb": "3MLO",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 207,
+            "protein_chain": "A",
+            "motif_chain": "D",
+            "partner_chain": "C",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 6.860555791850613,
+            "phi": 249.64713326096978,
+            "r": 22.812948716670405,
+            "z": 18.558922598455695,
+            "resolution_A": 3.01,
+            "axis_rms_A": 4.042505586701737,
+            "mean_rise_A": 3.2187834242667215,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 8,
+            "symmetry_group_id": 2,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "EBF1_3MLO_t2_mode03.pfmc2",
+            "pdb": "3MLO",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 207,
+            "protein_chain": "B",
+            "motif_chain": "C",
+            "partner_chain": "D",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 6.882971869653974,
+            "phi": 248.5310421631482,
+            "r": 22.62361508507985,
+            "z": 18.742677394593777,
+            "resolution_A": 3.01,
+            "axis_rms_A": 4.042505586701736,
+            "mean_rise_A": 3.2187834242667206,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 7,
+            "symmetry_group_id": 2,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": false
+          },
+          {
+            "pfmc2_file": "EBF1_3MLO_t2_mode04.pfmc2",
+            "pdb": "3MLO",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 207,
+            "protein_chain": "B",
+            "motif_chain": "D",
+            "partner_chain": "C",
+            "score_bits": 20.43389983660989,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 8.117028130346023,
+            "phi": 18.026504559224264,
+            "r": 25.60156213585717,
+            "z": 22.986989022571663,
+            "resolution_A": 3.01,
+            "axis_rms_A": 4.042505586701737,
+            "mean_rise_A": 3.2187834242667215,
+            "known_base_cells": 56,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 7,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "EGR1",
+    "motif_id": "ID-0003",
+    "family": "C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "P18146"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 3,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "1A1L_3",
+        "pdb": "1A1L",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "EGR1_1A1L_t2.pfmc2",
+            "pdb": "1A1L",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 85,
+            "protein_chain": "A",
+            "motif_chain": "C",
+            "partner_chain": "B",
+            "score_bits": 8.862473184047337,
+            "empirical_p": 0.014925373134328358,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 7.039702562753646,
+            "phi": 40.43629223104642,
+            "r": 1.3120737437547862,
+            "z": 19.798158184082094,
+            "resolution_A": 2.3,
+            "axis_rms_A": 3.160243747997084,
+            "mean_rise_A": 3.2968227575551823,
+            "known_base_cells": 40,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 11,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      },
+      {
+        "entity_id": "1AAY_3",
+        "pdb": "1AAY",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "EGR1_1AAY_t2.pfmc2",
+            "pdb": "1AAY",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 85,
+            "protein_chain": "A",
+            "motif_chain": "C",
+            "partner_chain": "B",
+            "score_bits": 18.300108426206577,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 7.040401032194514,
+            "phi": 7.937318964093288,
+            "r": 1.164111981989951,
+            "z": 19.751523923794007,
+            "resolution_A": 1.6,
+            "axis_rms_A": 3.003238588971477,
+            "mean_rise_A": 3.2943607109360507,
+            "known_base_cells": 40,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 13,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      },
+      {
+        "entity_id": "9RI6_4",
+        "pdb": "9RI6",
+        "organism": "Monticola solitarius philippensis",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "EHF",
+    "motif_id": "ID-0080",
+    "family": "Ets",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q9NZC4"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ELF2",
+    "motif_id": "ID-3322",
+    "family": "Ets",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q15723"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3280",
+    "family": "Ets",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "P78545"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "3JTG_1",
+        "pdb": "3JTG",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3281",
+    "family": "Ets",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "P78545"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "3JTG_1",
+        "pdb": "3JTG",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "ELF3",
+    "motif_id": "ID-3284",
+    "family": "Ets",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "P78545"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "3JTG_1",
+        "pdb": "3JTG",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "ELK1",
+    "motif_id": "ID-0090",
+    "family": "Ets",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "P19419"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "8ZH9_3",
+        "pdb": "8ZH9",
+        "organism": "Sus scrofa",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "ELK3",
+    "motif_id": "ID-3312",
+    "family": "Ets",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P41970"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "EMX1",
+    "motif_id": "ID-0488",
+    "family": "Homeodomain",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q04741"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "EN1",
+    "motif_id": "ID-0494",
+    "family": "Homeodomain",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q05925"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "EN1",
+    "motif_id": "ID-2981",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q05925"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "EOMES",
+    "motif_id": "ID-0255",
+    "family": "TBX",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "O95936"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "EOMES",
+    "motif_id": "ID-0256",
+    "family": "TBX",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "O95936"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ESR2",
+    "motif_id": "ID-2762",
+    "family": "NA",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "Q92731"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ESRRA",
+    "motif_id": "ID-0661",
+    "family": "Nuclear receptor",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "P11474"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ESRRA",
+    "motif_id": "ID-0662",
+    "family": "Nuclear receptor",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "P11474"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ETV3",
+    "motif_id": "ID-3296",
+    "family": "Ets",
+    "motif_width": 21,
+    "uniprot_accessions": [
+      "P41162"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ETV6",
+    "motif_id": "ID-0107",
+    "family": "Ets",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P41212"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 3,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "4MHG_3",
+        "pdb": "4MHG",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "ETV6_4MHG_t2.pfmc2",
+            "pdb": "4MHG",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 90,
+            "protein_chain": "A",
+            "motif_chain": "B",
+            "partner_chain": "C",
+            "score_bits": 10.36501525544365,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 10.438326146392802,
+            "phi": 45.88282349373587,
+            "r": 10.304062873441433,
+            "z": 29.74887482694119,
+            "resolution_A": 2.199,
+            "axis_rms_A": 3.7789643865617637,
+            "mean_rise_A": 3.1429074362394154,
+            "known_base_cells": 44,
+            "possible_base_cells": 60,
+            "direct_base_hbonds": 6,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      },
+      {
+        "entity_id": "8E67_3",
+        "pdb": "8E67",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      },
+      {
+        "entity_id": "8E66_3",
+        "pdb": "8E66",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "ETV6_8E66_t2.pfmc2",
+            "pdb": "8E66",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9783,
+            "dbd_aln_len": 92,
+            "protein_chain": "A",
+            "motif_chain": "B",
+            "partner_chain": "C",
+            "score_bits": 5.1242129867064605,
+            "empirical_p": 0.03482587064676617,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 10.552530613077117,
+            "phi": 65.4335111745745,
+            "r": 12.812036695717936,
+            "z": 30.24166977421391,
+            "resolution_A": 2.35,
+            "axis_rms_A": 3.752054749721537,
+            "mean_rise_A": 3.1466018634753343,
+            "known_base_cells": 48,
+            "possible_base_cells": 60,
+            "direct_base_hbonds": 4,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "ETV7",
+    "motif_id": "ID-3325",
+    "family": "Ets",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q9Y603"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ETV7",
+    "motif_id": "ID-3326",
+    "family": "Ets",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q9Y603"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FERD3L",
+    "motif_id": "ID-3154",
+    "family": "bHLH",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q96RJ6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FIGLA",
+    "motif_id": "ID-0318",
+    "family": "bHLH",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q6QHK4"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOSL1",
+    "motif_id": "ID-3221",
+    "family": "bZIP",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "P15407"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXA1",
+    "motif_id": "ID-1391",
+    "family": "Forkhead",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "P55317"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXA2",
+    "motif_id": "ID-3381",
+    "family": "Forkhead",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "Q9Y261"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXB1",
+    "motif_id": "ID-0399",
+    "family": "Forkhead",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q99853"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXD2",
+    "motif_id": "ID-3375",
+    "family": "Forkhead",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "O60548"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXD3",
+    "motif_id": "ID-3376",
+    "family": "Forkhead",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q9UJU5"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "2HDC_3",
+        "pdb": "2HDC",
+        "organism": "Rattus norvegicus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "FOXI1",
+    "motif_id": "ID-0416",
+    "family": "Forkhead",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q12951"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-0417",
+    "family": "Forkhead",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9P0K8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-0418",
+    "family": "Forkhead",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q9P0K8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-0419",
+    "family": "Forkhead",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q9P0K8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXJ2",
+    "motif_id": "ID-3393",
+    "family": "Forkhead",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9P0K8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXK1",
+    "motif_id": "ID-0423",
+    "family": "Forkhead",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "P85037"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXM1",
+    "motif_id": "ID-2766",
+    "family": "NA",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q08050"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXN2",
+    "motif_id": "ID-3369",
+    "family": "Forkhead",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "P32314"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXO1",
+    "motif_id": "ID-0428",
+    "family": "Forkhead",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q12778"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXP1",
+    "motif_id": "ID-3397",
+    "family": "Forkhead",
+    "motif_width": 30,
+    "uniprot_accessions": [
+      "Q9H334"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXP3",
+    "motif_id": "ID-3398",
+    "family": "Forkhead",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q9BZS1"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "FOXR2",
+    "motif_id": "ID-3370",
+    "family": "Forkhead",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q6PJQ5"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GATA1",
+    "motif_id": "ID-3824",
+    "family": "Znf_GATA",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P15976"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "3VD6_3",
+        "pdb": "3VD6",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      },
+      {
+        "entity_id": "3VEK_3",
+        "pdb": "3VEK",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "GATA2",
+    "motif_id": "ID-3820",
+    "family": "Znf_GATA",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "P23769"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GATA3",
+    "motif_id": "ID-3822",
+    "family": "Znf_GATA",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P23771"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "3DFV_3",
+        "pdb": "3DFV",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 2,
+        "n_clusters": 2,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "GATA3_3DFV_t2_mode01.pfmc2",
+            "pdb": "3DFV",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 56,
+            "protein_chain": "C",
+            "motif_chain": "Y",
+            "partner_chain": "Z",
+            "score_bits": 4.369216307508,
+            "empirical_p": 0.07960199004975124,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 4.184719937607528,
+            "phi": 132.79943632722166,
+            "r": 12.121758357973563,
+            "z": 10.825731214442177,
+            "resolution_A": 3.1,
+            "axis_rms_A": 2.2698446157748307,
+            "mean_rise_A": 3.306615911717224,
+            "known_base_cells": 48,
+            "possible_base_cells": 48,
+            "direct_base_hbonds": 4,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "GATA3_3DFV_t2_mode02.pfmc2",
+            "pdb": "3DFV",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 56,
+            "protein_chain": "D",
+            "motif_chain": "Y",
+            "partner_chain": "Z",
+            "score_bits": 4.369216307508,
+            "empirical_p": 0.07960199004975124,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 12.077795608899374,
+            "phi": 177.58743465849585,
+            "r": 10.297849853187806,
+            "z": 37.13299351520874,
+            "resolution_A": 3.1,
+            "axis_rms_A": 2.2698446157748307,
+            "mean_rise_A": 3.306615911717224,
+            "known_base_cells": 48,
+            "possible_base_cells": 48,
+            "direct_base_hbonds": 1,
+            "symmetry_group_id": 2,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      },
+      {
+        "entity_id": "3DFX_3",
+        "pdb": "3DFX",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "GATA5",
+    "motif_id": "ID-3826",
+    "family": "Znf_GATA",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q9BWX5"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GCM1",
+    "motif_id": "ID-0131",
+    "family": "GCM",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q9NP62"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GCM1",
+    "motif_id": "ID-0132",
+    "family": "GCM",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q9NP62"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GFI1B",
+    "motif_id": "ID-3724",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 21,
+    "uniprot_accessions": [
+      "Q5VTD9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GLI2",
+    "motif_id": "ID-0010",
+    "family": "C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "P10070"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GLI2",
+    "motif_id": "ID-0011",
+    "family": "C2H2 ZF",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P10070"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GLIS1",
+    "motif_id": "ID-0012",
+    "family": "C2H2 ZF",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q8NBF1"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GLIS1",
+    "motif_id": "ID-3837",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q8NBF1"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GMEB1",
+    "motif_id": "ID-3691",
+    "family": "SAND",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q9Y692"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GMEB2",
+    "motif_id": "ID-0253",
+    "family": "SAND",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9UKD1"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GRHL1",
+    "motif_id": "ID-0059",
+    "family": "CP2",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q9NZI5"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "GSC2",
+    "motif_id": "ID-3017",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "O15499"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HES1",
+    "motif_id": "ID-1394",
+    "family": "bHLH",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q14469"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HESX1",
+    "motif_id": "ID-0513",
+    "family": "Homeodomain",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q9UBX0"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HIC1",
+    "motif_id": "ID-3932",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q14526"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HINFP1",
+    "motif_id": "ID-0016",
+    "family": "C2H2 ZF",
+    "tier": 2,
+    "status": "no_uniprot",
+    "structures": []
+  },
+  {
+    "tf": "HINFP1",
+    "motif_id": "ID-0017",
+    "family": "C2H2 ZF",
+    "tier": 2,
+    "status": "no_uniprot",
+    "structures": []
+  },
+  {
+    "tf": "HINFP1",
+    "motif_id": "ID-0018",
+    "family": "C2H2 ZF",
+    "tier": 2,
+    "status": "no_uniprot",
+    "structures": []
+  },
+  {
+    "tf": "HMBOX1",
+    "motif_id": "ID-0514",
+    "family": "Homeodomain",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q6NT76"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HMBOX1",
+    "motif_id": "ID-3093",
+    "family": "Homeodomain",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "Q6NT76"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HMX2",
+    "motif_id": "ID-2830",
+    "family": "Homeodomain",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "A2RU54"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HOMEZ",
+    "motif_id": "ID-0139",
+    "family": "HOMEZ",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q8IX15"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HOXA13",
+    "motif_id": "ID-2957",
+    "family": "Homeodomain",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "P31271"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "2LD5_1",
+        "pdb": "2LD5",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "HOXA13",
+    "motif_id": "ID-2958",
+    "family": "Homeodomain",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "P31271"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "2LD5_1",
+        "pdb": "2LD5",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "HOXA13_2LD5_t2.pfmc2",
+            "pdb": "2LD5",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 67,
+            "protein_chain": "A",
+            "motif_chain": "B",
+            "partner_chain": "C",
+            "score_bits": 4.913018241345439,
+            "empirical_p": 0.14925373134328357,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 5.858608443406272,
+            "phi": 218.39232301532778,
+            "r": 10.975014489945654,
+            "z": 17.443549682317823,
+            "resolution_A": null,
+            "axis_rms_A": 2.098826058688579,
+            "mean_rise_A": 3.3949947505070313,
+            "known_base_cells": 40,
+            "possible_base_cells": 44,
+            "direct_base_hbonds": 7,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "HOXA7",
+    "motif_id": "ID-1398",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "P31268"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "9ANT_3",
+        "pdb": "9ANT",
+        "organism": "Drosophila melanogaster",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "HOXA7_9ANT_t2.pfmc2",
+            "pdb": "9ANT",
+            "organism": "Drosophila melanogaster",
+            "dbd_seq_id": 0.9643,
+            "dbd_aln_len": 56,
+            "protein_chain": "A",
+            "motif_chain": "C",
+            "partner_chain": "D",
+            "score_bits": 9.425432787156248,
+            "empirical_p": 0.014925373134328358,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 3.7464715429262814,
+            "phi": 166.33895110249483,
+            "r": 15.551961358446526,
+            "z": 9.791567648778358,
+            "resolution_A": 2.4,
+            "axis_rms_A": 3.492900484882365,
+            "mean_rise_A": 3.2778275252180338,
+            "known_base_cells": 32,
+            "possible_base_cells": 32,
+            "direct_base_hbonds": 3,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "HOXA7",
+    "motif_id": "ID-2854",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "P31268"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "9ANT_3",
+        "pdb": "9ANT",
+        "organism": "Drosophila melanogaster",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "HOXA7_9ANT_t2.pfmc2",
+            "pdb": "9ANT",
+            "organism": "Drosophila melanogaster",
+            "dbd_seq_id": 0.9643,
+            "dbd_aln_len": 56,
+            "protein_chain": "A",
+            "motif_chain": "C",
+            "partner_chain": "D",
+            "score_bits": 10.45534919495003,
+            "empirical_p": 0.014925373134328358,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 3.7464715429262814,
+            "phi": 166.33895110249483,
+            "r": 15.551961358446526,
+            "z": 9.791567648778358,
+            "resolution_A": 2.4,
+            "axis_rms_A": 3.492900484882365,
+            "mean_rise_A": 3.2778275252180338,
+            "known_base_cells": 32,
+            "possible_base_cells": 32,
+            "direct_base_hbonds": 3,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "HOXD11",
+    "motif_id": "ID-2950",
+    "family": "Homeodomain",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P31277"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HSF5",
+    "motif_id": "ID-3426",
+    "family": "HSF",
+    "motif_width": 27,
+    "uniprot_accessions": [
+      "Q4G112"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HSFY1",
+    "motif_id": "ID-3428",
+    "family": "HSF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q96LI6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "HSFY2",
+    "motif_id": "ID-0145",
+    "family": "HSF",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "Q96LI6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ID4",
+    "motif_id": "ID-0324",
+    "family": "bHLH",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "P47928"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "IRF2",
+    "motif_id": "ID-1400",
+    "family": "Irf",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P14316"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "2IRF_3",
+        "pdb": "2IRF",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "IRF3",
+    "motif_id": "ID-3451",
+    "family": "IRF",
+    "motif_width": 23,
+    "uniprot_accessions": [
+      "Q14653"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "IRF5",
+    "motif_id": "ID-0150",
+    "family": "IRF",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "Q13568"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "IRF6",
+    "motif_id": "ID-3445",
+    "family": "IRF",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "O14896"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "IRF8",
+    "motif_id": "ID-0153",
+    "family": "IRF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q02556"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "IRX1",
+    "motif_id": "ID-3077",
+    "family": "Homeodomain",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "P78414"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "IRX2",
+    "motif_id": "ID-0563",
+    "family": "Homeodomain",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q9BZI1"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "IRX5",
+    "motif_id": "ID-3081",
+    "family": "Homeodomain",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P78411"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ISL1",
+    "motif_id": "ID-3072",
+    "family": "Znf_LIM_Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "P61371"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "JUND",
+    "motif_id": "ID-3213",
+    "family": "bZIP",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "P17535"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "KLF10",
+    "motif_id": "ID-3807",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 22,
+    "uniprot_accessions": [
+      "Q13118"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "KLF13",
+    "motif_id": "ID-0021",
+    "family": "C2H2 ZF",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q9Y2Y9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "KLF13",
+    "motif_id": "ID-3813",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q9Y2Y9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "KLF17",
+    "motif_id": "ID-3819",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q5JT82"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "LBX2",
+    "motif_id": "ID-0570",
+    "family": "Homeodomain",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q6XYB7"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "LEF1",
+    "motif_id": "ID-3407",
+    "family": "HMG",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q9UJU2"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "2LEF_3",
+        "pdb": "2LEF",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "LHX2",
+    "motif_id": "ID-0573",
+    "family": "Homeodomain",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P50458"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "LHX6",
+    "motif_id": "ID-0574",
+    "family": "Homeodomain",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q9UPM6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "LHX6",
+    "motif_id": "ID-0575",
+    "family": "Homeodomain",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q9UPM6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "LHX6",
+    "motif_id": "ID-0576",
+    "family": "Homeodomain",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q9UPM6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "LIN28B",
+    "motif_id": "ID-3864",
+    "family": "CSP_znf_CCHC",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q6ZN17"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "LMX1B",
+    "motif_id": "ID-0580",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "O60663"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MAFF",
+    "motif_id": "ID-0383",
+    "family": "bZIP",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q9ULX9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MAFF",
+    "motif_id": "ID-3260",
+    "family": "bZIP",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q9ULX9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MBNL2",
+    "motif_id": "ID-3778",
+    "family": "Znf_CCCH",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q5VZF2"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MEF2B",
+    "motif_id": "ID-3469",
+    "family": "MADS",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q02080"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MEOX2",
+    "motif_id": "ID-0589",
+    "family": "Homeodomain",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "P50222"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MGA",
+    "motif_id": "ID-0258",
+    "family": "TBX",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q8IWI9",
+      "O43451"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MGA",
+    "motif_id": "ID-0259",
+    "family": "TBX",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q8IWI9",
+      "O43451"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MIXL1",
+    "motif_id": "ID-3023",
+    "family": "Homeodomain",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "Q9H2W2"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MLX",
+    "motif_id": "ID-3176",
+    "family": "bHLH",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q9UH92"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MSC",
+    "motif_id": "ID-3148",
+    "family": "bHLH",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "O60682"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MSX1",
+    "motif_id": "ID-0592",
+    "family": "Homeodomain",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "P28360"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "1IG7_3",
+        "pdb": "1IG7",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "MTF1",
+    "motif_id": "ID-0742",
+    "family": "C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q01538",
+      "Q14872"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MTF1",
+    "motif_id": "ID-3887",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q01538",
+      "Q14872"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0177",
+    "family": "MYB",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P10243"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "1MSE_3",
+        "pdb": "1MSE",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "MYBL1_1MSE_t2.pfmc2",
+            "pdb": "1MSE",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9519,
+            "dbd_aln_len": 104,
+            "protein_chain": "C",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "score_bits": 2.9999044650123383,
+            "empirical_p": 0.13432835820895522,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 4.2196997657676345,
+            "phi": 180.49802003786513,
+            "r": 8.856329151976418,
+            "z": 10.723756980481026,
+            "resolution_A": null,
+            "axis_rms_A": 3.2047036054426608,
+            "mean_rise_A": 3.1798311202995837,
+            "known_base_cells": 36,
+            "possible_base_cells": 48,
+            "direct_base_hbonds": 8,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      },
+      {
+        "entity_id": "1MSF_3",
+        "pdb": "1MSF",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "MYBL1_1MSF_t2.pfmc2",
+            "pdb": "1MSF",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9519,
+            "dbd_aln_len": 104,
+            "protein_chain": "C",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "score_bits": 2.9999044650123383,
+            "empirical_p": 0.13432835820895522,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 4.565756131358368,
+            "phi": 178.73927513543774,
+            "r": 8.696890579354601,
+            "z": 12.346400867400753,
+            "resolution_A": null,
+            "axis_rms_A": 3.0730087234333894,
+            "mean_rise_A": 3.2248210737854803,
+            "known_base_cells": 36,
+            "possible_base_cells": 48,
+            "direct_base_hbonds": 1,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0178",
+    "family": "MYB",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P10243"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "1MSE_3",
+        "pdb": "1MSE",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      },
+      {
+        "entity_id": "1MSF_3",
+        "pdb": "1MSF",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0179",
+    "family": "MYB",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "P10243"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "1MSE_3",
+        "pdb": "1MSE",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "MYBL1_1MSE_t2.pfmc2",
+            "pdb": "1MSE",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9519,
+            "dbd_aln_len": 104,
+            "protein_chain": "C",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "score_bits": 3.0761027600365374,
+            "empirical_p": 0.0845771144278607,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 7.2196997657676345,
+            "phi": 312.7924236743729,
+            "r": 5.457435810173622,
+            "z": 20.069035268169586,
+            "resolution_A": null,
+            "axis_rms_A": 3.2047036054426608,
+            "mean_rise_A": 3.179831120299584,
+            "known_base_cells": 40,
+            "possible_base_cells": 44,
+            "direct_base_hbonds": 8,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      },
+      {
+        "entity_id": "1MSF_3",
+        "pdb": "1MSF",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "MYBL1_1MSF_t2.pfmc2",
+            "pdb": "1MSF",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9519,
+            "dbd_aln_len": 104,
+            "protein_chain": "C",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "score_bits": 3.0761027600365374,
+            "empirical_p": 0.0845771144278607,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 7.565756131358368,
+            "phi": 318.1102060690641,
+            "r": 5.01835943552362,
+            "z": 20.706171823009594,
+            "resolution_A": null,
+            "axis_rms_A": 3.0730087234333894,
+            "mean_rise_A": 3.2248210737854803,
+            "known_base_cells": 40,
+            "possible_base_cells": 44,
+            "direct_base_hbonds": 1,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "MYBL1",
+    "motif_id": "ID-0180",
+    "family": "MYB",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "P10243"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "1MSE_3",
+        "pdb": "1MSE",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      },
+      {
+        "entity_id": "1MSF_3",
+        "pdb": "1MSF",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "MYBL2",
+    "motif_id": "ID-0182",
+    "family": "MYB",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P10244"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "MYF6",
+    "motif_id": "ID-3174",
+    "family": "bHLH",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P23409"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NEUROG1",
+    "motif_id": "ID-3138",
+    "family": "bHLH",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q92886"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-0186",
+    "family": "NFAT",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "O95644"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-0187",
+    "family": "NFAT",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "O95644"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-3671",
+    "family": "RHD_IPT",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "O95644"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NFATC1",
+    "motif_id": "ID-3672",
+    "family": "RHD_IPT",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "O95644"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NFATC3",
+    "motif_id": "ID-3680",
+    "family": "RHD_IPT",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q12968"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NFATC3",
+    "motif_id": "ID-3682",
+    "family": "RHD_IPT",
+    "motif_width": 21,
+    "uniprot_accessions": [
+      "Q12968"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NHLH1",
+    "motif_id": "ID-3158",
+    "family": "bHLH",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q02575"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NKX2-8",
+    "motif_id": "ID-0603",
+    "family": "Homeodomain",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "O15522"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NKX3-1",
+    "motif_id": "ID-2818",
+    "family": "Homeodomain",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q99801"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR1I2",
+    "motif_id": "ID-1422",
+    "family": "NA",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "O75469"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR1I3",
+    "motif_id": "ID-1423",
+    "family": "NA",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q14994"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR1I3",
+    "motif_id": "ID-3498",
+    "family": "Nuclear_receptor",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "Q14994"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR2C1",
+    "motif_id": "ID-3517",
+    "family": "Nuclear_receptor",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "P13056"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR2C1",
+    "motif_id": "ID-3518",
+    "family": "Nuclear_receptor",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "P13056"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR2E1",
+    "motif_id": "ID-0677",
+    "family": "Nuclear receptor",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "Q9Y466"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR2E1",
+    "motif_id": "ID-0678",
+    "family": "Nuclear receptor",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9Y466"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR2F1",
+    "motif_id": "ID-0680",
+    "family": "Nuclear receptor",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P10589"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR2F1",
+    "motif_id": "ID-3502",
+    "family": "Nuclear_receptor",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P10589"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR4A1",
+    "motif_id": "ID-3520",
+    "family": "Nuclear_receptor",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "P22736"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "1CIT_3",
+        "pdb": "1CIT",
+        "organism": "Rattus norvegicus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "NR4A1_1CIT_t2.pfmc2",
+            "pdb": "1CIT",
+            "organism": "Rattus norvegicus",
+            "dbd_seq_id": 0.9888,
+            "dbd_aln_len": 89,
+            "protein_chain": "A",
+            "motif_chain": "B",
+            "partner_chain": "C",
+            "score_bits": 15.075703545388395,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 6.581270764110774,
+            "phi": 266.194993922321,
+            "r": 10.768920148323033,
+            "z": 18.994014769208018,
+            "resolution_A": 2.7,
+            "axis_rms_A": 2.913966284083729,
+            "mean_rise_A": 3.2924195083937216,
+            "known_base_cells": 40,
+            "possible_base_cells": 40,
+            "direct_base_hbonds": 7,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "NR5A2",
+    "motif_id": "ID-3560",
+    "family": "Nuclear_receptor",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "O00482"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR5A2",
+    "motif_id": "ID-3561",
+    "family": "Nuclear_receptor",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "O00482"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "NR6A1",
+    "motif_id": "ID-3556",
+    "family": "Nuclear_receptor",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q15406"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "5KRB_2",
+        "pdb": "5KRB",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 2,
+        "n_clusters": 2,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "NR6A1_5KRB_t2_mode01.pfmc2",
+            "pdb": "5KRB",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9865,
+            "dbd_aln_len": 74,
+            "protein_chain": "B",
+            "motif_chain": "A",
+            "partner_chain": "E",
+            "score_bits": 10.829118527523018,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 8.46307037137174,
+            "phi": 289.7642392024017,
+            "r": 13.055738881487335,
+            "z": 24.423351292561915,
+            "resolution_A": 2.101,
+            "axis_rms_A": 3.0728622146325537,
+            "mean_rise_A": 3.3613034111523707,
+            "known_base_cells": 60,
+            "possible_base_cells": 68,
+            "direct_base_hbonds": 3,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "NR6A1_5KRB_t2_mode02.pfmc2",
+            "pdb": "5KRB",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9878,
+            "dbd_aln_len": 82,
+            "protein_chain": "G",
+            "motif_chain": "A",
+            "partner_chain": "E",
+            "score_bits": 10.829118527523018,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 14.379916470149418,
+            "phi": 165.9373346115952,
+            "r": 17.74926022974817,
+            "z": 44.53105811837941,
+            "resolution_A": 2.101,
+            "axis_rms_A": 3.0728622146325537,
+            "mean_rise_A": 3.3613034111523707,
+            "known_base_cells": 60,
+            "possible_base_cells": 68,
+            "direct_base_hbonds": 8,
+            "symmetry_group_id": 2,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "ONECUT1",
+    "motif_id": "ID-0069",
+    "family": "CUT",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9UBC0"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "2D5V_3",
+        "pdb": "2D5V",
+        "organism": "Rattus norvegicus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "ONECUT1_2D5V_t2.pfmc2",
+            "pdb": "2D5V",
+            "organism": "Rattus norvegicus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 135,
+            "protein_chain": "A",
+            "motif_chain": "C",
+            "partner_chain": "D",
+            "score_bits": 6.390212196958216,
+            "empirical_p": 0.03980099502487562,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 8.158976908272242,
+            "phi": 4.662385853148415,
+            "r": 6.99148372213561,
+            "z": 23.169949156424074,
+            "resolution_A": 2.0,
+            "axis_rms_A": 2.864573036028262,
+            "mean_rise_A": 3.2708457174580996,
+            "known_base_cells": 52,
+            "possible_base_cells": 56,
+            "direct_base_hbonds": 10,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "OSR1",
+    "motif_id": "ID-3720",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q8TAX0",
+      "O95747"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "OTX1",
+    "motif_id": "ID-0613",
+    "family": "Homeodomain",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P32242"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "OVOL1",
+    "motif_id": "ID-3879",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "O14753"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PAX3",
+    "motif_id": "ID-1413",
+    "family": "PAX+Homeodomain",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P23760"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PAX3",
+    "motif_id": "ID-3589",
+    "family": "PAX_Homeodomain",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P23760"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PAX3",
+    "motif_id": "ID-3590",
+    "family": "PAX_Homeodomain",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P23760"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3604",
+    "family": "PAX_Homeodomain",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "O43316"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3605",
+    "family": "PAX_Homeodomain",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "O43316"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3606",
+    "family": "PAX_Homeodomain",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "O43316"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PAX4",
+    "motif_id": "ID-3607",
+    "family": "PAX_Homeodomain",
+    "motif_width": 21,
+    "uniprot_accessions": [
+      "O43316"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PAX5",
+    "motif_id": "ID-0200",
+    "family": "PAX",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q02548"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PAX7",
+    "motif_id": "ID-0203",
+    "family": "PAX",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "P23759"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "POU1F1",
+    "motif_id": "ID-3651",
+    "family": "POU",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "P28069"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "POU2F2",
+    "motif_id": "ID-3611",
+    "family": "POU",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P09086"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "POU3F1",
+    "motif_id": "ID-3636",
+    "family": "POU",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q03052"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "2XSD_3",
+        "pdb": "2XSD",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "POU3F1_2XSD_t2.pfmc2",
+            "pdb": "2XSD",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 128,
+            "protein_chain": "C",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "score_bits": 5.426715956103101,
+            "empirical_p": 0.03482587064676617,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 5.514665054880524,
+            "phi": 275.39132735115913,
+            "r": 8.490304447832628,
+            "z": 16.045130836736647,
+            "resolution_A": 2.049,
+            "axis_rms_A": 2.3861825888239676,
+            "mean_rise_A": 3.2916669933377314,
+            "known_base_cells": 36,
+            "possible_base_cells": 52,
+            "direct_base_hbonds": 12,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      },
+      {
+        "entity_id": "7XRC_1",
+        "pdb": "7XRC",
+        "organism": "Mus",
+        "coordinate_source": "rcsb_assembly1_cif",
+        "symmetry_remapped": true,
+        "mapped": true,
+        "n_modes": 4,
+        "n_clusters": 2,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "POU3F1_7XRC_t2_mode01.pfmc2",
+            "pdb": "7XRC",
+            "organism": "Mus",
+            "dbd_seq_id": 0.9545,
+            "dbd_aln_len": 132,
+            "protein_chain": "C",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "score_bits": 5.426715956103101,
+            "empirical_p": 0.03482587064676617,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 5.502408434617315,
+            "phi": 275.7086739476585,
+            "r": 8.607442664422653,
+            "z": 16.16569914720302,
+            "resolution_A": 1.89,
+            "axis_rms_A": 2.391504562991491,
+            "mean_rise_A": 3.3150637866850223,
+            "known_base_cells": 36,
+            "possible_base_cells": 52,
+            "direct_base_hbonds": 11,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "POU3F1_7XRC_t2_mode02.pfmc2",
+            "pdb": "7XRC",
+            "organism": "Mus",
+            "dbd_seq_id": 0.9545,
+            "dbd_aln_len": 132,
+            "protein_chain": "C",
+            "motif_chain": "F",
+            "partner_chain": "E",
+            "score_bits": 5.426715956103101,
+            "empirical_p": 0.03482587064676617,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 13.282659871944393,
+            "phi": 120.968405427659,
+            "r": 3.016501256542319,
+            "z": 42.12072922073306,
+            "resolution_A": 1.89,
+            "axis_rms_A": 2.3914467619420767,
+            "mean_rise_A": 3.315107838332162,
+            "known_base_cells": 36,
+            "possible_base_cells": 52,
+            "direct_base_hbonds": 0,
+            "symmetry_group_id": 2,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "POU3F1_7XRC_t2_mode03.pfmc2",
+            "pdb": "7XRC",
+            "organism": "Mus",
+            "dbd_seq_id": 0.9545,
+            "dbd_aln_len": 132,
+            "protein_chain": "D",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "score_bits": 5.426715956103101,
+            "empirical_p": 0.03482587064676617,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 13.282730826586285,
+            "phi": 120.9657524124198,
+            "r": 3.016671298107883,
+            "z": 42.120665082380356,
+            "resolution_A": 1.89,
+            "axis_rms_A": 2.391504562991491,
+            "mean_rise_A": 3.3150637866850223,
+            "known_base_cells": 36,
+            "possible_base_cells": 52,
+            "direct_base_hbonds": 0,
+            "symmetry_group_id": 2,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": false
+          },
+          {
+            "pfmc2_file": "POU3F1_7XRC_t2_mode04.pfmc2",
+            "pdb": "7XRC",
+            "organism": "Mus",
+            "dbd_seq_id": 0.9545,
+            "dbd_aln_len": 132,
+            "protein_chain": "D",
+            "motif_chain": "F",
+            "partner_chain": "E",
+            "score_bits": 5.426715956103101,
+            "empirical_p": 0.03482587064676617,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 5.502333284028007,
+            "phi": 275.70961589198987,
+            "r": 8.607640869333407,
+            "z": 16.165766339796924,
+            "resolution_A": 1.89,
+            "axis_rms_A": 2.3914467619420767,
+            "mean_rise_A": 3.315107838332162,
+            "known_base_cells": 36,
+            "possible_base_cells": 52,
+            "direct_base_hbonds": 11,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "POU3F1",
+    "motif_id": "ID-3637",
+    "family": "POU",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q03052"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "2XSD_3",
+        "pdb": "2XSD",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      },
+      {
+        "entity_id": "7XRC_1",
+        "pdb": "7XRC",
+        "organism": "Mus",
+        "coordinate_source": "rcsb_assembly1_cif",
+        "symmetry_remapped": true,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "POU3F2",
+    "motif_id": "ID-0215",
+    "family": "POU",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "P20265"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "7XRC_1",
+        "pdb": "7XRC",
+        "organism": "Mus",
+        "coordinate_source": "rcsb_assembly1_cif",
+        "symmetry_remapped": true,
+        "mapped": true,
+        "n_modes": 2,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "POU3F2_7XRC_t2_mode01.pfmc2",
+            "pdb": "7XRC",
+            "organism": "Mus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 134,
+            "protein_chain": "C",
+            "motif_chain": "A",
+            "partner_chain": "B",
+            "score_bits": 3.783575602621862,
+            "empirical_p": 0.01990049751243781,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 5.497591565382684,
+            "phi": 204.36230304642524,
+            "r": 6.904839017714538,
+            "z": 14.79368112478397,
+            "resolution_A": 1.89,
+            "axis_rms_A": 2.391504562991491,
+            "mean_rise_A": 3.315063786685023,
+            "known_base_cells": 40,
+            "possible_base_cells": 52,
+            "direct_base_hbonds": 11,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": true
+          },
+          {
+            "pfmc2_file": "POU3F2_7XRC_t2_mode02.pfmc2",
+            "pdb": "7XRC",
+            "organism": "Mus",
+            "dbd_seq_id": 1.0,
+            "dbd_aln_len": 134,
+            "protein_chain": "D",
+            "motif_chain": "E",
+            "partner_chain": "F",
+            "score_bits": 3.783575602621862,
+            "empirical_p": 0.01990049751243781,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 5.497666715971994,
+            "phi": 204.3615735058774,
+            "r": 6.9046623717329805,
+            "z": 14.793919316325203,
+            "resolution_A": 1.89,
+            "axis_rms_A": 2.3914467619420767,
+            "mean_rise_A": 3.3151078383321626,
+            "known_base_cells": 40,
+            "possible_base_cells": 52,
+            "direct_base_hbonds": 11,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 2,
+            "is_symmetry_representative": false
+          }
+        ]
+      },
+      {
+        "entity_id": "2XSD_3",
+        "pdb": "2XSD",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "POU3F2_2XSD_t2.pfmc2",
+            "pdb": "2XSD",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9606,
+            "dbd_aln_len": 127,
+            "protein_chain": "C",
+            "motif_chain": "A",
+            "partner_chain": "B",
+            "score_bits": 3.783575602621862,
+            "empirical_p": 0.01990049751243781,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 5.485334945119476,
+            "phi": 205.46278576963456,
+            "r": 6.752535608939514,
+            "z": 14.62059165563383,
+            "resolution_A": 2.049,
+            "axis_rms_A": 2.386182588823967,
+            "mean_rise_A": 3.291666993337732,
+            "known_base_cells": 40,
+            "possible_base_cells": 52,
+            "direct_base_hbonds": 12,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "POU3F2",
+    "motif_id": "ID-3623",
+    "family": "POU",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "P20265"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 2,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "7XRC_1",
+        "pdb": "7XRC",
+        "organism": "Mus",
+        "coordinate_source": "rcsb_assembly1_cif",
+        "symmetry_remapped": true,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      },
+      {
+        "entity_id": "2XSD_3",
+        "pdb": "2XSD",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "POU3F4",
+    "motif_id": "ID-3630",
+    "family": "POU",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P49335"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "POU4F1",
+    "motif_id": "ID-0222",
+    "family": "POU",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q01851"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "POU6F1",
+    "motif_id": "ID-3654",
+    "family": "POU",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q14863"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "POU6F1",
+    "motif_id": "ID-3656",
+    "family": "POU",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q14863"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "POU6F1",
+    "motif_id": "ID-3657",
+    "family": "POU",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q14863"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PRDM1",
+    "motif_id": "ID-0025",
+    "family": "C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "O75626"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PRDM1",
+    "motif_id": "ID-3859",
+    "family": "SET_Znf_C2H2 ZF",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "O75626"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PRDM4",
+    "motif_id": "ID-0743",
+    "family": "C2H2 ZF",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q9UKN5"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PROX1",
+    "motif_id": "ID-0233",
+    "family": "PROX",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q92786"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "PRRX2",
+    "motif_id": "ID-2997",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q99811"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RARA",
+    "motif_id": "ID-0694",
+    "family": "Nuclear receptor",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "P10276"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RARA",
+    "motif_id": "ID-0695",
+    "family": "Nuclear receptor",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "P10276"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RFX1",
+    "motif_id": "ID-3658",
+    "family": "RFX",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P22670"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RFX3",
+    "motif_id": "ID-3661",
+    "family": "RFX",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P48380"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RFX5",
+    "motif_id": "ID-3664",
+    "family": "RFX",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "P48382"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RFX5",
+    "motif_id": "ID-3665",
+    "family": "RFX",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "P48382"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RFX7",
+    "motif_id": "ID-3666",
+    "family": "RFX",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "Q2KHR2"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RHOXF1",
+    "motif_id": "ID-0639",
+    "family": "Homeodomain",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q8NHV9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RORB",
+    "motif_id": "ID-1407",
+    "family": "Nuclear receptor",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q92753"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RUNX2",
+    "motif_id": "ID-0245",
+    "family": "RUNX",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q13950"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RUNX2",
+    "motif_id": "ID-0246",
+    "family": "RUNX",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q13950"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "RUNX2",
+    "motif_id": "ID-0247",
+    "family": "RUNX",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "Q13950"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SCRT1",
+    "motif_id": "ID-0026",
+    "family": "C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q9BWW7"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SIX1",
+    "motif_id": "ID-3083",
+    "family": "Homeodomain",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q15475"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-0757",
+    "family": "HMG",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P56693"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-0760",
+    "family": "HMG",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "P56693"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-3420",
+    "family": "HMG",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "P56693"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX10",
+    "motif_id": "ID-3421",
+    "family": "HMG",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "P56693"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX12",
+    "motif_id": "ID-3422",
+    "family": "HMG",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "O15370",
+      "O60248"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX14",
+    "motif_id": "ID-0761",
+    "family": "HMG",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "O95416"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX14",
+    "motif_id": "ID-3413",
+    "family": "HMG",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "O95416"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX18",
+    "motif_id": "ID-0767",
+    "family": "HMG",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P35713"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "4Y60_1",
+        "pdb": "4Y60",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "SOX18_4Y60_t2.pfmc2",
+            "pdb": "4Y60",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9865,
+            "dbd_aln_len": 74,
+            "protein_chain": "C",
+            "motif_chain": "A",
+            "partner_chain": "B",
+            "score_bits": 10.542821039660891,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": true,
+            "geometry_status": "ok",
+            "pfm_position": 11.552330399030309,
+            "phi": 240.63082513079866,
+            "r": 22.645780295432754,
+            "z": 29.550458596448316,
+            "resolution_A": 1.75,
+            "axis_rms_A": 5.912347530258834,
+            "mean_rise_A": 2.768748014103687,
+            "known_base_cells": 44,
+            "possible_base_cells": 60,
+            "direct_base_hbonds": 10,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "SOX18",
+    "motif_id": "ID-0768",
+    "family": "HMG",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P35713"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "4Y60_1",
+        "pdb": "4Y60",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "SOX18",
+    "motif_id": "ID-3415",
+    "family": "HMG",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "P35713"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "4Y60_1",
+        "pdb": "4Y60",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "SOX18_4Y60_t2.pfmc2",
+            "pdb": "4Y60",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9865,
+            "dbd_aln_len": 74,
+            "protein_chain": "C",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "score_bits": 10.362429121656906,
+            "empirical_p": 0.004975124378109453,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 4.447669600969692,
+            "phi": 37.50007363249016,
+            "r": 13.086465751507125,
+            "z": 9.890271305511003,
+            "resolution_A": 1.75,
+            "axis_rms_A": 5.912347530258835,
+            "mean_rise_A": 2.768748014103687,
+            "known_base_cells": 32,
+            "possible_base_cells": 32,
+            "direct_base_hbonds": 10,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "SOX4",
+    "motif_id": "ID-3423",
+    "family": "HMG",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q06945"
+    ],
+    "tier": 2,
+    "status": "mapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": true,
+    "structures": [
+      {
+        "entity_id": "3U2B_3",
+        "pdb": "3U2B",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": true,
+        "n_modes": 1,
+        "n_clusters": 1,
+        "any_calibrated_sig": true,
+        "any_geometry_ok": true,
+        "modes": [
+          {
+            "pfmc2_file": "SOX4_3U2B_t2.pfmc2",
+            "pdb": "3U2B",
+            "organism": "Mus musculus",
+            "dbd_seq_id": 0.9868,
+            "dbd_aln_len": 76,
+            "protein_chain": "C",
+            "motif_chain": "B",
+            "partner_chain": "A",
+            "score_bits": 9.571369786600155,
+            "empirical_p": 0.029850746268656716,
+            "is_partial": false,
+            "geometry_status": "ok",
+            "pfm_position": 5.3897666131001145,
+            "phi": 72.71080073353417,
+            "r": 16.513518209762797,
+            "z": 10.921530673792732,
+            "resolution_A": 2.402,
+            "axis_rms_A": 6.3989407766652935,
+            "mean_rise_A": 2.828160978582124,
+            "known_base_cells": 40,
+            "possible_base_cells": 40,
+            "direct_base_hbonds": 8,
+            "symmetry_group_id": 1,
+            "symmetry_group_size": 1,
+            "is_symmetry_representative": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tf": "SOX7",
+    "motif_id": "ID-0781",
+    "family": "HMG",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q9BT81"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX8",
+    "motif_id": "ID-3418",
+    "family": "HMG",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "P57073"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SOX9",
+    "motif_id": "ID-0793",
+    "family": "HMG",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P48436"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "4S2Q_3",
+        "pdb": "4S2Q",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "SOX9",
+    "motif_id": "ID-0794",
+    "family": "HMG",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P48436"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "4S2Q_3",
+        "pdb": "4S2Q",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "SP2",
+    "motif_id": "ID-3791",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q02086"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SPDEF",
+    "motif_id": "ID-0121",
+    "family": "Ets",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "O95238"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "SPDEF",
+    "motif_id": "ID-0122",
+    "family": "Ets",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "O95238"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TBX1",
+    "motif_id": "ID-0265",
+    "family": "TBX",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "O43435"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TBX15",
+    "motif_id": "ID-0262",
+    "family": "TBX",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q96SF7"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TBX19",
+    "motif_id": "ID-0264",
+    "family": "TBX",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "O60806"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TBX2",
+    "motif_id": "ID-3701",
+    "family": "T_box",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q13207"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TBX20",
+    "motif_id": "ID-0270",
+    "family": "TBX",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q9UMR3"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TBX21",
+    "motif_id": "ID-0276",
+    "family": "TBX",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q9UL17"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "5T1J_1",
+        "pdb": "5T1J",
+        "organism": "Mus musculus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "TCF12",
+    "motif_id": "ID-3152",
+    "family": "bHLH",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q99081"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TCFL5",
+    "motif_id": "ID-3112",
+    "family": "bHLH",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q9UL49"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TEAD1",
+    "motif_id": "ID-0288",
+    "family": "TEA",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "P28347"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TEAD3",
+    "motif_id": "ID-0290",
+    "family": "TEA",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q99594"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TEF",
+    "motif_id": "ID-3256",
+    "family": "bZIP",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q10587"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TFAP2A",
+    "motif_id": "ID-0292",
+    "family": "TFAP",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "P05549"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TFAP2A",
+    "motif_id": "ID-0294",
+    "family": "TFAP",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "P05549"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TFAP2B",
+    "motif_id": "ID-3331",
+    "family": "TFAP",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "Q92481"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TFCP2L1",
+    "motif_id": "ID-3343",
+    "family": "CP2",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q9NZI6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TGIF2",
+    "motif_id": "ID-3484",
+    "family": "MEIS",
+    "motif_width": 8,
+    "uniprot_accessions": [
+      "Q9GZN2"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "THHEX",
+    "motif_id": "ID-2772",
+    "family": "NA",
+    "tier": 2,
+    "status": "no_uniprot",
+    "structures": []
+  },
+  {
+    "tf": "THRA",
+    "motif_id": "ID-0728",
+    "family": "Nuclear receptor",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "P10827"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "THRB",
+    "motif_id": "ID-0730",
+    "family": "Nuclear receptor",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "P10828"
+    ],
+    "tier": 2,
+    "status": "retrieved_unmapped",
+    "structures_retained": 1,
+    "any_calibrated_sig": false,
+    "structures": [
+      {
+        "entity_id": "3M9E_1",
+        "pdb": "3M9E",
+        "organism": "Rattus norvegicus",
+        "coordinate_source": "rcsb_asu_cif",
+        "symmetry_remapped": false,
+        "mapped": false,
+        "n_modes": 0,
+        "n_clusters": 0,
+        "any_calibrated_sig": false,
+        "any_geometry_ok": false,
+        "modes": []
+      }
+    ]
+  },
+  {
+    "tf": "TLX3",
+    "motif_id": "ID-2831",
+    "family": "Homeodomain",
+    "motif_width": 25,
+    "uniprot_accessions": [
+      "O43711"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TLX3",
+    "motif_id": "ID-2832",
+    "family": "Homeodomain",
+    "motif_width": 22,
+    "uniprot_accessions": [
+      "O43711"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "TP63",
+    "motif_id": "ID-0734",
+    "family": "p53",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q9H3D4"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "VENTX",
+    "motif_id": "ID-0650",
+    "family": "Homeodomain",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "O95231"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "VENTX",
+    "motif_id": "ID-0651",
+    "family": "Homeodomain",
+    "motif_width": 21,
+    "uniprot_accessions": [
+      "O95231"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "VENTX",
+    "motif_id": "ID-2847",
+    "family": "Homeodomain",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "O95231"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "XPA",
+    "motif_id": "ID-3863",
+    "family": "Znf_XPA",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "P23025"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "YBX1",
+    "motif_id": "ID-3344",
+    "family": "CSP",
+    "motif_width": 9,
+    "uniprot_accessions": [
+      "P67809"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "YY1",
+    "motif_id": "ID-3884",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 23,
+    "uniprot_accessions": [
+      "P25490"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "YY2",
+    "motif_id": "ID-0034",
+    "family": "C2H2 ZF",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "O15391"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBED1",
+    "motif_id": "ID-0036",
+    "family": "znf_BED",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "O96006"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB12",
+    "motif_id": "ID-3916",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9Y330"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB12",
+    "motif_id": "ID-3917",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9Y330"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB14",
+    "motif_id": "ID-3913",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "O43829"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB18",
+    "motif_id": "ID-3929",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q99592"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB2",
+    "motif_id": "ID-3933",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q8N680"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB22",
+    "motif_id": "ID-3920",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "O15209"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB26",
+    "motif_id": "ID-3754",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q9HCK0"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB32",
+    "motif_id": "ID-3914",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q9Y2Y4"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB37",
+    "motif_id": "ID-3931",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q5TC79"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB43",
+    "motif_id": "ID-3918",
+    "family": "BTB_aka_POZ_Znf_C2H2 ZF",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "O43298"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB49",
+    "motif_id": "ID-0744",
+    "family": "C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q6ZSB9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZBTB7A",
+    "motif_id": "ID-0037",
+    "family": "C2H2 ZF",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "O95365"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZFP1",
+    "motif_id": "ID-3898",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q6P2D0"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZFP41",
+    "motif_id": "ID-3728",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q8N8Y5"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZIC1",
+    "motif_id": "ID-3842",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q15915"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF12",
+    "motif_id": "ID-3904",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 21,
+    "uniprot_accessions": [
+      "P17014"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF140",
+    "motif_id": "ID-3897",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "P52738"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF143",
+    "motif_id": "ID-0043",
+    "family": "C2H2 ZF",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "P52747"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF174",
+    "motif_id": "ID-3765",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q15697"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF177",
+    "motif_id": "ID-3906",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 23,
+    "uniprot_accessions": [
+      "Q13360"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF23",
+    "motif_id": "ID-3902",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "P17027"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF232",
+    "motif_id": "ID-0745",
+    "family": "C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q9UNY5"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF250",
+    "motif_id": "ID-3890",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "P15622"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF263",
+    "motif_id": "ID-3766",
+    "family": "SCAN_KRAB_Znf_C2H2 ZF",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "O14978"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF274",
+    "motif_id": "ID-3777",
+    "family": "KRAB_SCAN_Znf_C2H2 ZF",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q96GC6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF276",
+    "motif_id": "ID-3742",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 25,
+    "uniprot_accessions": [
+      "Q8N554"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF281",
+    "motif_id": "ID-3722",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q9Y2X9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF282",
+    "motif_id": "ID-0746",
+    "family": "C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q9UDV7"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF282",
+    "motif_id": "ID-3896",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9UDV7"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF296",
+    "motif_id": "ID-3735",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "Q8WUU4"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF306",
+    "motif_id": "ID-0046",
+    "family": "C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q9BRR0"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF32",
+    "motif_id": "ID-3730",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "P17041"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF343",
+    "motif_id": "ID-3900",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q6P1L6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF345",
+    "motif_id": "ID-3734",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 22,
+    "uniprot_accessions": [
+      "Q14585"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF384",
+    "motif_id": "ID-3731",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 22,
+    "uniprot_accessions": [
+      "Q8TF68"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF385D",
+    "motif_id": "ID-3878",
+    "family": "Znf_U1",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q9H6B1"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF396",
+    "motif_id": "ID-3771",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "Q96N95"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF435",
+    "motif_id": "ID-0747",
+    "family": "C2H2 ZF",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q9H4T2"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF444",
+    "motif_id": "ID-3775",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 16,
+    "uniprot_accessions": [
+      "Q8N0Y2"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF449",
+    "motif_id": "ID-3767",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q6P9G9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF449",
+    "motif_id": "ID-3768",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q6P9G9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF454",
+    "motif_id": "ID-3888",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q8N9F8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF454",
+    "motif_id": "ID-3889",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q8N9F8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF460",
+    "motif_id": "ID-3911",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 13,
+    "uniprot_accessions": [
+      "Q14592"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF501",
+    "motif_id": "ID-3743",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q96CX3"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF524",
+    "motif_id": "ID-0048",
+    "family": "C2H2 ZF",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q96C55"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF524",
+    "motif_id": "ID-0049",
+    "family": "C2H2 ZF",
+    "motif_width": 14,
+    "uniprot_accessions": [
+      "Q96C55"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF580",
+    "motif_id": "ID-3715",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q9UK33"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF580",
+    "motif_id": "ID-3716",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q9UK33"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF580",
+    "motif_id": "ID-3717",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 23,
+    "uniprot_accessions": [
+      "Q9UK33"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF660",
+    "motif_id": "ID-3748",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q6AZW8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF684",
+    "motif_id": "ID-3910",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q5T5D7"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF704",
+    "motif_id": "ID-3749",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q6ZNC4"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF713",
+    "motif_id": "ID-0748",
+    "family": "C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q8N859"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF713",
+    "motif_id": "ID-3894",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q8N859"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF713",
+    "motif_id": "ID-3895",
+    "family": "KRAB_Znf_C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q8N859"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF740",
+    "motif_id": "ID-0050",
+    "family": "C2H2 ZF",
+    "motif_width": 10,
+    "uniprot_accessions": [
+      "Q8NDX6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF75A",
+    "motif_id": "ID-0052",
+    "family": "C2H2 ZF",
+    "motif_width": 12,
+    "uniprot_accessions": [
+      "Q96N20"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF771",
+    "motif_id": "ID-3737",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q7L3S4"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF784",
+    "motif_id": "ID-3745",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 11,
+    "uniprot_accessions": [
+      "Q8NCA9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF787",
+    "motif_id": "ID-3746",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "Q6DD87"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF787",
+    "motif_id": "ID-3747",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "Q6DD87"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZNF821",
+    "motif_id": "ID-3751",
+    "family": "Znf_C2H2 ZF",
+    "motif_width": 15,
+    "uniprot_accessions": [
+      "O75541"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN1",
+    "motif_id": "ID-3756",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 17,
+    "uniprot_accessions": [
+      "Q8NBB4"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN16",
+    "motif_id": "ID-3762",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q9H4T2"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN23",
+    "motif_id": "ID-3761",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q3MJ62"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN29",
+    "motif_id": "ID-3773",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "Q8IWY8"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN31",
+    "motif_id": "ID-3770",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 19,
+    "uniprot_accessions": [
+      "Q96LW9"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN5A",
+    "motif_id": "ID-3759",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 18,
+    "uniprot_accessions": [
+      "Q9BUG6"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  },
+  {
+    "tf": "ZSCAN9",
+    "motif_id": "ID-3760",
+    "family": "SCAN_Znf_C2H2 ZF",
+    "motif_width": 20,
+    "uniprot_accessions": [
+      "O15535"
+    ],
+    "tier": 2,
+    "status": "no_ortholog_structures",
+    "structures_retained": 0,
+    "any_calibrated_sig": false,
+    "structures": []
+  }
+]

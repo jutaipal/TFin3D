@@ -1,0 +1,14 @@
+{
+  "tf": "ZBED1",
+  "motif_id": "ID-0036",
+  "family": "znf_BED",
+  "motif_width": 13,
+  "uniprot_accessions": [
+    "O96006"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

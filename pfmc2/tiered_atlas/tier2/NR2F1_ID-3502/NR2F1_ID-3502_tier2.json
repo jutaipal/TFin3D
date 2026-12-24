@@ -1,0 +1,14 @@
+{
+  "tf": "NR2F1",
+  "motif_id": "ID-3502",
+  "family": "Nuclear_receptor",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "P10589"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

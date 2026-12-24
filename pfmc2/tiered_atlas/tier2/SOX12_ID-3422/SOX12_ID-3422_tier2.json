@@ -1,0 +1,15 @@
+{
+  "tf": "SOX12",
+  "motif_id": "ID-3422",
+  "family": "HMG",
+  "motif_width": 11,
+  "uniprot_accessions": [
+    "O15370",
+    "O60248"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

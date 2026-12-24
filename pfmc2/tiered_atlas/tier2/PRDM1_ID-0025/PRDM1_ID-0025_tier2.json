@@ -1,0 +1,14 @@
+{
+  "tf": "PRDM1",
+  "motif_id": "ID-0025",
+  "family": "C2H2 ZF",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "O75626"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

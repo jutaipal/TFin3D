@@ -1,0 +1,14 @@
+{
+  "tf": "SOX10",
+  "motif_id": "ID-3420",
+  "family": "HMG",
+  "motif_width": 17,
+  "uniprot_accessions": [
+    "P56693"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

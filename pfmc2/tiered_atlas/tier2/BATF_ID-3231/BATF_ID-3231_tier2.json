@@ -1,0 +1,14 @@
+{
+  "tf": "BATF",
+  "motif_id": "ID-3231",
+  "family": "bZIP",
+  "motif_width": 10,
+  "uniprot_accessions": [
+    "Q16520"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

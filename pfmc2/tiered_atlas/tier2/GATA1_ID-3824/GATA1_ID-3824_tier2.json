@@ -1,0 +1,41 @@
+{
+  "tf": "GATA1",
+  "motif_id": "ID-3824",
+  "family": "Znf_GATA",
+  "motif_width": 15,
+  "uniprot_accessions": [
+    "P15976"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 2,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "3VD6_3",
+      "pdb": "3VD6",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    },
+    {
+      "entity_id": "3VEK_3",
+      "pdb": "3VEK",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

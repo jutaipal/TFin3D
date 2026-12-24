@@ -1,0 +1,28 @@
+{
+  "tf": "FOXD3",
+  "motif_id": "ID-3376",
+  "family": "Forkhead",
+  "motif_width": 12,
+  "uniprot_accessions": [
+    "Q9UJU5"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "2HDC_3",
+      "pdb": "2HDC",
+      "organism": "Rattus norvegicus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}

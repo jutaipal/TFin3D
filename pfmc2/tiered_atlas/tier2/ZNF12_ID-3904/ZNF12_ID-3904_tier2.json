@@ -1,0 +1,14 @@
+{
+  "tf": "ZNF12",
+  "motif_id": "ID-3904",
+  "family": "KRAB_Znf_C2H2 ZF",
+  "motif_width": 21,
+  "uniprot_accessions": [
+    "P17014"
+  ],
+  "tier": 2,
+  "status": "no_ortholog_structures",
+  "structures_retained": 0,
+  "any_calibrated_sig": false,
+  "structures": []
+}

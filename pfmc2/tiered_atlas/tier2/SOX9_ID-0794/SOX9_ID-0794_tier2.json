@@ -1,0 +1,28 @@
+{
+  "tf": "SOX9",
+  "motif_id": "ID-0794",
+  "family": "HMG",
+  "motif_width": 16,
+  "uniprot_accessions": [
+    "P48436"
+  ],
+  "tier": 2,
+  "status": "retrieved_unmapped",
+  "structures_retained": 1,
+  "any_calibrated_sig": false,
+  "structures": [
+    {
+      "entity_id": "4S2Q_3",
+      "pdb": "4S2Q",
+      "organism": "Mus musculus",
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "mapped": false,
+      "n_modes": 0,
+      "n_clusters": 0,
+      "any_calibrated_sig": false,
+      "any_geometry_ok": false,
+      "modes": []
+    }
+  ]
+}
