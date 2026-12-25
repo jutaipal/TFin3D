@@ -51,5 +51,5 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, please go on. the order of rows: ACGT mA, TomA, mC, GomC. Do both .pfmc3 and admc3"
 - "OK, are we making progress? what to do next?"
 - "please do all of these, starting with your indicated order"
-
+- "OK, lets train on allelic contrasts. but we have 1000X genome fiber-seq, so focus on speed of execution and parallelisation from the outset. I do not want slow code"
 

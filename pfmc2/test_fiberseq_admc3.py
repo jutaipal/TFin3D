@@ -25,12 +25,15 @@ from admc3 import (
 )
 from fiberseq_layer import (
     FiberSeq3DModel,
+    fiberseq_allelic_contrast_loss,
     fiberseq_masked_bce_loss,
+    pred_m6a_window_acc,
     rc_mod4_tensor,
     rc_x8_tensor,
     split_x8_tensor,
 )
 from pilot_nucleosome_3d import build_pwm_kernels
+from train_fiberseq_allelic import _rc_pair_batch
 
 BASE = Path(__file__).resolve().parent
 ATLAS_COMPACT = BASE / "atlas_v03" / "atlas_v03_compact.json"
@@ -342,6 +345,106 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
         loss.backward()
         self.assertIsNotNone(model.W_dinuc_fwd.grad)
         self.assertGreater(float(model.W_dinuc_fwd.grad.abs().max()), 1e-10)
+
+    def test_allelic_pair_fused_parity_rc_augmentation_and_contrast_loss(self):
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        x8_1, mask_1 = _random_x8(4, 256, seed=101, dtype=torch.float64)
+        x8_2, mask_2 = _random_x8(4, 256, seed=102, dtype=torch.float64)
+        xs1, y1, x51 = split_x8_tensor(x8_1)
+        xs2, y2, x52 = split_x8_tensor(x8_2)
+
+        model = FiberSeq3DModel(
+            W_pwm,
+            fps,
+            input_mode="5base",
+            use_dinuc=True,
+            use_nucleosome=True,
+            nucleosome_mode="crystal_3d",
+            decouple_active_eviction=True,
+            enforce_nuc_blocking=True,
+            init_alpha_nuc=0.4,
+            n_steps=1,
+            seed=13,
+            dtype=torch.float64,
+        )
+        rng = np.random.default_rng(103)
+        with torch.no_grad():
+            model.W_dinuc_fwd.copy_(torch.tensor(rng.normal(0.0, 0.15, model.W_dinuc_fwd.shape), dtype=torch.float64))
+            model.W_5mc_fwd.copy_(torch.tensor(rng.normal(0.0, 0.15, model.W_5mc_fwd.shape), dtype=torch.float64))
+
+            # 1. Exact parity between fused forward_allelic_pair and separate forward calls
+            a1 = model.scan_affinities(xs1)
+            a2 = model.scan_affinities(xs2)
+            # Note: scan_affinities above includes W_dinuc & W_5mc only when passed; for pure PWM precomp:
+            model_pwm_only_a1 = torch.nn.functional.conv1d(xs1, model.W_pwm, padding=model.pwm_pad) - model.pwm_shift
+            model_pwm_only_a2 = torch.nn.functional.conv1d(xs2, model.W_pwm, padding=model.pwm_pad) - model.pwm_shift
+            nf1 = model.coocc.nucleosome.precompute_sequence_features(xs1)
+            nf2 = model.coocc.nucleosome.precompute_sequence_features(xs2)
+            f51 = model.coocc.nucleosome.precompute_5mc_feature(x51)
+            f52 = model.coocc.nucleosome.precompute_5mc_feature(x52)
+
+            l1_sep, _ = model(xs1, x_5mc=x51, a_seq_precomp=model_pwm_only_a1, nuc_seq_feats=nf1, f_5mc=f51)
+            l2_sep, _ = model(xs2, x_5mc=x52, a_seq_precomp=model_pwm_only_a2, nuc_seq_feats=nf2, f_5mc=f52)
+            l1_fus, l2_fus = model.forward_allelic_pair(
+                xs1, xs2, x_5mc_1=x51, x_5mc_2=x52,
+                a_seq_1=model_pwm_only_a1, a_seq_2=model_pwm_only_a2,
+                nuc_feats_1=nf1, nuc_feats_2=nf2, f_5mc_1=f51, f_5mc_2=f52,
+            )
+            self.assertLess(float((l1_sep - l1_fus).abs().max()), 1e-11)
+            self.assertLess(float((l2_sep - l2_fus).abs().max()), 1e-11)
+
+            # 2. Exact zero-recompute RC augmentation & RC invariance of delta_acc over symmetric [78:178]
+            flip_all = torch.arange(4, dtype=torch.long)
+            nf1_cat = torch.cat(nf1, dim=1)
+            nf2_cat = torch.cat(nf2, dim=1)
+            xs1_rc, y1_rc, m1_rc, x51_rc, a1_rc, nf1_rc, f51_rc = _rc_pair_batch(
+                xs1, y1, mask_1, x51, model_pwm_only_a1, nf1_cat, f51, model.K, flip_all
+            )
+            xs2_rc, y2_rc, m2_rc, x52_rc, a2_rc, nf2_rc, f52_rc = _rc_pair_batch(
+                xs2, y2, mask_2, x52, model_pwm_only_a2, nf2_cat, f52, model.K, flip_all
+            )
+            l1_rc, l2_rc = model.forward_allelic_pair(
+                xs1_rc, xs2_rc, x_5mc_1=x51_rc, x_5mc_2=x52_rc,
+                a_seq_1=a1_rc, a_seq_2=a2_rc,
+                nuc_feats_1=tuple(nf1_rc[:, j : j + 1, :] for j in range(4)),
+                nuc_feats_2=tuple(nf2_rc[:, j : j + 1, :] for j in range(4)),
+                f_5mc_1=f51_rc, f_5mc_2=f52_rc,
+            )
+            d_fwd = pred_m6a_window_acc(l2_fus, mask_2, win_start=78, win_end=178) - pred_m6a_window_acc(
+                l1_fus, mask_1, win_start=78, win_end=178
+            )
+            d_rev = pred_m6a_window_acc(l2_rc, m2_rc, win_start=78, win_end=178) - pred_m6a_window_acc(
+                l1_rc, m1_rc, win_start=78, win_end=178
+            )
+            self.assertLess(float((d_fwd - d_rev).abs().max()), 1e-11)
+
+        # 3. Finite nonzero gradients through fiberseq_allelic_contrast_loss (with allelic-only terms!)
+        l1, l2 = model.forward_allelic_pair(xs1, xs2, x_5mc_1=x51, x_5mc_2=x52)
+        loss, stats = fiberseq_allelic_contrast_loss(
+            l1, l2, y1, y2, mask_1, mask_2,
+            input_mode="5base",
+            lambda_locus=0.0,  # isolate pure allelic-contrast gradient flow!
+            lambda_allelic=10.0,
+            lambda_base_diff=2.0,
+            lambda_corr=0.25,
+            win_start=78,
+            win_end=178,
+            snp_weights=torch.tensor([1.0, 2.0, 3.0, 4.0], dtype=torch.float64),
+        )
+        self.assertTrue(np.isfinite(stats["loss_total"]))
+        loss.backward()
+        for name, param in [
+            ("W_dinuc_fwd", model.W_dinuc_fwd),
+            ("W_5mc_fwd", model.W_5mc_fwd),
+            ("coocc.aff_bias", model.coocc.aff_bias),
+            ("coocc.aff_scale", model.coocc.aff_scale),
+            ("nuc.raw_alpha_nuc", model.coocc.nucleosome.raw_alpha_nuc),
+            ("nuc.raw_pioneer_evict", model.coocc.nucleosome.raw_pioneer_evict),
+            ("head.P_m6a_tf_fwd", model.head.P_m6a_tf_fwd),
+        ]:
+            self.assertIsNotNone(param.grad, f"No allelic grad for {name}")
+            self.assertTrue(torch.isfinite(param.grad).all(), f"Non-finite allelic grad for {name}")
+            self.assertGreater(float(param.grad.abs().max()), 1e-12, f"Zero allelic grad for {name}")
 
 
 if __name__ == "__main__":

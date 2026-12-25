@@ -77,6 +77,131 @@ def fiberseq_masked_bce_loss(
     return loss_m6a, {"loss_m6a": float(loss_m6a.detach()), "loss_m5c": 0.0}
 
 
+def pred_m6a_window_acc(
+    logits: torch.Tensor,
+    mask_m6a: torch.Tensor,
+    *,
+    win_start: int | None = None,
+    win_end: int | None = None,
+) -> torch.Tensor:
+    """Mean predicted m6A accessibility over [win_start:win_end] on valid A/T positions.
+
+    Args:
+        logits: [B, 4, L] (channels 0=mA, 1=TomA) or [B, 2, L].
+        mask_m6a: [B, 2, L] (or [B, 4, L] where channels 0:2 are valid A/T masks).
+    Returns:
+        acc: [B] mean predicted m6A probability per sequence (strictly RC-invariant when
+             win_start + win_end == L).
+    """
+    p = torch.sigmoid(logits[:, 0:2, win_start:win_end])
+    m = mask_m6a[:, 0:2, win_start:win_end].to(dtype=p.dtype)
+    return (p * m).sum(dim=(1, 2)) / m.sum(dim=(1, 2)).clamp_min(1.0)
+
+
+def fiberseq_allelic_contrast_loss(
+    logits_1: torch.Tensor,
+    logits_2: torch.Tensor,
+    targets_1: torch.Tensor,
+    targets_2: torch.Tensor,
+    mask_1: torch.Tensor,
+    mask_2: torch.Tensor,
+    *,
+    input_mode: str = "4base",
+    w_5mc_loss: float = 0.5,
+    lambda_locus: float = 1.0,
+    lambda_allelic: float = 10.0,
+    lambda_base_diff: float = 2.0,
+    lambda_corr: float = 0.25,
+    win_start: int | None = None,
+    win_end: int | None = None,
+    snp_weights: torch.Tensor | None = None,
+    huber_beta: float = 0.05,
+) -> tuple[torch.Tensor, dict[str, float]]:
+    """Joint locus BCE + allelic contrast loss for paired diploid haplotypes (HP1, HP2).
+
+    Combines:
+      1. Exact base-masked locus BCE across both haplotypes (`lambda_locus`).
+      2. Coverage-weighted Huber loss on central-window Δacc = acc(HP2) - acc(HP1) (`lambda_allelic`).
+      3. Spatially resolved per-base Δm6A MSE on shared A/T bases in the central window (`lambda_base_diff`),
+         giving dense gradient directly at TF footprint & nucleosome shift boundaries.
+      4. Batch Pearson correlation loss `1 - r(Δacc_pred, Δacc_true)` (`lambda_corr`), preventing
+         variant-effect compression under regularization.
+    """
+    logits_cat = torch.cat([logits_1, logits_2], dim=0)
+    targets_cat = torch.cat([targets_1, targets_2], dim=0)
+    mask_cat = torch.cat([mask_1, mask_2], dim=0)
+    loss_locus, locus_stats = fiberseq_masked_bce_loss(
+        logits_cat,
+        targets_cat,
+        mask_cat,
+        input_mode=input_mode,
+        w_5mc_loss=w_5mc_loss,
+    )
+
+    p1 = torch.sigmoid(logits_1[:, 0:2, win_start:win_end])
+    p2 = torch.sigmoid(logits_2[:, 0:2, win_start:win_end])
+    y1 = targets_1[:, 0:2, win_start:win_end].to(dtype=p1.dtype)
+    y2 = targets_2[:, 0:2, win_start:win_end].to(dtype=p2.dtype)
+    m1 = mask_1[:, 0:2, win_start:win_end].to(dtype=p1.dtype)
+    m2 = mask_2[:, 0:2, win_start:win_end].to(dtype=p2.dtype)
+
+    acc1_pred = (p1 * m1).sum(dim=(1, 2)) / m1.sum(dim=(1, 2)).clamp_min(1.0)
+    acc2_pred = (p2 * m2).sum(dim=(1, 2)) / m2.sum(dim=(1, 2)).clamp_min(1.0)
+    acc1_true = (y1 * m1).sum(dim=(1, 2)) / m1.sum(dim=(1, 2)).clamp_min(1.0)
+    acc2_true = (y2 * m2).sum(dim=(1, 2)) / m2.sum(dim=(1, 2)).clamp_min(1.0)
+
+    d_pred = acc2_pred - acc1_pred
+    d_true = acc2_true - acc1_true
+
+    if snp_weights is not None:
+        w = snp_weights.to(dtype=d_pred.dtype, device=d_pred.device).clamp_min(1e-4)
+        w = w / w.mean().clamp_min(1e-6)
+    else:
+        w = torch.ones_like(d_pred)
+
+    per_snp_huber = F.smooth_l1_loss(d_pred, d_true, beta=float(huber_beta), reduction="none")
+    loss_allelic = (per_snp_huber * w).mean()
+
+    # Spatially resolved per-base Δm6A MSE on shared A/T positions within the contrast window
+    m_shared = m1 * m2
+    base_diff_err = ((p2 - p1) - (y2 - y1)).pow(2) * m_shared
+    per_snp_base = base_diff_err.sum(dim=(1, 2)) / m_shared.sum(dim=(1, 2)).clamp_min(1.0)
+    loss_base_diff = (per_snp_base * w).mean()
+
+    # Weighted batch Pearson correlation loss (active when batch has >= 4 SNPs with non-zero variance)
+    if d_pred.numel() >= 4 and float(lambda_corr) > 0.0:
+        w_sum = w.sum().clamp_min(1e-6)
+        mp = (w * d_pred).sum() / w_sum
+        mt = (w * d_true).sum() / w_sum
+        dp = d_pred - mp
+        dt = d_true - mt
+        cov = (w * dp * dt).sum() / w_sum
+        vp = ((w * dp * dp).sum() / w_sum).clamp_min(1e-8)
+        vt = ((w * dt * dt).sum() / w_sum).clamp_min(1e-8)
+        corr = cov / (vp.sqrt() * vt.sqrt())
+        loss_corr = 1.0 - corr
+    else:
+        loss_corr = d_pred.new_zeros(())
+
+    total = (
+        float(lambda_locus) * loss_locus
+        + float(lambda_allelic) * loss_allelic
+        + float(lambda_base_diff) * loss_base_diff
+        + float(lambda_corr) * loss_corr
+    )
+    stats = {
+        "loss_total": float(total.detach()),
+        "loss_locus": float(loss_locus.detach()),
+        "loss_m6a": locus_stats["loss_m6a"],
+        "loss_m5c": locus_stats["loss_m5c"],
+        "loss_allelic": float(loss_allelic.detach()),
+        "loss_base_diff": float(loss_base_diff.detach()),
+        "loss_corr": float(loss_corr.detach()),
+    }
+    return total, stats
+
+
+
 class FiberSeqReadoutHead(nn.Module):
     """RC-equivariant C=10 3D methyltransferase steric probe predicting [mA, TomA, mC, GomC] logits.
 
@@ -359,6 +484,7 @@ class FiberSeq3DModel(nn.Module):
             f_5mc=f_5mc,
             log_w_nuc_override=log_w_nuc_override,
             return_nuc_info=True,
+            skip_scalar_readout=True,
         )
         O_tf = info["O_tf_occ"]
         O_nuc = info.get("O_nuc_occ")
@@ -367,3 +493,58 @@ class FiberSeq3DModel(nn.Module):
         if return_details:
             return logits, p, info
         return logits, p
+
+    def forward_allelic_pair(
+        self,
+        x_seq_1: torch.Tensor,
+        x_seq_2: torch.Tensor,
+        *,
+        x_5mc_1: torch.Tensor | None = None,
+        x_5mc_2: torch.Tensor | None = None,
+        a_seq_1: torch.Tensor | None = None,
+        a_seq_2: torch.Tensor | None = None,
+        nuc_feats_1: tuple[torch.Tensor, ...] | None = None,
+        nuc_feats_2: tuple[torch.Tensor, ...] | None = None,
+        f_5mc_1: torch.Tensor | None = None,
+        f_5mc_2: torch.Tensor | None = None,
+        return_details: bool = False,
+    ):
+        """Fused single-pass evaluation of paired haplotypes (HP1, HP2) as one [2*B, ...] batch."""
+        x_seq = torch.cat([x_seq_1, x_seq_2], dim=0)
+        x_5mc = (
+            torch.cat([x_5mc_1, x_5mc_2], dim=0)
+            if (x_5mc_1 is not None and x_5mc_2 is not None)
+            else None
+        )
+        a_seq = (
+            torch.cat([a_seq_1, a_seq_2], dim=0)
+            if (a_seq_1 is not None and a_seq_2 is not None)
+            else None
+        )
+        nuc_feats = (
+            tuple(torch.cat([t1, t2], dim=0) for t1, t2 in zip(nuc_feats_1, nuc_feats_2))
+            if (nuc_feats_1 is not None and nuc_feats_2 is not None)
+            else None
+        )
+        f_5mc = (
+            torch.cat([f_5mc_1, f_5mc_2], dim=0)
+            if (f_5mc_1 is not None and f_5mc_2 is not None)
+            else None
+        )
+        out = self.forward(
+            x_seq,
+            x_5mc=x_5mc,
+            a_seq_precomp=a_seq,
+            nuc_seq_feats=nuc_feats,
+            f_5mc=f_5mc,
+            return_details=return_details,
+        )
+        if return_details:
+            logits, p, info = out
+            logits_1, logits_2 = logits.chunk(2, dim=0)
+            p1, p2 = p.chunk(2, dim=0)
+            return logits_1, logits_2, p1, p2, info
+        logits, p = out
+        logits_1, logits_2 = logits.chunk(2, dim=0)
+        return logits_1, logits_2
+
