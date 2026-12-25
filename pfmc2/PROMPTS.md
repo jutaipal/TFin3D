@@ -49,4 +49,7 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "I want both, learning from fiber-seq, and then predicting based on 4 base or 5 base DNA (with mC). Try to construct first plan, load fiberseq from ENA or GEO etc."
 - "for the c2, still no text on the motifs, spec spearately. use admc2"
 - "OK, please go on. the order of rows: ACGT mA, TomA, mC, GomC. Do both .pfmc3 and admc3"
+- "OK, are we making progress? what to do next?"
+- "please do all of these, starting with your indicated order"
+
 

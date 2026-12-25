@@ -290,6 +290,59 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
                 self.assertTrue(torch.isfinite(param.grad).all(), f"Non-finite grad for {name}")
                 self.assertGreater(float(param.grad.abs().max()), 1e-10, f"Zero grad for {name} in {input_mode}")
 
+    def test_enforce_nuc_blocking_and_admc3_dinuc_rc_equivariance(self):
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        x8, mask = _random_x8(2, 220, seed=91, dtype=torch.float64)
+        x8_rc = rc_x8_tensor(x8)
+        x_seq, targets, x_5mc = split_x8_tensor(x8)
+        x_seq_rc, _, x_5mc_rc = split_x8_tensor(x8_rc)
+
+        model = FiberSeq3DModel(
+            W_pwm,
+            fps,
+            input_mode="5base",
+            use_dinuc=True,
+            use_nucleosome=True,
+            nucleosome_mode="crystal_3d",
+            decouple_active_eviction=True,
+            enforce_nuc_blocking=True,
+            init_alpha_nuc=0.5,
+            seed=11,
+            dtype=torch.float64,
+        )
+        rng = np.random.default_rng(92)
+        with torch.no_grad():
+            model.W_dinuc_fwd.copy_(torch.tensor(rng.normal(0.0, 0.2, model.W_dinuc_fwd.shape), dtype=torch.float64))
+            model.W_5mc_fwd.copy_(torch.tensor(rng.normal(0.0, 0.2, model.W_5mc_fwd.shape), dtype=torch.float64))
+            # Even with strongly negative raw parameters, enforce_nuc_blocking=True forces softplus >= 0!
+            model.head.P_m6a_nuc_fwd.fill_(-5.0)
+            model.head.raw_cov_m6a.fill_(-5.0)
+
+            logits1, p1 = model(x_seq, x_5mc=x_5mc)
+            logits2, p2 = model(x_seq_rc, x_5mc=x_5mc_rc)
+            self.assertLess(float((rc_mod4_tensor(logits1) - logits2).abs().max()), 1e-11)
+            K = model.K
+            p1_rc = torch.cat([p1[:, K:, :], p1[:, :K, :]], dim=1).flip(2)
+            self.assertLess(float((p1_rc - p2).abs().max()), 1e-11)
+
+            # Higher nucleosome occupancy MUST strictly lower m6A logits (no sign-flip possible!)
+            model.head.P_m6a_nuc_fwd.fill_(-1.0)
+            model.head.raw_cov_m6a.fill_(-1.0)
+            O_zero = torch.zeros((1, 10, 100), dtype=torch.float64)
+            O_nuc_hi = torch.full((1, 10, 100), 0.5, dtype=torch.float64)
+            cov_lo = torch.zeros((1, 100), dtype=torch.float64)
+            cov_hi = torch.full((1, 100), 0.8, dtype=torch.float64)
+            l_open = model.head(x_seq[:1, :, :100], O_zero, O_nuc=O_zero, cov_nuc=cov_lo)[:, 0:2, :]
+            l_closed = model.head(x_seq[:1, :, :100], O_zero, O_nuc=O_nuc_hi, cov_nuc=cov_hi)[:, 0:2, :]
+            self.assertTrue(bool((l_closed < l_open).all()))
+
+        # Nonzero gradient on W_dinuc_fwd
+        logits, _ = model(x_seq, x_5mc=x_5mc)
+        loss, _ = fiberseq_masked_bce_loss(logits, targets, mask, input_mode="5base")
+        loss.backward()
+        self.assertIsNotNone(model.W_dinuc_fwd.grad)
+        self.assertGreater(float(model.W_dinuc_fwd.grad.abs().max()), 1e-10)
+
 
 if __name__ == "__main__":
     unittest.main()

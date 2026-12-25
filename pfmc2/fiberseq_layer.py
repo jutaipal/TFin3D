@@ -20,7 +20,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from admc3 import RC_PERM_8
+from admc3 import RC_PERM_8, RC_PERM_16
 from diff_footprint import N_CHANNELS, RC_PERM_10
 from torch_diff_footprint import DiffFootprintCooccupancyLayer
 
@@ -40,6 +40,12 @@ def rc_mod4_tensor(y4: torch.Tensor) -> torch.Tensor:
 def split_x8_tensor(x8: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Split [B, 8, L] into (x_seq [B,4,L], y_mod4 [B,4,L], x_5mc [B,2,L])."""
     return x8[:, 0:4, :], x8[:, 4:8, :], x8[:, 6:8, :]
+
+
+def seq4_to_dinuc16(x_seq: torch.Tensor) -> torch.Tensor:
+    """Convert [B, 4, L] one-hot ACGT into [B, 16, L-1] adjacent dinucleotide indicators (AA..TT)."""
+    B, _, L = x_seq.shape
+    return (x_seq[:, :, :-1].unsqueeze(2) * x_seq[:, :, 1:].unsqueeze(1)).reshape(B, 16, L - 1)
 
 
 def fiberseq_masked_bce_loss(
@@ -72,7 +78,12 @@ def fiberseq_masked_bce_loss(
 
 
 class FiberSeqReadoutHead(nn.Module):
-    """RC-equivariant C=10 3D methyltransferase steric probe predicting [mA, TomA, mC, GomC] logits."""
+    """RC-equivariant C=10 3D methyltransferase steric probe predicting [mA, TomA, mC, GomC] logits.
+
+    When `enforce_nuc_blocking=True` (default), nucleosome m6A probe weights (`P_m6a_nuc_fwd` and
+    `raw_cov_m6a`) are passed through `F.softplus` so nucleosomes can ONLY sterically block Hia5
+    m6A methylation, eliminating the in-vivo GC sign-flip degeneracy.
+    """
 
     def __init__(
         self,
@@ -80,6 +91,7 @@ class FiberSeqReadoutHead(nn.Module):
         probe_half_window: int = 7,
         seq_half_window: int = 3,
         use_nucleosome: bool = True,
+        enforce_nuc_blocking: bool = True,
         dtype: torch.dtype = torch.float32,
     ) -> None:
         super().__init__()
@@ -88,12 +100,13 @@ class FiberSeqReadoutHead(nn.Module):
         self.seq_hw = int(seq_half_window)
         self.seq_len = 2 * self.seq_hw + 1
         self.use_nucleosome = bool(use_nucleosome)
+        self.enforce_nuc_blocking = bool(enforce_nuc_blocking)
 
         self.register_buffer("rc_perm_10", torch.tensor(RC_PERM_10, dtype=torch.long))
 
-        # Baseline modification log-odds (m6A ~ 5% baseline -> logit ~= -2.9; CpG 5mC ~ 70% -> logit ~= +0.8)
-        self.b_m6a = nn.Parameter(torch.tensor(-2.5, dtype=dtype))
-        self.b_m5c = nn.Parameter(torch.tensor(0.5, dtype=dtype))
+        # Baseline modification log-odds (m6A ~ 12% open baseline; CpG 5mC ~ 40%)
+        self.b_m6a = nn.Parameter(torch.tensor(-1.8, dtype=dtype))
+        self.b_m5c = nn.Parameter(torch.tensor(0.0, dtype=dtype))
 
         # Local enzyme sequence preference (7 bp around target base, RC-paired).
         self.W_m6a_seq_fwd = nn.Parameter(torch.zeros((1, 4, self.seq_len), dtype=dtype))
@@ -118,13 +131,17 @@ class FiberSeqReadoutHead(nn.Module):
 
         if self.use_nucleosome:
             # 3D C=10 steric probe over nucleosome occupancy O_nuc [B, 10, L].
-            # Initialized positively so nucleosome presence blocks Hia5 m6A methylation cleanly!
-            init_nuc_m6a = torch.full((1, N_CHANNELS, self.probe_len), 0.15 / self.probe_len, dtype=dtype)
+            if self.enforce_nuc_blocking:
+                # softplus(-4.5) ~= 0.011 per entry -> ~1.6 total blocking scale at init, strictly >= 0.
+                init_nuc_m6a = torch.full((1, N_CHANNELS, self.probe_len), -4.5, dtype=dtype)
+                init_cov_m6a = torch.full((1, 1, 8), -3.0, dtype=dtype)
+            else:
+                init_nuc_m6a = torch.full((1, N_CHANNELS, self.probe_len), 0.15 / self.probe_len, dtype=dtype)
+                init_cov_m6a = torch.full((1, 1, 8), 0.25 / 15.0, dtype=dtype)
             self.P_m6a_nuc_fwd = nn.Parameter(init_nuc_m6a)
             self.P_m5c_nuc_fwd = nn.Parameter(torch.zeros((1, N_CHANNELS, self.probe_len), dtype=dtype))
-            # Direct scalar nucleosome coverage coupling (even kernel, width 15)
             self.cov_hw = 7
-            self.raw_cov_m6a = nn.Parameter(torch.full((1, 1, self.cov_hw + 1), 0.25 / (2 * self.cov_hw + 1), dtype=dtype))
+            self.raw_cov_m6a = nn.Parameter(init_cov_m6a)
             self.raw_cov_m5c = nn.Parameter(torch.zeros((1, 1, self.cov_hw + 1), dtype=dtype))
         else:
             self.register_parameter("P_m6a_nuc_fwd", None)
@@ -175,21 +192,24 @@ class FiberSeqReadoutHead(nn.Module):
         )
 
         if self.use_nucleosome and O_nuc is not None and self.P_m6a_nuc_fwd is not None:
-            m6a_logits = m6a_logits - F.conv1d(O_nuc, self._pair_c10(self.P_m6a_nuc_fwd), padding=self.probe_hw)
+            p_nuc_m6a = F.softplus(self.P_m6a_nuc_fwd) if self.enforce_nuc_blocking else self.P_m6a_nuc_fwd
+            m6a_logits = m6a_logits - F.conv1d(O_nuc, self._pair_c10(p_nuc_m6a), padding=self.probe_hw)
             m5c_logits = m5c_logits - F.conv1d(O_nuc, self._pair_c10(self.P_m5c_nuc_fwd), padding=self.probe_hw)
             if cov_nuc is not None and self.raw_cov_m6a is not None:
                 c1 = cov_nuc.unsqueeze(1)  # [B, 1, L]
-                m6a_logits = m6a_logits - F.conv1d(c1, self._even_kernel(self.raw_cov_m6a), padding=self.cov_hw)
+                cov_k_m6a = F.softplus(self.raw_cov_m6a) if self.enforce_nuc_blocking else self.raw_cov_m6a
+                m6a_logits = m6a_logits - F.conv1d(c1, self._even_kernel(cov_k_m6a), padding=self.cov_hw)
                 m5c_logits = m5c_logits - F.conv1d(c1, self._even_kernel(self.raw_cov_m5c), padding=self.cov_hw)
 
         return torch.cat([m6a_logits, m5c_logits], dim=1)  # [B, 4, L]
 
 
 class FiberSeq3DModel(nn.Module):
-    """End-to-end TFin3D Fiber-seq model supporting 4-base DNA and 5-base (DNA + mC/GomC) modes.
+    """End-to-end TFin3D Fiber-seq model supporting 4-base DNA, 5-base (DNA+mC/GomC), and .admc3 dinuc scoring.
 
     Wraps:
       - Fixed (or fine-tunable) RC-paired PWM scanner (`[2K, 4, W_pwm]`)
+      - Optional RC-paired 16-dinucleotide ADMC3 residual scanner (`W_dinuc_fwd [K, 16, W_pwm-1]`, `use_dinuc=True`)
       - Optional RC-paired 5mC Δ-affinity scanner (`W_5mc_fwd [K, 2, W_pwm]` in `5base` mode)
       - `DiffFootprintCooccupancyLayer` (shared C=10 TF + 1KX5 3D nucleosome equilibrium)
       - `FiberSeqReadoutHead` predicting per-base `[mA, TomA, mC, GomC]` logits.
@@ -204,9 +224,11 @@ class FiberSeq3DModel(nn.Module):
         pwm_stds: torch.Tensor | None = None,
         pwm_shift: float = 2.5,
         input_mode: str = "4base",
+        use_dinuc: bool = False,
         use_nucleosome: bool = True,
         nucleosome_mode: str = "crystal_3d",
         decouple_active_eviction: bool = True,
+        enforce_nuc_blocking: bool = True,
         init_alpha_nuc: float = 0.05,
         train_footprints: bool = False,
         half_window: int = 10,
@@ -219,18 +241,26 @@ class FiberSeq3DModel(nn.Module):
         if input_mode not in ("4base", "5base"):
             raise ValueError(f"Unknown input_mode: {input_mode}")
         self.input_mode = input_mode
+        self.use_dinuc = bool(use_dinuc)
         self.K = W_pwm.shape[0] // 2
         self.pwm_len = int(W_pwm.shape[2])
         self.pwm_pad = self.pwm_len // 2
         self.pwm_shift = float(pwm_shift)
 
         self.register_buffer("W_pwm", W_pwm.to(dtype=dtype))
+        self.register_buffer("rc_perm_16", torch.tensor(RC_PERM_16, dtype=torch.long))
         if pwm_means is None:
             pwm_means = torch.zeros(self.K, dtype=dtype)
         if pwm_stds is None:
             pwm_stds = torch.ones(self.K, dtype=dtype)
         self.register_buffer("pwm_means", pwm_means.to(dtype=dtype))
         self.register_buffer("pwm_stds", pwm_stds.to(dtype=dtype).clamp_min(1e-4))
+
+        if self.use_dinuc:
+            # Exact RC-paired 16-dinucleotide ADMC3 residual kernel [K, 16, W_pwm - 1], zero-initialized.
+            self.W_dinuc_fwd = nn.Parameter(torch.zeros((self.K, 16, self.pwm_len - 1), dtype=dtype))
+        else:
+            self.register_parameter("W_dinuc_fwd", None)
 
         if input_mode == "5base":
             # Learnable RC-paired per-TF 5mC (mC, GomC) Δ-affinity kernel, zero-initialized.
@@ -255,7 +285,11 @@ class FiberSeq3DModel(nn.Module):
             seed=seed,
             dtype=dtype,
         )
-        self.head = FiberSeqReadoutHead(use_nucleosome=use_nucleosome, dtype=dtype)
+        self.head = FiberSeqReadoutHead(
+            use_nucleosome=use_nucleosome,
+            enforce_nuc_blocking=enforce_nuc_blocking,
+            dtype=dtype,
+        )
 
     def scan_affinities(
         self,
@@ -264,7 +298,7 @@ class FiberSeq3DModel(nn.Module):
         x_5mc: torch.Tensor | None = None,
         a_seq_precomp: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        """Return [B, 2K, L] standardized affinities (+ 5mC Δ-affinity in 5base mode)."""
+        """Return [B, 2K, L] standardized affinities (+ optional ADMC3 dinucleotide + 5mC Δ-affinity)."""
         if a_seq_precomp is not None:
             a = a_seq_precomp
         else:
@@ -272,6 +306,13 @@ class FiberSeq3DModel(nn.Module):
             m2 = torch.cat([self.pwm_means, self.pwm_means])[None, :, None]
             s2 = torch.cat([self.pwm_stds, self.pwm_stds])[None, :, None]
             a = (raw - m2) / s2 - self.pwm_shift
+
+        if self.use_dinuc and self.W_dinuc_fwd is not None:
+            x_di = seq4_to_dinuc16(x_seq.to(dtype=self.W_dinuc_fwd.dtype))  # [B, 16, L-1]
+            x_di_pad = F.pad(x_di, (self.pwm_pad, self.pwm_pad))  # [B, 16, L + pwm_len - 2]
+            W_di_rev = self.W_dinuc_fwd.index_select(1, self.rc_perm_16).flip(2)
+            W_di = torch.cat([self.W_dinuc_fwd, W_di_rev], dim=0)  # [2K, 16, pwm_len - 1]
+            a = a + F.conv1d(x_di_pad, W_di)
 
         if self.input_mode == "5base" and self.W_5mc_fwd is not None and x_5mc is not None:
             W_5mc_rev = self.W_5mc_fwd.flip(1).flip(2)

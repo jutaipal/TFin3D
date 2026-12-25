@@ -1,0 +1,33 @@
+test_base_masked_bce_and_5base_no_leakage (test_fiberseq_admc3.FiberSeqAndADMC3Tests.test_base_masked_bce_and_5base_no_leakage) ... ok
+test_decoupled_pioneer_eviction_and_5mc_methyl_minus_ctcf (test_fiberseq_admc3.FiberSeqAndADMC3Tests.test_decoupled_pioneer_eviction_and_5mc_methyl_minus_ctcf) ... ok
+test_enforce_nuc_blocking_and_admc3_dinuc_rc_equivariance (test_fiberseq_admc3.FiberSeqAndADMC3Tests.test_enforce_nuc_blocking_and_admc3_dinuc_rc_equivariance) ... ok
+test_exact_8row_rc_equivariance_4base_and_5base_all_nuc_modes (test_fiberseq_admc3.FiberSeqAndADMC3Tests.test_exact_8row_rc_equivariance_4base_and_5base_all_nuc_modes) ... ok
+test_finite_nonzero_gradients_4base_and_5base (test_fiberseq_admc3.FiberSeqAndADMC3Tests.test_finite_nonzero_gradients_4base_and_5base) ... ok
+test_pfmc3_and_admc3_numbers_only_roundtrip_and_rc_involution (test_fiberseq_admc3.FiberSeqAndADMC3Tests.test_pfmc3_and_admc3_numbers_only_roundtrip_and_rc_involution) ... ok
+test_1kx5_footprint_and_159tf_clash_invariants (test_nucleosome_3d.Nucleosome3DTests.test_1kx5_footprint_and_159tf_clash_invariants) ... ok
+test_3d_rotational_phase_selectivity_pioneer_vs_wrapper (test_nucleosome_3d.Nucleosome3DTests.test_3d_rotational_phase_selectivity_pioneer_vs_wrapper)
+Pinned 1KX5 dyad: FOXK1 shows strong ~10.5-bp phase modulation; CTCF stays occluded. ... ok
+test_all_nucleosome_parameters_have_finite_nonzero_gradients (test_nucleosome_3d.Nucleosome3DTests.test_all_nucleosome_parameters_have_finite_nonzero_gradients) ... ok
+test_alpha_zero_recovers_exact_naked_dna (test_nucleosome_3d.Nucleosome3DTests.test_alpha_zero_recovers_exact_naked_dna) ... ok
+test_exact_rc_equivariance_and_precomputed_feats_parity (test_nucleosome_3d.Nucleosome3DTests.test_exact_rc_equivariance_and_precomputed_feats_parity) ... ok
+test_mirny_collaborative_eviction_and_polyA_preference (test_nucleosome_3d.Nucleosome3DTests.test_mirny_collaborative_eviction_and_polyA_preference) ... ok
+test_outer_36bp_h2a_h2b_arm_peel_off (test_nucleosome_3d.Nucleosome3DTests.test_outer_36bp_h2a_h2b_arm_peel_off)
+Lowering w_arm_mask relieves blocking across outer arms (|d| in [45,55]) much more than near dyad (|d|<=10). ... ok
+test_boltzmann_rc_equivariance_self_exclusion_and_affinity_invariance (test_torch_diff_footprint.TorchDiffFootprintTests.test_boltzmann_rc_equivariance_self_exclusion_and_affinity_invariance) ... /home/antigravity/jutaipal/TFin3D/pfmc2/test_torch_diff_footprint.py:99: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  self.assertGreater(float(p_as[0, 0, 18]), 0.80)
+ok
+test_exact_parity_with_numpy_mean_field (test_torch_diff_footprint.TorchDiffFootprintTests.test_exact_parity_with_numpy_mean_field) ... ok
+test_diff_footprint_analytical_gradients_and_rc_equivariance (test_footprint.FootprintTests.test_diff_footprint_analytical_gradients_and_rc_equivariance) ... ok
+test_diff_footprint_exact_self_exclusion (test_footprint.FootprintTests.test_diff_footprint_exact_self_exclusion) ... ok
+test_diff_footprint_gradient_descent_learns_clash_and_opposite_groove_coop (test_footprint.FootprintTests.test_diff_footprint_gradient_descent_learns_clash_and_opposite_groove_coop) ... ok
+test_flanking_overhang_clash_outside_pfm_windows (test_footprint.FootprintTests.test_flanking_overhang_clash_outside_pfm_windows) ... ok
+test_opposite_groove_cooccupancy_vs_same_groove_clash (test_footprint.FootprintTests.test_opposite_groove_cooccupancy_vs_same_groove_clash) ... ok
+test_pfmc2_v03_write_read_validate_roundtrip (test_footprint.FootprintTests.test_pfmc2_v03_write_read_validate_roundtrip) ... ok
+test_reverse_complement_duplex_invariance (test_footprint.FootprintTests.test_reverse_complement_duplex_invariance) ... ok
+test_tier3_rc_alignment_flips_masks_and_envelope (test_footprint.FootprintTests.test_tier3_rc_alignment_flips_masks_and_envelope) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.652s
+
+OK
