@@ -1,0 +1,852 @@
+"""HT-SELEX reads -> motifscan (PWM + denoised ADM) -> 3D structure -> .admc2 (PFMC2 v0.4) helper.
+
+Learns unbiased multinomial PWMs and adjacent-dinucleotide counts directly from HT-SELEX reads
+(FASTQ/FASTA/SEQ, plain or .gz) using `jutaipal/motifscan` (`tss_motif`), denoises dinucleotides
+via `admc2.py` (replacing non-significant steps with exact mononucleotide outer products), and
+attaches 3D structural data via a provenance-tagged cascade:
+
+  1. `existing`: Align & transfer Row 17, Rows 5-16, Row 24, Rows 25-27 from existing TFin3D `.pfmc2`
+                 models (`catalogue_v4` / `tiered_atlas`), applying exact B-DNA shift & C2-dyad RC transforms.
+  2. `rederive`: Live rederivation from Rohs lab DNAproDB (`dnaprodb.usc.edu`) + RCSB PDB mmCIF
+                 via `generate_pfmc2.py`, plus measured Row 24 `StericEnvelope` and Rows 25-27
+                 `GrooveOcclusion` directly from PDB heavy atoms.
+  3. `af3`:      Ingest a local AlphaFold 3 protein-DNA `.cif` model (`--af3-cif <path>`),
+                 computing Row 17, Row 24, and Rows 25-27 directly from AF3 coordinates with
+                 `evidence_flag = 4` (predicted) and Rows 5-16 strictly `ND`.
+  4. `auto`:     Try `existing` -> `rederive` -> `af3` (if `--af3-cif` supplied) -> sequence-only fallback.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import math
+import sys
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+PFMC2_DIR = Path(__file__).resolve().parent
+if str(PFMC2_DIR) not in sys.path:
+    sys.path.insert(0, str(PFMC2_DIR))
+
+from admc2 import Admc2DinucBlock, fit_denoised_dinuc_from_counts  # noqa: E402
+from dna_motif_vector import (  # noqa: E402
+    BASES as DNA_BASES,
+    B_RISE,
+    B_TWIST,
+    MASS,
+    axial_to_pfm,
+    base_frame,
+    best_pwm_hits,
+    pwm_from_pfm,
+    unit,
+)
+from generate_pfmc2 import (  # noqa: E402
+    _all_dna_strand,
+    _detect_pdb_duplexes,
+    _filter_bystander_modes,
+    _heavy_atom_distance,
+    _process_structure,
+    _protein_residues,
+    _write_pfmc2,
+    load_coordinates,
+    load_dnaprodb,
+    nuc_id,
+    read_cif,
+    resolve_human_uniprot,
+    search_human_entities,
+)
+from steric_envelope import (  # noqa: E402
+    GrooveOcclusion,
+    StericEnvelope,
+    compute_groove_occlusion,
+    compute_steric_envelope,
+)
+from steric_kernel import Pfmc2Record, parse_pfmc2_file  # noqa: E402
+
+BASES = 'ACGT'
+
+
+def prepare_sequence_file(path: Path, tmp_dir: Path, tag: str, max_reads: int | None = None) -> Path:
+    """Convert FASTQ (.fastq/.fq, plain or .gz) to one-seq-per-line `.seq` for `tss_motif`; pass FASTA/SEQ through."""
+    p = Path(path)
+    is_gz = p.suffix.lower() == '.gz'
+    opener = (lambda f: gzip.open(f, 'rt')) if is_gz else (lambda f: open(f, 'r'))
+    with opener(p) as fh:
+        first = fh.readline()
+    is_fastq = first.startswith('@')
+    if not is_fastq and max_reads is None:
+        return p
+
+    out_seq = tmp_dir / f'{tag}.seq'
+    n_written = 0
+    with opener(p) as fin, open(out_seq, 'w') as fout:
+        if is_fastq:
+            for i, line in enumerate(fin):
+                if i % 4 == 1:
+                    fout.write(line)
+                    n_written += 1
+                    if max_reads is not None and n_written >= max_reads:
+                        break
+        elif first.startswith('>'):
+            cur = []
+            for line in fin:
+                if line.startswith('>'):
+                    if cur:
+                        fout.write(''.join(cur) + '\n')
+                        n_written += 1
+                        cur = []
+                        if max_reads is not None and n_written >= max_reads:
+                            break
+                else:
+                    cur.append(line.strip())
+            if cur and (max_reads is None or n_written < max_reads):
+                fout.write(''.join(cur) + '\n')
+        else:
+            for line in fin:
+                s = line.strip()
+                if s:
+                    fout.write(s + '\n')
+                    n_written += 1
+                    if max_reads is not None and n_written >= max_reads:
+                        break
+    return out_seq
+
+
+def _pad_or_trim_dinuc_to_pwm(
+    mono_counts: np.ndarray,
+    seed: str,
+    sig_seq: Path,
+    bg_seq: Path | None,
+    fdr_alpha: float = 1e-3,
+    min_mi_bits: float = 0.04,
+    prior_alpha: float = 15.0,
+) -> tuple[Admc2DinucBlock, dict]:
+    """Compute unbiased multinomial-2 adjacent dinucleotide counts via `tss_motif.MotifSource.adm_counts` and denoise."""
+    import tss_motif as tm
+
+    W = mono_counts.shape[1]
+    cons = ''.join(BASES[i] for i in np.argmax(mono_counts, axis=0))
+    # Align `seed` (or consensus if seed is shorter/different) into the reported PWM frame
+    src = tm.MotifSource(str(sig_seq), str(bg_seq) if bg_seq is not None else None)
+    # Count dinucleotides on the exact PWM consensus window so every step 0..W-2 is directly aligned to mono_counts!
+    # Also compute using refined_seed if same length; using consensus ensures exact column 1..W correspondence.
+    query_seed = seed if (seed and len(seed) == W and all(c in 'ACGTN' for c in seed.upper())) else cons
+    adm_res = src.adm_counts([query_seed])
+    entry = adm_res[0] if isinstance(adm_res, (list, tuple)) else adm_res
+    if isinstance(entry, dict):
+        sig_d = np.asarray(entry['signal'], dtype=np.float64)
+        bg_d = entry.get('background')
+        lam = float(entry.get('lambda') or 0.0)
+        sf = float(entry.get('sizefactor') or 1.0)
+        if bg_d is not None and lam > 0.0 and sf > 0.0:
+            raw_step_x_16 = np.maximum(0.0, sig_d - (lam / sf) * np.asarray(bg_d, dtype=np.float64))
+        else:
+            raw_step_x_16 = sig_d
+    else:
+        raw_step_x_16 = np.asarray(entry, dtype=np.float64)
+    if raw_step_x_16.ndim == 3:
+        raw_step_x_16 = raw_step_x_16[0]
+    if raw_step_x_16.shape == (W - 1, 16):
+        raw_16_x_step = raw_step_x_16.T
+    elif raw_step_x_16.shape == (16, W - 1):
+        raw_16_x_step = raw_step_x_16
+    else:
+        raise ValueError(f'Unexpected adm_counts shape {raw_step_x_16.shape} for W={W}')
+
+    block, diag = fit_denoised_dinuc_from_counts(
+        mono_counts,
+        raw_16_x_step,
+        fdr_alpha=fdr_alpha,
+        min_mi_bits=min_mi_bits,
+        prior_alpha=prior_alpha,
+    )
+    diag['adm_query_seed'] = query_seed
+    diag['adm_step_totals'] = [int(round(float(x))) for x in raw_16_x_step.sum(axis=0)]
+    if isinstance(entry, dict):
+        diag['adm_matched_signal'] = int(entry.get('matched_signal') or 0)
+        diag['adm_matched_background'] = int(entry.get('matched_background') or 0)
+    return block, diag
+
+
+def learn_motif_with_motifscan(
+    signal_path: Path,
+    background_path: Path | None = None,
+    motif_index: int = 0,
+    max_reads: int | None = None,
+    fdr_alpha: float = 1e-3,
+    min_mi_bits: float = 0.04,
+    prior_alpha: float = 15.0,
+) -> dict:
+    """Run `tss_motif.autoseed` on HT-SELEX reads and produce unbiased PWM + denoised ADMC2 dinucleotides."""
+    import tss_motif as tm
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        sig_seq = prepare_sequence_file(signal_path, tmp, 'signal', max_reads=max_reads)
+        bg_seq = prepare_sequence_file(background_path, tmp, 'background', max_reads=max_reads) if background_path else None
+
+        res = tm.autoseed(
+            str(sig_seq),
+            str(bg_seq) if bg_seq is not None else None,
+            adm=True,
+            svg=False,
+            orient=True,
+        )
+        motifs = res.get('motifs', [])
+        if not motifs:
+            raise RuntimeError(f'motifscan autoseed found no enriched motifs in {signal_path}')
+
+        # Filter out flagged primer/Widom601 contamination motifs if clean alternatives exist
+        clean = [m for m in motifs if not (m.get('best_match') or {}).get('contamination', {}).get('warning', False)]
+        pool = clean if clean else motifs
+        chosen = pool[min(motif_index, len(pool) - 1)]
+
+        counts = np.asarray(chosen['counts'], dtype=np.float64)  # (4, W)
+        W = counts.shape[1]
+        seed = chosen.get('refined_seed') or chosen.get('original_seed') or ''
+        bm = chosen.get('best_match') or {}
+        bm_name = bm.get('best') or ''
+        guessed_tf = bm_name.split('_')[0] if bm_name and not bm_name.startswith('MA') else (chosen.get('tf') or '')
+
+        dinuc_block, dinuc_diag = _pad_or_trim_dinuc_to_pwm(
+            counts, seed, sig_seq, bg_seq,
+            fdr_alpha=fdr_alpha, min_mi_bits=min_mi_bits, prior_alpha=prior_alpha,
+        )
+
+        # Also capture motifscan's own ADM track verdict for transparency
+        adm_mots = res.get('adm_motifs') or []
+        motifscan_adm_better = bool(adm_mots[0].get('adm_better')) if adm_mots else None
+
+        return dict(
+            counts=counts,
+            width=W,
+            consensus=''.join(BASES[i] for i in np.argmax(counts, axis=0)),
+            refined_seed=seed,
+            fold=float(chosen.get('fold', 0.0) or 0.0),
+            guessed_tf=guessed_tf,
+            best_match=dict(
+                best=bm_name,
+                score=float(bm.get('score', 0.0) or 0.0),
+                top=[(x[0], round(float(x[1]), 4)) for x in (bm.get('top') or [])[:3]],
+            ),
+            motifscan_adm_better=motifscan_adm_better,
+            dinuc_block=dinuc_block,
+            dinuc_diag=dinuc_diag,
+            n_motifs_found=len(motifs),
+        )
+
+
+def _align_pfms(p_query: np.ndarray, p_ref: np.ndarray) -> dict[str, float | int]:
+    """Align query PFM (4, Wq) to reference PFM (4, Wr) across shifts and strands."""
+    pq = p_query / np.maximum(p_query.sum(axis=0, keepdims=True), 1e-12)
+    pr = p_ref / np.maximum(p_ref.sum(axis=0, keepdims=True), 1e-12)
+    wq, wr = pq.shape[1], pr.shape[1]
+    cr = pr - 0.25
+    best = dict(corr=-2.0, shift=0, rc=0, overlap=0)
+    for rc in (0, 1):
+        qq = pq if rc == 0 else pq[::-1, ::-1]
+        cq = qq - 0.25
+        for sh in range(-wq + 4, wr - 3):
+            # sh = index in ref where query col 0 lands
+            lo_r = max(0, sh)
+            hi_r = min(wr, sh + wq)
+            lo_q = lo_r - sh
+            hi_q = hi_r - sh
+            ov = hi_r - lo_r
+            if ov < min(6, wq, wr):
+                continue
+            a = cq[:, lo_q:hi_q]
+            b = cr[:, lo_r:hi_r]
+            # IC-weighted Pearson correlation over aligned core
+            ic_q = np.maximum(0.0, 2.0 + np.sum(qq[:, lo_q:hi_q] * np.log2(np.maximum(qq[:, lo_q:hi_q], 1e-9)), axis=0))
+            ic_r = np.maximum(0.0, 2.0 + np.sum(pr[:, lo_r:hi_r] * np.log2(np.maximum(pr[:, lo_r:hi_r], 1e-9)), axis=0))
+            w_ic = 0.5 * (ic_q + ic_r)
+            wa = (a * w_ic[None, :]).ravel()
+            wb = (b * w_ic[None, :]).ravel()
+            corr = float(np.dot(wa, wb) / (np.linalg.norm(wa) * np.linalg.norm(wb) + 1e-12))
+            # Prefer larger IC coverage
+            cov = float(np.sum(ic_r)) / max(1e-6, float(np.sum(np.maximum(0.0, 2.0 + np.sum(pr * np.log2(np.maximum(pr, 1e-9)), axis=0)))))
+            score = corr * (0.5 + 0.5 * cov)
+            if score > best.get('score', -2.0):
+                best = dict(score=score, corr=corr, shift=sh, rc=rc, overlap=ov)
+    return best
+
+
+def transfer_from_existing_c2(
+    tf: str,
+    query_counts: np.ndarray,
+    catalogue_dir: Path | None = None,
+    min_corr: float = 0.75,
+) -> dict | None:
+    """Path 1: Find best matching existing TFin3D `.pfmc2` model and transfer 3D geometry & contacts into query frame."""
+    cat = catalogue_dir or (PFMC2_DIR / 'catalogue_v4' / 'run')
+    tier2 = PFMC2_DIR / 'tiered_atlas' / 'tier2'
+    tier3 = PFMC2_DIR / 'tiered_atlas' / 'tier3'
+
+    candidates: list[tuple[int, Path]] = []
+    for priority, root in ((1, cat), (2, tier2), (3, tier3)):
+        if not root.exists():
+            continue
+        for fp in sorted(root.glob(f'{tf}_*/*.pfmc2')):
+            if '_retained' in fp.name:
+                continue
+            candidates.append((priority, fp))
+        for fp in sorted(root.glob(f'{tf}_*.pfmc2')):
+            if '_retained' in fp.name:
+                continue
+            candidates.append((priority, fp))
+
+    best = None
+    W_q = query_counts.shape[1]
+    for priority, fp in candidates:
+        try:
+            rec = parse_pfmc2_file(fp)
+        except Exception:
+            continue
+        if not (0.5 <= rec.pfm_position <= rec.width + 0.5):
+            continue
+        al = _align_pfms(query_counts, rec.counts)
+        if al['corr'] < min_corr:
+            continue
+        # Rank by tier priority first (Tier 1 preferred), then alignment score
+        rank = (-priority, al['score'])
+        if best is None or rank > best['rank']:
+            best = dict(rank=rank, priority=priority, path=fp, rec=rec, align=al)
+
+    if best is None:
+        return None
+
+    rec: Pfmc2Record = best['rec']
+    al = best['align']
+    sh = int(al['shift'])  # query col 0 lands at ref col sh (when rc==0)
+    rc = int(al['rc'])
+    raw_lines = [ln.rstrip('\r\n') for ln in best['path'].read_text().splitlines() if ln.strip()]
+
+    # Exact B-DNA frame transform from ref frame -> query frame:
+    # Ref col j_r corresponds to query col j_q:
+    #   rc == 0: j_r = sh + j_q      => pos_q = pos_r - sh;               phi_q = (phi_r - sh * B_TWIST) % 360
+    #   rc == 1: j_r = sh + W_q - 1 - j_q => pos_q = sh + W_q - pos_r + 1; phi_q = ((sh + W_q - 1)*B_TWIST - phi_r + 180) % 360
+    if rc == 0:
+        pos_q = rec.pfm_position - sh
+        phi_q = (rec.phi_deg - sh * B_TWIST) % 360.0
+    else:
+        pos_q = sh + W_q - rec.pfm_position + 1.0
+        phi_q = ((sh + W_q - 1.0) * B_TWIST - rec.phi_deg + 180.0) % 360.0
+    z_q = (pos_q - 1.0) * B_RISE
+
+    # Transfer Rows 5-16 contact rows into query frame (reversing strand rows 5<->16, 6<->15, ... if rc == 1!)
+    ref_rows12 = [raw_lines[4 + k].split('\t') for k in range(12)]
+    q_rows12 = [['ND'] * W_q for _ in range(12)]
+    for k in range(12):
+        src_k = (11 - k) if rc == 1 else k
+        src_row = ref_rows12[src_k]
+        for j_q in range(W_q):
+            j_r = (sh + W_q - 1 - j_q) if rc == 1 else (sh + j_q)
+            if 0 <= j_r < rec.width and j_r < len(src_row):
+                q_rows12[k][j_q] = src_row[j_r]
+
+    # Transfer Row 24 steric envelope if present
+    env_q = None
+    if rec.envelope is not None:
+        e = rec.envelope
+        if rc == 0:
+            z_lo, z_hi = e.z_min_bp - sh, e.z_max_bp - sh
+        else:
+            z_lo, z_hi = sh + W_q - e.z_max_bp + 1.0, sh + W_q - e.z_min_bp + 1.0
+        env_q = StericEnvelope(
+            n_heavy_atoms=e.n_heavy_atoms, rg_A=e.rg_A, r90_A=e.r90_A,
+            z_min_bp=z_lo, z_max_bp=z_hi, r_min_A=e.r_min_A, r_max_A=e.r_max_A,
+            phi_half_span_deg=e.phi_half_span_deg,
+        )
+
+    r18 = raw_lines[17].split('\t')
+    r21 = raw_lines[20].split('\t')
+    return dict(
+        source='existing_c2',
+        source_file=str(best['path']),
+        pdb=r18[2] if len(r18) > 2 else 'ND',
+        pmid=r18[1] if len(r18) > 1 else 'ND',
+        motif_chain=r21[2] if len(r21) > 2 else 'ND',
+        partner_chain=r21[3] if len(r21) > 3 else 'ND',
+        protein_chain=r21[4] if len(r21) > 4 else 'ND',
+        model_num=int(r21[1]) if len(r21) > 1 and r21[1].isdigit() else 1,
+        evidence_flag=int(r21[6]) if len(r21) > 6 and r21[6].isdigit() else best['priority'],
+        com_flag=int(r21[8]) if len(r21) > 8 and r21[8].isdigit() else 0,
+        contact_prog_line=raw_lines[19],
+        geom_prog_line=raw_lines[18],
+        geom=dict(pfm_position=pos_q, phi=phi_q, r=rec.r_A, z=z_q),
+        rows12=q_rows12,
+        steric_envelope=env_q,
+        groove_occlusion=None,
+        alignment=al,
+    )
+
+
+def _compute_v03_sterics_from_cif_chains(
+    chains: dict,
+    motif_chain: str,
+    partner_chain: str,
+    protein_chain: str,
+    matrix: np.ndarray,
+    pwm: np.ndarray,
+) -> tuple[dict, StericEnvelope, GrooveOcclusion] | None:
+    """Align `pwm` to duplex `(motif_chain, partner_chain)` in loaded mmCIF `chains`, returning Row 17 + Row 24-27."""
+    duplexes = _detect_pdb_duplexes(chains)
+    target_dup = None
+    for d in duplexes:
+        cids = (d['chain1'], d['chain2'])
+        if cids == (motif_chain, partner_chain) or cids == (partner_chain, motif_chain):
+            target_dup = d
+            break
+    if target_dup is None and duplexes:
+        target_dup = duplexes[0]
+    if target_dup is None:
+        return None
+
+    c1_id, c2_id = target_dup['chain1'], target_dup['chain2']
+    s1 = _all_dna_strand(chains, c1_id)
+    s2 = _all_dna_strand(chains, c2_id)
+    nid_to_res = {nuc_id(c1_id, r[0]): r for r in s1}
+    nid_to_res.update({nuc_id(c2_id, r[0]): r for r in s2})
+    pair_map = {}
+    for n1, n2, _ in target_dup['pairs']:
+        pair_map[n1] = n2
+        pair_map[n2] = n1
+
+    seq1 = ''.join(DNA_BASES.get(r[1], 'N') for r in s1)
+    seq2 = ''.join(DNA_BASES.get(r[1], 'N') for r in s2)
+    W = matrix.shape[1]
+
+    # Scan valid ACGT windows on both strands (handling partial overhang if duplex is slightly shorter than W)
+    best_hit = None
+    for cid, strand_res, seq_str, partner_cid in ((c1_id, s1, seq1, c2_id), (c2_id, s2, seq2, c1_id)):
+        if len(seq_str) < W:
+            # Allow partial alignment when motif slightly overhangs duplex ends
+            for sh in range(-(W - 6), len(seq_str) - 5):
+                lo_s = max(0, sh)
+                hi_s = min(len(seq_str), sh + W)
+                sub = seq_str[lo_s:hi_s]
+                if len(sub) < 6 or any(ch not in 'ACGT' for ch in sub):
+                    continue
+                cols = np.arange(lo_s - sh, hi_s - sh)
+                sc = float(pwm[['ACGT'.index(ch) for ch in sub], cols].sum())
+                if best_hit is None or sc > best_hit[0]:
+                    best_hit = (sc, sh, cid, partner_cid, strand_res)
+        else:
+            for off in range(len(seq_str) - W + 1):
+                word = seq_str[off:off + W]
+                if any(ch not in 'ACGT' for ch in word):
+                    continue
+                sc = float(pwm[['ACGT'.index(ch) for ch in word], np.arange(W)].sum())
+                if best_hit is None or sc > best_hit[0]:
+                    best_hit = (sc, off, cid, partner_cid, strand_res)
+
+    if best_hit is None:
+        return None
+    top_sc, off, mc, pc, s_fwd = best_hit
+
+    c1_list, c2_list, cols_1based = [], [], []
+    col_residues: dict[int, list[tuple[str, dict[str, np.ndarray]]]] = {}
+    for j in range(W):
+        idx = off + j
+        if not (0 <= idx < len(s_fwd)):
+            continue
+        r_f = s_fwd[idx]
+        n_f = nuc_id(mc, r_f[0])
+        n_r = pair_map.get(n_f)
+        r_r = nid_to_res.get(n_r) if n_r else None
+        entries = [(r_f[1], {an: val[0] for an, val in r_f[2].items() if val[1] != 'H'})]
+        if r_r is not None:
+            entries.append((r_r[1], {an: val[0] for an, val in r_r[2].items() if val[1] != 'H'}))
+        col_residues[j + 1] = entries
+        if "C1'" in r_f[2] and r_r is not None and "C1'" in r_r[2]:
+            c1_list.append(r_f[2]["C1'"][0])
+            c2_list.append(r_r[2]["C1'"][0])
+            cols_1based.append(j + 1)
+
+    if len(c1_list) < 3:
+        return None
+    c1_arr = np.asarray(c1_list, dtype=np.float64)
+    c2_arr = np.asarray(c2_list, dtype=np.float64)
+    cols_arr = np.asarray(cols_1based, dtype=np.float64)
+    mids = 0.5 * (c1_arr + c2_arr)
+    # PCA helix axis oriented along 5'->3' motif strand
+    centered = mids - mids.mean(axis=0)
+    _, _, vt = np.linalg.svd(centered, full_matrices=False)
+    ez = unit(vt[0])
+    if (mids[-1] - mids[0]) @ ez < 0:
+        ez = -ez
+    # base_frame expects paired index i relative to first paired col (col 1 -> i = 1 - cols_arr[0])
+    i_base1 = int(round(1.0 - cols_arr[0]))
+    origin, basis, _, anchor_offset = base_frame(mids, c1_arr, c2_arr, ez, i_base1)
+
+    prot_res = _protein_residues(chains, protein_chain)
+    if not prot_res:
+        return None
+    pts, weights = [], []
+    for _, _, atoms in prot_res:
+        for val in atoms.values():
+            el = val[1]
+            if el == 'H':
+                continue
+            pts.append(val[0])
+            weights.append(MASS.get(el, 12.011))
+    prot_xyz = np.asarray(pts, dtype=np.float64)
+    com_xyz = np.average(prot_xyz, axis=0, weights=np.asarray(weights, dtype=np.float64))
+
+    v = basis @ (com_xyz - origin)
+    r_A = float(np.hypot(v[0], v[1]))
+    phi_deg = float(np.degrees(np.arctan2(v[1], v[0])) % 360.0)
+    z_A = float(v[2])
+    paired_z = (mids - origin) @ basis[2]
+    if np.all(np.diff(paired_z) > 0):
+        pfm_pos = float(axial_to_pfm(z_A, paired_z, cols_arr))
+        extrap = bool(z_A < paired_z[0] or z_A > paired_z[-1])
+    else:
+        pfm_pos, extrap = float(1.0 + z_A / B_RISE), True
+
+    env = compute_steric_envelope(
+        prot_xyz, origin, basis, com_phi_deg=phi_deg,
+        paired_z=paired_z if np.all(np.diff(paired_z) > 0) else None,
+        paired_columns=cols_arr if np.all(np.diff(paired_z) > 0) else None,
+    )
+    occ = compute_groove_occlusion(prot_xyz, W, col_residues)
+    geom = dict(
+        pfm_position=pfm_pos, phi=phi_deg, r=r_A, z=z_A,
+        anchor_offset=int(anchor_offset), extrapolated=bool(extrap),
+        motif_chain=mc, partner_chain=pc, protein_chain=protein_chain,
+        pwm_score_bits=float(top_sc),
+    )
+    return geom, env, occ
+
+
+def rederive_from_dnaprodb_pdb(
+    tf: str,
+    counts: np.ndarray,
+    cache_dir: Path,
+    pdb_pin: str | None = None,
+    max_candidates: int = 5,
+) -> dict | None:
+    """Path 2: Live rederivation from Rohs lab DNAproDB + RCSB PDB using `generate_pfmc2.py` + Row 24-27 sterics."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    pwm = pwm_from_pfm(counts)
+    motif_stub = dict(study='HT-SELEX_motifscan', motif_ID=f'{tf}_selex')
+
+    uniprot_accs = resolve_human_uniprot(tf, cache_dir)
+    eids = search_human_entities(tf, uniprot_accs, cache_dir)
+    if pdb_pin:
+        eids = [e for e in eids if e.upper().startswith(pdb_pin.upper() + '_')] or eids
+
+    args_ns = SimpleNamespace(
+        dnaprodb_json=None,
+        dnaprodb_release=None,
+        min_score=0.0,
+        min_overlap=min(6, counts.shape[1]),
+        min_info_fraction=0.60,
+        orientation_gap_bits=1.0,
+        shuffles=200,
+        shuffle_seed=42,
+        shuffle_pfm_seed=None,
+        plot=False,
+    )
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp_out = Path(td)
+        for eid in eids[:max_candidates]:
+            res = _process_structure(
+                eid, tf, uniprot_accs, motif_stub, counts, pwm, cache_dir, tmp_out, args_ns
+            )
+            pfmc2_files = sorted(tmp_out.glob(f'{tf}_{res["pdb"]}*.pfmc2'))
+            pfmc2_files = [f for f in pfmc2_files if '_retained' not in f.name] or pfmc2_files
+            if not pfmc2_files:
+                continue
+            fp = pfmc2_files[0]
+            try:
+                rec = parse_pfmc2_file(fp)
+            except Exception:
+                continue
+            raw_lines = [ln.rstrip('\r\n') for ln in fp.read_text().splitlines() if ln.strip()]
+            r18 = raw_lines[17].split('\t')
+            r21 = raw_lines[20].split('\t')
+            r22 = raw_lines[21].split('\t') if len(raw_lines) > 21 else []
+            r23 = raw_lines[22].split('\t') if len(raw_lines) > 22 else []
+            pdb = res['pdb']
+
+            # Compute measured Row 24 StericEnvelope and Rows 25-27 GrooveOcclusion directly from the PDB heavy atoms
+            db, _, _ = load_dnaprodb(pdb, cache_dir, None)
+            chains, _, _, _ = load_coordinates(pdb, cache_dir, db=db)
+            env, occ = None, None
+            mc, pc, prot_c = r21[2], r21[3], r21[4]
+            if chains is not None:
+                # Resolve assembly chain IDs if present
+                asm_mc = mc if mc in chains else next((c for c in chains if c.startswith(mc + '-')), mc)
+                asm_pc = pc if pc in chains else next((c for c in chains if c.startswith(pc + '-')), pc)
+                asm_prot = prot_c if prot_c in chains else next((c for c in chains if c.startswith(prot_c + '-')), prot_c)
+                v03 = _compute_v03_sterics_from_cif_chains(chains, asm_mc, asm_pc, asm_prot, counts, pwm)
+                if v03 is not None:
+                    _, env, occ = v03
+
+            def _to_f(tok: str):
+                return None if tok == 'ND' else float(tok)
+
+            motif_fit = (
+                dict(
+                    score_bits=_to_f(r22[0]), score_gap_bits=_to_f(r22[1]), empirical_p=_to_f(r22[2]),
+                    motif_start=_to_f(r22[3]), overlap_bp=_to_f(r22[4]), min_heavy_dist_A=_to_f(r22[5]),
+                )
+                if len(r22) >= 6 else None
+            )
+            struct_fit = (
+                dict(
+                    resolution_A=_to_f(r23[0]), n_paired_bp=_to_f(r23[1]), axis_rms_A=_to_f(r23[2]),
+                    mean_rise_A=_to_f(r23[3]), symmetry_flag=_to_f(r23[4]), total_modes=_to_f(r23[5]),
+                    symmetry_group_size=_to_f(r23[6]),
+                )
+                if len(r23) >= 7 else None
+            )
+
+            return dict(
+                source='rederived_dnaprodb_pdb',
+                pdb=pdb,
+                entity_id=eid,
+                pmid=r18[1] if len(r18) > 1 else 'ND',
+                dnaprodb_status=res.get('dnaprodb_status', 'unknown'),
+                motif_chain=mc,
+                partner_chain=pc,
+                protein_chain=prot_c,
+                model_num=int(r21[1]) if r21[1].isdigit() else 1,
+                anchor_offset=int(r21[5]) if r21[5].lstrip('-').isdigit() else 0,
+                evidence_flag=int(r21[6]) if r21[6].isdigit() else 1,
+                frac_flag=int(r21[7]) if r21[7].isdigit() else 0,
+                com_flag=int(r21[8]) if r21[8].isdigit() else 0,
+                contact_prog_line=raw_lines[19],
+                geom_prog_line=raw_lines[18],
+                geom=dict(pfm_position=rec.pfm_position, phi=rec.phi_deg, r=rec.r_A, z=rec.z_A),
+                rows12=[raw_lines[4 + k].split('\t') for k in range(12)],
+                motif_fit=motif_fit,
+                struct_fit=struct_fit,
+                steric_envelope=env,
+                groove_occlusion=occ,
+            )
+    return None
+
+
+def derive_from_af3_cif(
+    af3_cif: Path,
+    counts: np.ndarray,
+    protein_chain: str | None = None,
+) -> dict | None:
+    """Path 3: Derive Row 17 COM, Row 24 steric envelope, and Rows 25-27 occlusion from a local AlphaFold 3 .cif."""
+    chains = read_cif(Path(af3_cif))
+    duplexes = _detect_pdb_duplexes(chains)
+    if not duplexes:
+        return None
+    dup = duplexes[0]
+    c1_id, c2_id = dup['chain1'], dup['chain2']
+    dna_cids = {c1_id, c2_id}
+    prot_cids = [cid for cid in chains if cid not in dna_cids and _protein_residues(chains, cid)]
+    if not prot_cids:
+        return None
+
+    if protein_chain and protein_chain in prot_cids:
+        best_p = protein_chain
+    else:
+        dna_res = _all_dna_strand(chains, c1_id) + _all_dna_strand(chains, c2_id)
+        best_p = min(prot_cids, key=lambda cid: _heavy_atom_distance(_protein_residues(chains, cid), dna_res))
+
+    pwm = pwm_from_pfm(counts)
+    v03 = _compute_v03_sterics_from_cif_chains(chains, c1_id, c2_id, best_p, counts, pwm)
+    if v03 is None:
+        return None
+    geom, env, occ = v03
+    W = counts.shape[1]
+    return dict(
+        source='alphafold3_cif',
+        source_file=str(af3_cif),
+        pdb=Path(af3_cif).stem,
+        pmid='ND',
+        motif_chain=geom['motif_chain'],
+        partner_chain=geom['partner_chain'],
+        protein_chain=best_p,
+        model_num=1,
+        anchor_offset=geom['anchor_offset'],
+        evidence_flag=4,
+        frac_flag=int(geom['extrapolated']),
+        com_flag=0,
+        contact_prog_line='AlphaFold3_local_cif\tND',
+        geom_prog_line='dna_motif_vector\t0.4.0',
+        geom=geom,
+        rows12=[['ND'] * W for _ in range(12)],
+        steric_envelope=env,
+        groove_occlusion=occ,
+    )
+
+
+def run_selex_to_admc2(
+    signal_path: Path | str,
+    out_dir: Path | str,
+    tf: str | None = None,
+    background_path: Path | str | None = None,
+    struct_mode: str = 'auto',
+    pdb_pin: str | None = None,
+    af3_cif: Path | str | None = None,
+    cache_dir: Path | str | None = None,
+    max_reads: int | None = None,
+    fdr_alpha: float = 1e-3,
+    min_mi_bits: float = 0.04,
+) -> dict:
+    """End-to-end helper: HT-SELEX reads -> motifscan (PWM + denoised ADM) -> 3D structure -> 44-row `.admc2`."""
+    out_path = Path(out_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+    cache = Path(cache_dir) if cache_dir else (out_path / '.struct_cache')
+
+    # Step 1: Discover PWM & denoised adjacent dinucleotides with motifscan
+    ms = learn_motif_with_motifscan(
+        Path(signal_path),
+        Path(background_path) if background_path else None,
+        max_reads=max_reads,
+        fdr_alpha=fdr_alpha,
+        min_mi_bits=min_mi_bits,
+    )
+    tf_name = (tf or ms['guessed_tf'] or 'UNKNOWN').upper()
+    counts = ms['counts']
+    W = ms['width']
+    dinuc_block: Admc2DinucBlock = ms['dinuc_block']
+
+    # Step 2: Structural attachment cascade
+    struct = None
+    if struct_mode in ('existing', 'auto'):
+        struct = transfer_from_existing_c2(tf_name, counts)
+    if struct is None and struct_mode in ('rederive', 'auto'):
+        struct = rederive_from_dnaprodb_pdb(tf_name, counts, cache, pdb_pin=pdb_pin)
+    if struct is None and af3_cif is not None and struct_mode in ('af3', 'auto'):
+        struct = derive_from_af3_cif(Path(af3_cif), counts)
+
+    # Step 3: Serialize 44-row .admc2 (PFMC2 v0.4)
+    admc2_file = out_path / f'{tf_name}_{struct_mode}.admc2'
+    if struct is not None:
+        _write_pfmc2(
+            path=admc2_file,
+            matrix=counts.tolist(),
+            rows=struct['rows12'],
+            geom=struct['geom'],
+            motif=dict(study='HT-SELEX_motifscan', motif_ID=f'{tf_name}_selex'),
+            pmid=struct.get('pmid', 'ND'),
+            pdb=struct.get('pdb', 'ND'),
+            contact_prog_line=struct.get('contact_prog_line', 'ND\tND'),
+            model_num=struct.get('model_num', 1),
+            motif_chain=struct.get('motif_chain', 'ND'),
+            partner_chain=struct.get('partner_chain', 'ND'),
+            protein_chain=struct.get('protein_chain', 'ND'),
+            anchor_offset=struct.get('anchor_offset', 0),
+            evidence_flag=struct.get('evidence_flag', 1),
+            frac_flag=struct.get('frac_flag', 0),
+            com_flag=struct.get('com_flag', 0),
+            geom_prog_line=struct.get('geom_prog_line'),
+            motif_fit=struct.get('motif_fit'),
+            struct_fit=struct.get('struct_fit'),
+            steric_envelope=struct.get('steric_envelope'),
+            groove_occlusion=struct.get('groove_occlusion'),
+            admc2_dinuc=dinuc_block,
+        )
+    else:
+        _write_pfmc2(
+            path=admc2_file,
+            matrix=counts.tolist(),
+            rows=[['ND'] * W for _ in range(12)],
+            geom=None,
+            motif=dict(study='HT-SELEX_motifscan', motif_ID=f'{tf_name}_selex'),
+            pmid='ND',
+            pdb='ND',
+            contact_prog_line='ND\tND',
+            model_num=0,
+            motif_chain='ND',
+            partner_chain='ND',
+            protein_chain='ND',
+            anchor_offset=0,
+            evidence_flag=0,
+            frac_flag=0,
+            com_flag=0,
+            steric_envelope=None,
+            groove_occlusion=None,
+            admc2_dinuc=dinuc_block,
+        )
+
+    # Verify round-trip parse when structural Row 17 is present
+    parsed_ok = False
+    if struct is not None:
+        rec = parse_pfmc2_file(admc2_file)
+        parsed_ok = (rec.format_version == '0.4' and rec.dinuc is not None)
+
+    summary = dict(
+        tf=tf_name,
+        signal_file=str(signal_path),
+        background_file=str(background_path) if background_path else None,
+        struct_mode_requested=struct_mode,
+        struct_source_used=struct['source'] if struct else 'sequence_only',
+        admc2_file=str(admc2_file),
+        parsed_ok=parsed_ok,
+        motif=dict(
+            width=W,
+            consensus=ms['consensus'],
+            refined_seed=ms['refined_seed'],
+            fold=round(ms['fold'], 2),
+            guessed_tf=ms['guessed_tf'],
+            best_match=ms['best_match'],
+            motifscan_adm_better=ms['motifscan_adm_better'],
+        ),
+        dinuc=dict(
+            n_steps=W - 1,
+            active_steps=ms['dinuc_diag']['active_steps'],
+            max_raw_mi_bits=round(float(max(ms['dinuc_diag']['raw_mi_bits'])), 4) if W > 1 else 0.0,
+            raw_mi_bits=[round(float(x), 4) for x in ms['dinuc_diag']['raw_mi_bits']],
+            denoised_mi_bits=[round(float(x), 4) for x in dinuc_block.mi_bits.tolist()],
+            adm_step_totals=ms['dinuc_diag']['adm_step_totals'],
+        ),
+        structure=(
+            dict(
+                pdb=struct.get('pdb'),
+                pmid=struct.get('pmid'),
+                evidence_flag=struct.get('evidence_flag'),
+                pfm_position=round(float(struct['geom']['pfm_position']), 4),
+                phi_deg=round(float(struct['geom']['phi']), 2),
+                r_A=round(float(struct['geom']['r']), 2),
+                has_row24_envelope=struct.get('steric_envelope') is not None,
+                has_rows25_27_occlusion=struct.get('groove_occlusion') is not None,
+                alignment=struct.get('alignment'),
+                dnaprodb_status=struct.get('dnaprodb_status'),
+            )
+            if struct
+            else None
+        ),
+    )
+    (out_path / f'{tf_name}_{struct_mode}_summary.json').write_text(json.dumps(summary, indent=2) + '\n')
+    return summary
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description='Learn PWM + denoised ADM from HT-SELEX reads via motifscan and attach 3D structure -> .admc2')
+    ap.add_argument('--signal', required=True, help='HT-SELEX signal reads (.fastq/.fa/.seq, plain or .gz)')
+    ap.add_argument('--background', default=None, help='Optional Cycle-0 background reads')
+    ap.add_argument('--tf', default=None, help='Human TF gene symbol (auto-guessed from motifscan if omitted)')
+    ap.add_argument('--out', required=True, help='Output directory')
+    ap.add_argument('--struct-mode', choices=['auto', 'existing', 'rederive', 'af3'], default='auto')
+    ap.add_argument('--pdb', default=None, help='Optional PDB ID pin for live DNAproDB/PDB rederivation')
+    ap.add_argument('--af3-cif', default=None, help='Optional local AlphaFold 3 protein-DNA .cif path')
+    ap.add_argument('--max-reads', type=int, default=None, help='Optional read cap for fast pilots')
+    args = ap.parse_args()
+    res = run_selex_to_admc2(
+        signal_path=args.signal,
+        out_dir=args.out,
+        tf=args.tf,
+        background_path=args.background,
+        struct_mode=args.struct_mode,
+        pdb_pin=args.pdb,
+        af3_cif=args.af3_cif,
+        max_reads=args.max_reads,
+    )
+    print(json.dumps(res, indent=2))

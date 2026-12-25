@@ -1,0 +1,104 @@
+{
+  "tf": "SRF",
+  "ena_run": "ERR195064",
+  "motifscan_sec": 227.5,
+  "width": 18,
+  "consensus": "ATGCCCATATATGGTCAT",
+  "refined_seed": "GCCCnTATATGG",
+  "best_match": {
+    "best": "SRF_dimeric_HT-SELEX_ID-0159",
+    "score": 0.7480931155831738,
+    "top": [
+      [
+        "SRF_dimeric_HT-SELEX_ID-0159",
+        0.7481
+      ],
+      [
+        "SRF_dimeric_HT-SELEX_ID-0160",
+        0.4264
+      ],
+      [
+        "SRF_dimeric_HT-SELEX_ID-3465",
+        0.4142
+      ]
+    ]
+  },
+  "motifscan_adm_better": true,
+  "active_dinuc_steps": [
+    3,
+    15,
+    16,
+    17
+  ],
+  "raw_mi_bits": [
+    0.015,
+    0.0489,
+    0.0731,
+    0.0022,
+    0.0,
+    0.0,
+    0.0002,
+    0.0,
+    0.0,
+    0.0,
+    0.0014,
+    0.0021,
+    0.0,
+    0.0008,
+    0.0873,
+    0.3128,
+    0.1298
+  ],
+  "denoised_mi_bits": [
+    0.0,
+    0.0,
+    0.0189,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1134,
+    0.1203,
+    0.121
+  ],
+  "adm_step_totals": [
+    229,
+    238,
+    770,
+    671,
+    218,
+    295,
+    300,
+    222,
+    218,
+    220,
+    249,
+    250,
+    221,
+    804,
+    909,
+    387,
+    301
+  ],
+  "existing_c2": {
+    "pdb": "1SRS",
+    "source_file": "SRF_1SRS_mode01.pfmc2",
+    "align_corr": 0.9935,
+    "shift": -3,
+    "rc": 1,
+    "pfm_position": 10.596,
+    "phi_deg": 207.6,
+    "r_A": 18.12,
+    "parsed_ok": true
+  },
+  "rederived_dnaprodb_pdb": null,
+  "existing_vs_rederived": null,
+  "af3_cif_path": null
+}
