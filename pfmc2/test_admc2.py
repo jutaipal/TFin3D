@@ -14,6 +14,8 @@ if str(PFMC2_DIR) not in sys.path:
 
 from admc2 import (  # noqa: E402
     Admc2DinucBlock,
+    admc2_to_adm,
+    admc2_to_pfm,
     chi2_sf_df9,
     compute_admc2_pmi_tables,
     fit_denoised_dinuc_from_counts,
@@ -161,6 +163,53 @@ class TestAdmc2(unittest.TestCase):
             self.assertTrue(rec.dinuc.active_steps[1])
             self.assertFalse(rec.dinuc.active_steps[0])
             np.testing.assert_allclose(rec.dinuc.mi_bits, dinuc.mi_bits, atol=1e-3)
+
+    def test_admc2_to_pfm_and_adm_conversion_and_motifscan_interop(self):
+        # Test on a real ENA pilot .admc2 (MAX_rederived.admc2) and a plain v0.2 .pfmc2 fallback
+        max_admc2 = PFMC2_DIR / 'selex_admc2_pilot' / 'MAX_rederived.admc2'
+        if not max_admc2.exists():
+            self.skipTest('MAX_rederived.admc2 not present')
+        rec = parse_pfmc2_file(max_admc2)
+        W = rec.width
+
+        with tempfile.TemporaryDirectory() as td:
+            p_pfm = Path(td) / 'MAX.pfm'
+            p_adm = Path(td) / 'MAX.adm'
+            pfm_arr = admc2_to_pfm(max_admc2, p_pfm)
+            adm_dict = admc2_to_adm(max_admc2, p_adm, decimals=4)
+
+            self.assertEqual(pfm_arr.shape, (4, W))
+            self.assertEqual(adm_dict['mono'].shape, (4, W))
+            self.assertEqual(adm_dict['trans'].shape, (16, W - 1))
+
+            # Conditional transitions P(Y | X) must sum to 1 for every X in {A, C, G, T} and every step j
+            for a in range(4):
+                np.testing.assert_allclose(adm_dict['trans'][a * 4:(a + 1) * 4, :].sum(axis=0), 1.0, atol=1e-6)
+
+            # On gated independent interior steps (e.g. step index 4 -> step 5, MI == 0), P(Y | X) == P(Y) for all X
+            self.assertEqual(rec.dinuc.mi_bits[4], 0.0)
+            for a in range(4):
+                np.testing.assert_allclose(adm_dict['trans'][a * 4:(a + 1) * 4, 4], adm_dict['mono'][:, 5], atol=1e-4)
+
+            # Verify direct interoperability with tss_motif.read_pfm and tss_motif.read_adm if installed
+            try:
+                import tss_motif as tm
+            except ImportError:
+                tm = None
+            if tm is not None:
+                pfm_read = tm.read_pfm(str(p_pfm))
+                adm_read = tm.read_adm(str(p_adm))
+                np.testing.assert_allclose(pfm_read, pfm_arr, atol=1e-4)
+                np.testing.assert_allclose(adm_read['mono'], adm_dict['mono'], atol=1e-3)
+                np.testing.assert_allclose(adm_read['trans'], adm_dict['trans'], atol=1e-3)
+
+            # Plain v0.2 .pfmc2 fallback -> .adm has exact independent transitions everywhere
+            spi1_v02 = PFMC2_DIR / 'catalogue_v4' / 'run' / 'SPI1_ID-0123' / 'SPI1_8E3K.pfmc2'
+            if spi1_v02.exists():
+                p_adm_v02 = Path(td) / 'SPI1_v02.adm'
+                adm_v02 = admc2_to_adm(spi1_v02, p_adm_v02)
+                for a in range(4):
+                    np.testing.assert_allclose(adm_v02['trans'][a * 4:(a + 1) * 4, :], adm_v02['mono'][:, 1:], atol=1e-6)
 
 
 if __name__ == '__main__':

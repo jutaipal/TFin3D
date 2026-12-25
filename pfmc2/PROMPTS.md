@@ -44,3 +44,5 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "I think we can use the full .adm frame, but with noise filter. if the differences are not significant, maybe just calculate the dinuc freqs from the monos? or what do you think? I want to avoid overfitting"
 - "1"
 - "OK, can we make a helper that uses motifscan to learn PWMs from HT-SELEX reads, and adds the structural data from existing c2 models, or rederives from Rohs database / PDB / Alphafold 3. Can you find few HT-SELEX read examples from ENA and try?"
+- "can you add small helpers to convert admc2 to .pfm and .adm?"
+

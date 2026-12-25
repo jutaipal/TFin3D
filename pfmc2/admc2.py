@@ -398,3 +398,134 @@ def sample_admc2_instance(
         p_next /= p_next.sum()
         out[j + 1] = int(rng.choice(4, p=p_next))
     return out
+
+
+def _read_mono_and_dinuc(src_path: str | bytes) -> tuple[np.ndarray, Admc2DinucBlock | None]:
+    """Read Rows 1-4 mononucleotide counts and optional Rows 28-44 dinucleotide block from .admc2 or .pfmc2."""
+    from pathlib import Path
+
+    lines = [ln.rstrip('\r\n') for ln in Path(src_path).read_text().splitlines() if ln.strip()]
+    if len(lines) < 4:
+        raise ValueError(f'{src_path}: expected >=4 rows, got {len(lines)}')
+    mono = np.array([[float(x) for x in lines[r].split('\t')] for r in range(4)], dtype=np.float64)
+    w = mono.shape[1]
+    dinuc = Admc2DinucBlock.from_rows28_44(lines[27:44], w) if len(lines) >= 44 else None
+    return mono, dinuc
+
+
+def admc2_to_pfm(
+    src_path: str | bytes,
+    dst_path: str | bytes | None = None,
+    normalize: bool = False,
+) -> np.ndarray:
+    """Convert an .admc2 (or .pfmc2) file to a standard 4-row tab-separated .pfm matrix.
+
+    Returns the (4, W) array (raw counts by default, or column probabilities if `normalize=True`)
+    and writes it to `dst_path` when supplied. Compatible with `tss_motif.read_pfm` and legacy tools.
+    """
+    from pathlib import Path
+
+    mono, _ = _read_mono_and_dinuc(src_path)
+    out = _normalize_mono(mono, pseudocount=0.0) if normalize else mono
+    if dst_path is not None:
+        fmt = (lambda v: f'{v:.6f}') if normalize else (lambda v: f'{v:g}')
+        text = '\n'.join('\t'.join(fmt(float(x)) for x in row) for row in out) + '\n'
+        Path(dst_path).write_text(text)
+    return out
+
+
+def admc2_to_adm(
+    src_path: str | bytes,
+    dst_path: str | bytes | None = None,
+    decimals: int = 3,
+) -> dict[str, np.ndarray]:
+    """Convert an .admc2 (or .pfmc2) file to MODER2 / motifscan `.adm` format (Toivonen et al. 2020).
+
+    Produces `{"mono": (4, W), "trans": (16, W-1)}` where:
+      - `mono[:, j]` is the base probability distribution P(X at j),
+      - `trans[a*4 + b, j]` is the conditional transition probability P(Y=b at j+1 | X=a at j).
+    For gated independent steps (or plain .pfmc2 inputs without Rows 28-44), `P(Y=b | X=a) = P(Y=b at j+1)`.
+    When `dst_path` is provided, writes 16 `ADM_DI XY` rows followed by 4 `ADM_MONO_X` rows, directly
+    readable by `tss_motif.read_adm`.
+    """
+    from pathlib import Path
+
+    mono_counts, dinuc = _read_mono_and_dinuc(src_path)
+    mono_p = _normalize_mono(mono_counts, pseudocount=0.0)
+    W = mono_p.shape[1]
+    if W < 2:
+        raise ValueError(f'{src_path}: motif width must be >=2 for .adm conversion (got {W})')
+
+    trans = np.zeros((16, W - 1), dtype=np.float64)
+    d_probs = dinuc.dinuc_probs() if dinuc is not None else None
+    for j in range(W - 1):
+        use_dinuc = (
+            dinuc is not None
+            and np.isfinite(dinuc.mi_bits[j])
+            and np.all(np.isfinite(d_probs[:, j]))
+            and float(np.sum(d_probs[:, j])) > 0.0
+        )
+        if use_dinuc:
+            joint = d_probs[:, j].reshape(4, 4)
+            cond = np.zeros((4, 4), dtype=np.float64)
+            for a in range(4):
+                row_s = float(np.sum(joint[a, :]))
+                if row_s > 1e-12:
+                    cond[a, :] = joint[a, :] / row_s
+                else:
+                    cond[a, :] = mono_p[:, j + 1]
+            trans[:, j] = cond.ravel()
+        else:
+            # Independent step fallback: P(Y=b at j+1 | X=a at j) = P(Y=b at j+1) for all a
+            trans[:, j] = np.tile(mono_p[:, j + 1], 4)
+
+    adm = {'mono': mono_p, 'trans': trans}
+    if dst_path is not None:
+        fmt = f'{{:.{decimals}f}}'
+        lines = []
+        for idx, pair in enumerate(DINUC_ORDER):
+            vals = '\t'.join(fmt.format(float(x)) for x in trans[idx])
+            lines.append(f'{vals}\tADM_DI\t{pair}')
+        for idx, base in enumerate('ACGT'):
+            vals = '\t'.join(fmt.format(float(x)) for x in mono_p[idx])
+            lines.append(f'{vals}\tADM_MONO_{base}')
+        Path(dst_path).write_text('\n'.join(lines) + '\n')
+    return adm
+
+
+if __name__ == '__main__':
+    import argparse
+    from pathlib import Path
+
+    ap = argparse.ArgumentParser(description='Convert .admc2 (or .pfmc2) files to .pfm and/or MODER2/motifscan .adm')
+    ap.add_argument('inputs', nargs='+', help='Input .admc2 or .pfmc2 file(s)')
+    ap.add_argument('--to-pfm', default=None, help='Output .pfm path (single input only)')
+    ap.add_argument('--to-adm', default=None, help='Output .adm path (single input only)')
+    ap.add_argument('--pfm', action='store_true', help='Write <stem>.pfm next to each input (or in --out-dir)')
+    ap.add_argument('--adm', action='store_true', help='Write <stem>.adm next to each input (or in --out-dir)')
+    ap.add_argument('--out-dir', default=None, help='Optional output directory for --pfm / --adm')
+    ap.add_argument('--normalize-pfm', action='store_true', help='Normalize .pfm columns to probabilities')
+    ap.add_argument('--decimals', type=int, default=3, help='Decimal places for .adm output (default: 3, MODER2)')
+    args = ap.parse_args()
+
+    if len(args.inputs) > 1 and (args.to_pfm or args.to_adm):
+        ap.error('--to-pfm and --to-adm accept only a single input file; use --pfm / --adm for multiple files')
+    if not (args.to_pfm or args.to_adm or args.pfm or args.adm):
+        args.pfm = True
+        args.adm = True
+
+    out_dir = Path(args.out_dir) if args.out_dir else None
+    if out_dir is not None:
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+    for src in args.inputs:
+        p = Path(src)
+        if args.to_pfm or args.pfm:
+            dst_pfm = Path(args.to_pfm) if args.to_pfm else ((out_dir or p.parent) / f'{p.stem}.pfm')
+            admc2_to_pfm(p, dst_pfm, normalize=args.normalize_pfm)
+            print(f'Wrote {dst_pfm}')
+        if args.to_adm or args.adm:
+            dst_adm = Path(args.to_adm) if args.to_adm else ((out_dir or p.parent) / f'{p.stem}.adm')
+            admc2_to_adm(p, dst_adm, decimals=args.decimals)
+            print(f'Wrote {dst_adm}')
+
