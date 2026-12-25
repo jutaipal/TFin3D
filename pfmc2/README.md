@@ -223,3 +223,16 @@ On branch `pfmc2-steric-envelope` (branched off `pfmc2-homology-transfer`), we e
   - `steric_kernel.py` — builds translation-invariant `(2*M, 2*M, 2*max_dp + 1)` steric clash (`C`), grazing-contact (`G`), and signed surface clearance (`D`) tensors respecting exact B-DNA C2 dyad strand symmetry.
   - `validate_ternary_sterics.py` — validates `naive_1d` vs. `v02_sphere` vs. `v03_envelope` against exact 3D heavy-atom collisions on five real RCSB ternary TF–TF–DNA crystal structures (`1GT0`, `1PUF`, `1K78`, `4L0Y`, `1FOS`), reducing co-bound false clashes from `4/5` (`naive_1d`) and `2/5` (`v02_sphere`) to `1/5` (`1FOS` obligate coiled-coil heterodimer) and reaching `88.2%` overall accuracy (`cross-TF AUROC = 0.869`). See [steric_validation/RESULTS.md](steric_validation/RESULTS.md) for full tables and limitations.
   - `test_steric_kernel.py` — unit tests covering Row 24–27 round-trips, v0.2/v0.3 compatibility, C2 dyad symmetry, and opposite-face vs. same-face steric behavior.
+
+## ADMC2 / PFMC2 format revision 0.4 (44 rows): denoised adjacent dinucleotides (25 December 2026)
+
+To capture genuine adjacent-dinucleotide dependencies (DNA shape, minor-groove kinks, `CpG`/steric base-step coupling) without overfitting independent columns, `admc2.py` defines **`.admc2`** (PFMC2 format revision `0.4`) as a strictly backward-compatible superset of `.pfmc2` v0.3:
+
+| Row | Content (tab-separated, numbers or `ND`) |
+|---:|---|
+|1–27|Identical to PFMC2 v0.3 (Row 21 format version `0.4`)|
+|28|Per-step dinucleotide mutual information `MI_j` in bits (`W - 1` columns; `0.0` when tested and replaced by mononucleotide outer product; `ND` when untested)|
+|29–44|Full rectangular `16 × (W - 1)` adjacent-dinucleotide matrix in canonical `motifscan` order (`first_base * 4 + second_base`: `AA, AC, AG, AT, CA, ..., TT`)|
+
+- **Overfitting filter:** `fit_denoised_dinuc_from_counts` (for HT-SELEX / `.adm` counts) and `fit_denoised_dinuc_from_energy_residuals` (for CNN adjacent 2-bp ISM) apply a dual step-level gate (statistical significance **and** minimum effect size `MI_j >= 0.04` bits). Non-significant steps are filled with the exact mononucleotide outer product `P_j(a) * P_{j+1}(b)` (identically zero PMI, zero extra parameters); significant steps apply mononucleotide-product Dirichlet shrinkage `(N_obs + alpha * P_j * P_{j+1}) / (N + alpha)` preserving exact mononucleotide marginals.
+- **Pure-NumPy / zero SciPy:** exact $\chi^2_9$ survival function, reverse-complement-symmetric ADM scorer (`score_windows_admc2`), and $O(W)$ left-to-right Markov sampler (`sample_admc2_instance`), verified by `test_admc2.py`.

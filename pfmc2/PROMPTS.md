@@ -39,3 +39,8 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "can you give me list of relevant branches to send via slack? just short list with one sentence descriptors. Should we cross ref from tfin3d, and add to that design the features that characterise steric hindrance from self-abstracting-network approach"
 - "can you suggest updates to tfin3d, including main readme"
 - "OK, please do this"
+- "should we extend the pfmc2 to dinucleotides? I am thinking simple model that just models adjacent dinucleotides if they are clearly poorly described by the mononucleotide model? I made .adms before, but all columns may not be needed. so .afmc2?"
+- "sorry .admc2"
+- "I think we can use the full .adm frame, but with noise filter. if the differences are not significant, maybe just calculate the dinuc freqs from the monos? or what do you think? I want to avoid overfitting"
+- "1"
+

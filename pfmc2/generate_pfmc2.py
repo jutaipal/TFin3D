@@ -735,6 +735,7 @@ def _write_pfmc2(
     struct_fit=None,
     steric_envelope=None,
     groove_occlusion=None,
+    admc2_dinuc=None,
 ):
     lines = ["\t".join(f"{x:g}" for x in row) for row in matrix]
     lines += ["\t".join(row) for row in rows]
@@ -768,8 +769,9 @@ def _write_pfmc2(
             _fmt_num(sf.get("symmetry_group_size"), 0),
         )
     )
-    has_v03 = (steric_envelope is not None) or (groove_occlusion is not None)
-    fmt_ver = "0.3" if has_v03 else FORMAT_VERSION
+    has_v04 = admc2_dinuc is not None
+    has_v03 = has_v04 or (steric_envelope is not None) or (groove_occlusion is not None)
+    fmt_ver = "0.4" if has_v04 else ("0.3" if has_v03 else FORMAT_VERSION)
     lines += [
         g_line,
         "\t".join(map(str, (PMIDS.get(motif["study"], "ND"), pmid, pdb, motif["motif_ID"]))),
@@ -802,6 +804,8 @@ def _write_pfmc2(
         else:
             nd_row = "\t".join(["ND"] * w)
             lines.extend([nd_row, nd_row, nd_row])
+    if has_v04:
+        lines.extend(admc2_dinuc.to_rows28_44())
     path.write_text("\n".join(lines) + "\n")
 
 

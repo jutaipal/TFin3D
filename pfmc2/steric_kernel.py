@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
+from admc2 import Admc2DinucBlock
 from steric_envelope import B_RISE, B_TWIST, GrooveOcclusion, StericEnvelope
 
 DEFAULT_FAMILY_RG_A: dict[str, float] = {
@@ -52,6 +53,7 @@ class Pfmc2Record:
     format_version: str
     envelope: StericEnvelope | None = None
     occlusion: GrooveOcclusion | None = None
+    dinuc: Admc2DinucBlock | None = None
     family: str = ''
 
 
@@ -89,6 +91,7 @@ def parse_pfmc2_lines(raw_lines: list[str], name: str = 'motif', family: str = '
 
     env = StericEnvelope.from_row24(lines[23]) if len(lines) >= 24 else None
     occ = GrooveOcclusion.from_rows25_27(lines[24:27], w) if len(lines) >= 27 else None
+    dinuc = Admc2DinucBlock.from_rows28_44(lines[27:44], w) if len(lines) >= 44 else None
 
     return Pfmc2Record(
         name=name,
@@ -103,6 +106,7 @@ def parse_pfmc2_lines(raw_lines: list[str], name: str = 'motif', family: str = '
         format_version=fmt_ver,
         envelope=env,
         occlusion=occ,
+        dinuc=dinuc,
         family=family,
     )
 
