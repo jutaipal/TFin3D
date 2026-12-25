@@ -29,16 +29,16 @@ cross-TF pairs clash in 3D while 57% remain sterically compatible).
 
 **Downstream sequence-to-expression modelling:** In the companion repository
 [`jutaipal/self-abstracting-networks`](https://github.com/jutaipal/self-abstracting-networks)
-(branches [`vep-game-benchmarks`](https://github.com/jutaipal/self-abstracting-networks/tree/vep-game-benchmarks/benchmarks/vep_game)
-and [`vep-3d-steric-clutter`](https://github.com/jutaipal/self-abstracting-networks/tree/vep-3d-steric-clutter/benchmarks/vep_game/steric)),
-`TFin3D`'s `PFMC2` atlas is used as a 3D structural prior to test whether
-unphysical overlapping filter superpositions drive neutral/flank 1-bp variant
-clutter and CLT-hidden errors in sequence CNNs. Enforcing 3D helical steric
-competition cuts flank-clash SNV clutter ~64–65% relative to unconstrained or
-naive 1D overlap when true PWMs are supplied and improves de novo variant
-prediction over unconstrained and naive 1D baselines. `TFin3D` itself stays
-focused on structural geometry and steric descriptors, with no neural training
-code.
+(branches [`vep-game-benchmarks`](https://github.com/jutaipal/self-abstracting-networks/tree/vep-game-benchmarks/benchmarks/vep_game),
+[`vep-3d-steric-clutter`](https://github.com/jutaipal/self-abstracting-networks/tree/vep-3d-steric-clutter/benchmarks/vep_game/steric),
+and [`genint-pfmc2-cnn-recovery`](https://github.com/jutaipal/self-abstracting-networks/tree/genint-pfmc2-cnn-recovery/genint_pfmc2)),
+`TFin3D`'s `PFMC2`/`ADMC2` atlas is used both as a 3D structural prior to reduce
+flank-clash 1-bp variant clutter in sequence CNNs (~64–65% clutter reduction
+with supplied PWMs; improved de novo VEP over unconstrained and naive 1D
+baselines) and as ground truth for testing whether 3D `.pfmc2`/`.admc2` models
+can be recovered back from black-box CNN attributions and 2nd-order epistasis.
+`TFin3D` itself stays focused on structural geometry, denoised motif formats,
+and pure-NumPy steric kernels, with no neural training code.
 
 ## Repository branches
 
@@ -47,7 +47,35 @@ code.
 | [`main`](https://github.com/jutaipal/TFin3D/tree/main) | Standalone B-DNA cylindrical COM geometry script (`dna_motif_vector.py`) and `SPI1`/`1PUE` reference example (documented below). |
 | [`pfmc2-dnaprodb`](https://github.com/jutaipal/TFin3D/tree/pfmc2-dnaprodb) | `PFMC2` v0.2 (23-row format), DNAproDB direct H-bond pipeline, and 401-motif (297 human TF) HT-SELEX extraction with shuffled-PFM controls. |
 | [`pfmc2-homology-transfer`](https://github.com/jutaipal/TFin3D/tree/pfmc2-homology-transfer) | Tiered `PFMC2` atlas adding orthologs (Tier 2) and gated paralog DBD-core transfers (Tier 3): 159 clean calibrated motifs / 121 human TFs (`54.2%` of non-C2H2 human TFs; 97 C2H2 ZF motifs reserved for Tier 4 co-folding). |
-| [`pfmc2-steric-envelope`](https://github.com/jutaipal/TFin3D/tree/pfmc2-steric-envelope) | `PFMC2` v0.3 measured 3D DBD steric envelopes (Row 24), per-column groove/backbone occlusion profiles (Row 25), pure-NumPy pairwise B-DNA clash & grazing-contact kernel (`pfmc2/steric_kernel.py`), and ternary PDB co-crystal validation. |
+| [`pfmc2-steric-envelope`](https://github.com/jutaipal/TFin3D/tree/pfmc2-steric-envelope) | `PFMC2` v0.3 measured 3D DBD steric envelopes (Row 24) & per-column groove/backbone occlusion (Rows 25–27), pure-NumPy B-DNA clash/grazing kernel (`pfmc2/steric_kernel.py`) with 5-PDB ternary validation, `ADMC2` / `PFMC2` v0.4 (44-row denoised adjacent dinucleotides + `.pfm`/`.adm` converters in `pfmc2/admc2.py`), and `pfmc2/selex_to_admc2.py` (HT-SELEX reads via `motifscan` → existing c2 / DNAproDB+PDB / local AlphaFold 3 `.cif` → `.admc2`). |
+
+## Related repositories and resources
+
+### Companion repositories
+- [`jutaipal/self-abstracting-networks`](https://github.com/jutaipal/self-abstracting-networks) — sequence-to-expression learning, 3D steric filter competition & VEP clutter ([`vep-3d-steric-clutter`](https://github.com/jutaipal/self-abstracting-networks/tree/vep-3d-steric-clutter/benchmarks/vep_game/steric)), GAME-compatible VEP benchmarks ([`vep-game-benchmarks`](https://github.com/jutaipal/self-abstracting-networks/tree/vep-game-benchmarks/benchmarks/vep_game)), and `genint-PFMC2`/`ADMC2` CNN attribution-to-PFMC2/ADMC2 recovery ([`genint-pfmc2-cnn-recovery`](https://github.com/jutaipal/self-abstracting-networks/tree/genint-pfmc2-cnn-recovery/genint_pfmc2)).
+- [`jutaipal/motifscan`](https://github.com/jutaipal/motifscan) (`tss_motif`) — C/Python TF motif scanning, `autoseed` de novo PWM & ADM discovery from HT-SELEX reads, and MODER2 `.adm`/`.pfm` I/O (used by `pfmc2/selex_to_admc2.py` and verified against `pfmc2/admc2.py`).
+- [`jutaipal/genint`](https://github.com/jutaipal/genint) — probabilistic PWM sequence generator (`genint-PWM`) that motivated the 3D `genint-PFMC2` / `genint-ADMC2` simulators.
+- [`jutaipal/motifteach`](https://github.com/jutaipal/motifteach) — fine-tuning sequence CNNs on known TF motifs.
+- [`MariaOsmala/TFBS`](https://github.com/MariaOsmala/TFBS) — representative human HT-SELEX motif collection used as the primary PFM input for `PFMC2` catalogue extraction.
+- [`jttoivon/moder2`](https://github.com/jttoivon/moder2) — MODER2 reference implementation defining the `.adm` (`ADM_DI` / `ADM_MONO`) format exported by `admc2_to_adm`.
+- [`de-Boer-Lab/Genomic-API-for-Model-Evaluation`](https://github.com/de-Boer-Lab/Genomic-API-for-Model-Evaluation) (GAME) — external benchmark interoperability API used in downstream VEP comparisons.
+
+### External structural and sequence databases
+- **DNAproDB** (Rohs lab, USC): <https://dnaprodb.usc.edu/> — automated protein–DNA interface and direct hydrogen-bond annotations.
+- **RCSB Protein Data Bank (PDB):** <https://www.rcsb.org/> — experimental TF–DNA crystal mmCIF structures and biological assemblies.
+- **European Nucleotide Archive (ENA):** <https://www.ebi.ac.uk/ena/> — raw HT-SELEX sequencing reads (e.g. `PRJEB3289`, `PRJEB14744`).
+- **UniProtKB:** <https://www.uniprot.org/> — reviewed human TF accession verification (`organism_id:9606`).
+- **AlphaFold Server:** <https://alphafoldserver.com/> — optional source of local AlphaFold 3 protein–DNA `.cif` models ingested via `--af3-cif` (`evidence_flag = 4`).
+
+## References
+
+- Jolma, A. et al. (2013). DNA-binding specificities of human transcription factors. *Cell*, 152(1–2), 327–339. PMID: [23332764](https://pubmed.ncbi.nlm.nih.gov/23332764/) (ENA: `PRJEB3289`).
+- Nitta, K. R. et al. (2015). Conservation of transcription factor binding specificities across 600 million years of bilateria evolution. *eLife*, 4, e04837. DOI: [10.7554/eLife.04837](https://doi.org/10.7554/eLife.04837).
+- Jolma, A. et al. (2015). DNA-dependent formation of transcription factor pairs alters their binding specificity. *Nature*, 527, 384–388. DOI: [10.1038/nature15518](https://doi.org/10.1038/nature15518) (Supplementary Table S3 `.pfmc` format).
+- Yin, Y. et al. (2017). Impact of cytosine methylation on DNA binding specificities of human transcription factors. *Science*, 356(6337), eaaj2239. DOI: [10.1126/science.aaj2239](https://doi.org/10.1126/science.aaj2239) (ENA: `PRJEB14744`).
+- Toivonen, J., Das, P. K., Taipale, J., & Ukkonen, E. (2020). MODER2: first-order Markov modeling and discovery of monomeric and dimeric binding motifs. *Bioinformatics*, 36(9), 2690–2696. DOI: [10.1093/bioinformatics/btaa045](https://doi.org/10.1093/bioinformatics/btaa045).
+- Sagendorf, J. M. et al. (2020). DNAproDB: an expanded database and web-based tool for structural analysis of DNA–protein complexes. *Nucleic Acids Research*, 48(D1), D277–D287. PMCID: [PMC7145614](https://pmc.ncbi.nlm.nih.gov/articles/PMC7145614/); Mitra, R. et al. (2025). DNAproDB v3. *Nucleic Acids Research*. DOI: [10.1093/nar/gkae970](https://doi.org/10.1093/nar/gkae970).
+- Abramson, J. et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature*, 630, 493–500. DOI: [10.1038/s41586-024-07487-w](https://doi.org/10.1038/s41586-024-07487-w).
 
 ## Reproduce
 
