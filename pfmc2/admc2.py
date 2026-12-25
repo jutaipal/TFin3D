@@ -301,6 +301,180 @@ def fit_denoised_dinuc_from_energy_residuals(
     return Admc2DinucBlock(mi_bits=mi_out, dinuc_table=dinuc_out), diag
 
 
+def _sigmoid_np(x: np.ndarray) -> np.ndarray:
+    xc = np.clip(x, -30.0, 30.0)
+    return 1.0 / (1.0 + np.exp(-xc))
+
+
+def fit_denoised_dinuc_from_boltzmann_ism(
+    mono_probs: np.ndarray,
+    y_2bp_bg: np.ndarray,
+    y0: float = 0.0,
+    amp: float | None = None,
+    beta_scale: float = 1.5,
+    l2_mono: float = 1e-3,
+    l2_dinuc: float = 1e-2,
+    min_occ_resid: float = 0.06,
+    z_min: float = 4.0,
+    min_mi_bits: float = 0.05,
+    prior_alpha: float = 15.0,
+    n_scale: float = 1000.0,
+    unfiltered: bool = False,
+) -> tuple[Admc2DinucBlock, dict]:
+    """Fit denoised ADMC2 dinucleotides from 2-bp ISM via ProBound-style free-energy Boltzmann link.
+
+    Following ProBound's additive-plus-dinucleotide free-energy parameterization with L2 regularization
+    (Rube et al., Nature Biotechnology 2022, DOI 10.1038/s41587-022-01307-0), models each step's
+    4x4 double-mutant activities through a saturating Boltzmann occupancy link:
+        y_hat(a, b) = y0 + amp * sigmoid(mu + u_a + v_b + delta_{a,b})
+    First fits the strictly additive null (delta = 0) via damped Gauss-Newton; any independent step
+    — even near occupancy saturation — has near-zero additive-null occupancy residual. Then fits
+    L2-regularized zero-sum dinucleotide free-energy couplings delta_{a,b} (preventing logit blow-up
+    at near-zero binding) and applies the ADMC2 dual gate + marginal-preserving Sinkhorn projection.
+
+    Args:
+      mono_probs: (4, W) mononucleotide probabilities.
+      y_2bp_bg:   (W-1, 4, 4, n_bg) 2-bp double-mutant predictions across neutral backgrounds
+                  (or (W-1, 4, 4) mean predictions when background replicates are unavailable).
+      y0:         background baseline activity.
+      amp:        optional single-site saturation ceiling (estimated automatically if None).
+    """
+    mp = _normalize_mono(mono_probs, pseudocount=0.0)
+    W = mp.shape[1]
+    n_steps = W - 1
+    arr = np.asarray(y_2bp_bg, dtype=np.float64)
+    if arr.ndim == 3:
+        arr = arr[:, :, :, None]
+    if arr.shape[:3] != (n_steps, 4, 4):
+        raise ValueError(f'Expected y_2bp_bg shape ({n_steps}, 4, 4, n_bg), got {arr.shape}')
+
+    n_bg = arr.shape[3]
+    y_means = arr.mean(axis=3)  # (n_steps, 4, 4)
+    if amp is None:
+        y_hi = max(float(np.max(y_means)), y0 + 0.15)
+        amp_val = max((y_hi - y0) / 0.96, 0.15)
+    else:
+        amp_val = max(float(amp), 1e-4)
+
+    # Zero-sum basis for 4-vector u, v (4x3) and 9-d double-centered interaction delta (16x9)
+    B = np.array([
+        [1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, 1.0],
+        [-1.0, -1.0, -1.0],
+    ], dtype=np.float64)
+    X_add = np.zeros((16, 7), dtype=np.float64)
+    X_add[:, 0] = 1.0
+    for a in range(4):
+        for b in range(4):
+            idx = a * 4 + b
+            X_add[idx, 1:4] = B[a]
+            X_add[idx, 4:7] = B[b]
+    D_basis = np.kron(B, B)  # (16, 9)
+    X_full = np.hstack([X_add, D_basis])  # (16, 16)
+    reg_add = np.array([0.0, l2_mono, l2_mono, l2_mono, l2_mono, l2_mono, l2_mono], dtype=np.float64)
+    reg_full = np.concatenate([reg_add, np.full(9, l2_dinuc, dtype=np.float64)])
+
+    mi_out = np.zeros(n_steps, dtype=np.float64)
+    dinuc_out = np.zeros((16, n_steps), dtype=np.float64)
+    raw_mi = np.zeros(n_steps, dtype=np.float64)
+    max_resid = np.zeros(n_steps, dtype=np.float64)
+    max_z = np.zeros(n_steps, dtype=np.float64)
+
+    for j in range(n_steps):
+        y_mat = y_means[j]
+        y_vec = (y_mat.ravel() - y0) / amp_val
+        p_init = np.clip(y_vec, 1e-4, 1.0 - 1e-4).reshape(4, 4)
+        eta0 = np.log(p_init / (1.0 - p_init))
+        mu0 = float(np.mean(eta0))
+        theta = np.concatenate([[mu0], (eta0.mean(axis=1) - mu0)[:3], (eta0.mean(axis=0) - mu0)[:3]])
+
+        # 1. Fit additive-null free-energy model (7 params)
+        for _ in range(15):
+            p = _sigmoid_np(X_add @ theta)
+            r = p - y_vec
+            J = X_add * (p * (1.0 - p))[:, None]
+            H = J.T @ J + np.diag(reg_add + 1e-4)
+            g = J.T @ r + reg_add * theta
+            step = np.linalg.solve(H, g)
+            if np.linalg.norm(step) < 1e-6:
+                break
+            loss0 = 0.5 * float(np.dot(r, r) + np.dot(reg_add * theta, theta))
+            alpha = 1.0
+            for _ls in range(6):
+                th_try = theta - alpha * step
+                r_try = _sigmoid_np(X_add @ th_try) - y_vec
+                if 0.5 * float(np.dot(r_try, r_try) + np.dot(reg_add * th_try, th_try)) <= loss0 + 1e-12:
+                    theta = th_try
+                    break
+                alpha *= 0.5
+
+        y_add = y0 + amp_val * _sigmoid_np((X_add @ theta).reshape(4, 4))
+        occ_resid = y_mat - y_add
+
+        if n_bg >= 2:
+            y_bg_c = arr[j] - arr[j].mean(axis=(0, 1), keepdims=True) + y_mat.mean()
+            y_se = y_bg_c.std(axis=2, ddof=1) / math.sqrt(n_bg)
+            z_mat = np.abs(occ_resid) / np.maximum(y_se, 5e-3)
+        else:
+            z_mat = np.full((4, 4), float('inf'), dtype=np.float64)
+
+        # 2. Fit L2-regularized zero-sum dinucleotide free-energy coupling delta (9 params)
+        params = np.concatenate([theta, np.zeros(9, dtype=np.float64)])
+        for _ in range(18):
+            p = _sigmoid_np(X_full @ params)
+            r = p - y_vec
+            J = X_full * (p * (1.0 - p))[:, None]
+            H = J.T @ J + np.diag(reg_full + 1e-4)
+            g = J.T @ r + reg_full * params
+            step = np.linalg.solve(H, g)
+            if np.linalg.norm(step) < 1e-6:
+                break
+            loss0 = 0.5 * float(np.dot(r, r) + np.dot(reg_full * params, params))
+            alpha = 1.0
+            for _ls in range(6):
+                p_try = params - alpha * step
+                r_try = _sigmoid_np(X_full @ p_try) - y_vec
+                if 0.5 * float(np.dot(r_try, r_try) + np.dot(reg_full * p_try, p_try)) <= loss0 + 1e-12:
+                    params = p_try
+                    break
+                alpha *= 0.5
+
+        delta_e = (D_basis @ params[7:]).reshape(4, 4)
+        outer = np.outer(mp[:, j], mp[:, j + 1])
+        w_mat = outer * np.exp(np.clip(beta_scale * delta_e, -6.0, 6.0))
+        p_cand = _sinkhorn_to_marginals(w_mat, mp[:, j], mp[:, j + 1])
+        mi_j = _step_mi_bits(p_cand)
+        raw_mi[j] = mi_j
+
+        support = outer >= 0.005
+        m_res = float(np.max(np.abs(occ_resid[support]))) if np.any(support) else float(np.max(np.abs(occ_resid)))
+        z_val = float(np.max(z_mat[support])) if np.any(support) else float(np.max(z_mat))
+        max_resid[j] = m_res
+        max_z[j] = z_val
+
+        is_sig = unfiltered or (m_res >= min_occ_resid and z_val >= z_min and mi_j >= min_mi_bits)
+        if not is_sig:
+            mi_out[j] = 0.0
+            dinuc_out[:, j] = n_scale * outer.ravel()
+        else:
+            if unfiltered:
+                p_final = p_cand
+            else:
+                lam = n_scale / (n_scale + prior_alpha)
+                p_final = _sinkhorn_to_marginals(lam * p_cand + (1.0 - lam) * outer, mp[:, j], mp[:, j + 1])
+            mi_out[j] = _step_mi_bits(p_final)
+            dinuc_out[:, j] = n_scale * p_final.ravel()
+
+    diag = dict(
+        raw_mi_bits=raw_mi.tolist(),
+        max_occ_resid=max_resid.tolist(),
+        max_z=max_z.tolist(),
+        active_steps=[int(j + 1) for j in range(n_steps) if mi_out[j] > 0.0],
+    )
+    return Admc2DinucBlock(mi_bits=mi_out, dinuc_table=dinuc_out), diag
+
+
 def compute_admc2_pmi_tables(
     mono_counts: np.ndarray,
     dinuc_block: Admc2DinucBlock | None = None,

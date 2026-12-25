@@ -211,6 +211,53 @@ class TestAdmc2(unittest.TestCase):
                 for a in range(4):
                     np.testing.assert_allclose(adm_v02['trans'][a * 4:(a + 1) * 4, :], adm_v02['mono'][:, 1:], atol=1e-6)
 
+    def test_boltzmann_ism_eliminates_saturation_false_positives(self):
+        from admc2 import fit_denoised_dinuc_from_boltzmann_ism
+
+        rng = np.random.default_rng(123)
+        W = 5
+        # Strong saturated motif: cols 0,1,2,3,4 independent except step 2 (cols 2,3) has true AA/TT coupling
+        # Cols 0,1 have two substantial bases (0.55/0.35) near Boltzmann floor/ceiling curvature -> raw ISM FP!
+        mono_p = np.array([
+            [0.55, 0.55, 0.45, 0.45, 0.55],
+            [0.35, 0.35, 0.05, 0.05, 0.35],
+            [0.05, 0.05, 0.05, 0.05, 0.05],
+            [0.05, 0.05, 0.45, 0.45, 0.05],
+        ], dtype=np.float64)
+        e_mono = np.log(mono_p)
+        # Build synthetic 2-bp Boltzmann sigmoid activities y = sigmoid(2.2 + 3.0*(e1+e2) + coupling) across 8 backgrounds
+        n_bg = 8
+        y_bg = np.zeros((W - 1, 4, 4, n_bg), dtype=np.float64)
+        for j in range(W - 1):
+            for a in range(4):
+                for b in range(4):
+                    eta = 2.2 + 3.0 * (e_mono[a, j] - e_mono[:, j].max()) + 3.0 * (e_mono[b, j + 1] - e_mono[:, j + 1].max())
+                    if j == 2:
+                        if (a == 0 and b == 0) or (a == 3 and b == 3):
+                            eta += 2.5
+                        elif (a == 0 and b == 3) or (a == 3 and b == 0):
+                            eta -= 2.5
+                    y_bg[j, a, b, :] = 1.0 / (1.0 + np.exp(-eta)) + rng.normal(0.0, 0.008, size=n_bg)
+
+        # Raw occupancy ISM falsely flags saturated independent steps!
+        dd_raw = np.zeros((16, W - 1), dtype=np.float64)
+        dd_se = np.zeros((16, W - 1), dtype=np.float64)
+        for j in range(W - 1):
+            a0, b0 = int(np.argmax(mono_p[:, j])), int(np.argmax(mono_p[:, j + 1]))
+            yj = y_bg[j]
+            dd = yj - yj[:, b0:b0 + 1, :] - yj[a0:a0 + 1, :, :] + yj[a0:a0 + 1, b0:b0 + 1, :]
+            dd_raw[:, j] = dd.mean(axis=2).ravel()
+            dd_se[:, j] = (dd.std(axis=2, ddof=1) / np.sqrt(n_bg)).ravel()
+        _, diag_raw = fit_denoised_dinuc_from_energy_residuals(mono_p, dd_raw, dd_se=dd_se, beta_scale=5.5, min_mi_bits=0.05)
+        self.assertGreater(len(diag_raw['active_steps']), 1)  # raw occupancy suffers saturation FPs
+
+        # ProBound forward Boltzmann free-energy ISM recovers ONLY step 3 (index 2) with zero FPs!
+        blk_pb, diag_pb = fit_denoised_dinuc_from_boltzmann_ism(mono_p, y_bg, y0=0.0)
+        self.assertEqual(diag_pb['active_steps'], [3])
+        self.assertGreater(blk_pb.mi_bits[2], 0.30)
+        for j in (0, 1, 3):
+            self.assertEqual(blk_pb.mi_bits[j], 0.0)
+
 
 if __name__ == '__main__':
     unittest.main()

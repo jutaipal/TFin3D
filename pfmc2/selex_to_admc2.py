@@ -180,8 +180,14 @@ def learn_motif_with_motifscan(
     fdr_alpha: float = 1e-3,
     min_mi_bits: float = 0.04,
     prior_alpha: float = 15.0,
+    fast: bool = False,
 ) -> dict:
-    """Run `tss_motif.autoseed` on HT-SELEX reads and produce unbiased PWM + denoised ADMC2 dinucleotides."""
+    """Run `tss_motif.autoseed` on HT-SELEX reads and produce unbiased PWM + denoised ADMC2 dinucleotides.
+
+    Runs `autoseed(..., adm=False)` to avoid repeating motifscan's separate ADM bootstrap loop
+    (~2.2x faster), then computes exact background-corrected multinomial-2 dinucleotide counts
+    directly via `MotifSource.adm_counts` (~50 ms in C) and denoises via `admc2.py`.
+    """
     import tss_motif as tm
 
     with tempfile.TemporaryDirectory() as td:
@@ -192,7 +198,8 @@ def learn_motif_with_motifscan(
         res = tm.autoseed(
             str(sig_seq),
             str(bg_seq) if bg_seq is not None else None,
-            adm=True,
+            adm=False,
+            fast=fast,
             svg=False,
             orient=True,
         )
@@ -217,10 +224,6 @@ def learn_motif_with_motifscan(
             fdr_alpha=fdr_alpha, min_mi_bits=min_mi_bits, prior_alpha=prior_alpha,
         )
 
-        # Also capture motifscan's own ADM track verdict for transparency
-        adm_mots = res.get('adm_motifs') or []
-        motifscan_adm_better = bool(adm_mots[0].get('adm_better')) if adm_mots else None
-
         return dict(
             counts=counts,
             width=W,
@@ -233,11 +236,278 @@ def learn_motif_with_motifscan(
                 score=float(bm.get('score', 0.0) or 0.0),
                 top=[(x[0], round(float(x[1]), 4)) for x in (bm.get('top') or [])[:3]],
             ),
-            motifscan_adm_better=motifscan_adm_better,
+            motifscan_adm_better=None,
             dinuc_block=dinuc_block,
             dinuc_diag=dinuc_diag,
             n_motifs_found=len(motifs),
         )
+
+
+def _encode_seq_file(path: Path, max_reads: int = 8000) -> np.ndarray:
+    """Fast ASCII-LUT encoding of equal-length ACGT reads from FASTQ/FASTA/SEQ (.gz or plain)."""
+    lut = np.full(256, -1, dtype=np.int8)
+    for i, ch in enumerate(BASES):
+        lut[ord(ch)] = i
+        lut[ord(ch.lower())] = i
+    opener = (lambda f: gzip.open(f, 'rt')) if path.suffix.lower() == '.gz' else (lambda f: open(f, 'r'))
+    seqs: list[str] = []
+    with opener(path) as fh:
+        first = fh.readline()
+        is_fq = first.startswith('@')
+        is_fa = first.startswith('>')
+        fh.seek(0)
+        if is_fq:
+            for i, line in enumerate(fh):
+                if i % 4 == 1:
+                    seqs.append(line.strip())
+                    if len(seqs) >= max_reads:
+                        break
+        elif is_fa:
+            cur = []
+            for line in fh:
+                if line.startswith('>'):
+                    if cur:
+                        seqs.append(''.join(cur))
+                        cur = []
+                        if len(seqs) >= max_reads:
+                            break
+                else:
+                    cur.append(line.strip())
+            if cur and len(seqs) < max_reads:
+                seqs.append(''.join(cur))
+        else:
+            for line in fh:
+                s = line.strip()
+                if s:
+                    seqs.append(s)
+                    if len(seqs) >= max_reads:
+                        break
+    if not seqs:
+        return np.zeros((0, 0), dtype=np.uint8)
+    L = len(seqs[0])
+    good = [s for s in seqs if len(s) == L]
+    buf = np.frombuffer(''.join(good).encode('ascii', errors='replace'), dtype=np.uint8).reshape(len(good), L)
+    arr = lut[buf]
+    return arr[np.all(arr >= 0, axis=1)].astype(np.uint8)
+
+
+def refine_selex_energy_suffstat(
+    counts_by_round: list[tuple[int, np.ndarray]],
+    bg_probs: np.ndarray | None = None,
+    n_iters: int = 120,
+) -> dict:
+    """Opt-in ProBound-inspired multi-round sufficient-statistics energy calibration (~10 ms pure NumPy).
+
+    Follows ProBound's multi-round biophysical enrichment equation with explicit non-specific binding
+    floor `alpha_NS` and free per-round effective selection exponents `rho_r` (capturing late-round
+    saturation; Rube et al., Nature Biotechnology 2022, DOI 10.1038/s41587-022-01307-0):
+        q^{(r)}_{b,j} = softmax_b( log(P0_{b,j}) + rho_r * log(alpha_NS + exp(eps_{b,j})) )
+    Anchors `rho[0] = 1.0` so `eps_{b,j} = -DeltaDeltaG_{b,j} / RT` is in earliest-round energy units.
+    """
+    C_list = [np.asarray(c, dtype=np.float64) for _, c in counts_by_round]
+    W = C_list[0].shape[1]
+    R = len(C_list)
+    if bg_probs is None:
+        log_p0 = np.full((4, W), math.log(0.25), dtype=np.float64)
+    else:
+        bp = np.maximum(np.asarray(bg_probs, dtype=np.float64), 1e-6)
+        bp /= bp.sum(axis=0, keepdims=True)
+        log_p0 = np.log(bp)
+
+    p_hi = (C_list[-1] + 0.5) / (C_list[-1].sum(axis=0, keepdims=True) + 2.0)
+    eps = (np.log(p_hi) - log_p0) / 2.0
+    eps -= eps.max(axis=0, keepdims=True)
+    log_ns = math.log(1e-3)
+    rho = np.array([1.0 + 0.5 * i for i in range(R)], dtype=np.float64)
+
+    m_e, v_e = np.zeros_like(eps), np.zeros_like(eps)
+    m_ns, v_ns = 0.0, 0.0
+    m_r, v_r = np.zeros_like(rho), np.zeros_like(rho)
+    inv_N = 1.0 / max(sum(float(c.sum()) for c in C_list), 1.0)
+
+    for it in range(1, n_iters + 1):
+        ns = math.exp(max(-16.0, min(-0.5, log_ns)))
+        ee = np.exp(np.clip(eps, -20.0, 5.0))
+        z = ns + ee
+        lz = np.log(z)
+        g_e = np.zeros_like(eps)
+        g_ns = 0.0
+        g_r = np.zeros_like(rho)
+        for idx in range(R):
+            C = C_list[idx]
+            Nc = C.sum(axis=0, keepdims=True)
+            lg = log_p0 + rho[idx] * lz
+            lg -= lg.max(axis=0, keepdims=True)
+            q = np.exp(lg)
+            q /= q.sum(axis=0, keepdims=True)
+            diff = (C - Nc * q) * inv_N
+            g_e += diff * (rho[idx] * (ee / z))
+            g_ns += float(np.sum(diff * (rho[idx] * (ns / z))))
+            g_r[idx] = float(np.sum(diff * lz))
+        g_e -= 2e-5 * (eps - eps.mean(axis=0, keepdims=True))
+
+        lr = 0.14
+        b1, b2, ae = 0.9, 0.999, 1e-8
+        m_e = b1 * m_e + (1.0 - b1) * g_e
+        v_e = b2 * v_e + (1.0 - b2) * (g_e ** 2)
+        eps += lr * (m_e / (1.0 - b1 ** it)) / (np.sqrt(v_e / (1.0 - b2 ** it)) + ae)
+        eps -= eps.max(axis=0, keepdims=True)
+
+        m_ns = b1 * m_ns + (1.0 - b1) * g_ns
+        v_ns = b2 * v_ns + (1.0 - b2) * (g_ns ** 2)
+        log_ns += (0.8 * lr) * (m_ns / (1.0 - b1 ** it)) / (math.sqrt(v_ns / (1.0 - b2 ** it)) + ae)
+        log_ns = max(-16.0, min(-0.5, log_ns))
+
+        if R >= 2 and it > 5:
+            m_r = b1 * m_r + (1.0 - b1) * g_r
+            v_r = b2 * v_r + (1.0 - b2) * (g_r ** 2)
+            step_r = (0.5 * lr) * (m_r / (1.0 - b1 ** it)) / (np.sqrt(v_r / (1.0 - b2 ** it)) + ae)
+            for idx in range(1, R):
+                rho[idx] = max(0.2, rho[idx] + step_r[idx])
+
+    p_eq = np.exp(eps)
+    p_eq /= p_eq.sum(axis=0, keepdims=True)
+    return dict(eps_mono=eps, pfm_probs=p_eq, alpha_ns=math.exp(log_ns), rho=[round(float(x), 3) for x in rho])
+
+
+def refine_selex_energy_fastread(
+    reads_by_round: list[tuple[int, np.ndarray]],
+    init_counts: np.ndarray,
+    n_iters: int = 40,
+    max_reads_per_round: int = 6000,
+    seed: int = 42,
+) -> dict:
+    """Opt-in warm-started pure-NumPy ProBound partition-function MLE (~1.2s for C0+C4).
+
+    Models ProBound's sliding-window oligo partition sum `Z(s) = alpha_NS + sum_{x,strand} exp(E)`
+    and conditional multi-round likelihood `P(round=r | s) = softmax_r(eta_r + rho_r * log Z(s))`
+    (Rube et al., Nature Biotechnology 2022, DOI 10.1038/s41587-022-01307-0), warm-started from
+    `motifscan` counts to preserve fast runtime while capturing multi-site and flanking affinity.
+    """
+    rng = np.random.default_rng(seed)
+    c_init = np.asarray(init_counts, dtype=np.float64)
+    W = c_init.shape[1]
+    p_init = (c_init + 0.5) / (c_init.sum(axis=0, keepdims=True) + 2.0)
+    eps = (np.log(p_init) - np.log(p_init).max(axis=0, keepdims=True)) / 2.0
+
+    round_vals = [r for r, _ in reads_by_round]
+    R = len(round_vals)
+    chunks, labels = [], []
+    for idx, (_, arr) in enumerate(reads_by_round):
+        sub = arr[rng.choice(len(arr), size=max_reads_per_round, replace=False)] if len(arr) > max_reads_per_round else arr
+        chunks.append(sub)
+        labels.append(np.full(len(sub), idx, dtype=np.int32))
+    all_reads = np.concatenate(chunks, axis=0)
+    y_round = np.concatenate(labels, axis=0)
+    N, L = all_reads.shape
+    if L < W:
+        raise ValueError(f'Read length {L} is shorter than motif width {W}')
+    P = L - W + 1
+
+    s0, s1 = all_reads.strides
+    win = np.lib.stride_tricks.as_strided(all_reads, shape=(N, P, W), strides=(s0, s1, s1))
+    wf_idx = [win[:, :, j].ravel().astype(np.int32) for j in range(W)]
+    wr_idx = [(3 - win[:, :, W - 1 - j].ravel()).astype(np.int32) for j in range(W)]
+
+    def _score_z(reads_arr: np.ndarray, e_mat: np.ndarray, ns_val: float):
+        nr, lr_ = reads_arr.shape
+        pr = lr_ - W + 1
+        st0, st1 = reads_arr.strides
+        w_view = np.lib.stride_tricks.as_strided(reads_arr, shape=(nr, pr, W), strides=(st0, st1, st1))
+        ef = np.zeros((nr, pr), dtype=np.float64)
+        er = np.zeros((nr, pr), dtype=np.float64)
+        erc = e_mat[::-1, ::-1]
+        for j in range(W):
+            ef += e_mat[w_view[:, :, j], j]
+            er += erc[w_view[:, :, j], j]
+        af = np.exp(np.clip(ef, -35.0, 20.0))
+        ar = np.exp(np.clip(er, -35.0, 20.0))
+        return ns_val + af.sum(axis=1) + ar.sum(axis=1), af, ar
+
+    z0_init, _, _ = _score_z(chunks[0][:min(2000, len(chunks[0]))], eps, 0.0)
+    log_ns = math.log(float(np.clip(np.median(z0_init) * 5.0, 1e-6, 0.05)))
+
+    rho = np.array([0.0 if r == 0 else min(float(r), 2.5) for r in round_vals], dtype=np.float64)
+    if R >= 3:
+        rho[1] = 1.0
+        free_rho_idx = list(range(2, R))
+    else:
+        rho[-1] = 1.0
+        free_rho_idx = []
+
+    counts_r = np.bincount(y_round, minlength=R).astype(np.float64)
+    eta = np.log(np.maximum(counts_r / N, 1e-6))
+    eta -= eta[0]
+
+    m_e, v_e = np.zeros_like(eps), np.zeros_like(eps)
+    m_ns, v_ns = 0.0, 0.0
+    m_et, v_et = np.zeros_like(eta), np.zeros_like(eta)
+    m_r, v_r = np.zeros_like(rho), np.zeros_like(rho)
+    inv_N = 1.0 / float(N)
+
+    for it in range(1, n_iters + 1):
+        ns = math.exp(max(-16.0, min(-0.5, log_ns)))
+        Z, af, ar = _score_z(all_reads, eps, ns)
+        log_Z = np.log(Z)
+
+        logits = eta[None, :] + log_Z[:, None] * rho[None, :]
+        logits -= logits.max(axis=1, keepdims=True)
+        probs = np.exp(logits)
+        probs /= probs.sum(axis=1, keepdims=True)
+
+        d_logits = -probs
+        d_logits[np.arange(N), y_round] += 1.0
+        d_logits *= inv_N
+
+        g_eta = d_logits.sum(axis=0)
+        g_eta[0] = 0.0
+        g_rho = (d_logits * log_Z[:, None]).sum(axis=0)
+        d_Z = (d_logits @ rho) / Z
+        g_ns = float(np.sum(d_Z) * ns)
+
+        wf = (d_Z[:, None] * af).ravel()
+        wr = (d_Z[:, None] * ar).ravel()
+        g_e = np.zeros_like(eps)
+        for j in range(W):
+            g_e[:, j] = (
+                np.bincount(wf_idx[j], weights=wf, minlength=4)
+                + np.bincount(wr_idx[j], weights=wr, minlength=4)
+            )
+        g_e -= 2e-5 * (eps - eps.mean(axis=0, keepdims=True))
+
+        lr = 0.16 * (0.975 ** it)
+        b1, b2, ae = 0.9, 0.999, 1e-8
+        m_e = b1 * m_e + (1.0 - b1) * g_e
+        v_e = b2 * v_e + (1.0 - b2) * (g_e ** 2)
+        eps += lr * (m_e / (1.0 - b1 ** it)) / (np.sqrt(v_e / (1.0 - b2 ** it)) + ae)
+        eps -= eps.max(axis=0, keepdims=True)
+
+        m_ns = b1 * m_ns + (1.0 - b1) * g_ns
+        v_ns = b2 * v_ns + (1.0 - b2) * (g_ns ** 2)
+        log_ns += (1.2 * lr) * (m_ns / (1.0 - b1 ** it)) / (math.sqrt(v_ns / (1.0 - b2 ** it)) + ae)
+        log_ns = max(-16.0, min(-0.5, log_ns))
+
+        m_et = b1 * m_et + (1.0 - b1) * g_eta
+        v_et = b2 * v_et + (1.0 - b2) * (g_eta ** 2)
+        eta += lr * (m_et / (1.0 - b1 ** it)) / (np.sqrt(v_et / (1.0 - b2 ** it)) + ae)
+        eta[0] = 0.0
+
+        if free_rho_idx and it > 3:
+            m_r = b1 * m_r + (1.0 - b1) * g_rho
+            v_r = b2 * v_r + (1.0 - b2) * (g_rho ** 2)
+            step_r = (0.6 * lr) * (m_r / (1.0 - b1 ** it)) / (np.sqrt(v_r / (1.0 - b2 ** it)) + ae)
+            for idx_r in free_rho_idx:
+                rho[idx_r] = max(0.1, rho[idx_r] + step_r[idx_r])
+
+    p_eq = np.exp(eps)
+    p_eq /= p_eq.sum(axis=0, keepdims=True)
+    return dict(
+        eps_mono=eps,
+        pfm_probs=p_eq,
+        alpha_ns=math.exp(log_ns),
+        rho=[round(float(x), 3) for x in rho],
+        n_reads_used=N,
+    )
 
 
 def _align_pfms(p_query: np.ndarray, p_ref: np.ndarray) -> dict[str, float | int]:
@@ -698,8 +968,13 @@ def run_selex_to_admc2(
     max_reads: int | None = None,
     fdr_alpha: float = 1e-3,
     min_mi_bits: float = 0.04,
+    fast: bool = False,
+    energy_refine: str = 'none',
+    extra_cycles: list[tuple[int, Path | str]] | None = None,
 ) -> dict:
-    """End-to-end helper: HT-SELEX reads -> motifscan (PWM + denoised ADM) -> 3D structure -> 44-row `.admc2`."""
+    """End-to-end helper: HT-SELEX reads -> motifscan (PWM + denoised ADM) -> [optional ProBound energy] -> 3D structure -> 44-row `.admc2`."""
+    from admc2 import _sinkhorn_to_marginals, _step_mi_bits
+
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
     cache = Path(cache_dir) if cache_dir else (out_path / '.struct_cache')
@@ -711,11 +986,70 @@ def run_selex_to_admc2(
         max_reads=max_reads,
         fdr_alpha=fdr_alpha,
         min_mi_bits=min_mi_bits,
+        fast=fast,
     )
     tf_name = (tf or ms['guessed_tf'] or 'UNKNOWN').upper()
     counts = ms['counts']
     W = ms['width']
     dinuc_block: Admc2DinucBlock = ms['dinuc_block']
+
+    # Step 1b (optional, opt-in): ProBound-inspired biophysical energy calibration (Rube et al. 2022)
+    energy_meta = None
+    if energy_refine == 'fastread' and background_path is not None:
+        reads_list: list[tuple[int, np.ndarray]] = [(0, _encode_seq_file(Path(background_path), max_reads=6000))]
+        if extra_cycles:
+            for r_num, fp in sorted(extra_cycles, key=lambda t: t[0]):
+                reads_list.append((int(r_num), _encode_seq_file(Path(fp), max_reads=6000)))
+        sig_round = max([r for r, _ in reads_list] + [0]) + 1
+        reads_list.append((sig_round, _encode_seq_file(Path(signal_path), max_reads=6000)))
+        if all(arr.ndim == 2 and arr.shape[0] > 0 and arr.shape[1] >= W for _, arr in reads_list):
+            ref = refine_selex_energy_fastread(reads_list, counts, max_reads_per_round=6000)
+            col_totals = np.maximum(counts.sum(axis=0, keepdims=True), 1.0)
+            counts = ref['pfm_probs'] * col_totals
+            energy_meta = dict(mode='fastread', alpha_ns=ref['alpha_ns'], rho=ref['rho'], n_reads_used=ref['n_reads_used'])
+    elif energy_refine == 'suffstat' and extra_cycles and ms.get('refined_seed'):
+        import tss_motif as tm
+
+        seed = ms['refined_seed']
+        if len(seed) == W:
+            with tempfile.TemporaryDirectory() as td:
+                tmp = Path(td)
+                bg_seq = prepare_sequence_file(Path(background_path), tmp, 'bg', max_reads=max_reads) if background_path else None
+                c_by_r: list[tuple[int, np.ndarray]] = []
+                bg_c = None
+                all_c = list(sorted(extra_cycles, key=lambda t: t[0])) + [(max(r for r, _ in extra_cycles) + 1, signal_path)]
+                for r_num, fp in all_c:
+                    sq = prepare_sequence_file(Path(fp), tmp, f'c{r_num}', max_reads=max_reads)
+                    src = tm.MotifSource(str(sq), str(bg_seq) if bg_seq else None)
+                    b = src.build([seed])[0]
+                    sc = np.asarray(b['signal_counts'], dtype=np.float64)
+                    pad = (sc.shape[1] - W) // 2
+                    c_by_r.append((int(r_num), sc[:, pad:pad + W]))
+                    if bg_c is None and b.get('background_counts') is not None:
+                        bg_c = np.asarray(b['background_counts'], dtype=np.float64)[:, pad:pad + W]
+                bg_p = (bg_c + 1.0) / (bg_c.sum(axis=0, keepdims=True) + 4.0) if bg_c is not None else None
+                ref = refine_selex_energy_suffstat(c_by_r, bg_probs=bg_p)
+                col_totals = np.maximum(counts.sum(axis=0, keepdims=True), 1.0)
+                counts = ref['pfm_probs'] * col_totals
+                energy_meta = dict(mode='suffstat', alpha_ns=ref['alpha_ns'], rho=ref['rho'])
+
+    if energy_meta is not None:
+        # Re-align dinucleotide block marginals to refined mononucleotide probabilities (keeping gated steps exact!)
+        mp_new = counts / np.maximum(counts.sum(axis=0, keepdims=True), 1e-12)
+        old_p = dinuc_block.dinuc_probs()
+        mi_new = np.zeros(W - 1, dtype=np.float64)
+        din_new = np.zeros((16, W - 1), dtype=np.float64)
+        for j in range(W - 1):
+            n_j = float(np.sum(dinuc_block.dinuc_table[:, j])) or float(np.sum(counts[:, j]))
+            outer = np.outer(mp_new[:, j], mp_new[:, j + 1])
+            if dinuc_block.active_steps[j]:
+                p_proj = _sinkhorn_to_marginals(old_p[:, j].reshape(4, 4), mp_new[:, j], mp_new[:, j + 1])
+                mi_new[j] = _step_mi_bits(p_proj)
+                din_new[:, j] = n_j * p_proj.ravel()
+            else:
+                mi_new[j] = 0.0
+                din_new[:, j] = n_j * outer.ravel()
+        dinuc_block = Admc2DinucBlock(mi_bits=mi_new, dinuc_table=din_new)
 
     # Step 2: Structural attachment cascade
     struct = None
@@ -788,11 +1122,12 @@ def run_selex_to_admc2(
         background_file=str(background_path) if background_path else None,
         struct_mode_requested=struct_mode,
         struct_source_used=struct['source'] if struct else 'sequence_only',
+        energy_refinement=energy_meta,
         admc2_file=str(admc2_file),
         parsed_ok=parsed_ok,
         motif=dict(
             width=W,
-            consensus=ms['consensus'],
+            consensus=''.join(BASES[i] for i in np.argmax(counts, axis=0)),
             refined_seed=ms['refined_seed'],
             fold=round(ms['fold'], 2),
             guessed_tf=ms['guessed_tf'],
@@ -801,7 +1136,7 @@ def run_selex_to_admc2(
         ),
         dinuc=dict(
             n_steps=W - 1,
-            active_steps=ms['dinuc_diag']['active_steps'],
+            active_steps=[int(j + 1) for j in range(W - 1) if dinuc_block.active_steps[j]],
             max_raw_mi_bits=round(float(max(ms['dinuc_diag']['raw_mi_bits'])), 4) if W > 1 else 0.0,
             raw_mi_bits=[round(float(x), 4) for x in ms['dinuc_diag']['raw_mi_bits']],
             denoised_mi_bits=[round(float(x), 4) for x in dinuc_block.mi_bits.tolist()],
@@ -838,7 +1173,26 @@ if __name__ == '__main__':
     ap.add_argument('--pdb', default=None, help='Optional PDB ID pin for live DNAproDB/PDB rederivation')
     ap.add_argument('--af3-cif', default=None, help='Optional local AlphaFold 3 protein-DNA .cif path')
     ap.add_argument('--max-reads', type=int, default=None, help='Optional read cap for fast pilots')
+    ap.add_argument('--fast', action='store_true', help='Enable motifscan autoseed fast mode (~3.3x faster overall)')
+    ap.add_argument(
+        '--energy-refine',
+        choices=['none', 'fastread', 'suffstat'],
+        default='none',
+        help='Optional ProBound-inspired biophysical energy calibration (default: none for fastest autoseed output)',
+    )
+    ap.add_argument(
+        '--extra-cycles',
+        nargs='*',
+        default=None,
+        help='Optional earlier SELEX cycle files in round:path format (e.g. 1:c1.fq.gz 2:c2.fq.gz 3:c3.fq.gz)',
+    )
     args = ap.parse_args()
+    extra = None
+    if args.extra_cycles:
+        extra = []
+        for item in args.extra_cycles:
+            r_s, path_s = item.split(':', 1)
+            extra.append((int(r_s), path_s))
     res = run_selex_to_admc2(
         signal_path=args.signal,
         out_dir=args.out,
@@ -848,5 +1202,8 @@ if __name__ == '__main__':
         pdb_pin=args.pdb,
         af3_cif=args.af3_cif,
         max_reads=args.max_reads,
+        fast=args.fast,
+        energy_refine=args.energy_refine,
+        extra_cycles=extra,
     )
     print(json.dumps(res, indent=2))

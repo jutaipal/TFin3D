@@ -82,6 +82,47 @@ class TestSelexToAdmc2(unittest.TestCase):
             self.assertIsNotNone(rec.dinuc)
             self.assertEqual(rec.dinuc.n_steps, rec.width - 1)
 
+    def test_probound_suffstat_and_fastread_energy_refinement(self):
+        from selex_to_admc2 import refine_selex_energy_fastread, refine_selex_energy_suffstat
+
+        rng = np.random.default_rng(7)
+        true_eps = np.array([
+            [ 0.0, -1.8, -2.2,  0.0,  0.0, -1.5],
+            [-1.4, -2.0, -2.5, -2.1, -2.3, -1.7],
+            [-1.6,  0.0,  0.0, -1.7, -1.9,  0.0],
+            [-1.2, -1.6, -2.1, -2.0, -2.2, -1.4],
+        ], dtype=np.float64)  # consensus A G G A A G
+        ns = 0.01
+        rhos = [(1, 1.0), (2, 1.7), (3, 2.3)]
+        counts_by_r = []
+        for r, rho in rhos:
+            z = ns + np.exp(true_eps)
+            q = (z ** rho)
+            q /= q.sum(axis=0, keepdims=True)
+            counts_by_r.append((r, q * 2000.0))
+        res_ss = refine_selex_energy_suffstat(counts_by_r, n_iters=120)
+        tc = true_eps - true_eps.mean(axis=0, keepdims=True)
+        ec = res_ss['eps_mono'] - res_ss['eps_mono'].mean(axis=0, keepdims=True)
+        r_ss = float(np.dot(tc.ravel(), ec.ravel()) / (np.linalg.norm(tc) * np.linalg.norm(ec) + 1e-12))
+        self.assertGreater(r_ss, 0.99)
+        self.assertGreater(res_ss['rho'][-1], res_ss['rho'][0])
+
+        # FastRead test on planted synthetic C0 vs C1 reads
+        c0 = rng.integers(0, 4, size=(1200, 14), dtype=np.uint8)
+        c1 = rng.integers(0, 4, size=(1200, 14), dtype=np.uint8)
+        cons = np.argmax(true_eps, axis=0)
+        for i in range(900):
+            p = int(rng.integers(0, 9))
+            site = cons.copy()
+            if i % 3 == 0:
+                site[int(rng.integers(0, 6))] = int(rng.integers(0, 4))
+            c1[i, p:p + 6] = site
+        init_c = np.exp(true_eps * 0.5) * 200.0
+        res_fr = refine_selex_energy_fastread([(0, c0), (1, c1)], init_c, n_iters=25, max_reads_per_round=1200)
+        self.assertEqual(res_fr['pfm_probs'].shape, (4, 6))
+        np.testing.assert_allclose(res_fr['pfm_probs'].sum(axis=0), 1.0, atol=1e-6)
+        self.assertEqual(''.join('ACGT'[i] for i in np.argmax(res_fr['pfm_probs'], axis=0)), 'AGGAAG')
+
 
 if __name__ == '__main__':
     unittest.main()

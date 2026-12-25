@@ -46,3 +46,5 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, can we make a helper that uses motifscan to learn PWMs from HT-SELEX reads, and adds the structural data from existing c2 models, or rederives from Rohs database / PDB / Alphafold 3. Can you find few HT-SELEX read examples from ENA and try?"
 - "can you add small helpers to convert admc2 to .pfm and .adm?"
 - "can you add relevant references and links to other repos to the repo?"
+- "what about probound? is that relevant, can we use aspects of that design?"
+- "OK, carefully cite probound, look into which aspects we could adopt from that to improve current model. Test before incorporating, consider also execution speed, as our autoseed pipeline has always focused on lightning-fast output"
