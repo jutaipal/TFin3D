@@ -1,0 +1,23 @@
+version: 1
+sequences:
+  - protein:
+      id: A
+      sequence: VIYETNCHWEDCTKEYDTQEQLVHHINNEHIHGEKKEFVCRWQACTREQKPFKAQYMLVVHMRRHTGEKPHKCTFEGCSKAYSRLENLKTHLRSHTGEKPYVCEHEGCNKAFSNASDRAKHQNRTHSNEKPYICKIPGCTKRYTDPSSLRKHVKTVHGPDAHV
+  - dna:
+      id: B
+      sequence: CGAGACCACCCACGACGCGA
+  - dna:
+      id: C
+      sequence: TCGCGTCGTGGGTGGTCTCG
+  - ligand:
+      id: Z
+      ccd: ZN
+  - ligand:
+      id: Y
+      ccd: ZN
+  - ligand:
+      id: X
+      ccd: ZN
+  - ligand:
+      id: W
+      ccd: ZN

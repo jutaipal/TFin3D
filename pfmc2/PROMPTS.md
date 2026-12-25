@@ -45,9 +45,4 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 
 2026-12-25 (branch `pfmc2-footprint`):
 - "lets first go with 1, and then 2, with just few cases"
-
-
-
-
-
-
+- "OK, do both. before that summarise, are we doing well?"

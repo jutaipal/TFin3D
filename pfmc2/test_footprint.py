@@ -444,6 +444,98 @@ class FootprintTests(unittest.TestCase):
         self.assertFalse(m_pt.groove_logits.requires_grad)
         self.assertTrue(m_pt.body_d_min.requires_grad)
 
+        # Float32 extreme-affinity stability check (no negative Z_comp blowup at z ~ exp(10))
+        m_f32 = BoltzmannFootprintCooccupancyNet(K, half_window=4, seed=99, dtype=torch.float32)
+        a_ext = torch.full((2, 2 * K, 30), -12.0, dtype=torch.float32)
+        a_ext[:, 0, 15] = 12.0
+        a_ext[:, 1, 16] = -1.0
+        yh_ext, p_ext = m_f32(a_ext)
+        self.assertTrue(torch.all(torch.isfinite(yh_ext)))
+        self.assertGreaterEqual(float(p_ext.detach().min()), 0.0)
+        self.assertLessEqual(float(p_ext.detach().max()), 1.0)
+
+    def test_tier4_batch_c2h2_extraction_and_gates(self):
+        import json
+        from batch_tier4_boltz2 import (
+            evaluate_tier4_gates,
+            extract_c2h2_dbd,
+            make_consensus_and_shuffled,
+        )
+
+        # Synthetic 3-finger C2H2 array embedded in a longer protein
+        zf1 = "CPYCGKRFTRSDELQRHKRTH"
+        zf2 = "TGEKPFQCNQCGKAFSRSDHLQRHQRTH"
+        zf3 = "TGEKPYACPECGKRFSRSDELQRHQRTH"
+        seq = "M" * 40 + zf1 + zf2 + zf3 + "A" * 40
+        dbd, n_zf = extract_c2h2_dbd(seq, flank_aa=4)
+        self.assertEqual(n_zf, 3)
+        self.assertIn(zf1, dbd)
+        self.assertIn(zf3, dbd)
+
+        # Consensus + composition-matched shuffled DNA control
+        pfm = np.zeros((4, 10), dtype=float)
+        for j, b in enumerate("GACCACCCAC"):
+            pfm["ACGT".index(b), j] = 100.0
+        dna_t, dna_s, cons, shuf, max_m = make_consensus_and_shuffled(pfm, flank="CGA", seed=7)
+        self.assertEqual(cons, "GACCACCCAC")
+        self.assertEqual(sorted(cons), sorted(shuf))
+        self.assertEqual(len(dna_t), 16)
+        self.assertEqual(len(dna_s), 16)
+        self.assertLess(max_m, len(cons))
+
+        # Verify 4-gate rule on real OSR1 Boltz-2 pilot vs shuffled-DNA control
+        pilot_json = Path(__file__).resolve().parent / "tier4_boltz2_pilot" / "tier4_boltz2_pilot.json"
+        if pilot_json.exists():
+            data = json.loads(pilot_json.read_text())
+            osr1 = data["OSR1_ID3720"]
+            shuf_c = data["OSR1_ID3720_shuf"]
+            g_pass = evaluate_tier4_gates(osr1["confidence"], shuf_c["confidence"], osr1["geometry"], 10)
+            g_fail = evaluate_tier4_gates(shuf_c["confidence"], shuf_c["confidence"], shuf_c["geometry"], 10)
+            self.assertTrue(g_pass["passed"], f"Expected OSR1 to pass Tier-4 gates: {g_pass}")
+            self.assertFalse(g_fail["passed"], f"Expected shuffled control to fail Tier-4 gates: {g_fail}")
+            self.assertGreaterEqual(g_pass["conf_delta"], 0.05)
+
+    def test_game_adapter_native_vs_http_and_rc(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest("PyTorch not installed")
+        from game_adapter import (
+            TorchSeq2ExprPredictor,
+            evaluate_seq2expr_predictions,
+            predict_native,
+            rc_dna,
+            verify_native_vs_http,
+        )
+        from pilot_seq2expr_cnn import RawDNABoltzmannFootprintNet, load_dna_panel
+
+        base = Path(__file__).resolve().parent
+        _, fps, pfms, _ = load_dna_panel(base)
+        # Use 2 even-width TFs (SPI1 W=14 major-groove + SOX4 W=10 minor-groove)
+        model = RawDNABoltzmannFootprintNet([pfms[0], pfms[6]], [fps[0], fps[6]], trainable_pwm=False, seed=0)
+        pred = TorchSeq2ExprPredictor(model, model_name="test_boltz_2tf")
+
+        rng = np.random.default_rng(123)
+        seqs = ["".join("ACGT"[i] for i in rng.integers(0, 4, size=80)) for _ in range(12)]
+        res = verify_native_vs_http(pred, seqs, batch_size=5, atol=1e-5)
+        self.assertTrue(res["equivalent"], f"Native vs Local HTTP mismatch: {res}")
+        self.assertLessEqual(res["max_abs_diff"], 1e-5)
+
+        # Exact raw-DNA reverse-complement invariance (even with even-width motifs W=14, W=10!)
+        y_fwd = predict_native(pred, seqs, batch_size=12)
+        y_rc = predict_native(pred, [rc_dna(s) for s in seqs], batch_size=12)
+        np.testing.assert_allclose(y_fwd, y_rc, atol=1e-5)
+
+        # Shared evaluator sanity check
+        yt = np.array([0.0, 1.0, 2.0, 1.0, 2.9])
+        yp = np.array([0.1, 1.0, 1.9, 1.1, 2.8])
+        regs = ["decoy_only", "single_site", "well_separated", "same_groove_clash", "opp_groove_coop"]
+        ev = evaluate_seq2expr_predictions(yt, yp, regs, catastrophic_thresh=0.5)
+        self.assertGreater(ev["r2"], 0.95)
+        self.assertEqual(ev["catastrophic_rate"], 0.0)
+        self.assertGreater(ev["signed_sensitivity"]["signed_recovery_ratio"], 0.85)
+
 
 if __name__ == "__main__":
     unittest.main()
+

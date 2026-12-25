@@ -224,22 +224,26 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
         O_p0 = F.conv_transpose1d(p0, Ft_opp, padding=hw)  # [B, 2, L]
         O_p0_swap = O_p0[:, [1, 0], :]
         S_opp_self = 2.0 * (Ft_opp[:, 0, :] * Ft_opp[:, 1, :]).sum(dim=1)  # [2K]
-        E_opp = F.conv1d(O_p0_swap, Ft_opp, padding=hw) - p0 * S_opp_self[None, :, None]
+        E_opp = torch.clamp(F.conv1d(O_p0_swap, Ft_opp, padding=hw) - p0 * S_opp_self[None, :, None], min=0.0)
         boost = torch.exp(torch.clamp(self.w_opp_boost * torch.tanh(E_opp), -8.0, 8.0))
         z_eff = z * boost
 
         # 1-step Boltzmann divisive partition competition with exact self-exclusion
+        # Clamp Z_comp >= 0 to prevent float32 cancellation when z ~ exp(10) at strong consensus DNA hits
         lam_c = self._expand_lam()
         lam_Ft = lam_c[None, :, None] * F_tilde
         S_self = (F_tilde * lam_Ft).sum(dim=(1, 2))  # [2K]
         Oz = F.conv_transpose1d(z, F_tilde, padding=hw)  # [B, 10, L]
-        Z_comp = F.conv1d(lam_c[None, :, None] * Oz, F_tilde, padding=hw) - z * S_self[None, :, None]
+        Z_comp = torch.clamp(F.conv1d(lam_c[None, :, None] * Oz, F_tilde, padding=hw) - z * S_self[None, :, None], min=0.0)
         p = z_eff / (1.0 + z_eff + Z_comp)
 
         # Width-invariant saturating opposite-groove transcriptional synergy readout
         O_p01 = F.conv_transpose1d(p, Ft_opp, padding=hw)  # [B, 2, L]
         F01_self = (Ft_opp[:, 0, :] * Ft_opp[:, 1, :]).sum(dim=1)  # [2K]
-        syn_raw = (O_p01[:, 0, :] * O_p01[:, 1, :]).sum(dim=1) - ((p * p) * F01_self[None, :, None]).sum(dim=(1, 2))
+        syn_raw = torch.clamp(
+            (O_p01[:, 0, :] * O_p01[:, 1, :]).sum(dim=1) - ((p * p) * F01_self[None, :, None]).sum(dim=(1, 2)),
+            min=0.0,
+        )
         gamma = F.softplus(self.raw_syn_gain)
         syn_sat = torch.tanh(gamma * syn_raw)
 

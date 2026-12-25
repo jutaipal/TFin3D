@@ -1,0 +1,61 @@
+{
+  "n_c2h2_ready": 88,
+  "n_c2h2_skipped": 9,
+  "n_capselex_composite_flagged": 5,
+  "median_c2h2_tokens": 195,
+  "max_c2h2_tokens": 409,
+  "est_single_gpu_minutes": 22.4,
+  "skipped_sample": [
+    [
+      "HINFP1",
+      "ID-0016",
+      "no_uniprot"
+    ],
+    [
+      "HINFP1",
+      "ID-0017",
+      "no_uniprot"
+    ],
+    [
+      "HINFP1",
+      "ID-0018",
+      "no_uniprot"
+    ],
+    [
+      "MTF1",
+      "ID-0742",
+      "no_c2h2_array(n_zf=0)"
+    ],
+    [
+      "MTF1",
+      "ID-3887",
+      "no_c2h2_array(n_zf=0)"
+    ],
+    [
+      "ZBTB2",
+      "ID-3933",
+      "no_c2h2_array(n_zf=1)"
+    ],
+    [
+      "ZBTB22",
+      "ID-3920",
+      "no_c2h2_array(n_zf=1)"
+    ],
+    [
+      "ZBTB43",
+      "ID-3918",
+      "no_c2h2_array(n_zf=1)"
+    ],
+    [
+      "ZNF704",
+      "ID-3749",
+      "no_c2h2_array(n_zf=1)"
+    ]
+  ],
+  "gates": {
+    "min_complex_plddt": 0.9,
+    "min_confidence_score": 0.9,
+    "min_shuffled_delta": 0.05,
+    "min_in_motif_groove_frac": 0.5
+  }
+}
