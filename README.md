@@ -58,12 +58,14 @@ and pure-NumPy steric kernels, with no neural training code.
 - [`jutaipal/motifteach`](https://github.com/jutaipal/motifteach) — fine-tuning sequence CNNs on known TF motifs.
 - [`MariaOsmala/TFBS`](https://github.com/MariaOsmala/TFBS) — representative human HT-SELEX motif collection used as the primary PFM input for `PFMC2` catalogue extraction.
 - [`jttoivon/moder2`](https://github.com/jttoivon/moder2) — MODER2 reference implementation defining the `.adm` (`ADM_DI` / `ADM_MONO`) format exported by `admc2_to_adm`.
+- [`RubeGroup/ProBound`](https://github.com/RubeGroup/ProBound) & [`BussemakerLab/PyProBound`](https://github.com/BussemakerLab/PyProBound) — biophysical multi-round SELEX/ChIP free-energy (`-ΔΔG/RT`) binding model framework (Rube et al., *Nature Biotechnology* 2022; Li, Melo & Bussemaker, *Genome Biology* 2024); informs our free-energy Boltzmann link, non-specific binding floor, and multi-round SELEX energy calibration benchmarks.
 - [`de-Boer-Lab/Genomic-API-for-Model-Evaluation`](https://github.com/de-Boer-Lab/Genomic-API-for-Model-Evaluation) (GAME) — external benchmark interoperability API used in downstream VEP comparisons.
 
 ### External structural and sequence databases
 - **DNAproDB** (Rohs lab, USC): <https://dnaprodb.usc.edu/> — automated protein–DNA interface and direct hydrogen-bond annotations.
 - **RCSB Protein Data Bank (PDB):** <https://www.rcsb.org/> — experimental TF–DNA crystal mmCIF structures and biological assemblies.
 - **European Nucleotide Archive (ENA):** <https://www.ebi.ac.uk/ena/> — raw HT-SELEX sequencing reads (e.g. `PRJEB3289`, `PRJEB14744`).
+- **MotifCentral (Bussemaker lab):** <https://motifcentral.org/> — ProBound biophysical TF binding free-energy model compendium (<https://probound.bussemakerlab.org/>).
 - **UniProtKB:** <https://www.uniprot.org/> — reviewed human TF accession verification (`organism_id:9606`).
 - **AlphaFold Server:** <https://alphafoldserver.com/> — optional source of local AlphaFold 3 protein–DNA `.cif` models ingested via `--af3-cif` (`evidence_flag = 4`).
 
@@ -74,6 +76,8 @@ and pure-NumPy steric kernels, with no neural training code.
 - Jolma, A. et al. (2015). DNA-dependent formation of transcription factor pairs alters their binding specificity. *Nature*, 527, 384–388. DOI: [10.1038/nature15518](https://doi.org/10.1038/nature15518) (Supplementary Table S3 `.pfmc` format).
 - Yin, Y. et al. (2017). Impact of cytosine methylation on DNA binding specificities of human transcription factors. *Science*, 356(6337), eaaj2239. DOI: [10.1126/science.aaj2239](https://doi.org/10.1126/science.aaj2239) (ENA: `PRJEB14744`).
 - Toivonen, J., Das, P. K., Taipale, J., & Ukkonen, E. (2020). MODER2: first-order Markov modeling and discovery of monomeric and dimeric binding motifs. *Bioinformatics*, 36(9), 2690–2696. DOI: [10.1093/bioinformatics/btaa045](https://doi.org/10.1093/bioinformatics/btaa045).
+- Rube, H. T., Rastogi, C., Feng, S., Kribelbauer, J. F., Li, A., Becerra, B., Melo, L. A. N., Do, B. V., Li, X., Adam, H. H., Shah, N. H., Mann, R. S., & Bussemaker, H. J. (2022). Prediction of protein–ligand binding affinity from sequencing data with interpretable machine learning. *Nature Biotechnology*, 40(10), 1520–1527. DOI: [10.1038/s41587-022-01307-0](https://doi.org/10.1038/s41587-022-01307-0) · PMID: [35606422](https://pubmed.ncbi.nlm.nih.gov/35606422/) · PMCID: [PMC9546773](https://pmc.ncbi.nlm.nih.gov/articles/PMC9546773/).
+- Li, X., Melo, L. A. N., & Bussemaker, H. J. (2024). Benchmarking and building DNA binding affinity models using allele-specific and allele-agnostic transcription factor binding data. *Genome Biology*, 25(1), 284. DOI: [10.1186/s13059-024-03424-2](https://doi.org/10.1186/s13059-024-03424-2) · PMID: [39482734](https://pubmed.ncbi.nlm.nih.gov/39482734/) · PMCID: [PMC11529166](https://pmc.ncbi.nlm.nih.gov/articles/PMC11529166/) (`PyProBound`, Zenodo DOI [10.5281/zenodo.13937673](https://doi.org/10.5281/zenodo.13937673)).
 - Sagendorf, J. M. et al. (2020). DNAproDB: an expanded database and web-based tool for structural analysis of DNA–protein complexes. *Nucleic Acids Research*, 48(D1), D277–D287. PMCID: [PMC7145614](https://pmc.ncbi.nlm.nih.gov/articles/PMC7145614/); Mitra, R. et al. (2025). DNAproDB v3. *Nucleic Acids Research*. DOI: [10.1093/nar/gkae970](https://doi.org/10.1093/nar/gkae970).
 - Abramson, J. et al. (2024). Accurate structure prediction of biomolecular interactions with AlphaFold 3. *Nature*, 630, 493–500. DOI: [10.1038/s41586-024-07487-w](https://doi.org/10.1038/s41586-024-07487-w).
 
