@@ -70,6 +70,16 @@ Replace local mean-field approximations with an exact polynomial-time 1D transfe
 
 ---
 
+## 4. Role of `TFin3D` in the Broader Self-Abstraction & Search Problem
+
+As detailed in [`self-abstracting-networks@roadmap`](https://github.com/jutaipal/self-abstracting-networks/blob/roadmap/docs/research/FUTURE_DIRECTIONS_20261225.md) (Sections 4–5):
+- **Information-theoretic limits cannot be breached**, but **compiled physical priors** (`TFin3D` 3D geometry, steric envelopes, nucleosome occlusion, `.admc3` dinucleotides) legitimately tighten the hypothesis class and shrink the search space — mirroring how human cognition starts from a compiled library of physical primitives before abstracting aggressively and falsifying hypotheses quickly.
+- **`TFin3D`'s specific role across Stages A–D:**
+  - **Stage A (real-data hybrid win):** Supply the leashed biophysical core (`.admc3` + `C=10` 3D steric + `1KX5` nucleosome + search-floor reservoir) that sits alongside `self-abstracting-networks`'s tangent-orthogonal free block (`span([1, Φ, ∂Φ/∂θ])`).
+  - **Stage B–C (fast falsification & library learning):** Provide exact ground-truth 3D crystal anchors (`Tier 1/2`) and physical clash/cooperativity constraints so de novo CNN inversions (`genint-PFMC2`) and library-learning proposals can be rapidly falsified or confirmed against real structural biology.
+
+---
+
 ## Verbatim Prompts (2026-12-25)
 
 1. `2026-12-25T14:24:44-08:00`:
@@ -80,3 +90,7 @@ Replace local mean-field approximations with an exact polynomial-time 1D transfe
    > should we call the branches roadmap?
 4. `2026-12-25T14:31:03-08:00`:
    > OK good to list problems and suggested tools to solve! roadmap to both please
+5. `2026-12-25T14:36:11-08:00`:
+   > OK, but before doing more work, can you comment on whether we have made any headway on the more abstract issue, the self-abstracting networks themselves (combining features first with end to end, injecting features to fully differentiable models etc). Basically what I mean is the search problem. I do not believe that the information theoretical limit can be breached? am I wrong on that also? lets discuss first
+6. `2026-12-25T14:39:31-08:00`:
+   > can you add these to the roadmap also, as progress and challenges type thing, suggest models. Do we need more intelligence than the frontier models have, or is there no solution? I suspect there is better solutions than currently used, as human thought seems to be able to abstract aggressively and learn from few examples, and reject abstractions fast. Suggest a roadmap
