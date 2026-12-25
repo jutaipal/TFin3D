@@ -20,9 +20,11 @@ Branch: `pfmc2-steric-envelope` (`jutaipal/TFin3D`) & `genint-pfmc2-cnn-recovery
 | Exact Boltzmann oracle | Clipped inverse-logit ISM | `1.000` | `0.9178` | `6 / 73` | `1.000` | `0.9472` | `0.9986` | `60.6 ms` |
 | Exact Boltzmann oracle | **ProBound forward Boltzmann ISM (`l2=0.01, b=1.5`)** | **`1.000`** | **`1.0000`** | **`0 / 73`** | **`1.000`** | **`0.9926`** | **`1.0000`** | `~380 ms` |
 | Trained CNN (`8k` seqs, `val r=0.851`) | Raw occupancy ISM (prev. baseline) | `1.000` | `0.8767` | `9 / 73` | `1.000` | `0.8852` | `0.9974` | `61.4 ms` |
-| Trained CNN (`8k` seqs, `val r=0.851`) | **ProBound forward Boltzmann ISM** | **`1.000`** | **`0.9863`** | **`1 / 73`** | **`1.000`** | `0.8425`* | **`1.0000`** | `286.7 ms` |
+| Trained CNN (`8k` seqs, `val r=0.851`) | ProBound forward Boltzmann ISM (`l2=0.02, b=1.0`) | `1.000` | **`0.9863`** | **`1 / 73`** | `1.000` | `0.8425`* | **`1.0000`** | `286.7 ms` |
+| **Matched CNN (`14k` seqs, `test r=0.9694`)** | Raw occupancy ISM | `1.000` | `0.8082` | `14 / 73` | `1.000` | `0.9393` | `0.9963` | `7.38 s` total |
+| **Matched CNN (`14k` seqs, `test r=0.9694`)** | **ProBound forward Boltzmann ISM (`l2=0.01, b=1.5`)** | **`1.000`** | **`0.9315`** | **`5 / 73`** | **`1.000`** | **`0.9828`** | **`0.9986`** | **`5.88 s` total** |
 
-*\*With `l2=0.02, b=1.0`; `l2=0.01, b=1.5` removes the damping (`coup_r = 0.9926` on oracle). Zero extra CNN forward passes required.*
+*\*At `l2=0.02, b=1.0`; adopting `l2=0.01, b=1.5` removes the damping and cuts remaining coupled-TF scoring error by `71.7%` (`0.9393 → 0.9828`) while cutting FPs by `64.3%` (`14/73 → 5/73`) on the matched `14k` CNN (`test r=0.9694`) with zero extra CNN forward passes.*
 
 **Verdict: Adopted unconditionally** as `fit_denoised_dinuc_from_boltzmann_ism` in [`admc2.py`](../admc2.py) and default `ism_mode='boltzmann'` in `self-abstracting-networks/genint_pfmc2/admc2_pilot.py`.
 
@@ -70,3 +72,35 @@ Evaluated on monomer cores (`SPI1`: `AAGAGGAAGTTG`, `MAX`: `ACCACGTGGT`, `ELK1`:
 1. **Forcing linear round exponents ($\rho_r = r$) failed under real SELEX saturation:** In our first multi-round test, anchoring $\rho_4 = 4.0$ forced the optimizer to inflate $\alpha_{\text{NS}}$ to `0.38–0.45` on `MAX`/`ELK1`, crushing weak-site $r$ (`0.376 → 0.302`). Freeing $\rho_r$ (matching ProBound's flexible assay layer) immediately recovered realistic saturation curves (e.g. `ELK1` $\rho = [1.0, 2.10, 2.44, 2.34]$).
 2. **Mixed real-data gains vs. `20–40×` slowdown over C counts:** `ProBound-FastRead` delivered clear 8-mer $R^2$ / LL gains on `MAX` (`+0.067` $R^2$) and `ELK1` (`+0.128` $R^2$), and higher replicate AUROC on `SRF` (`0.435 → 0.527`), with just Cycle 0 + Cycle 4 (`~1.2 s`) capturing ~95% of full 5-cycle (`~2.7 s`) gains. However, on `SPI1` and `ELK1` independent replicate `repB` 8-mer $R^2$, fast `motifscan` C4 (`~60 ms`) already matched or beat it.
 3. **Engineering decision:** Keep lightning-fast `motifscan` (`adm=False` — `2.2×` faster than before, or `--fast` `3.3×` faster) as the default in [`selex_to_admc2.py`](../selex_to_admc2.py), and expose `--energy-refine fastread | suffstat` as **opt-in** pure-NumPy biophysical calibration modes.
+
+---
+
+## 3. Benchmark C — ProBound Count-Table L-BFGS + Sparse `.admc2` vs. Dense ADM (Matched-Tube Cycles 1–4)
+
+### Critical diagnostic: synthesis-batch confound when pairing unmatched `ZeroCycle` with Cycle 4
+Comparing `ZeroCycle_ERR195790` (`A=31.3%, C=25.4%, G=22.7%, T=20.6%`) directly against `SPI1_ERR193745` (`A=26.7%, C=32.4%, G=15.3%, T=25.6%`) caused unconstrained read-level L-BFGS to absorb bulk synthesis-batch base-composition drift (jumping read AUROC to `0.795` while crashing `SPI1` 8-mer $R^2$ to `0.0002`). Following ProBound's principled requirement for **batch-matched input rounds** (Rube et al., *Nature Biotechnology* 2022), switching to **same-tube Cycles 1–4** (`C1` as matched baseline, $\rho_0 = 0, \rho_R = 1.0$, intermediate $\rho_r \in (0, 1)$, L2 regularization `1e-3 / 2e-3`) eliminated batch drift and cleanly isolated real biophysical gains:
+
+| TF (matched tube C1–4) | Method | Time (ms) | Consensus | Held-out 8-mer $R^2$ (`w75r`) | Held-out AUROC (`LL+`) | Independent `repB` AUROC (`LL+`) | Learned $\rho$ |
+|---|---|---:|---|---|---|---|---|
+| **`SPI1`** | `motifscan` C4 + `.admc2` sparse (`[11]`) | **`120`** | `AAGAGGAAGTTG` | **`0.372`** (`0.458`) | `0.667` (`0.164b`) | — | — |
+| | `PB-LBFGS` C1+C4 mono | `1,394` | `AAAAAGAGGAAG`* | `0.146` (`0.297`) | **`0.752`** (**`0.212b`**) | — | `[0, 1.0]` |
+| | `PB-LBFGS` C1–4 + `.admc2` sparse | `2,070` | `AAAAAGAGGAAG`* | `0.193` (`0.338`) | `0.748` (`0.210b`) | — | `[0, 0.08, 0.37, 1.0]` |
+| **`MAX`** | `motifscan` C4 + `.admc2` sparse (`[1,9]`) | **`120`** | `ACCACGTGGT` | **`0.287`** (`0.451`) | `0.842` (**`0.390b`**) | — | — |
+| | `PB-LBFGS` C1+C4 mono | `1,072` | `AACACGTGTT` | `0.074` (`0.137`) | `0.852` (`0.347b`) | — | `[0, 1.0]` |
+| | `PB-LBFGS` C1–4 + `.admc2` sparse† | `1,931` | `CACGCGCGTG`† | `0.054` (`0.120`) | **`0.863`** (`0.344b`) | — | `[0, 0.20, 0.87, 1.0]` |
+| **`ELK1`** | `motifscan` C4 mono | **`127`** | `ACCGGAAGT` | `0.308` (`0.568`) | `0.818` (`0.324b`) | `0.744` (`0.186b`) | — |
+| | `motifscan` C4 + `.admc2` sparse (`[1,7,8]`) | **`127`** | `ACCGGAAGT` | `0.319` (`0.572`) | `0.825` (`0.330b`) | `0.765` (`0.193b`) | — |
+| | `PB-LBFGS` C1+C4 mono | `1,089` | `TCCGGAAGT` | `0.377` (**`0.608`**) | `0.845` (`0.346b`) | `0.875` (`0.383b`) | `[0, 1.0]` |
+| | `PB-LBFGS` C1–4 mono | `1,821` | `CACTTCCGG` | **`0.381`** (`0.604`) | `0.854` (`0.353b`) | `0.890` (`0.410b`) | `[0, 0.24, 0.89, 1.0]` |
+| | **`PB-LBFGS` C1–4 + `.admc2` sparse** | `2,640` | `CACTTCCGG` | `0.342` (`0.556`) | **`0.858`** (**`0.385b`**) | **`0.907`** (**`0.476b`**) | `[0, 0.21, 0.90, 1.0]` |
+| | `PB-LBFGS` C1+C4 + **dense ADM (`8/8`)** | `2,229` | `AACTGCATG`‡ | `0.453` (`0.652`) | `0.883` (`0.454b`) | **`0.731`** (**`0.191b`**)‡ | `[0, 1.0]` |
+| **`SRF`** | `motifscan` C4 + `.admc2` (`[]`) | **`120`** | `CCATATATGG` | `0.217` (`0.332`) | `0.666` (**`0.188b`**) | `0.434` (`0.084b`) | — |
+| | **`PB-LBFGS` C1+C4 mono** | `1,156` | `CCATATATGG` | **`0.354`** (**`0.547`**) | **`0.700`** (`0.162b`) | **`0.545`** (`0.063b`) | `[0, 1.0]` |
+| | `PB-LBFGS` C1–4 mono | `1,710` | `CCATATATGG` | `0.319` (`0.481`) | `0.695` (`0.161b`) | `0.540` (`0.063b`) | `[0, 0.14, 0.38, 1.0]` |
+
+*\*`SPI1` shifted 3 bp 5′ to capture PU.1's genuine A-tract shape flank (`AAAAAGAGGAAG`). †On `MAX` C1–4, unanchored L-BFGS drifted toward a tandem/GC-rich E-box (`CACGTACGTG` / `CACGCGCGTG`), lowering monomer 8-mer $R^2$ despite higher read AUROC (preserved negative finding). ‡Dense all-step ADM (`8/8`) overfit experiment-specific dinucleotide artifacts (`AACTGCATG`), collapsing independent replicate `ELK1_repB` AUROC from **`0.907` (`LL+ = 0.476b`)** down to **`0.731` (`LL+ = 0.191b`)**!*
+
+### Takeaways incorporated into [`selex_to_admc2.py`](../selex_to_admc2.py)
+1. **Upgraded opt-in `--energy-refine fastread` to ProBound count-table L-BFGS** (`~1.1–1.6 s`, last-round-anchored $\rho$ gauge, L2 regularization `1e-3 / 2e-3`, optional sparse `.admc2` dinucleotides ONLY on gated active steps, plus an automatic register-preservation guard so shifted/flipped L-BFGS frames never misalign dinucleotide indices).
+2. **`motifscan` C4 + `.admc2` sparse remains the lightning-fast default (`~120 ms` counting, `adm=False`):** improved or matched mono `motifscan` on all 4 TFs (`MAX` 8-mer $R^2$ `0.245 → 0.287`, `ELK1_repB` AUROC `0.744 → 0.765`) with zero register drift and zero replicate overfitting.
+

@@ -107,19 +107,37 @@ class TestSelexToAdmc2(unittest.TestCase):
         self.assertGreater(r_ss, 0.99)
         self.assertGreater(res_ss['rho'][-1], res_ss['rho'][0])
 
-        # FastRead test on planted synthetic C0 vs C1 reads
-        c0 = rng.integers(0, 4, size=(1200, 14), dtype=np.uint8)
-        c1 = rng.integers(0, 4, size=(1200, 14), dtype=np.uint8)
+        # FastRead L-BFGS test on planted synthetic 3-round reads (C0, C1, C2) with duplicate reads & sparse dinuc
+        c0 = rng.integers(0, 4, size=(800, 14), dtype=np.uint8)
+        c1 = rng.integers(0, 4, size=(800, 14), dtype=np.uint8)
+        c2 = rng.integers(0, 4, size=(800, 14), dtype=np.uint8)
         cons = np.argmax(true_eps, axis=0)
-        for i in range(900):
-            p = int(rng.integers(0, 9))
-            site = cons.copy()
-            if i % 3 == 0:
-                site[int(rng.integers(0, 6))] = int(rng.integers(0, 4))
-            c1[i, p:p + 6] = site
+        for arr_r, frac in ((c1, 450), (c2, 700)):
+            for i in range(frac):
+                p = int(rng.integers(0, 9))
+                site = cons.copy()
+                if i % 3 == 0:
+                    site[int(rng.integers(0, 6))] = int(rng.integers(0, 4))
+                arr_r[i, p:p + 6] = site
+        # Inject exact duplicate reads to exercise ProBound count-table deduplication
+        c2[700:750] = c2[0:50]
         init_c = np.exp(true_eps * 0.5) * 200.0
-        res_fr = refine_selex_energy_fastread([(0, c0), (1, c1)], init_c, n_iters=25, max_reads_per_round=1200)
+        res_fr = refine_selex_energy_fastread(
+            [(0, c0), (1, c1), (2, c2)],
+            init_c,
+            active_dinuc_steps=[0, 4],
+            n_iters=18,
+            max_reads_per_round=800,
+        )
         self.assertEqual(res_fr['pfm_probs'].shape, (4, 6))
+        self.assertLess(res_fr['n_unique_reads'], res_fr['n_reads_used'])
+        self.assertEqual(res_fr['rho'][0], 0.0)
+        self.assertEqual(res_fr['rho'][-1], 1.0)
+        self.assertGreater(res_fr['rho'][1], 0.0)
+        self.assertLess(res_fr['rho'][1], 1.0)
+        self.assertIsNotNone(res_fr['eps_dinuc'])
+        # Inactive steps (1, 2, 3) must remain strictly zero
+        np.testing.assert_allclose(res_fr['eps_dinuc'][:, [1, 2, 3]], 0.0, atol=1e-12)
         np.testing.assert_allclose(res_fr['pfm_probs'].sum(axis=0), 1.0, atol=1e-6)
         self.assertEqual(''.join('ACGT'[i] for i in np.argmax(res_fr['pfm_probs'], axis=0)), 'AGGAAG')
 

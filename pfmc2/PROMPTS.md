@@ -48,3 +48,4 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "can you add relevant references and links to other repos to the repo?"
 - "what about probound? is that relevant, can we use aspects of that design?"
 - "OK, carefully cite probound, look into which aspects we could adopt from that to improve current model. Test before incorporating, consider also execution speed, as our autoseed pipeline has always focused on lightning-fast output"
+- "OK, go on. But carefully cite Probound, I believe it is principled work"
