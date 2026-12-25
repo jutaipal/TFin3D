@@ -35,5 +35,7 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 2026-12-23 (branch `pfmc2-homology-transfer`):
 - "please go on"
 
-
-
+2026-12-25 (branch `main` README cross-reference & branch `pfmc2-steric-envelope`):
+- "can you give me list of relevant branches to send via slack? just short list with one sentence descriptors. Should we cross ref from tfin3d, and add to that design the features that characterise steric hindrance from self-abstracting-network approach"
+- "can you suggest updates to tfin3d, including main readme"
+- "OK, please do this"

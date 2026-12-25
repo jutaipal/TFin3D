@@ -206,5 +206,20 @@ On branch `pfmc2-homology-transfer`, we benchmarked paralog transfer via leave-o
 - **Tier 3 (`evidence_flag = 3`, `com_scope_flag = 1`):** Gated paralog DBD-core coordinate transfers (`tier3_paralogs.py`, `80` motifs / `55` additional TFs; `157/157` `.pfmc2` files validated) for non-C2H2 families (`dbd_seq_id >= 0.40` over `>= 35 aa`, PFM alignment `score >= 0.65`, 200-shuffle `p <= 0.05`, in-aligned-window guard, all 12 contact rows strictly `ND`). End-to-end column-shuffled PFM negative control FP rate: `3/225` (`1.33%`).
 - **Combined clean coverage:** `159/401` motifs (`39.7%`; `154/299 = 51.5%` non-C2H2) and `121/297` human TFs (`40.7%`; `116/214 = 54.2%` non-C2H2), with `97` C2H2 ZF motifs (`78` TFs) explicitly reserved for Tier-4 co-folding. See [tiered_atlas/results.md](tiered_atlas/results.md).
 
+## PFMC2 format revision 0.3 (27 rows) & pure-NumPy 3D steric kernel (25 December 2026)
 
+On branch `pfmc2-steric-envelope` (branched off `pfmc2-homology-transfer`), we extend the numbers-only `.pfmc2` schema with four strictly additive rows capturing measured 3D DBD steric volume and groove occlusion, paired with a reusable pure-NumPy steric hindrance kernel engine for downstream sequence models (e.g. [`jutaipal/self-abstracting-networks`](https://github.com/jutaipal/self-abstracting-networks), branch `vep-3d-steric-clutter`):
 
+| Row | Content (tab-separated, numbers or `ND`) |
+|---:|---|
+|24|Measured DBD 3D steric envelope in the Row 17 B-DNA cylindrical frame (8 numbers): `n_heavy_atoms`, `rg_A`, `r90_A`, `z_min_bp`, `z_max_bp`, `r_min_A`, `r_max_A`, `phi_half_span_deg`|
+|25|Per-column minimum protein heavy-atom distance (Å) to major-groove base atoms (`W` columns)|
+|26|Per-column minimum protein heavy-atom distance (Å) to minor-groove base atoms (`W` columns)|
+|27|Per-column minimum protein heavy-atom distance (Å) to sugar-phosphate backbone atoms (`W` columns)|
+
+- **Backward compatibility:** `_write_pfmc2` in `generate_pfmc2.py` keeps the 23-row `0.2` format by default and emits 27-row `0.3` records when `steric_envelope` or `groove_occlusion` is supplied. `steric_kernel.py` parses v0.1 (21 rows), v0.2 (23 rows, using graceful family-`Rg` + H-bond fallback), and v0.3 (27 rows) seamlessly with zero PyTorch dependency.
+- **Modules:**
+  - `steric_envelope.py` — computes Row 24 `StericEnvelope` and Rows 25–27 `GrooveOcclusion` directly from protein and DNA heavy-atom coordinates.
+  - `steric_kernel.py` — builds translation-invariant `(2*M, 2*M, 2*max_dp + 1)` steric clash (`C`), grazing-contact (`G`), and signed surface clearance (`D`) tensors respecting exact B-DNA C2 dyad strand symmetry.
+  - `validate_ternary_sterics.py` — validates `naive_1d` vs. `v02_sphere` vs. `v03_envelope` against exact 3D heavy-atom collisions on five real RCSB ternary TF–TF–DNA crystal structures (`1GT0`, `1PUF`, `1K78`, `4L0Y`, `1FOS`), reducing co-bound false clashes from `4/5` (`naive_1d`) and `2/5` (`v02_sphere`) to `1/5` (`1FOS` obligate coiled-coil heterodimer) and reaching `88.2%` overall accuracy (`cross-TF AUROC = 0.869`). See [steric_validation/RESULTS.md](steric_validation/RESULTS.md) for full tables and limitations.
+  - `test_steric_kernel.py` — unit tests covering Row 24–27 round-trips, v0.2/v0.3 compatibility, C2 dyad symmetry, and opposite-face vs. same-face steric behavior.
