@@ -535,7 +535,76 @@ class FootprintTests(unittest.TestCase):
         self.assertEqual(ev["catastrophic_rate"], 0.0)
         self.assertGreater(ev["signed_sensitivity"]["signed_recovery_ratio"], 0.85)
 
+    def test_atomic_interface_transform_repack_and_phosphate_rc(self):
+        from pilot_atomic_interface import (
+            _transform_points_to_bdna,
+            repack_interface_sidechains,
+            score_phosphate_concordance,
+        )
+        from dna_motif_vector import B_TWIST
+
+        # 1. Verify SO(3) rigid transform on '-' strand matches footprint.py exact phi_genome formula & det=+1
+        pts = np.array([[10.0, 4.0, 3.4], [11.0, 4.0, 3.4], [10.0, 5.0, 3.4], [10.0, 4.0, 4.4]])
+        out_m = _transform_points_to_bdna(pts, width=10, g_start=5.0, strand="-")
+        # Check proper rotation (det = +1, exact Euclidean distance preservation!)
+        d_orig = np.linalg.norm(pts[1] - pts[0])
+        d_new = np.linalg.norm(out_m[1] - out_m[0])
+        self.assertAlmostEqual(d_orig, d_new, places=10)
+        e1, e2, e3 = out_m[1] - out_m[0], out_m[2] - out_m[0], out_m[3] - out_m[0]
+        self.assertAlmostEqual(float(np.linalg.det(np.column_stack([e1, e2, e3]))), 1.0, places=10)
+        # Check azimuthal formula: phi_genome = (180 - phi_PFM + (g0 + W - 2)*B_TWIST) mod 360
+        phi_pfm = np.degrees(np.arctan2(pts[0, 1], pts[0, 0])) % 360.0
+        phi_got = np.degrees(np.arctan2(out_m[0, 1], out_m[0, 0])) % 360.0
+        phi_exp = (180.0 - phi_pfm + (5.0 + 10.0 - 2.0) * B_TWIST) % 360.0
+        self.assertAlmostEqual(((phi_got - phi_exp + 180.0) % 360.0) - 180.0, 0.0, places=9)
+
+        # 2. Verify chi1 side-chain repacking relieves a synthetic grazing side-chain clash (realistic ~110 deg CA-CB-CG)
+        c1 = np.array([[0.0, 0.0, 0.0], [1.5, 0.0, 0.0], [2.1, 1.4, 0.0], [3.2, 2.0, 0.0]])  # CA, CB, CG, CD
+        c2 = np.array([[5.5, 4.0, 0.0], [4.5, 3.0, 0.0], [3.5, 2.1, 0.0]])  # CA, CB, CG (clashing with CD!)
+        p1 = dict(
+            coords=c1, dna=np.array([[0.0, 0.0, -20.0]]), is_bb=np.array([True, False, False, False]),
+            elem=["C", "C", "C", "C"], charge=np.zeros(4), res_idx=np.zeros(4, dtype=int),
+            residues=[dict(res_idx=0, resname="LEU", ca_idx=0, cb_idx=1, start=0, end=4, sc_indices=[2, 3])],
+        )
+        p2 = dict(
+            coords=c2, dna=np.array([[0.0, 0.0, -20.0]]), is_bb=np.array([True, False, False]),
+            elem=["C", "C", "C"], charge=np.zeros(3), res_idx=np.zeros(3, dtype=int),
+            residues=[dict(res_idx=0, resname="VAL", ca_idx=0, cb_idx=1, start=0, end=3, sc_indices=[2])],
+        )
+        d_before = float(np.sqrt(((c1[:, None, :] - c2[None, :, :]) ** 2).sum(-1)).min())
+        c1_r, c2_r, n_rep = repack_interface_sidechains(p1, p2)
+        d_after = float(np.sqrt(((c1_r[:, None, :] - c2_r[None, :, :]) ** 2).sum(-1)).min())
+        self.assertLess(d_before, 1.0)
+        self.assertGreater(d_after, 2.5)
+        self.assertGreaterEqual(n_rep, 1)
+
+        # 3. Verify exact duplex reverse-complement invariance of DNA phosphate concordance
+        m1 = dict(
+            width=8,
+            dp_fwd={2: np.array([0.5, -0.3, 0.2]), 3: np.array([0.4, 0.2, -0.1])},
+            dp_rev={2: np.array([-0.4, 0.1, 0.3]), 3: np.array([0.2, -0.5, 0.1])},
+            dw_min={2: -1.1, 3: 0.8}, dw_maj={2: 0.6, 3: -0.4}, dd_pp={2: -0.5, 3: 0.3},
+        )
+        m2 = dict(
+            width=10,
+            dp_fwd={4: np.array([0.3, -0.2, 0.4]), 5: np.array([0.1, 0.5, -0.2])},
+            dp_rev={4: np.array([-0.2, 0.3, 0.1]), 5: np.array([0.4, -0.3, 0.2])},
+            dw_min={4: -0.7, 5: 0.5}, dw_maj={4: 0.4, 5: -0.6}, dd_pp={4: -0.3, 5: 0.4},
+        )
+        L = 30
+        g1, s1, g2, s2 = 10.0, "+", 8.0, "-"
+        sc_fwd = score_phosphate_concordance(m1, g1, s1, m2, g2, s2)
+        # Reverse-complement the entire 30-bp duplex: g -> L + 1 - (g + W - 1)
+        g1_rc = L + 1.0 - (g1 + m1["width"] - 1.0)
+        g2_rc = L + 1.0 - (g2 + m2["width"] - 1.0)
+        sc_rc = score_phosphate_concordance(m1, g1_rc, "-", m2, g2_rc, "+")
+        self.assertEqual(sc_fwd["n_shared_phosphates"], sc_rc["n_shared_phosphates"])
+        self.assertAlmostEqual(sc_fwd["s_phos_dot"], sc_rc["s_phos_dot"], places=4)
+        self.assertAlmostEqual(sc_fwd["s_groove_dot"], sc_rc["s_groove_dot"], places=4)
+        self.assertAlmostEqual(sc_fwd["s_dpp_dot"], sc_rc["s_dpp_dot"], places=4)
+
 
 if __name__ == "__main__":
     unittest.main()
+
 

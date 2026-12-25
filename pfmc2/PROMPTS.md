@@ -46,3 +46,6 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 2026-12-25 (branch `pfmc2-footprint`):
 - "lets first go with 1, and then 2, with just few cases"
 - "OK, do both. before that summarise, are we doing well?"
+- "OK, should we do more explicit modelling of the contact interfaces? the issue is that alphafold and others are actually not trained on such interfaces (crystal packing etc), but focus on the backbone fold. It is established that side chain placement is very poor. Should we try to improve this, by training on crystal packing, and interfaces found on TFTF-DNA structures. Maybe even molecular dynamics on small interfaces? would this be relatively easy, and could it improve the design? and is it relevant?"
+- "OK, try that. I also think that many of the DNA-mediated interactions are on opposite sides, caused by the phosphate backbone movement (see ETS1 + RUNX1 (AML1); PDB: 3W46 and related paper, also our ERG:FLI1 structure, Morgunova)."
+
