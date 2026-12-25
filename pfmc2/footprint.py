@@ -167,6 +167,7 @@ def compute_structural_footprint(
     q_aln=None,
     contact_cutoff_A=5.0,
     groove_cutoff_A=4.5,
+    body_dna_cutoff_A=20.0,
     body_trim_frac=0.02,
 ):
     """Compute Row 24 (8-number cylindrical envelope) and Row 25 (per-column 4-bit groove mask).
@@ -181,16 +182,21 @@ def compute_structural_footprint(
     q_aln : optional PFM alignment dict {strand, offset, q_width} for Tier-3 transfer into query PFM frame
     contact_cutoff_A : heavy-atom distance threshold (A) for DNA-contact shell (Row 24 cols 1-2)
     groove_cutoff_A : heavy-atom distance threshold (A) for per-base chemical groove/backbone mask (Row 25)
-    body_trim_frac : quantile trim fraction for body_pos / phi_local / r_max (default 0.05 -> 5th-95th)
+    body_dna_cutoff_A : optional heavy-atom distance threshold (A) from bound DNA duplex to scope the
+        Row 24 body shell to the DNA-proximal DBD (default 20.0 A, excising distal effector/coiled-coil
+        domains; set None to include the full protein chain)
+    body_trim_frac : quantile trim fraction for body_pos / phi / r_max (default 0.02 -> 2nd-98th)
 
     Returns
     -------
     dict with keys:
       envelope : dict with the 8 Row-24 fields (or None values if no atoms)
-      envelope_raw : dict with untrimmed min/max diagnostics for provenance/benchmarking
+      envelope_raw : dict with untrimmed full-chain diagnostics for provenance/benchmarking
       col_masks : list of length `width` containing int (0..15) or "ND"
       n_prot_atoms : int
+      n_body_atoms : int
       n_contact_atoms : int
+      body_dna_cutoff_A : float or None
     """
     prot_xyz = _heavy_atom_coords(prot_chain, prot_res_keys)
     dna_fwd_xyz = _heavy_atom_coords(dna_fwd_chain)
@@ -201,12 +207,14 @@ def compute_structural_footprint(
         return dict(
             envelope={k: None for k in (
                 "dna_pos_min", "dna_pos_max", "body_pos_min", "body_pos_max",
-                "phi_local_start", "phi_local_span", "r_min_A", "r_max_A",
+                "phi_start", "phi_span", "r_min_A", "r_max_A",
             )},
             envelope_raw={},
             col_masks=["ND"] * width,
             n_prot_atoms=len(prot_xyz),
+            n_body_atoms=0,
             n_contact_atoms=0,
+            body_dna_cutoff_A=body_dna_cutoff_A,
         )
 
     p0, ex0, ey0, ez_use, z_bp, q_cols, bp_use, c1_use, c2_use = _build_origin_frame(
@@ -221,9 +229,8 @@ def compute_structural_footprint(
     v_y = rel @ ey0
     r_all = np.hypot(v_x, v_y)
     phi_all = np.mod(np.rad2deg(np.arctan2(v_y, v_x)), 360.0)
-    phi_local_all = np.mod(phi_all - B_TWIST * (pos_all - 1.0), 360.0)
 
-    # Identify DNA-contacting protein heavy atoms (<= contact_cutoff_A from bound duplex)
+    # Identify DNA-contacting heavy atoms (<= contact_cutoff_A) and DNA-proximal DBD body atoms
     if len(dna_xyz):
         # Chunked pairwise distance to keep memory tiny even for large proteins
         min_d = np.full(len(prot_xyz), np.inf, dtype=float)
@@ -232,10 +239,17 @@ def compute_structural_footprint(
             dmat = np.linalg.norm(sub[:, None, :] - dna_xyz[None, :, :], axis=2)
             min_d[s0 : s0 + 512] = dmat.min(axis=1)
         contact_mask = min_d <= contact_cutoff_A
+        if body_dna_cutoff_A is not None:
+            cand_body = min_d <= float(body_dna_cutoff_A)
+            body_mask = cand_body if int(np.sum(cand_body)) >= 10 else np.ones(len(prot_xyz), dtype=bool)
+        else:
+            body_mask = np.ones(len(prot_xyz), dtype=bool)
     else:
         contact_mask = np.zeros(len(prot_xyz), dtype=bool)
+        body_mask = np.ones(len(prot_xyz), dtype=bool)
 
     n_contact = int(np.sum(contact_mask))
+    n_body = int(np.sum(body_mask))
     if n_contact > 0:
         dna_pos_min = float(np.min(pos_all[contact_mask]))
         dna_pos_max = float(np.max(pos_all[contact_mask]))
@@ -243,22 +257,28 @@ def compute_structural_footprint(
         dna_pos_min = None
         dna_pos_max = None
 
-    # Body shell (trimmed p05..p95 if body_trim_frac > 0, plus raw min/max in envelope_raw)
-    if body_trim_frac > 0.0 and len(pos_all) >= 10:
-        body_pos_min = float(np.percentile(pos_all, 100.0 * body_trim_frac))
-        body_pos_max = float(np.percentile(pos_all, 100.0 * (1.0 - body_trim_frac)))
-        r_max_A = float(np.percentile(r_all, 100.0 * (1.0 - body_trim_frac)))
+    pos_body = pos_all[body_mask]
+    r_body = r_all[body_mask]
+    phi_body = phi_all[body_mask]
+
+    # Body shell (DBD-scoped, trimmed p02..p98 if body_trim_frac > 0, plus full-chain raw min/max in envelope_raw)
+    if body_trim_frac > 0.0 and len(pos_body) >= 10:
+        body_pos_min = float(np.percentile(pos_body, 100.0 * body_trim_frac))
+        body_pos_max = float(np.percentile(pos_body, 100.0 * (1.0 - body_trim_frac)))
+        r_max_A = float(np.percentile(r_body, 100.0 * (1.0 - body_trim_frac)))
     else:
-        body_pos_min = float(np.min(pos_all))
-        body_pos_max = float(np.max(pos_all))
-        r_max_A = float(np.max(r_all))
-    r_min_A = float(np.min(r_all))
+        body_pos_min = float(np.min(pos_body))
+        body_pos_max = float(np.max(pos_body))
+        r_max_A = float(np.max(r_body))
+    r_min_A = float(np.min(r_body))
 
     # Exclude on-axis intercalating atoms (r < 2.0 A) from global azimuthal wedge calculation
-    ang_mask = r_all >= 2.0
-    ang_src = phi_all[ang_mask] if np.any(ang_mask) else phi_all
+    ang_mask = r_body >= 2.0
+    ang_src = phi_body[ang_mask] if np.any(ang_mask) else phi_body
     phi_start, phi_span = _trimmed_covering_arc_deg(ang_src, trim_frac=body_trim_frac)
-    raw_phi_start, raw_phi_span = _min_covering_arc_deg(ang_src)
+    raw_ang_mask = r_all >= 2.0
+    raw_ang_src = phi_all[raw_ang_mask] if np.any(raw_ang_mask) else phi_all
+    raw_phi_start, raw_phi_span = _min_covering_arc_deg(raw_ang_src)
 
     # Also compute DNA-contact global azimuthal wedge for diagnostics
     c_ang_mask = contact_mask & (r_all >= 2.0)
@@ -324,7 +344,9 @@ def compute_structural_footprint(
         envelope_raw=envelope_raw,
         col_masks=col_masks,
         n_prot_atoms=len(prot_xyz),
+        n_body_atoms=n_body,
         n_contact_atoms=n_contact,
+        body_dna_cutoff_A=body_dna_cutoff_A,
     )
 
 

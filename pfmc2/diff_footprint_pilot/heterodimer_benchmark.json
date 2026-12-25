@@ -26,23 +26,23 @@
     },
     {
       "name": "PFMC2 v0.3 Hybrid (balanced)",
-      "sens": 59.26,
-      "spec": 85.71,
-      "nat_ok": 5,
+      "sens": 55.56,
+      "spec": 90.48,
+      "nat_ok": 6,
       "nat": 7,
-      "f1": 65.31
+      "f1": 65.22
     },
     {
       "name": "PFMC2 v0.3 Hybrid (strict)",
-      "sens": 55.56,
-      "spec": 85.71,
-      "nat_ok": 5,
+      "sens": 51.85,
+      "spec": 90.48,
+      "nat_ok": 6,
       "nat": 7,
-      "f1": 62.5
+      "f1": 62.22
     }
   ],
-  "auroc_c6": 0.7945,
-  "auroc_c10": 0.7765,
+  "auroc_c6": 0.8091,
+  "auroc_c10": 0.795,
   "native": [
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -63,8 +63,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
       "phi_ov": 168.13,
-      "diff_c6": 0.504,
-      "diff_c10": 1.168
+      "diff_c6": 0.51,
+      "diff_c10": 1.402
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -84,9 +84,9 @@
       "opp_grv_bp": 1,
       "grv_cl_bp": 0,
       "dna_ov": 2.64,
-      "phi_ov": 134.38,
-      "diff_c6": 4.429,
-      "diff_c10": 3.579
+      "phi_ov": 134.48,
+      "diff_c6": 4.453,
+      "diff_c10": 4.151
     },
     {
       "name": "FOXO1+ETS1",
@@ -106,9 +106,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 89.16,
-      "diff_c6": 0.058,
-      "diff_c10": 0.396
+      "phi_ov": 90.04,
+      "diff_c6": 0.059,
+      "diff_c10": 0.668
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -121,16 +121,16 @@
       "strands": "+/-",
       "n_atomic_clashes": 0,
       "pfm_ov": 0.0,
-      "bal_clash": true,
-      "bal_status": "body_clash",
-      "str_clash": true,
-      "str_status": "body_clash",
+      "bal_clash": false,
+      "bal_status": "compatible",
+      "str_clash": false,
+      "str_status": "compatible",
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 151.73,
-      "diff_c6": 5.951,
-      "diff_c10": 2.701
+      "phi_ov": 144.34,
+      "diff_c6": 0.188,
+      "diff_c10": 0.695
     },
     {
       "name": "PBX1+HOXA9",
@@ -150,9 +150,9 @@
       "opp_grv_bp": 2,
       "grv_cl_bp": 0,
       "dna_ov": 3.57,
-      "phi_ov": 12.51,
-      "diff_c6": 0.978,
-      "diff_c10": 1.695
+      "phi_ov": 12.69,
+      "diff_c6": 0.981,
+      "diff_c10": 2.558
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -172,9 +172,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 7.95,
-      "diff_c6": 0.199,
-      "diff_c10": 0.615
+      "phi_ov": 7.96,
+      "diff_c6": 0.201,
+      "diff_c10": 1.064
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -194,9 +194,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 30.35,
+      "phi_ov": 30.41,
       "diff_c6": 0.002,
-      "diff_c10": 0.216
+      "diff_c10": 0.405
     }
   ],
   "records": [
@@ -219,8 +219,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
       "phi_ov": 168.13,
-      "diff_c6": 0.504,
-      "diff_c10": 1.168
+      "diff_c6": 0.51,
+      "diff_c10": 1.402
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -240,9 +240,9 @@
       "opp_grv_bp": 4,
       "grv_cl_bp": 1,
       "dna_ov": 5.64,
-      "phi_ov": 63.84,
-      "diff_c6": 6.08,
-      "diff_c10": 5.651
+      "phi_ov": 64.03,
+      "diff_c6": 6.107,
+      "diff_c10": 6.791
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -262,9 +262,9 @@
       "opp_grv_bp": 2,
       "grv_cl_bp": 0,
       "dna_ov": 3.64,
-      "phi_ov": 100.09,
-      "diff_c6": 5.12,
-      "diff_c10": 4.154
+      "phi_ov": 100.19,
+      "diff_c6": 5.144,
+      "diff_c10": 4.787
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -284,9 +284,9 @@
       "opp_grv_bp": 1,
       "grv_cl_bp": 0,
       "dna_ov": 2.64,
-      "phi_ov": 134.38,
-      "diff_c6": 4.429,
-      "diff_c10": 3.579
+      "phi_ov": 134.48,
+      "diff_c6": 4.453,
+      "diff_c10": 4.151
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -307,8 +307,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 1.64,
       "phi_ov": 168.13,
-      "diff_c6": 3.007,
-      "diff_c10": 2.749
+      "diff_c6": 3.028,
+      "diff_c10": 3.176
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -329,8 +329,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 0.64,
       "phi_ov": 168.13,
-      "diff_c6": 1.478,
-      "diff_c10": 1.928
+      "diff_c6": 1.492,
+      "diff_c10": 2.166
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -350,9 +350,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 152.32,
-      "diff_c6": 0.121,
-      "diff_c10": 0.83
+      "phi_ov": 152.41,
+      "diff_c6": 0.123,
+      "diff_c10": 0.968
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -372,9 +372,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 118.03,
+      "phi_ov": 118.12,
       "diff_c6": 0.022,
-      "diff_c10": 0.557
+      "diff_c10": 0.694
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -394,9 +394,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 83.75,
+      "phi_ov": 83.84,
       "diff_c6": 0.003,
-      "diff_c10": 0.462
+      "diff_c10": 0.505
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -416,9 +416,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 63.84,
+      "phi_ov": 64.03,
       "diff_c6": 0.0,
-      "diff_c10": 0.317
+      "diff_c10": 0.36
     },
     {
       "name": "SOX2+POU2F1 (FGF4)",
@@ -438,7 +438,7 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 82.95,
+      "phi_ov": 83.05,
       "diff_c6": 0.0,
       "diff_c10": 0.108
     },
@@ -460,9 +460,9 @@
       "opp_grv_bp": 1,
       "grv_cl_bp": 0,
       "dna_ov": 2.64,
-      "phi_ov": 134.38,
-      "diff_c6": 4.429,
-      "diff_c10": 3.579
+      "phi_ov": 134.48,
+      "diff_c6": 4.453,
+      "diff_c10": 4.151
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -482,9 +482,9 @@
       "opp_grv_bp": 7,
       "grv_cl_bp": 5,
       "dna_ov": 8.64,
-      "phi_ov": 135.18,
-      "diff_c6": 17.945,
-      "diff_c10": 12.462
+      "phi_ov": 135.27,
+      "diff_c6": 17.977,
+      "diff_c10": 15.569
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -504,9 +504,9 @@
       "opp_grv_bp": 5,
       "grv_cl_bp": 3,
       "dna_ov": 6.64,
-      "phi_ov": 66.6,
-      "diff_c6": 8.249,
-      "diff_c10": 7.639
+      "phi_ov": 66.69,
+      "diff_c6": 8.278,
+      "diff_c10": 9.307
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -526,9 +526,9 @@
       "opp_grv_bp": 4,
       "grv_cl_bp": 1,
       "dna_ov": 5.64,
-      "phi_ov": 63.84,
-      "diff_c6": 6.08,
-      "diff_c10": 5.651
+      "phi_ov": 64.03,
+      "diff_c6": 6.107,
+      "diff_c10": 6.791
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -548,9 +548,9 @@
       "opp_grv_bp": 3,
       "grv_cl_bp": 0,
       "dna_ov": 4.64,
-      "phi_ov": 65.81,
-      "diff_c6": 5.356,
-      "diff_c10": 4.343
+      "phi_ov": 65.91,
+      "diff_c6": 5.381,
+      "diff_c10": 5.361
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -570,9 +570,9 @@
       "opp_grv_bp": 2,
       "grv_cl_bp": 0,
       "dna_ov": 3.64,
-      "phi_ov": 100.09,
-      "diff_c6": 5.12,
-      "diff_c10": 4.154
+      "phi_ov": 100.19,
+      "diff_c6": 5.144,
+      "diff_c10": 4.787
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -593,8 +593,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 1.64,
       "phi_ov": 168.13,
-      "diff_c6": 3.007,
-      "diff_c10": 2.749
+      "diff_c6": 3.028,
+      "diff_c10": 3.176
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -615,8 +615,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 0.64,
       "phi_ov": 168.13,
-      "diff_c6": 1.478,
-      "diff_c10": 1.928
+      "diff_c6": 1.492,
+      "diff_c10": 2.166
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -637,8 +637,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
       "phi_ov": 168.13,
-      "diff_c6": 0.504,
-      "diff_c10": 1.168
+      "diff_c6": 0.51,
+      "diff_c10": 1.402
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -658,9 +658,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 152.32,
-      "diff_c6": 0.121,
-      "diff_c10": 0.83
+      "phi_ov": 152.41,
+      "diff_c6": 0.123,
+      "diff_c10": 0.968
     },
     {
       "name": "SOX2+POU5F1 (UTF1)",
@@ -680,9 +680,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 83.75,
+      "phi_ov": 83.84,
       "diff_c6": 0.003,
-      "diff_c10": 0.462
+      "diff_c10": 0.505
     },
     {
       "name": "FOXO1+ETS1",
@@ -702,9 +702,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 89.16,
-      "diff_c6": 0.058,
-      "diff_c10": 0.396
+      "phi_ov": 90.04,
+      "diff_c6": 0.059,
+      "diff_c10": 0.668
     },
     {
       "name": "FOXO1+ETS1",
@@ -724,7 +724,7 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 0.83,
+      "phi_ov": 1.45,
       "diff_c6": 0.0,
       "diff_c10": 0.066
     },
@@ -748,7 +748,7 @@
       "dna_ov": 0.0,
       "phi_ov": 0.0,
       "diff_c6": 0.0,
-      "diff_c10": 0.112
+      "diff_c10": 0.178
     },
     {
       "name": "FOXO1+ETS1",
@@ -770,7 +770,7 @@
       "dna_ov": 0.0,
       "phi_ov": 0.0,
       "diff_c6": 0.0,
-      "diff_c10": 0.236
+      "diff_c10": 0.301
     },
     {
       "name": "FOXO1+ETS1",
@@ -790,9 +790,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 20.59,
+      "phi_ov": 21.47,
       "diff_c6": 0.001,
-      "diff_c10": 0.242
+      "diff_c10": 0.418
     },
     {
       "name": "FOXO1+ETS1",
@@ -812,9 +812,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 54.88,
+      "phi_ov": 55.76,
       "diff_c6": 0.008,
-      "diff_c10": 0.369
+      "diff_c10": 0.531
     },
     {
       "name": "FOXO1+ETS1",
@@ -835,8 +835,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
       "phi_ov": 98.47,
-      "diff_c6": 0.27,
-      "diff_c10": 0.604
+      "diff_c6": 0.271,
+      "diff_c10": 0.876
     },
     {
       "name": "FOXO1+ETS1",
@@ -856,9 +856,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.26,
-      "phi_ov": 86.55,
-      "diff_c6": 0.721,
-      "diff_c10": 0.973
+      "phi_ov": 87.17,
+      "diff_c6": 0.725,
+      "diff_c10": 1.281
     },
     {
       "name": "FOXO1+ETS1",
@@ -878,9 +878,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 1.26,
-      "phi_ov": 52.26,
-      "diff_c6": 1.017,
-      "diff_c10": 1.057
+      "phi_ov": 52.88,
+      "diff_c6": 1.029,
+      "diff_c10": 1.573
     },
     {
       "name": "FOXO1+ETS1",
@@ -900,9 +900,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 2.26,
-      "phi_ov": 17.97,
-      "diff_c6": 0.707,
-      "diff_c10": 0.953
+      "phi_ov": 18.59,
+      "diff_c6": 0.724,
+      "diff_c10": 1.471
     },
     {
       "name": "FOXO1+ETS1",
@@ -923,8 +923,8 @@
       "grv_cl_bp": 1,
       "dna_ov": 4.26,
       "phi_ov": 0.0,
-      "diff_c6": 0.019,
-      "diff_c10": 0.691
+      "diff_c6": 0.02,
+      "diff_c10": 1.891
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -937,16 +937,16 @@
       "strands": "+/-",
       "n_atomic_clashes": 0,
       "pfm_ov": 0.0,
-      "bal_clash": true,
-      "bal_status": "body_clash",
-      "str_clash": true,
-      "str_status": "body_clash",
+      "bal_clash": false,
+      "bal_status": "compatible",
+      "str_clash": false,
+      "str_status": "compatible",
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 151.73,
-      "diff_c6": 5.951,
-      "diff_c10": 2.701
+      "phi_ov": 144.34,
+      "diff_c6": 0.188,
+      "diff_c10": 0.695
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -966,9 +966,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 1.43,
-      "phi_ov": 0.0,
-      "diff_c6": 1.982,
-      "diff_c10": 1.49
+      "phi_ov": 0.31,
+      "diff_c6": 1.073,
+      "diff_c10": 1.799
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -988,9 +988,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 62.93,
-      "diff_c6": 6.719,
-      "diff_c10": 3.358
+      "phi_ov": 68.88,
+      "diff_c6": 2.918,
+      "diff_c10": 2.247
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -1003,16 +1003,16 @@
       "strands": "+/-",
       "n_atomic_clashes": 0,
       "pfm_ov": 2.0,
-      "bal_clash": true,
-      "bal_status": "body_clash",
-      "str_clash": true,
-      "str_status": "body_clash",
+      "bal_clash": false,
+      "bal_status": "compatible",
+      "str_clash": false,
+      "str_status": "compatible",
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 97.22,
-      "diff_c6": 8.739,
-      "diff_c10": 4.024
+      "phi_ov": 103.17,
+      "diff_c6": 2.749,
+      "diff_c10": 2.076
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -1025,16 +1025,16 @@
       "strands": "+/-",
       "n_atomic_clashes": 3,
       "pfm_ov": 1.0,
-      "bal_clash": true,
-      "bal_status": "body_clash",
-      "str_clash": true,
-      "str_status": "body_clash",
+      "bal_clash": false,
+      "bal_status": "compatible",
+      "str_clash": false,
+      "str_status": "compatible",
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 131.5,
-      "diff_c6": 9.539,
-      "diff_c10": 4.266
+      "phi_ov": 137.45,
+      "diff_c6": 1.824,
+      "diff_c10": 1.574
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -1047,16 +1047,16 @@
       "strands": "+/-",
       "n_atomic_clashes": 50,
       "pfm_ov": 0.0,
-      "bal_clash": true,
-      "bal_status": "body_clash",
-      "str_clash": true,
-      "str_status": "body_clash",
+      "bal_clash": false,
+      "bal_status": "compatible",
+      "str_clash": false,
+      "str_status": "compatible",
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 165.79,
-      "diff_c6": 8.768,
-      "diff_c10": 3.951
+      "phi_ov": 158.65,
+      "diff_c6": 0.743,
+      "diff_c10": 1.041
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -1076,9 +1076,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 117.44,
-      "diff_c6": 2.919,
-      "diff_c10": 1.481
+      "phi_ov": 110.05,
+      "diff_c6": 0.032,
+      "diff_c10": 0.502
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -1098,9 +1098,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 83.15,
-      "diff_c6": 1.013,
-      "diff_c10": 0.582
+      "phi_ov": 75.76,
+      "diff_c6": 0.004,
+      "diff_c10": 0.354
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -1120,9 +1120,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 48.87,
-      "diff_c6": 0.214,
-      "diff_c10": 0.256
+      "phi_ov": 41.48,
+      "diff_c6": 0.0,
+      "diff_c10": 0.222
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -1142,9 +1142,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 14.58,
-      "diff_c6": 0.024,
-      "diff_c10": 0.101
+      "phi_ov": 7.19,
+      "diff_c6": 0.0,
+      "diff_c10": 0.121
     },
     {
       "name": "NFAT+FOS/JUN (ARRE2)",
@@ -1164,8 +1164,8 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 45.79,
-      "diff_c6": 0.002,
+      "phi_ov": 51.74,
+      "diff_c6": 0.0,
       "diff_c10": 0.066
     },
     {
@@ -1186,9 +1186,9 @@
       "opp_grv_bp": 2,
       "grv_cl_bp": 0,
       "dna_ov": 3.57,
-      "phi_ov": 12.51,
-      "diff_c6": 0.978,
-      "diff_c10": 1.695
+      "phi_ov": 12.69,
+      "diff_c6": 0.981,
+      "diff_c10": 2.558
     },
     {
       "name": "PBX1+HOXA9",
@@ -1208,9 +1208,9 @@
       "opp_grv_bp": 3,
       "grv_cl_bp": 5,
       "dna_ov": 6.38,
-      "phi_ov": 112.5,
-      "diff_c6": 10.053,
-      "diff_c10": 8.417
+      "phi_ov": 112.71,
+      "diff_c6": 10.087,
+      "diff_c10": 10.629
     },
     {
       "name": "PBX1+HOXA9",
@@ -1230,9 +1230,9 @@
       "opp_grv_bp": 2,
       "grv_cl_bp": 5,
       "dna_ov": 7.57,
-      "phi_ov": 149.65,
-      "diff_c6": 13.817,
-      "diff_c10": 9.774
+      "phi_ov": 149.83,
+      "diff_c6": 13.833,
+      "diff_c10": 13.467
     },
     {
       "name": "PBX1+HOXA9",
@@ -1252,9 +1252,9 @@
       "opp_grv_bp": 3,
       "grv_cl_bp": 5,
       "dna_ov": 6.57,
-      "phi_ov": 115.36,
-      "diff_c6": 10.532,
-      "diff_c10": 7.697
+      "phi_ov": 115.54,
+      "diff_c6": 10.537,
+      "diff_c10": 10.95
     },
     {
       "name": "PBX1+HOXA9",
@@ -1274,9 +1274,9 @@
       "opp_grv_bp": 3,
       "grv_cl_bp": 3,
       "dna_ov": 5.57,
-      "phi_ov": 81.08,
-      "diff_c6": 6.43,
-      "diff_c10": 4.942
+      "phi_ov": 81.26,
+      "diff_c6": 6.433,
+      "diff_c10": 7.405
     },
     {
       "name": "PBX1+HOXA9",
@@ -1296,9 +1296,9 @@
       "opp_grv_bp": 3,
       "grv_cl_bp": 1,
       "dna_ov": 4.57,
-      "phi_ov": 46.79,
-      "diff_c6": 3.069,
-      "diff_c10": 2.943
+      "phi_ov": 46.97,
+      "diff_c6": 3.072,
+      "diff_c10": 4.272
     },
     {
       "name": "PBX1+HOXA9",
@@ -1319,8 +1319,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 2.57,
       "phi_ov": 0.0,
-      "diff_c6": 0.34,
-      "diff_c10": 1.555
+      "diff_c6": 0.342,
+      "diff_c10": 2.154
     },
     {
       "name": "PBX1+HOXA9",
@@ -1340,9 +1340,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 1.57,
-      "phi_ov": 26.78,
+      "phi_ov": 26.99,
       "diff_c6": 0.425,
-      "diff_c10": 1.461
+      "diff_c10": 2.06
     },
     {
       "name": "PBX1+HOXA9",
@@ -1362,9 +1362,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.57,
-      "phi_ov": 61.07,
-      "diff_c6": 0.382,
-      "diff_c10": 1.316
+      "phi_ov": 61.28,
+      "diff_c6": 0.379,
+      "diff_c10": 1.792
     },
     {
       "name": "PBX1+HOXA9",
@@ -1384,9 +1384,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 95.36,
-      "diff_c6": 0.196,
-      "diff_c10": 1.113
+      "phi_ov": 95.57,
+      "diff_c6": 0.194,
+      "diff_c10": 1.468
     },
     {
       "name": "PBX1+HOXA9",
@@ -1406,9 +1406,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 160.88,
+      "phi_ov": 161.16,
       "diff_c6": 0.016,
-      "diff_c10": 0.734
+      "diff_c10": 0.968
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1428,9 +1428,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 7.95,
-      "diff_c6": 0.199,
-      "diff_c10": 0.615
+      "phi_ov": 7.96,
+      "diff_c6": 0.201,
+      "diff_c10": 1.064
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1450,9 +1450,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 53.57,
+      "phi_ov": 53.64,
       "diff_c6": 0.0,
-      "diff_c10": 0.215
+      "diff_c10": 0.359
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1472,9 +1472,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 122.14,
+      "phi_ov": 122.21,
       "diff_c6": 0.006,
-      "diff_c10": 0.348
+      "diff_c10": 0.609
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1494,9 +1494,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 110.8,
-      "diff_c6": 0.03,
-      "diff_c10": 0.481
+      "phi_ov": 110.81,
+      "diff_c6": 0.031,
+      "diff_c10": 0.742
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1516,9 +1516,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 76.52,
-      "diff_c6": 0.1,
-      "diff_c10": 0.515
+      "phi_ov": 76.53,
+      "diff_c6": 0.101,
+      "diff_c10": 0.849
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1538,9 +1538,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 42.23,
-      "diff_c6": 0.204,
-      "diff_c10": 0.597
+      "phi_ov": 42.24,
+      "diff_c6": 0.206,
+      "diff_c10": 0.985
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1561,8 +1561,8 @@
       "grv_cl_bp": 0,
       "dna_ov": 0.9,
       "phi_ov": 0.0,
-      "diff_c6": 0.038,
-      "diff_c10": 0.679
+      "diff_c6": 0.039,
+      "diff_c10": 1.005
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1584,7 +1584,7 @@
       "dna_ov": 1.9,
       "phi_ov": 0.0,
       "diff_c6": 0.041,
-      "diff_c10": 0.565
+      "diff_c10": 1.215
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1604,9 +1604,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 1,
       "dna_ov": 2.9,
-      "phi_ov": 2.14,
-      "diff_c6": 0.582,
-      "diff_c10": 1.719
+      "phi_ov": 2.21,
+      "diff_c6": 0.586,
+      "diff_c10": 2.108
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1626,9 +1626,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 2,
       "dna_ov": 3.9,
-      "phi_ov": 36.43,
-      "diff_c6": 2.679,
-      "diff_c10": 1.633
+      "phi_ov": 36.5,
+      "diff_c6": 2.69,
+      "diff_c10": 4.07
     },
     {
       "name": "RXRA+RARA (DR5)",
@@ -1648,9 +1648,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 4,
       "dna_ov": 5.9,
-      "phi_ov": 105.0,
-      "diff_c6": 10.403,
-      "diff_c10": 4.736
+      "phi_ov": 105.07,
+      "diff_c6": 10.425,
+      "diff_c10": 9.769
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -1670,9 +1670,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 30.35,
+      "phi_ov": 30.41,
       "diff_c6": 0.002,
-      "diff_c10": 0.216
+      "diff_c10": 0.405
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -1692,9 +1692,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 31.17,
-      "diff_c6": 1.307,
-      "diff_c10": 1.058
+      "phi_ov": 31.19,
+      "diff_c6": 1.312,
+      "diff_c10": 1.508
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -1714,9 +1714,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 99.74,
-      "diff_c6": 1.244,
-      "diff_c10": 0.973
+      "phi_ov": 99.76,
+      "diff_c6": 1.255,
+      "diff_c10": 1.31
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -1736,9 +1736,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 124.96,
-      "diff_c6": 0.537,
-      "diff_c10": 0.683
+      "phi_ov": 124.97,
+      "diff_c6": 0.543,
+      "diff_c10": 0.969
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -1758,9 +1758,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 98.92,
-      "diff_c6": 0.123,
-      "diff_c10": 0.394
+      "phi_ov": 98.98,
+      "diff_c6": 0.124,
+      "diff_c10": 0.701
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -1780,9 +1780,9 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 64.64,
+      "phi_ov": 64.7,
       "diff_c6": 0.018,
-      "diff_c10": 0.346
+      "diff_c10": 0.535
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -1804,7 +1804,7 @@
       "dna_ov": 0.0,
       "phi_ov": 0.0,
       "diff_c6": 0.0,
-      "diff_c10": 0.209
+      "diff_c10": 0.281
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -1826,7 +1826,7 @@
       "dna_ov": 0.0,
       "phi_ov": 0.0,
       "diff_c6": 0.0,
-      "diff_c10": 0.085
+      "diff_c10": 0.157
     },
     {
       "name": "RXRA+THRB (DR4)",
@@ -1868,7 +1868,7 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 14.02,
+      "phi_ov": 14.04,
       "diff_c6": 0.0,
       "diff_c10": 0.052
     },
@@ -1890,7 +1890,7 @@
       "opp_grv_bp": 0,
       "grv_cl_bp": 0,
       "dna_ov": 0.0,
-      "phi_ov": 82.59,
+      "phi_ov": 82.61,
       "diff_c6": 0.0,
       "diff_c10": 0.039
     }

@@ -1,17 +1,17 @@
 Heterodimer              PDB  Chains  dG_ctr Str  | AtomCl | PFM_ov |        v03_bal |        v03_str | DiffC6 DiffC10
 --------------------------------------------------------------------------------------------------------------------
-SOX2+POU2F1 (FGF4)       1GT0 D-C      +10.5 -/+  |      0 |    0.0 |     compatible |     compatible |   0.50    1.17
-SOX2+POU5F1 (UTF1)       6HT5 D-E       +7.5 -/+  |      0 |    3.0 |  contact_clash |  contact_clash |   4.43    3.58
-FOXO1+ETS1               4LG0 A-B      -11.0 -/-  |      0 |    0.0 |     compatible |     compatible |   0.06    0.40
-NFAT+FOS/JUN (ARRE2)     1A02 N-F      +11.0 +/-  |      0 |    0.0 |     body_clash |     body_clash |   5.95    2.70
-PBX1+HOXA9               1PUF B-A       +2.5 +/-  |      0 |    7.0 | opposite_groove_cooccupancy | opposite_groove_cooccupancy |   0.98    1.70
-RXRA+RARA (DR5)          1DSZ B-A       -7.0 +/+  |      0 |    2.0 |     compatible |     compatible |   0.20    0.62
-RXRA+THRB (DR4)          2NLL A-B      +13.0 +/-  |      0 |    0.0 |     compatible |     compatible |   0.00    0.22
+SOX2+POU2F1 (FGF4)       1GT0 D-C      +10.5 -/+  |      0 |    0.0 |     compatible |     compatible |   0.51    1.40
+SOX2+POU5F1 (UTF1)       6HT5 D-E       +7.5 -/+  |      0 |    3.0 |  contact_clash |  contact_clash |   4.45    4.15
+FOXO1+ETS1               4LG0 A-B      -11.0 -/-  |      0 |    0.0 |     compatible |     compatible |   0.06    0.67
+NFAT+FOS/JUN (ARRE2)     1A02 N-F      +11.0 +/-  |      0 |    0.0 |     compatible |     compatible |   0.19    0.69
+PBX1+HOXA9               1PUF B-A       +2.5 +/-  |      0 |    7.0 | opposite_groove_cooccupancy | opposite_groove_cooccupancy |   0.98    2.56
+RXRA+RARA (DR5)          1DSZ B-A       -7.0 +/+  |      0 |    2.0 |     compatible |     compatible |   0.20    1.06
+RXRA+THRB (DR4)          2NLL A-B      +13.0 +/-  |      0 |    0.0 |     compatible |     compatible |   0.00    0.40
 
 === HETERODIMER BENCHMARK (n_complexes=7, pos=27, neg=42) ===
   Baseline 1a: 1D PFM overlap >=1bp      | Sens= 70.4% (19/27) | Spec= 64.3% (27/42) | NativeHetOK= 57.1% (4/7) | F1= 62.3%
   Baseline 1b: 1D PFM overlap >=3bp      | Sens= 51.9% (14/27) | Spec= 76.2% (32/42) | NativeHetOK= 71.4% (5/7) | F1= 54.9%
   Baseline 2:  1D DNA-contact >=2bp      | Sens= 51.9% (14/27) | Spec= 88.1% (37/42) | NativeHetOK= 71.4% (5/7) | F1= 60.9%
-  PFMC2 v0.3 Hybrid (balanced)           | Sens= 59.3% (16/27) | Spec= 85.7% (36/42) | NativeHetOK= 71.4% (5/7) | F1= 65.3%
-  PFMC2 v0.3 Hybrid (strict)             | Sens= 55.6% (15/27) | Spec= 85.7% (36/42) | NativeHetOK= 71.4% (5/7) | F1= 62.5%
-  Continuous differentiable AUROC: Diff C=6 body = 0.795, Diff C=10 dual-shell = 0.776
+  PFMC2 v0.3 Hybrid (balanced)           | Sens= 55.6% (15/27) | Spec= 90.5% (38/42) | NativeHetOK= 85.7% (6/7) | F1= 65.2%
+  PFMC2 v0.3 Hybrid (strict)             | Sens= 51.9% (14/27) | Spec= 90.5% (38/42) | NativeHetOK= 85.7% (6/7) | F1= 62.2%
+  Continuous differentiable AUROC: Diff C=6 body = 0.809, Diff C=10 dual-shell = 0.795

@@ -42,28 +42,28 @@
     },
     {
       "name": "PFMC2 v0.3 Hybrid (balanced)",
-      "sens": 86.38,
-      "spec": 79.04,
+      "sens": 87.04,
+      "spec": 80.07,
       "native_ok": 60.34,
-      "f1": 83.6,
-      "tp": 260,
+      "f1": 84.38,
+      "tp": 262,
       "pos": 301,
-      "tn": 230,
+      "tn": 233,
       "neg": 291,
       "nat_ok": 35,
       "nat": 58
     },
     {
       "name": "PFMC2 v0.3 Hybrid (strict)",
-      "sens": 74.09,
+      "sens": 74.75,
       "spec": 89.69,
-      "native_ok": 72.41,
-      "f1": 80.51,
-      "tp": 223,
+      "native_ok": 68.97,
+      "f1": 80.94,
+      "tp": 225,
       "pos": 301,
       "tn": 261,
       "neg": 291,
-      "nat_ok": 42,
+      "nat_ok": 40,
       "nat": 58
     }
   ],
@@ -82,9 +82,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.567,
-      "phi_ov": 78.76,
-      "r_ov": 23.54
+      "body_ov": 0.406,
+      "phi_ov": 78.93,
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -102,7 +102,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 23.54
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -120,7 +120,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 23.54
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -137,8 +137,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 19.2,
-      "r_ov": 23.54
+      "phi_ov": 19.32,
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -155,8 +155,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 53.49,
-      "r_ov": 23.54
+      "phi_ov": 53.6,
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -173,8 +173,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 87.77,
-      "r_ov": 23.54
+      "phi_ov": 87.89,
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -190,9 +190,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.567,
-      "phi_ov": 44.48,
-      "r_ov": 23.54
+      "body_ov": 1.406,
+      "phi_ov": 44.64,
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -208,9 +208,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.169,
-      "body_ov": 2.567,
-      "phi_ov": 10.19,
-      "r_ov": 23.54
+      "body_ov": 2.406,
+      "phi_ov": 10.36,
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -226,9 +226,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.169,
-      "body_ov": 3.567,
+      "body_ov": 3.406,
       "phi_ov": 0.0,
-      "r_ov": 23.54
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -244,9 +244,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 2.169,
-      "body_ov": 4.567,
+      "body_ov": 4.406,
       "phi_ov": 0.0,
-      "r_ov": 23.54
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -262,9 +262,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 4.169,
-      "body_ov": 6.567,
+      "body_ov": 6.406,
       "phi_ov": 0.0,
-      "r_ov": 23.54
+      "r_ov": 22.29
     },
     {
       "tf": "AR",
@@ -280,9 +280,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.16,
-      "body_ov": 0.123,
-      "phi_ov": 94.95,
-      "r_ov": 23.89
+      "body_ov": 0.0,
+      "phi_ov": 95.0,
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -298,9 +298,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 6.16,
-      "body_ov": 6.123,
+      "body_ov": 5.927,
       "phi_ov": 0.0,
-      "r_ov": 23.89
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -316,9 +316,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 4.16,
-      "body_ov": 4.123,
+      "body_ov": 3.927,
       "phi_ov": 0.0,
-      "r_ov": 23.89
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -334,9 +334,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 3.16,
-      "body_ov": 3.123,
+      "body_ov": 2.927,
       "phi_ov": 0.0,
-      "r_ov": 23.89
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -352,9 +352,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.16,
-      "body_ov": 2.123,
-      "phi_ov": 26.38,
-      "r_ov": 23.89
+      "body_ov": 1.927,
+      "phi_ov": 26.43,
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -370,9 +370,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.16,
-      "body_ov": 1.123,
-      "phi_ov": 60.67,
-      "r_ov": 23.89
+      "body_ov": 0.927,
+      "phi_ov": 60.71,
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -389,8 +389,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 76.44,
-      "r_ov": 23.89
+      "phi_ov": 76.57,
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -407,8 +407,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 42.15,
-      "r_ov": 23.89
+      "phi_ov": 42.29,
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -425,8 +425,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 7.87,
-      "r_ov": 23.89
+      "phi_ov": 8.0,
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -444,7 +444,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 23.89
+      "r_ov": 22.75
     },
     {
       "tf": "AR",
@@ -462,7 +462,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 23.89
+      "r_ov": 22.75
     },
     {
       "tf": "CREB1",
@@ -478,9 +478,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 2.042,
-      "body_ov": 6.144,
-      "phi_ov": 9.39,
-      "r_ov": 49.06
+      "body_ov": 2.629,
+      "phi_ov": 0.0,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -496,9 +496,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.144,
-      "phi_ov": 163.68,
-      "r_ov": 49.06
+      "body_ov": 0.0,
+      "phi_ov": 149.62,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -508,15 +508,15 @@
       "shift": -4,
       "n_atomic_clashes_2_5A": 0,
       "pfm_overlap_bp": 5,
-      "pred_balanced": true,
-      "pred_balanced_status": "body_clash",
-      "pred_strict": true,
-      "pred_strict_status": "body_clash",
+      "pred_balanced": false,
+      "pred_balanced_status": "compatible",
+      "pred_strict": false,
+      "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 2.144,
-      "phi_ov": 110.2,
-      "r_ov": 49.06
+      "body_ov": 0.0,
+      "phi_ov": 120.3,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -526,15 +526,15 @@
       "shift": -3,
       "n_atomic_clashes_2_5A": 0,
       "pfm_overlap_bp": 6,
-      "pred_balanced": true,
-      "pred_balanced_status": "body_clash",
-      "pred_strict": true,
-      "pred_strict_status": "body_clash",
+      "pred_balanced": false,
+      "pred_balanced_status": "compatible",
+      "pred_strict": false,
+      "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 3.144,
-      "phi_ov": 75.92,
-      "r_ov": 49.06
+      "body_ov": 0.0,
+      "phi_ov": 86.01,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -544,15 +544,15 @@
       "shift": -2,
       "n_atomic_clashes_2_5A": 0,
       "pfm_overlap_bp": 7,
-      "pred_balanced": true,
-      "pred_balanced_status": "body_clash",
-      "pred_strict": true,
-      "pred_strict_status": "body_clash",
+      "pred_balanced": false,
+      "pred_balanced_status": "compatible",
+      "pred_strict": false,
+      "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.042,
-      "body_ov": 4.144,
-      "phi_ov": 41.63,
-      "r_ov": 49.06
+      "body_ov": 0.629,
+      "phi_ov": 51.73,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -562,15 +562,15 @@
       "shift": -1,
       "n_atomic_clashes_2_5A": 0,
       "pfm_overlap_bp": 8,
-      "pred_balanced": false,
-      "pred_balanced_status": "compatible",
+      "pred_balanced": true,
+      "pred_balanced_status": "groove_clash",
       "pred_strict": false,
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 1.042,
-      "body_ov": 5.144,
-      "phi_ov": 7.35,
-      "r_ov": 49.06
+      "body_ov": 1.629,
+      "phi_ov": 17.44,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -586,9 +586,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 3.042,
-      "body_ov": 7.144,
-      "phi_ov": 43.68,
-      "r_ov": 49.06
+      "body_ov": 3.629,
+      "phi_ov": 29.62,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -604,9 +604,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 4.042,
-      "body_ov": 7.412,
-      "phi_ov": 77.97,
-      "r_ov": 49.06
+      "body_ov": 4.629,
+      "phi_ov": 63.91,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -622,9 +622,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 4.622,
-      "body_ov": 7.053,
-      "phi_ov": 112.25,
-      "r_ov": 49.06
+      "body_ov": 5.629,
+      "phi_ov": 98.19,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -640,9 +640,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 4.622,
-      "body_ov": 6.053,
-      "phi_ov": 146.54,
-      "r_ov": 49.06
+      "body_ov": 6.256,
+      "phi_ov": 132.48,
+      "r_ov": 19.66
     },
     {
       "tf": "CREB1",
@@ -658,9 +658,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 4.622,
-      "body_ov": 4.053,
-      "phi_ov": 127.35,
-      "r_ov": 49.06
+      "body_ov": 4.866,
+      "phi_ov": 137.44,
+      "r_ov": 19.66
     },
     {
       "tf": "DMRT1",
@@ -677,7 +677,7 @@
       "groove_clash_bp": 1,
       "dna_ov": 1.472,
       "body_ov": 1.665,
-      "phi_ov": 164.03,
+      "phi_ov": 164.0,
       "r_ov": 19.88
     },
     {
@@ -694,8 +694,8 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 5.967,
-      "body_ov": 4.801,
-      "phi_ov": 152.05,
+      "body_ov": 4.727,
+      "phi_ov": 152.08,
       "r_ov": 19.88
     },
     {
@@ -713,7 +713,7 @@
       "groove_clash_bp": 2,
       "dna_ov": 5.472,
       "body_ov": 5.665,
-      "phi_ov": 110.36,
+      "phi_ov": 110.37,
       "r_ov": 19.88
     },
     {
@@ -731,7 +731,7 @@
       "groove_clash_bp": 2,
       "dna_ov": 4.472,
       "body_ov": 4.665,
-      "phi_ov": 110.36,
+      "phi_ov": 110.37,
       "r_ov": 19.88
     },
     {
@@ -749,7 +749,7 @@
       "groove_clash_bp": 2,
       "dna_ov": 3.472,
       "body_ov": 3.665,
-      "phi_ov": 110.36,
+      "phi_ov": 110.37,
       "r_ov": 19.88
     },
     {
@@ -767,7 +767,7 @@
       "groove_clash_bp": 2,
       "dna_ov": 2.472,
       "body_ov": 2.665,
-      "phi_ov": 129.74,
+      "phi_ov": 129.72,
       "r_ov": 19.88
     },
     {
@@ -785,7 +785,7 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.472,
       "body_ov": 0.665,
-      "phi_ov": 198.32,
+      "phi_ov": 198.29,
       "r_ov": 19.88
     },
     {
@@ -803,7 +803,7 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 203.27,
+      "phi_ov": 203.28,
       "r_ov": 19.88
     },
     {
@@ -821,7 +821,7 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 203.27,
+      "phi_ov": 203.28,
       "r_ov": 19.88
     },
     {
@@ -839,7 +839,7 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 169.19,
+      "phi_ov": 169.23,
       "r_ov": 19.88
     },
     {
@@ -857,7 +857,7 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 110.36,
+      "phi_ov": 110.37,
       "r_ov": 19.88
     },
     {
@@ -874,9 +874,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.235,
-      "phi_ov": 90.35,
-      "r_ov": 23.53
+      "body_ov": 0.241,
+      "phi_ov": 90.12,
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -892,9 +892,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 4.3,
-      "body_ov": 6.235,
+      "body_ov": 6.241,
       "phi_ov": 0.0,
-      "r_ov": 23.53
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -910,9 +910,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 2.3,
-      "body_ov": 4.235,
+      "body_ov": 4.241,
       "phi_ov": 0.0,
-      "r_ov": 23.53
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -928,9 +928,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.3,
-      "body_ov": 3.235,
+      "body_ov": 3.241,
       "phi_ov": 0.0,
-      "r_ov": 23.53
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -946,9 +946,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.3,
-      "body_ov": 2.235,
-      "phi_ov": 21.78,
-      "r_ov": 23.53
+      "body_ov": 2.241,
+      "phi_ov": 21.55,
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -964,9 +964,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.235,
-      "phi_ov": 56.07,
-      "r_ov": 23.53
+      "body_ov": 1.241,
+      "phi_ov": 55.83,
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -983,8 +983,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 73.58,
-      "r_ov": 23.53
+      "phi_ov": 73.61,
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -1001,8 +1001,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 39.3,
-      "r_ov": 23.53
+      "phi_ov": 39.32,
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -1019,8 +1019,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 5.01,
-      "r_ov": 23.53
+      "phi_ov": 5.04,
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -1038,7 +1038,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 23.53
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -1056,7 +1056,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 23.53
+      "r_ov": 23.18
     },
     {
       "tf": "ESR1",
@@ -1072,9 +1072,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.324,
-      "phi_ov": 88.89,
-      "r_ov": 23.11
+      "body_ov": 0.328,
+      "phi_ov": 88.99,
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1090,9 +1090,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 4.358,
-      "body_ov": 6.324,
+      "body_ov": 6.328,
       "phi_ov": 0.0,
-      "r_ov": 23.11
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1108,9 +1108,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 2.358,
-      "body_ov": 4.324,
+      "body_ov": 4.328,
       "phi_ov": 0.0,
-      "r_ov": 23.11
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1126,9 +1126,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.358,
-      "body_ov": 3.324,
+      "body_ov": 3.328,
       "phi_ov": 0.0,
-      "r_ov": 23.11
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1144,9 +1144,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.358,
-      "body_ov": 2.324,
-      "phi_ov": 20.32,
-      "r_ov": 23.11
+      "body_ov": 2.328,
+      "phi_ov": 20.42,
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1162,9 +1162,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.324,
-      "phi_ov": 54.6,
-      "r_ov": 23.11
+      "body_ov": 1.328,
+      "phi_ov": 54.71,
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1181,8 +1181,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 75.96,
-      "r_ov": 23.11
+      "phi_ov": 76.06,
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1199,8 +1199,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 41.68,
-      "r_ov": 23.11
+      "phi_ov": 41.77,
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1217,8 +1217,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 7.39,
-      "r_ov": 23.11
+      "phi_ov": 7.48,
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1236,7 +1236,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 23.11
+      "r_ov": 22.94
     },
     {
       "tf": "ESR1",
@@ -1254,7 +1254,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 23.11
+      "r_ov": 22.94
     },
     {
       "tf": "ESRRA",
@@ -1270,9 +1270,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 4.971,
-      "body_ov": 7.019,
-      "phi_ov": 41.77,
-      "r_ov": 22.37
+      "body_ov": 7.026,
+      "phi_ov": 41.8,
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1288,9 +1288,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 6.744,
-      "body_ov": 6.925,
-      "phi_ov": 50.63,
-      "r_ov": 22.37
+      "body_ov": 6.94,
+      "phi_ov": 50.68,
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1306,9 +1306,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 8.548,
-      "body_ov": 8.925,
-      "phi_ov": 119.2,
-      "r_ov": 22.37
+      "body_ov": 8.94,
+      "phi_ov": 119.25,
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1324,9 +1324,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 7.971,
-      "body_ov": 9.858,
-      "phi_ov": 133.75,
-      "r_ov": 22.37
+      "body_ov": 9.87,
+      "phi_ov": 133.79,
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1342,9 +1342,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 6.971,
-      "body_ov": 9.019,
-      "phi_ov": 110.34,
-      "r_ov": 22.37
+      "body_ov": 9.026,
+      "phi_ov": 110.37,
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1360,9 +1360,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 5.971,
-      "body_ov": 8.019,
-      "phi_ov": 76.05,
-      "r_ov": 22.37
+      "body_ov": 8.026,
+      "phi_ov": 76.08,
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1378,9 +1378,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 3.971,
-      "body_ov": 6.019,
-      "phi_ov": 7.48,
-      "r_ov": 22.37
+      "body_ov": 6.026,
+      "phi_ov": 7.51,
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1396,9 +1396,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 2.971,
-      "body_ov": 5.019,
+      "body_ov": 5.026,
       "phi_ov": 0.0,
-      "r_ov": 22.37
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1414,9 +1414,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.971,
-      "body_ov": 4.019,
+      "body_ov": 4.026,
       "phi_ov": 0.0,
-      "r_ov": 22.37
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1432,9 +1432,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.971,
-      "body_ov": 3.019,
-      "phi_ov": 33.49,
-      "r_ov": 22.37
+      "body_ov": 3.026,
+      "phi_ov": 33.54,
+      "r_ov": 22.08
     },
     {
       "tf": "ESRRA",
@@ -1450,9 +1450,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.019,
-      "phi_ov": 102.06,
-      "r_ov": 22.37
+      "body_ov": 1.026,
+      "phi_ov": 102.11,
+      "r_ov": 22.08
     },
     {
       "tf": "ETS1",
@@ -1468,9 +1468,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.144,
-      "phi_ov": 64.35,
-      "r_ov": 46.6
+      "body_ov": 1.238,
+      "phi_ov": 68.83,
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1486,9 +1486,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 4,
       "dna_ov": 5.04,
-      "body_ov": 7.144,
-      "phi_ov": 0.0,
-      "r_ov": 46.6
+      "body_ov": 7.238,
+      "phi_ov": 4.69,
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1504,9 +1504,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 3.04,
-      "body_ov": 5.144,
+      "body_ov": 5.238,
       "phi_ov": 0.0,
-      "r_ov": 46.6
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1522,9 +1522,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 2.04,
-      "body_ov": 4.144,
+      "body_ov": 4.238,
       "phi_ov": 0.0,
-      "r_ov": 46.6
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1540,9 +1540,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.04,
-      "body_ov": 3.144,
-      "phi_ov": 0.0,
-      "r_ov": 46.6
+      "body_ov": 3.238,
+      "phi_ov": 0.26,
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1558,9 +1558,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.04,
-      "body_ov": 2.144,
-      "phi_ov": 30.06,
-      "r_ov": 46.6
+      "body_ov": 2.238,
+      "phi_ov": 34.55,
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1576,9 +1576,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.144,
-      "phi_ov": 98.64,
-      "r_ov": 46.6
+      "body_ov": 0.238,
+      "phi_ov": 103.12,
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1595,8 +1595,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 85.48,
-      "r_ov": 46.6
+      "phi_ov": 90.4,
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1613,8 +1613,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 51.19,
-      "r_ov": 46.6
+      "phi_ov": 56.11,
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1631,8 +1631,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 16.91,
-      "r_ov": 46.6
+      "phi_ov": 21.83,
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1650,7 +1650,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 46.6
+      "r_ov": 24.61
     },
     {
       "tf": "ETS1",
@@ -1666,9 +1666,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 2.294,
-      "phi_ov": 39.07,
-      "r_ov": 51.57
+      "body_ov": 2.053,
+      "phi_ov": 43.88,
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1686,7 +1686,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 51.57
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1704,7 +1704,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 51.57
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1721,8 +1721,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 19.69,
-      "r_ov": 51.57
+      "phi_ov": 24.16,
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1738,9 +1738,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.294,
-      "phi_ov": 53.98,
-      "r_ov": 51.57
+      "body_ov": 0.053,
+      "phi_ov": 58.45,
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1756,9 +1756,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.294,
-      "phi_ov": 73.36,
-      "r_ov": 51.57
+      "body_ov": 1.053,
+      "phi_ov": 78.17,
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1774,9 +1774,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.259,
-      "body_ov": 3.294,
-      "phi_ov": 4.79,
-      "r_ov": 51.57
+      "body_ov": 3.053,
+      "phi_ov": 9.6,
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1792,9 +1792,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.259,
-      "body_ov": 4.294,
+      "body_ov": 4.053,
       "phi_ov": 0.0,
-      "r_ov": 51.57
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1810,9 +1810,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 2.259,
-      "body_ov": 5.294,
+      "body_ov": 5.053,
       "phi_ov": 0.0,
-      "r_ov": 51.57
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1828,9 +1828,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 3.259,
-      "body_ov": 6.294,
+      "body_ov": 6.053,
       "phi_ov": 0.0,
-      "r_ov": 51.57
+      "r_ov": 28.12
     },
     {
       "tf": "ETS1",
@@ -1846,9 +1846,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 5.259,
-      "body_ov": 8.294,
+      "body_ov": 8.053,
       "phi_ov": 0.0,
-      "r_ov": 51.57
+      "r_ov": 28.12
     },
     {
       "tf": "FOXC2",
@@ -2062,9 +2062,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 5.544,
-      "body_ov": 4.44,
+      "body_ov": 4.859,
       "phi_ov": 0.0,
-      "r_ov": 43.65
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2081,8 +2081,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 32.28,
-      "r_ov": 43.65
+      "phi_ov": 47.1,
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2098,9 +2098,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.544,
-      "body_ov": 0.44,
-      "phi_ov": 100.85,
-      "r_ov": 43.65
+      "body_ov": 0.859,
+      "phi_ov": 115.67,
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2116,9 +2116,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 2.544,
-      "body_ov": 1.44,
-      "phi_ov": 83.85,
-      "r_ov": 43.65
+      "body_ov": 1.859,
+      "phi_ov": 90.29,
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2134,9 +2134,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 3.544,
-      "body_ov": 2.44,
-      "phi_ov": 49.57,
-      "r_ov": 43.65
+      "body_ov": 2.859,
+      "phi_ov": 56.0,
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2148,13 +2148,13 @@
       "pfm_overlap_bp": 9,
       "pred_balanced": true,
       "pred_balanced_status": "groove_clash",
-      "pred_strict": false,
-      "pred_strict_status": "opposite_groove_cooccupancy",
+      "pred_strict": true,
+      "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 4.544,
-      "body_ov": 3.44,
-      "phi_ov": 15.28,
-      "r_ov": 43.65
+      "body_ov": 3.859,
+      "phi_ov": 21.72,
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2170,9 +2170,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 6.544,
-      "body_ov": 5.44,
+      "body_ov": 5.859,
       "phi_ov": 0.0,
-      "r_ov": 43.65
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2188,9 +2188,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 6.34,
-      "body_ov": 6.44,
+      "body_ov": 6.859,
       "phi_ov": 0.0,
-      "r_ov": 43.65
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2206,9 +2206,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 3,
       "dna_ov": 5.34,
-      "body_ov": 7.44,
+      "body_ov": 7.859,
       "phi_ov": 0.0,
-      "r_ov": 43.65
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2224,9 +2224,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 4.34,
-      "body_ov": 8.44,
-      "phi_ov": 15.14,
-      "r_ov": 43.65
+      "body_ov": 7.409,
+      "phi_ov": 29.95,
+      "r_ov": 28.08
     },
     {
       "tf": "GRHL1",
@@ -2242,9 +2242,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 2.34,
-      "body_ov": 9.39,
-      "phi_ov": 83.71,
-      "r_ov": 43.65
+      "body_ov": 5.409,
+      "phi_ov": 98.53,
+      "r_ov": 28.08
     },
     {
       "tf": "HNF1A",
@@ -2256,13 +2256,13 @@
       "pfm_overlap_bp": 15,
       "pred_balanced": true,
       "pred_balanced_status": "groove_clash",
-      "pred_strict": false,
-      "pred_strict_status": "opposite_groove_cooccupancy",
+      "pred_strict": true,
+      "pred_strict_status": "groove_clash",
       "groove_clash_bp": 7,
       "dna_ov": 13.138,
-      "body_ov": 12.051,
-      "phi_ov": 14.83,
-      "r_ov": 31.28
+      "body_ov": 12.171,
+      "phi_ov": 25.12,
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2278,9 +2278,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 7,
       "dna_ov": 7.138,
-      "body_ov": 6.051,
-      "phi_ov": 78.6,
-      "r_ov": 31.28
+      "body_ov": 6.171,
+      "phi_ov": 80.2,
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2296,9 +2296,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 5,
       "dna_ov": 9.138,
-      "body_ov": 8.051,
-      "phi_ov": 10.02,
-      "r_ov": 31.28
+      "body_ov": 8.171,
+      "phi_ov": 11.63,
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2314,9 +2314,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 10.138,
-      "body_ov": 9.051,
+      "body_ov": 9.171,
       "phi_ov": 0.0,
-      "r_ov": 31.28
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2332,9 +2332,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 5,
       "dna_ov": 11.138,
-      "body_ov": 10.051,
+      "body_ov": 10.171,
       "phi_ov": 0.0,
-      "r_ov": 31.28
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2350,9 +2350,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 6,
       "dna_ov": 12.138,
-      "body_ov": 11.051,
+      "body_ov": 11.171,
       "phi_ov": 0.0,
-      "r_ov": 31.28
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2368,9 +2368,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 14.138,
-      "body_ov": 13.051,
-      "phi_ov": 49.12,
-      "r_ov": 31.28
+      "body_ov": 13.171,
+      "phi_ov": 59.41,
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2386,9 +2386,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 14.464,
-      "body_ov": 14.051,
-      "phi_ov": 83.4,
-      "r_ov": 31.28
+      "body_ov": 14.171,
+      "phi_ov": 93.69,
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2404,9 +2404,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 13.584,
-      "body_ov": 13.771,
-      "phi_ov": 117.69,
-      "r_ov": 31.28
+      "body_ov": 13.955,
+      "phi_ov": 124.51,
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2422,9 +2422,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 12.584,
-      "body_ov": 12.771,
-      "phi_ov": 95.74,
-      "r_ov": 31.28
+      "body_ov": 12.955,
+      "phi_ov": 97.34,
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2440,9 +2440,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 10.584,
-      "body_ov": 10.771,
-      "phi_ov": 27.17,
-      "r_ov": 31.28
+      "body_ov": 10.955,
+      "phi_ov": 28.77,
+      "r_ov": 21.91
     },
     {
       "tf": "HNF1A",
@@ -2458,9 +2458,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 5,
       "dna_ov": 13.306,
-      "body_ov": 11.96,
-      "phi_ov": 4.04,
-      "r_ov": 29.19
+      "body_ov": 12.103,
+      "phi_ov": 9.15,
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2476,9 +2476,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.306,
-      "body_ov": 5.96,
-      "phi_ov": 70.67,
-      "r_ov": 29.19
+      "body_ov": 6.103,
+      "phi_ov": 72.16,
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2494,9 +2494,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 5,
       "dna_ov": 9.306,
-      "body_ov": 7.96,
-      "phi_ov": 2.1,
-      "r_ov": 29.19
+      "body_ov": 8.103,
+      "phi_ov": 3.59,
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2512,9 +2512,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 10.306,
-      "body_ov": 8.96,
+      "body_ov": 9.103,
       "phi_ov": 0.0,
-      "r_ov": 29.19
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2530,9 +2530,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 3,
       "dna_ov": 11.306,
-      "body_ov": 9.96,
+      "body_ov": 10.103,
       "phi_ov": 0.0,
-      "r_ov": 29.19
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2548,9 +2548,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 12.306,
-      "body_ov": 10.96,
+      "body_ov": 11.103,
       "phi_ov": 0.0,
-      "r_ov": 29.19
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2566,9 +2566,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 14.306,
-      "body_ov": 12.96,
-      "phi_ov": 38.33,
-      "r_ov": 29.19
+      "body_ov": 13.103,
+      "phi_ov": 43.43,
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2584,9 +2584,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 15.23,
-      "body_ov": 13.96,
-      "phi_ov": 72.62,
-      "r_ov": 29.19
+      "body_ov": 14.103,
+      "phi_ov": 77.72,
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2602,9 +2602,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 15.025,
-      "body_ov": 13.984,
-      "phi_ov": 96.77,
-      "r_ov": 29.19
+      "body_ov": 14.127,
+      "phi_ov": 99.17,
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2620,9 +2620,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 14.025,
-      "body_ov": 12.984,
-      "phi_ov": 87.81,
-      "r_ov": 29.19
+      "body_ov": 13.127,
+      "phi_ov": 89.31,
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2638,9 +2638,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 12.025,
-      "body_ov": 10.984,
-      "phi_ov": 19.24,
-      "r_ov": 29.19
+      "body_ov": 11.127,
+      "phi_ov": 20.74,
+      "r_ov": 21.17
     },
     {
       "tf": "HNF1A",
@@ -2656,9 +2656,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 6,
       "dna_ov": 13.03,
-      "body_ov": 12.003,
+      "body_ov": 12.168,
       "phi_ov": 0.0,
-      "r_ov": 33.44
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2674,9 +2674,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 7.03,
-      "body_ov": 6.003,
-      "phi_ov": 77.53,
-      "r_ov": 33.44
+      "body_ov": 6.168,
+      "phi_ov": 78.61,
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2692,9 +2692,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 5,
       "dna_ov": 9.03,
-      "body_ov": 8.003,
-      "phi_ov": 8.96,
-      "r_ov": 33.44
+      "body_ov": 8.168,
+      "phi_ov": 10.04,
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2710,9 +2710,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 10.03,
-      "body_ov": 9.003,
+      "body_ov": 9.168,
       "phi_ov": 0.0,
-      "r_ov": 33.44
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2728,9 +2728,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 11.03,
-      "body_ov": 10.003,
+      "body_ov": 10.168,
       "phi_ov": 0.0,
-      "r_ov": 33.44
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2746,9 +2746,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 5,
       "dna_ov": 12.03,
-      "body_ov": 11.003,
+      "body_ov": 11.168,
       "phi_ov": 0.0,
-      "r_ov": 33.44
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2764,9 +2764,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 7,
       "dna_ov": 14.03,
-      "body_ov": 13.003,
-      "phi_ov": 23.68,
-      "r_ov": 33.44
+      "body_ov": 13.168,
+      "phi_ov": 28.68,
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2782,9 +2782,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 15.001,
-      "body_ov": 14.003,
-      "phi_ov": 57.96,
-      "r_ov": 33.44
+      "body_ov": 14.168,
+      "phi_ov": 62.96,
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2800,9 +2800,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 14.031,
-      "body_ov": 13.589,
-      "phi_ov": 92.25,
-      "r_ov": 33.44
+      "body_ov": 13.723,
+      "phi_ov": 97.25,
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2818,9 +2818,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 9,
       "dna_ov": 13.031,
-      "body_ov": 12.589,
-      "phi_ov": 94.67,
-      "r_ov": 33.44
+      "body_ov": 12.723,
+      "phi_ov": 95.75,
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2836,9 +2836,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 11.031,
-      "body_ov": 10.589,
-      "phi_ov": 26.1,
-      "r_ov": 33.44
+      "body_ov": 10.723,
+      "phi_ov": 27.18,
+      "r_ov": 22.37
     },
     {
       "tf": "HNF1A",
@@ -2854,9 +2854,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 13.137,
-      "body_ov": 11.868,
-      "phi_ov": 0.0,
-      "r_ov": 32.87
+      "body_ov": 12.032,
+      "phi_ov": 5.07,
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -2872,9 +2872,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 11.384,
-      "body_ov": 10.869,
-      "phi_ov": 19.09,
-      "r_ov": 32.87
+      "body_ov": 11.109,
+      "phi_ov": 22.14,
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -2890,9 +2890,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 8,
       "dna_ov": 13.384,
-      "body_ov": 12.869,
-      "phi_ov": 87.66,
-      "r_ov": 32.87
+      "body_ov": 13.109,
+      "phi_ov": 90.72,
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -2908,9 +2908,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 7,
       "dna_ov": 14.384,
-      "body_ov": 13.869,
-      "phi_ov": 99.73,
-      "r_ov": 32.87
+      "body_ov": 14.109,
+      "phi_ov": 105.05,
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -2926,9 +2926,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 7,
       "dna_ov": 15.097,
-      "body_ov": 13.868,
-      "phi_ov": 65.45,
-      "r_ov": 32.87
+      "body_ov": 14.032,
+      "phi_ov": 73.64,
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -2944,9 +2944,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 14.137,
-      "body_ov": 12.868,
-      "phi_ov": 31.16,
-      "r_ov": 32.87
+      "body_ov": 13.032,
+      "phi_ov": 39.36,
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -2962,9 +2962,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 3,
       "dna_ov": 12.137,
-      "body_ov": 10.868,
+      "body_ov": 11.032,
       "phi_ov": 0.0,
-      "r_ov": 32.87
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -2980,9 +2980,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 3,
       "dna_ov": 11.137,
-      "body_ov": 9.868,
+      "body_ov": 10.032,
       "phi_ov": 0.0,
-      "r_ov": 32.87
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -2998,9 +2998,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 10.137,
-      "body_ov": 8.868,
+      "body_ov": 9.032,
       "phi_ov": 0.0,
-      "r_ov": 32.87
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -3016,9 +3016,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 5,
       "dna_ov": 9.137,
-      "body_ov": 7.868,
-      "phi_ov": 1.95,
-      "r_ov": 32.87
+      "body_ov": 8.032,
+      "phi_ov": 5.0,
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -3034,9 +3034,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.137,
-      "body_ov": 5.868,
-      "phi_ov": 70.52,
-      "r_ov": 32.87
+      "body_ov": 6.032,
+      "phi_ov": 73.57,
+      "r_ov": 22.33
     },
     {
       "tf": "HNF1A",
@@ -3048,13 +3048,13 @@
       "pfm_overlap_bp": 15,
       "pred_balanced": true,
       "pred_balanced_status": "groove_clash",
-      "pred_strict": false,
-      "pred_strict_status": "opposite_groove_cooccupancy",
+      "pred_strict": true,
+      "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 13.29,
-      "body_ov": 11.656,
-      "phi_ov": 13.81,
-      "r_ov": 27.42
+      "body_ov": 11.785,
+      "phi_ov": 16.48,
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3070,9 +3070,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.29,
-      "body_ov": 5.656,
-      "phi_ov": 68.43,
-      "r_ov": 27.42
+      "body_ov": 5.785,
+      "phi_ov": 69.9,
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3088,9 +3088,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 9.29,
-      "body_ov": 7.656,
-      "phi_ov": 0.0,
-      "r_ov": 27.42
+      "body_ov": 7.785,
+      "phi_ov": 1.33,
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3106,9 +3106,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 10.29,
-      "body_ov": 8.656,
+      "body_ov": 8.785,
       "phi_ov": 0.0,
-      "r_ov": 27.42
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3124,9 +3124,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 11.29,
-      "body_ov": 9.656,
+      "body_ov": 9.785,
       "phi_ov": 0.0,
-      "r_ov": 27.42
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3142,9 +3142,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 12.29,
-      "body_ov": 10.656,
+      "body_ov": 10.785,
       "phi_ov": 0.0,
-      "r_ov": 27.42
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3160,9 +3160,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 14.29,
-      "body_ov": 12.656,
-      "phi_ov": 48.09,
-      "r_ov": 27.42
+      "body_ov": 12.785,
+      "phi_ov": 50.77,
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3178,9 +3178,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 7,
       "dna_ov": 14.917,
-      "body_ov": 13.656,
-      "phi_ov": 82.38,
-      "r_ov": 27.42
+      "body_ov": 13.785,
+      "phi_ov": 85.05,
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3196,9 +3196,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 7,
       "dna_ov": 13.917,
-      "body_ov": 14.532,
-      "phi_ov": 105.29,
-      "r_ov": 27.42
+      "body_ov": 14.652,
+      "phi_ov": 106.36,
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3214,9 +3214,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 12.917,
-      "body_ov": 13.532,
-      "phi_ov": 85.57,
-      "r_ov": 27.42
+      "body_ov": 13.652,
+      "phi_ov": 87.04,
+      "r_ov": 21.35
     },
     {
       "tf": "HNF1A",
@@ -3232,9 +3232,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 10.917,
-      "body_ov": 11.532,
-      "phi_ov": 17.0,
-      "r_ov": 27.42
+      "body_ov": 11.652,
+      "phi_ov": 18.47,
+      "r_ov": 21.35
     },
     {
       "tf": "HNF4A",
@@ -3250,9 +3250,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.396,
-      "body_ov": 1.761,
-      "phi_ov": 26.82,
-      "r_ov": 17.22
+      "body_ov": 1.777,
+      "phi_ov": 27.23,
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3268,9 +3268,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.396,
-      "body_ov": 7.761,
-      "phi_ov": 91.7,
-      "r_ov": 17.22
+      "body_ov": 7.777,
+      "phi_ov": 92.02,
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3286,9 +3286,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 5.396,
-      "body_ov": 5.761,
-      "phi_ov": 23.13,
-      "r_ov": 17.22
+      "body_ov": 5.777,
+      "phi_ov": 23.44,
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3304,9 +3304,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 4.396,
-      "body_ov": 4.761,
+      "body_ov": 4.777,
       "phi_ov": 0.0,
-      "r_ov": 17.22
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3322,9 +3322,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 3.396,
-      "body_ov": 3.761,
+      "body_ov": 3.777,
       "phi_ov": 0.0,
-      "r_ov": 17.22
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3340,9 +3340,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 2.396,
-      "body_ov": 2.761,
+      "body_ov": 2.777,
       "phi_ov": 0.0,
-      "r_ov": 17.22
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3358,9 +3358,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.396,
-      "body_ov": 0.761,
-      "phi_ov": 61.11,
-      "r_ov": 17.22
+      "body_ov": 0.777,
+      "phi_ov": 61.52,
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3377,8 +3377,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 95.4,
-      "r_ov": 17.22
+      "phi_ov": 95.81,
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3395,8 +3395,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 120.29,
-      "r_ov": 17.22
+      "phi_ov": 120.82,
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3413,8 +3413,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 108.84,
-      "r_ov": 17.22
+      "phi_ov": 109.16,
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3431,8 +3431,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 40.27,
-      "r_ov": 17.22
+      "phi_ov": 40.59,
+      "r_ov": 16.79
     },
     {
       "tf": "HNF4A",
@@ -3448,9 +3448,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.382,
-      "body_ov": 8.445,
-      "phi_ov": 93.89,
-      "r_ov": 60.84
+      "body_ov": 4.88,
+      "phi_ov": 93.06,
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3466,9 +3466,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 6.382,
-      "body_ov": 10.976,
-      "phi_ov": 31.17,
-      "r_ov": 60.84
+      "body_ov": 8.272,
+      "phi_ov": 66.69,
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3484,9 +3484,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 3,
       "dna_ov": 4.382,
-      "body_ov": 10.976,
+      "body_ov": 8.272,
       "phi_ov": 0.0,
-      "r_ov": 60.84
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3502,9 +3502,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 3.382,
-      "body_ov": 10.976,
+      "body_ov": 7.88,
       "phi_ov": 0.0,
-      "r_ov": 60.84
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3520,9 +3520,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 2.382,
-      "body_ov": 10.445,
-      "phi_ov": 32.69,
-      "r_ov": 60.84
+      "body_ov": 6.88,
+      "phi_ov": 24.49,
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3538,9 +3538,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.382,
-      "body_ov": 9.445,
-      "phi_ov": 66.97,
-      "r_ov": 60.84
+      "body_ov": 5.88,
+      "phi_ov": 58.77,
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3556,9 +3556,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 7.445,
-      "phi_ov": 93.89,
-      "r_ov": 60.84
+      "body_ov": 3.88,
+      "phi_ov": 127.35,
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3574,9 +3574,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 6.445,
-      "phi_ov": 93.89,
-      "r_ov": 60.84
+      "body_ov": 2.88,
+      "phi_ov": 132.1,
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3586,15 +3586,15 @@
       "shift": 3,
       "n_atomic_clashes_2_5A": 0,
       "pfm_overlap_bp": 13,
-      "pred_balanced": true,
-      "pred_balanced_status": "body_clash",
-      "pred_strict": true,
-      "pred_strict_status": "body_clash",
+      "pred_balanced": false,
+      "pred_balanced_status": "compatible",
+      "pred_strict": false,
+      "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 5.445,
-      "phi_ov": 82.6,
-      "r_ov": 60.84
+      "body_ov": 1.88,
+      "phi_ov": 118.12,
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3604,15 +3604,15 @@
       "shift": 4,
       "n_atomic_clashes_2_5A": 0,
       "pfm_overlap_bp": 12,
-      "pred_balanced": true,
-      "pred_balanced_status": "body_clash",
-      "pred_strict": true,
-      "pred_strict_status": "body_clash",
+      "pred_balanced": false,
+      "pred_balanced_status": "compatible",
+      "pred_strict": false,
+      "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 4.445,
-      "phi_ov": 48.31,
-      "r_ov": 60.84
+      "body_ov": 0.88,
+      "phi_ov": 83.84,
+      "r_ov": 19.7
     },
     {
       "tf": "HNF4A",
@@ -3628,9 +3628,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 2.445,
-      "phi_ov": 0.0,
-      "r_ov": 60.84
+      "body_ov": 0.0,
+      "phi_ov": 15.26,
+      "r_ov": 19.7
     },
     {
       "tf": "HSF1",
@@ -3646,9 +3646,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 6.291,
-      "body_ov": 4.672,
+      "body_ov": 4.873,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3664,9 +3664,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.147,
-      "body_ov": 8.177,
-      "phi_ov": 48.72,
-      "r_ov": 27.37
+      "body_ov": 8.215,
+      "phi_ov": 49.43,
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3682,9 +3682,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 6,
       "dna_ov": 8.347,
-      "body_ov": 8.177,
+      "body_ov": 8.215,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3700,9 +3700,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 5,
       "dna_ov": 8.347,
-      "body_ov": 7.672,
+      "body_ov": 7.873,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3718,9 +3718,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 5,
       "dna_ov": 8.291,
-      "body_ov": 6.672,
+      "body_ov": 6.873,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3736,9 +3736,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 7.291,
-      "body_ov": 5.672,
+      "body_ov": 5.873,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3754,9 +3754,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 5.291,
-      "body_ov": 3.672,
-      "phi_ov": 17.62,
-      "r_ov": 27.37
+      "body_ov": 3.873,
+      "phi_ov": 18.56,
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3772,9 +3772,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.291,
-      "body_ov": 2.672,
-      "phi_ov": 51.91,
-      "r_ov": 27.37
+      "body_ov": 2.873,
+      "phi_ov": 52.85,
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3790,9 +3790,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.291,
-      "body_ov": 1.672,
-      "phi_ov": 86.19,
-      "r_ov": 27.37
+      "body_ov": 1.873,
+      "phi_ov": 87.14,
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3808,9 +3808,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.291,
-      "body_ov": 0.672,
-      "phi_ov": 65.86,
-      "r_ov": 27.37
+      "body_ov": 0.873,
+      "phi_ov": 66.57,
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3828,7 +3828,7 @@
       "dna_ov": 0.291,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.18
     },
     {
       "tf": "HSF1",
@@ -3844,9 +3844,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 8.239,
-      "body_ov": 6.945,
-      "phi_ov": 0.74,
-      "r_ov": 25.53
+      "body_ov": 7.105,
+      "phi_ov": 1.34,
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -3862,9 +3862,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 5,
       "dna_ov": 6.316,
-      "body_ov": 5.53,
+      "body_ov": 5.594,
       "phi_ov": 0.0,
-      "r_ov": 25.53
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -3880,9 +3880,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 8.316,
-      "body_ov": 7.53,
-      "phi_ov": 61.96,
-      "r_ov": 25.53
+      "body_ov": 7.594,
+      "phi_ov": 63.8,
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -3898,9 +3898,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 9.316,
-      "body_ov": 8.147,
-      "phi_ov": 95.22,
-      "r_ov": 25.53
+      "body_ov": 8.321,
+      "phi_ov": 96.68,
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -3916,9 +3916,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 9.697,
-      "body_ov": 8.147,
-      "phi_ov": 69.31,
-      "r_ov": 25.53
+      "body_ov": 8.321,
+      "phi_ov": 69.91,
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -3934,9 +3934,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 9.239,
-      "body_ov": 7.945,
-      "phi_ov": 35.02,
-      "r_ov": 25.53
+      "body_ov": 8.105,
+      "phi_ov": 35.63,
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -3952,9 +3952,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 7.239,
-      "body_ov": 5.945,
+      "body_ov": 6.105,
       "phi_ov": 0.0,
-      "r_ov": 25.53
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -3970,9 +3970,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 6.239,
-      "body_ov": 4.945,
+      "body_ov": 5.105,
       "phi_ov": 0.0,
-      "r_ov": 25.53
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -3988,9 +3988,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 5.239,
-      "body_ov": 3.945,
+      "body_ov": 4.105,
       "phi_ov": 0.0,
-      "r_ov": 25.53
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -4006,9 +4006,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 4.239,
-      "body_ov": 2.945,
+      "body_ov": 3.105,
       "phi_ov": 0.0,
-      "r_ov": 25.53
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -4024,9 +4024,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.239,
-      "body_ov": 0.945,
-      "phi_ov": 44.82,
-      "r_ov": 25.53
+      "body_ov": 1.105,
+      "phi_ov": 46.66,
+      "r_ov": 23.31
     },
     {
       "tf": "HSF1",
@@ -4042,9 +4042,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 2.528,
-      "body_ov": 1.423,
+      "body_ov": 1.472,
       "phi_ov": 0.0,
-      "r_ov": 25.54
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4061,8 +4061,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 0.0,
-      "r_ov": 25.54
+      "phi_ov": 1.88,
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4079,8 +4079,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 68.26,
-      "r_ov": 25.54
+      "phi_ov": 70.45,
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4097,8 +4097,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 90.57,
-      "r_ov": 25.54
+      "phi_ov": 92.43,
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4115,8 +4115,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.528,
       "body_ov": 0.0,
-      "phi_ov": 58.36,
-      "r_ov": 25.54
+      "phi_ov": 59.01,
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4132,9 +4132,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 1.528,
-      "body_ov": 0.423,
-      "phi_ov": 24.07,
-      "r_ov": 25.54
+      "body_ov": 0.472,
+      "phi_ov": 24.73,
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4150,9 +4150,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 3.528,
-      "body_ov": 2.423,
+      "body_ov": 2.472,
       "phi_ov": 0.0,
-      "r_ov": 25.54
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4168,9 +4168,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 4,
       "dna_ov": 4.528,
-      "body_ov": 3.423,
+      "body_ov": 3.472,
       "phi_ov": 0.0,
-      "r_ov": 25.54
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4186,9 +4186,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 5,
       "dna_ov": 5.528,
-      "body_ov": 4.423,
+      "body_ov": 4.472,
       "phi_ov": 0.0,
-      "r_ov": 25.54
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4204,9 +4204,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 6,
       "dna_ov": 6.528,
-      "body_ov": 5.423,
+      "body_ov": 5.472,
       "phi_ov": 0.0,
-      "r_ov": 25.54
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4222,9 +4222,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.975,
-      "body_ov": 7.423,
-      "phi_ov": 51.12,
-      "r_ov": 25.54
+      "body_ov": 7.472,
+      "phi_ov": 53.3,
+      "r_ov": 23.32
     },
     {
       "tf": "HSF1",
@@ -4240,9 +4240,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.07,
-      "body_ov": 0.221,
-      "phi_ov": 84.27,
-      "r_ov": 27.37
+      "body_ov": 0.255,
+      "phi_ov": 85.78,
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4260,7 +4260,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4278,7 +4278,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4295,8 +4295,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 0.0,
-      "r_ov": 27.37
+      "phi_ov": 0.47,
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4313,8 +4313,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 32.95,
-      "r_ov": 27.37
+      "phi_ov": 34.76,
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4331,8 +4331,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.07,
       "body_ov": 0.0,
-      "phi_ov": 67.23,
-      "r_ov": 27.37
+      "phi_ov": 69.04,
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4348,9 +4348,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.07,
-      "body_ov": 1.221,
-      "phi_ov": 49.98,
-      "r_ov": 27.37
+      "body_ov": 1.255,
+      "phi_ov": 51.5,
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4366,9 +4366,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 3.07,
-      "body_ov": 2.221,
-      "phi_ov": 15.7,
-      "r_ov": 27.37
+      "body_ov": 2.255,
+      "phi_ov": 17.21,
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4384,9 +4384,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 4.07,
-      "body_ov": 3.221,
+      "body_ov": 3.255,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4402,9 +4402,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 5.07,
-      "body_ov": 4.221,
+      "body_ov": 4.255,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.28
     },
     {
       "tf": "HSF1",
@@ -4420,9 +4420,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 7.07,
-      "body_ov": 6.221,
+      "body_ov": 6.255,
       "phi_ov": 0.0,
-      "r_ov": 27.37
+      "r_ov": 25.28
     },
     {
       "tf": "HSF5",
@@ -4438,9 +4438,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 3.023,
-      "body_ov": 3.429,
-      "phi_ov": 0.41,
-      "r_ov": 22.4
+      "body_ov": 3.521,
+      "phi_ov": 0.73,
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4457,8 +4457,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 48.18,
-      "r_ov": 22.4
+      "phi_ov": 50.37,
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4476,7 +4476,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 22.4
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4492,9 +4492,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.023,
-      "body_ov": 0.429,
+      "body_ov": 0.521,
       "phi_ov": 0.0,
-      "r_ov": 22.4
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4510,9 +4510,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.023,
-      "body_ov": 1.429,
+      "body_ov": 1.521,
       "phi_ov": 0.0,
-      "r_ov": 22.4
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4528,9 +4528,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 2.023,
-      "body_ov": 2.429,
+      "body_ov": 2.521,
       "phi_ov": 0.0,
-      "r_ov": 22.4
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4546,9 +4546,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 4.023,
-      "body_ov": 4.429,
-      "phi_ov": 34.7,
-      "r_ov": 22.4
+      "body_ov": 4.521,
+      "phi_ov": 35.02,
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4564,9 +4564,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 5.023,
-      "body_ov": 5.429,
-      "phi_ov": 68.98,
-      "r_ov": 22.4
+      "body_ov": 5.521,
+      "phi_ov": 69.31,
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4582,9 +4582,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 6.023,
-      "body_ov": 6.429,
-      "phi_ov": 90.94,
-      "r_ov": 22.4
+      "body_ov": 6.521,
+      "phi_ov": 93.03,
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4600,9 +4600,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 7.023,
-      "body_ov": 7.404,
-      "phi_ov": 65.32,
-      "r_ov": 22.4
+      "body_ov": 7.428,
+      "phi_ov": 67.52,
+      "r_ov": 20.93
     },
     {
       "tf": "HSF5",
@@ -4618,9 +4618,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 6,
       "dna_ov": 5.655,
-      "body_ov": 5.988,
+      "body_ov": 6.046,
       "phi_ov": 0.0,
-      "r_ov": 22.4
+      "r_ov": 20.93
     },
     {
       "tf": "IRF3",
@@ -4636,9 +4636,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 5.87,
-      "body_ov": 3.866,
+      "body_ov": 3.903,
       "phi_ov": 0.0,
-      "r_ov": 27.74
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4654,9 +4654,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 11.87,
-      "body_ov": 9.866,
-      "phi_ov": 98.54,
-      "r_ov": 27.74
+      "body_ov": 9.903,
+      "phi_ov": 99.0,
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4672,9 +4672,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 9.87,
-      "body_ov": 7.866,
-      "phi_ov": 30.48,
-      "r_ov": 27.74
+      "body_ov": 7.903,
+      "phi_ov": 30.84,
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4690,9 +4690,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 8.87,
-      "body_ov": 6.866,
+      "body_ov": 6.903,
       "phi_ov": 0.0,
-      "r_ov": 27.74
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4708,9 +4708,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 7.87,
-      "body_ov": 5.866,
+      "body_ov": 5.903,
       "phi_ov": 0.0,
-      "r_ov": 27.74
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4726,9 +4726,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 6.87,
-      "body_ov": 4.866,
+      "body_ov": 4.903,
       "phi_ov": 0.0,
-      "r_ov": 27.74
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4744,9 +4744,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 4.87,
-      "body_ov": 2.866,
-      "phi_ov": 17.42,
-      "r_ov": 27.74
+      "body_ov": 2.903,
+      "phi_ov": 17.94,
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4762,9 +4762,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.87,
-      "body_ov": 1.866,
-      "phi_ov": 51.71,
-      "r_ov": 27.74
+      "body_ov": 1.903,
+      "phi_ov": 52.22,
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4780,9 +4780,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.87,
-      "body_ov": 0.866,
-      "phi_ov": 85.99,
-      "r_ov": 27.74
+      "body_ov": 0.903,
+      "phi_ov": 86.51,
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4799,8 +4799,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 1.87,
       "body_ov": 0.0,
-      "phi_ov": 98.54,
-      "r_ov": 27.74
+      "phi_ov": 99.0,
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4817,8 +4817,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 47.62,
-      "r_ov": 27.74
+      "phi_ov": 47.99,
+      "r_ov": 24.7
     },
     {
       "tf": "IRF3",
@@ -4835,8 +4835,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.151,
       "body_ov": 0.0,
-      "phi_ov": 59.69,
-      "r_ov": 26.91
+      "phi_ov": 60.5,
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -4852,9 +4852,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 6.151,
-      "body_ov": 4.357,
+      "body_ov": 4.41,
       "phi_ov": 0.0,
-      "r_ov": 26.91
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -4870,9 +4870,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 4.151,
-      "body_ov": 2.357,
+      "body_ov": 2.41,
       "phi_ov": 0.0,
-      "r_ov": 26.91
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -4888,9 +4888,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.151,
-      "body_ov": 1.357,
-      "phi_ov": 25.84,
-      "r_ov": 26.91
+      "body_ov": 1.41,
+      "phi_ov": 26.2,
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -4906,9 +4906,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.151,
-      "body_ov": 0.357,
-      "phi_ov": 60.12,
-      "r_ov": 26.91
+      "body_ov": 0.41,
+      "phi_ov": 60.48,
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -4925,8 +4925,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 1.151,
       "body_ov": 0.0,
-      "phi_ov": 89.85,
-      "r_ov": 26.91
+      "phi_ov": 90.55,
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -4943,8 +4943,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 25.41,
-      "r_ov": 26.91
+      "phi_ov": 26.21,
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -4962,7 +4962,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 26.91
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -4980,7 +4980,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 26.91
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -4998,7 +4998,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 26.91
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -5016,7 +5016,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 26.91
+      "r_ov": 25.55
     },
     {
       "tf": "IRF3",
@@ -5032,9 +5032,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 6.771,
-      "body_ov": 5.078,
+      "body_ov": 5.124,
       "phi_ov": 0.0,
-      "r_ov": 26.46
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5050,9 +5050,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 9,
       "dna_ov": 12.316,
-      "body_ov": 10.374,
-      "phi_ov": 77.78,
-      "r_ov": 26.46
+      "body_ov": 10.419,
+      "phi_ov": 78.04,
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5068,9 +5068,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 10.771,
-      "body_ov": 9.078,
-      "phi_ov": 81.43,
-      "r_ov": 26.46
+      "body_ov": 9.124,
+      "phi_ov": 82.29,
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5086,9 +5086,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 9.771,
-      "body_ov": 8.078,
-      "phi_ov": 47.15,
-      "r_ov": 26.46
+      "body_ov": 8.124,
+      "phi_ov": 48.0,
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5104,9 +5104,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 8.771,
-      "body_ov": 7.078,
-      "phi_ov": 12.86,
-      "r_ov": 26.46
+      "body_ov": 7.124,
+      "phi_ov": 13.72,
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5122,9 +5122,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 7.771,
-      "body_ov": 6.078,
+      "body_ov": 6.124,
       "phi_ov": 0.0,
-      "r_ov": 26.46
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5140,9 +5140,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 5.771,
-      "body_ov": 4.078,
+      "body_ov": 4.124,
       "phi_ov": 0.0,
-      "r_ov": 26.46
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5158,9 +5158,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 4.771,
-      "body_ov": 3.078,
+      "body_ov": 3.124,
       "phi_ov": 0.0,
-      "r_ov": 26.46
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5176,9 +5176,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.771,
-      "body_ov": 2.078,
-      "phi_ov": 26.35,
-      "r_ov": 26.46
+      "body_ov": 2.124,
+      "phi_ov": 26.61,
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5194,9 +5194,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.771,
-      "body_ov": 1.078,
-      "phi_ov": 60.64,
-      "r_ov": 26.46
+      "body_ov": 1.124,
+      "phi_ov": 60.89,
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5213,8 +5213,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.771,
       "body_ov": 0.0,
-      "phi_ov": 89.85,
-      "r_ov": 26.46
+      "phi_ov": 90.55,
+      "r_ov": 23.42
     },
     {
       "tf": "IRF3",
@@ -5230,9 +5230,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 6.553,
-      "body_ov": 4.374,
+      "body_ov": 4.418,
       "phi_ov": 0.0,
-      "r_ov": 27.19
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5248,9 +5248,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 9.82,
-      "body_ov": 9.41,
-      "phi_ov": 93.53,
-      "r_ov": 27.19
+      "body_ov": 9.599,
+      "phi_ov": 93.83,
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5266,9 +5266,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 9.917,
-      "body_ov": 8.374,
-      "phi_ov": 24.96,
-      "r_ov": 27.19
+      "body_ov": 8.418,
+      "phi_ov": 25.25,
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5284,9 +5284,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 3,
       "dna_ov": 9.553,
-      "body_ov": 7.374,
+      "body_ov": 7.418,
       "phi_ov": 0.0,
-      "r_ov": 27.19
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5302,9 +5302,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 8.553,
-      "body_ov": 6.374,
+      "body_ov": 6.418,
       "phi_ov": 0.0,
-      "r_ov": 27.19
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5320,9 +5320,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 7.553,
-      "body_ov": 5.374,
+      "body_ov": 5.418,
       "phi_ov": 0.0,
-      "r_ov": 27.19
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5338,9 +5338,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 5.553,
-      "body_ov": 3.374,
+      "body_ov": 3.418,
       "phi_ov": 0.0,
-      "r_ov": 27.19
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5356,9 +5356,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.553,
-      "body_ov": 2.374,
-      "phi_ov": 32.22,
-      "r_ov": 27.19
+      "body_ov": 2.418,
+      "phi_ov": 32.36,
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5374,9 +5374,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.553,
-      "body_ov": 1.374,
-      "phi_ov": 66.51,
-      "r_ov": 27.19
+      "body_ov": 1.418,
+      "phi_ov": 66.64,
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5392,9 +5392,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.553,
-      "body_ov": 0.374,
-      "phi_ov": 100.79,
-      "r_ov": 27.19
+      "body_ov": 0.418,
+      "phi_ov": 100.93,
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5411,8 +5411,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.553,
       "body_ov": 0.0,
-      "phi_ov": 42.1,
-      "r_ov": 27.19
+      "phi_ov": 42.4,
+      "r_ov": 25.23
     },
     {
       "tf": "IRF3",
@@ -5429,8 +5429,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 63.87,
-      "r_ov": 25.42
+      "phi_ov": 64.18,
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5446,9 +5446,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 5.851,
-      "body_ov": 4.025,
+      "body_ov": 4.093,
       "phi_ov": 0.0,
-      "r_ov": 25.42
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5464,9 +5464,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.851,
-      "body_ov": 2.025,
-      "phi_ov": 20.06,
-      "r_ov": 25.42
+      "body_ov": 2.093,
+      "phi_ov": 20.61,
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5482,9 +5482,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.851,
-      "body_ov": 1.025,
-      "phi_ov": 54.35,
-      "r_ov": 25.42
+      "body_ov": 1.093,
+      "phi_ov": 54.89,
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5500,9 +5500,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.851,
-      "body_ov": 0.025,
-      "phi_ov": 88.63,
-      "r_ov": 25.42
+      "body_ov": 0.093,
+      "phi_ov": 89.18,
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5519,8 +5519,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.851,
       "body_ov": 0.0,
-      "phi_ov": 98.15,
-      "r_ov": 25.42
+      "phi_ov": 98.47,
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5537,8 +5537,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 29.58,
-      "r_ov": 25.42
+      "phi_ov": 29.9,
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5556,7 +5556,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 25.42
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5574,7 +5574,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 25.42
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5592,7 +5592,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 25.42
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5609,8 +5609,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 2.92,
-      "r_ov": 25.42
+      "phi_ov": 3.46,
+      "r_ov": 22.36
     },
     {
       "tf": "IRF3",
@@ -5626,9 +5626,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 5.754,
-      "body_ov": 5.109,
+      "body_ov": 5.3,
       "phi_ov": 0.0,
-      "r_ov": 26.39
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5644,9 +5644,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 7,
       "dna_ov": 11.754,
-      "body_ov": 10.199,
-      "phi_ov": 96.76,
-      "r_ov": 26.39
+      "body_ov": 10.415,
+      "phi_ov": 97.24,
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5662,9 +5662,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 9.754,
-      "body_ov": 9.109,
-      "phi_ov": 62.12,
-      "r_ov": 26.39
+      "body_ov": 9.3,
+      "phi_ov": 62.2,
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5680,9 +5680,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 8.754,
-      "body_ov": 8.109,
-      "phi_ov": 27.84,
-      "r_ov": 26.39
+      "body_ov": 8.3,
+      "phi_ov": 27.92,
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5698,9 +5698,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 3,
       "dna_ov": 7.754,
-      "body_ov": 7.109,
+      "body_ov": 7.3,
       "phi_ov": 0.0,
-      "r_ov": 26.39
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5716,9 +5716,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 6.754,
-      "body_ov": 6.109,
+      "body_ov": 6.3,
       "phi_ov": 0.0,
-      "r_ov": 26.39
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5734,9 +5734,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 4.754,
-      "body_ov": 4.109,
+      "body_ov": 4.3,
       "phi_ov": 0.0,
-      "r_ov": 26.39
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5752,9 +5752,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 3.754,
-      "body_ov": 3.109,
-      "phi_ov": 11.05,
-      "r_ov": 26.39
+      "body_ov": 3.3,
+      "phi_ov": 11.53,
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5770,9 +5770,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.754,
-      "body_ov": 2.109,
-      "phi_ov": 45.33,
-      "r_ov": 26.39
+      "body_ov": 2.3,
+      "phi_ov": 45.81,
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5788,9 +5788,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.754,
-      "body_ov": 1.109,
-      "phi_ov": 79.62,
-      "r_ov": 26.39
+      "body_ov": 1.3,
+      "phi_ov": 80.1,
+      "r_ov": 23.33
     },
     {
       "tf": "IRF3",
@@ -5807,8 +5807,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 79.26,
-      "r_ov": 26.39
+      "phi_ov": 79.35,
+      "r_ov": 23.33
     },
     {
       "tf": "IRF4",
@@ -5824,9 +5824,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 7.674,
-      "body_ov": 5.554,
+      "body_ov": 5.627,
       "phi_ov": 0.0,
-      "r_ov": 26.11
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -5842,9 +5842,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 11.016,
-      "body_ov": 10.018,
-      "phi_ov": 103.39,
-      "r_ov": 26.11
+      "body_ov": 10.055,
+      "phi_ov": 103.76,
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -5860,9 +5860,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 11.674,
-      "body_ov": 9.554,
-      "phi_ov": 34.82,
-      "r_ov": 26.11
+      "body_ov": 9.627,
+      "phi_ov": 35.18,
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -5878,9 +5878,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 4,
       "dna_ov": 10.674,
-      "body_ov": 8.554,
-      "phi_ov": 0.53,
-      "r_ov": 26.11
+      "body_ov": 8.627,
+      "phi_ov": 0.9,
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -5896,9 +5896,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 9.674,
-      "body_ov": 7.554,
+      "body_ov": 7.627,
       "phi_ov": 0.0,
-      "r_ov": 26.11
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -5914,9 +5914,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 8.674,
-      "body_ov": 6.554,
+      "body_ov": 6.627,
       "phi_ov": 0.0,
-      "r_ov": 26.11
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -5932,9 +5932,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 6.674,
-      "body_ov": 4.554,
-      "phi_ov": 4.42,
-      "r_ov": 26.11
+      "body_ov": 4.627,
+      "phi_ov": 4.62,
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -5950,9 +5950,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 5.674,
-      "body_ov": 3.554,
-      "phi_ov": 38.71,
-      "r_ov": 26.11
+      "body_ov": 3.627,
+      "phi_ov": 38.91,
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -5968,9 +5968,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.674,
-      "body_ov": 2.554,
-      "phi_ov": 72.99,
-      "r_ov": 26.11
+      "body_ov": 2.627,
+      "phi_ov": 73.19,
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -5986,9 +5986,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.674,
-      "body_ov": 1.554,
-      "phi_ov": 106.46,
-      "r_ov": 26.11
+      "body_ov": 1.627,
+      "phi_ov": 106.73,
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -6005,8 +6005,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 1.674,
       "body_ov": 0.0,
-      "phi_ov": 51.96,
-      "r_ov": 26.11
+      "phi_ov": 52.33,
+      "r_ov": 23.06
     },
     {
       "tf": "IRF4",
@@ -6022,9 +6022,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 7.687,
-      "body_ov": 4.27,
+      "body_ov": 4.284,
       "phi_ov": 0.0,
-      "r_ov": 26.55
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6040,9 +6040,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 11.382,
-      "body_ov": 10.109,
-      "phi_ov": 103.04,
-      "r_ov": 26.55
+      "body_ov": 10.15,
+      "phi_ov": 103.21,
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6058,9 +6058,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 11.382,
-      "body_ov": 8.27,
-      "phi_ov": 34.47,
-      "r_ov": 26.55
+      "body_ov": 8.284,
+      "phi_ov": 34.64,
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6076,9 +6076,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 10.687,
-      "body_ov": 7.27,
-      "phi_ov": 0.18,
-      "r_ov": 26.55
+      "body_ov": 7.284,
+      "phi_ov": 0.36,
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6094,9 +6094,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 9.687,
-      "body_ov": 6.27,
+      "body_ov": 6.284,
       "phi_ov": 0.0,
-      "r_ov": 26.55
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6112,9 +6112,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 8.687,
-      "body_ov": 5.27,
+      "body_ov": 5.284,
       "phi_ov": 0.0,
-      "r_ov": 26.55
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6130,9 +6130,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 6.687,
-      "body_ov": 3.27,
-      "phi_ov": 7.02,
-      "r_ov": 26.55
+      "body_ov": 3.284,
+      "phi_ov": 7.08,
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6148,9 +6148,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 5.687,
-      "body_ov": 2.27,
-      "phi_ov": 41.31,
-      "r_ov": 26.55
+      "body_ov": 2.284,
+      "phi_ov": 41.37,
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6166,9 +6166,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.687,
-      "body_ov": 1.27,
-      "phi_ov": 75.59,
-      "r_ov": 26.55
+      "body_ov": 1.284,
+      "phi_ov": 75.65,
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6184,9 +6184,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.687,
-      "body_ov": 0.27,
-      "phi_ov": 105.65,
-      "r_ov": 26.55
+      "body_ov": 0.284,
+      "phi_ov": 105.85,
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6203,8 +6203,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 1.687,
       "body_ov": 0.0,
-      "phi_ov": 51.61,
-      "r_ov": 26.55
+      "phi_ov": 51.78,
+      "r_ov": 23.51
     },
     {
       "tf": "IRF4",
@@ -6220,9 +6220,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 6.515,
-      "body_ov": 4.017,
+      "body_ov": 4.057,
       "phi_ov": 0.0,
-      "r_ov": 25.42
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6239,8 +6239,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.515,
       "body_ov": 0.0,
-      "phi_ov": 52.72,
-      "r_ov": 25.42
+      "phi_ov": 53.07,
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6256,9 +6256,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.515,
-      "body_ov": 0.017,
-      "phi_ov": 104.65,
-      "r_ov": 25.42
+      "body_ov": 0.057,
+      "phi_ov": 104.9,
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6274,9 +6274,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.515,
-      "body_ov": 1.017,
-      "phi_ov": 72.26,
-      "r_ov": 25.42
+      "body_ov": 1.057,
+      "phi_ov": 72.77,
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6292,9 +6292,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.515,
-      "body_ov": 2.017,
-      "phi_ov": 37.97,
-      "r_ov": 25.42
+      "body_ov": 2.057,
+      "phi_ov": 38.49,
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6310,9 +6310,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 5.515,
-      "body_ov": 3.017,
-      "phi_ov": 3.68,
-      "r_ov": 25.42
+      "body_ov": 3.057,
+      "phi_ov": 4.2,
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6328,9 +6328,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 7.515,
-      "body_ov": 5.017,
+      "body_ov": 5.057,
       "phi_ov": 0.0,
-      "r_ov": 25.42
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6346,9 +6346,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 8.515,
-      "body_ov": 6.017,
+      "body_ov": 6.057,
       "phi_ov": 0.0,
-      "r_ov": 25.42
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6364,9 +6364,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 4,
       "dna_ov": 9.515,
-      "body_ov": 7.017,
-      "phi_ov": 1.29,
-      "r_ov": 25.42
+      "body_ov": 7.057,
+      "phi_ov": 1.64,
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6382,9 +6382,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 9.711,
-      "body_ov": 8.017,
-      "phi_ov": 35.58,
-      "r_ov": 25.42
+      "body_ov": 8.057,
+      "phi_ov": 35.93,
+      "r_ov": 22.0
     },
     {
       "tf": "IRF4",
@@ -6400,9 +6400,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 9.711,
-      "body_ov": 9.829,
-      "phi_ov": 104.15,
-      "r_ov": 25.42
+      "body_ov": 9.856,
+      "phi_ov": 104.5,
+      "r_ov": 22.0
     },
     {
       "tf": "MAX",
@@ -6418,9 +6418,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 7.222,
-      "body_ov": 8.364,
-      "phi_ov": 31.68,
-      "r_ov": 72.82
+      "body_ov": 8.855,
+      "phi_ov": 28.21,
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6436,9 +6436,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.222,
-      "body_ov": 2.453,
-      "phi_ov": 118.73,
-      "r_ov": 72.82
+      "body_ov": 3.324,
+      "phi_ov": 132.56,
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6454,9 +6454,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.222,
-      "body_ov": 4.453,
-      "phi_ov": 50.16,
-      "r_ov": 72.82
+      "body_ov": 5.324,
+      "phi_ov": 64.97,
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6468,13 +6468,13 @@
       "pfm_overlap_bp": 14,
       "pred_balanced": true,
       "pred_balanced_status": "contact_clash",
-      "pred_strict": false,
-      "pred_strict_status": "compatible",
+      "pred_strict": true,
+      "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.222,
-      "body_ov": 5.453,
-      "phi_ov": 15.87,
-      "r_ov": 72.82
+      "body_ov": 6.324,
+      "phi_ov": 30.69,
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6490,9 +6490,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 5.222,
-      "body_ov": 6.453,
+      "body_ov": 7.324,
       "phi_ov": 0.0,
-      "r_ov": 72.82
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6508,9 +6508,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 6.222,
-      "body_ov": 7.453,
+      "body_ov": 8.324,
       "phi_ov": 0.0,
-      "r_ov": 72.82
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6526,9 +6526,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 8.222,
-      "body_ov": 7.364,
-      "phi_ov": 65.96,
-      "r_ov": 72.82
+      "body_ov": 7.855,
+      "phi_ov": 62.5,
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6544,9 +6544,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 7.984,
-      "body_ov": 6.364,
-      "phi_ov": 100.25,
-      "r_ov": 72.82
+      "body_ov": 6.855,
+      "phi_ov": 96.79,
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6562,9 +6562,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 6.984,
-      "body_ov": 5.364,
-      "phi_ov": 131.43,
-      "r_ov": 72.82
+      "body_ov": 5.855,
+      "phi_ov": 131.07,
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6580,9 +6580,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 5.984,
-      "body_ov": 4.364,
-      "phi_ov": 131.43,
-      "r_ov": 72.82
+      "body_ov": 4.855,
+      "phi_ov": 132.56,
+      "r_ov": 22.51
     },
     {
       "tf": "MAX",
@@ -6598,9 +6598,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 3.984,
-      "body_ov": 2.364,
-      "phi_ov": 67.3,
-      "r_ov": 72.82
+      "body_ov": 2.855,
+      "phi_ov": 82.11,
+      "r_ov": 22.51
     },
     {
       "tf": "MEF2A",
@@ -6616,9 +6616,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.11,
-      "body_ov": 6.369,
-      "phi_ov": 82.95,
-      "r_ov": 35.45
+      "body_ov": 5.621,
+      "phi_ov": 86.83,
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6634,9 +6634,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 7.078,
-      "body_ov": 5.502,
-      "phi_ov": 0.0,
-      "r_ov": 35.45
+      "body_ov": 5.679,
+      "phi_ov": 7.17,
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6652,9 +6652,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 8.11,
-      "body_ov": 7.502,
-      "phi_ov": 66.44,
-      "r_ov": 35.45
+      "body_ov": 7.679,
+      "phi_ov": 75.74,
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6670,9 +6670,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 7.11,
-      "body_ov": 8.502,
-      "phi_ov": 100.73,
-      "r_ov": 35.45
+      "body_ov": 8.621,
+      "phi_ov": 110.02,
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6688,9 +6688,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 6.11,
-      "body_ov": 8.369,
-      "phi_ov": 135.01,
-      "r_ov": 35.45
+      "body_ov": 7.621,
+      "phi_ov": 144.31,
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6706,9 +6706,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 5.11,
-      "body_ov": 7.369,
-      "phi_ov": 117.24,
-      "r_ov": 35.45
+      "body_ov": 6.621,
+      "phi_ov": 121.12,
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6724,9 +6724,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.11,
-      "body_ov": 5.369,
-      "phi_ov": 48.66,
-      "r_ov": 35.45
+      "body_ov": 4.621,
+      "phi_ov": 52.55,
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6736,15 +6736,15 @@
       "shift": 2,
       "n_atomic_clashes_2_5A": 209,
       "pfm_overlap_bp": 10,
-      "pred_balanced": false,
-      "pred_balanced_status": "compatible",
+      "pred_balanced": true,
+      "pred_balanced_status": "contact_clash",
       "pred_strict": false,
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 2.11,
-      "body_ov": 4.369,
-      "phi_ov": 14.38,
-      "r_ov": 35.45
+      "body_ov": 3.621,
+      "phi_ov": 18.26,
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6760,9 +6760,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.11,
-      "body_ov": 3.369,
+      "body_ov": 2.621,
       "phi_ov": 0.0,
-      "r_ov": 35.45
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6778,9 +6778,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.11,
-      "body_ov": 2.369,
+      "body_ov": 1.621,
       "phi_ov": 0.0,
-      "r_ov": 35.45
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6796,9 +6796,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.369,
-      "phi_ov": 49.3,
-      "r_ov": 35.45
+      "body_ov": 0.0,
+      "phi_ov": 58.6,
+      "r_ov": 23.46
     },
     {
       "tf": "MEF2A",
@@ -6814,9 +6814,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.189,
-      "body_ov": 7.094,
-      "phi_ov": 72.92,
-      "r_ov": 33.06
+      "body_ov": 6.526,
+      "phi_ov": 74.58,
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6832,9 +6832,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.094,
-      "phi_ov": 28.09,
-      "r_ov": 33.06
+      "body_ov": 0.526,
+      "phi_ov": 42.85,
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6850,9 +6850,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 3.094,
+      "body_ov": 2.526,
       "phi_ov": 0.0,
-      "r_ov": 33.06
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6868,9 +6868,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 4.094,
+      "body_ov": 3.526,
       "phi_ov": 0.0,
-      "r_ov": 33.06
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6886,9 +6886,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 5.094,
-      "phi_ov": 4.35,
-      "r_ov": 33.06
+      "body_ov": 4.526,
+      "phi_ov": 6.01,
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6904,9 +6904,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.189,
-      "body_ov": 6.094,
-      "phi_ov": 38.64,
-      "r_ov": 33.06
+      "body_ov": 5.526,
+      "phi_ov": 40.29,
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6922,9 +6922,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 2.189,
-      "body_ov": 8.094,
-      "phi_ov": 107.21,
-      "r_ov": 33.06
+      "body_ov": 7.526,
+      "phi_ov": 108.86,
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6940,9 +6940,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 3.189,
-      "body_ov": 9.094,
-      "phi_ov": 113.8,
-      "r_ov": 33.06
+      "body_ov": 8.526,
+      "phi_ov": 128.57,
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6958,9 +6958,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 4.189,
-      "body_ov": 9.614,
-      "phi_ov": 79.52,
-      "r_ov": 33.06
+      "body_ov": 9.526,
+      "phi_ov": 94.28,
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6976,9 +6976,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 5.189,
-      "body_ov": 8.614,
-      "phi_ov": 45.23,
-      "r_ov": 33.06
+      "body_ov": 9.099,
+      "phi_ov": 60.0,
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -6994,9 +6994,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 7.189,
-      "body_ov": 6.614,
+      "body_ov": 7.099,
       "phi_ov": 0.0,
-      "r_ov": 33.06
+      "r_ov": 24.1
     },
     {
       "tf": "MEF2A",
@@ -7012,9 +7012,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.072,
-      "body_ov": 7.697,
-      "phi_ov": 67.59,
-      "r_ov": 35.05
+      "body_ov": 6.359,
+      "phi_ov": 69.25,
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7030,9 +7030,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.697,
-      "phi_ov": 22.97,
-      "r_ov": 35.05
+      "body_ov": 0.359,
+      "phi_ov": 28.31,
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7048,9 +7048,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 3.697,
+      "body_ov": 2.359,
       "phi_ov": 0.0,
-      "r_ov": 35.05
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7066,9 +7066,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 4.697,
+      "body_ov": 3.359,
       "phi_ov": 0.0,
-      "r_ov": 35.05
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7084,9 +7084,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.072,
-      "body_ov": 5.697,
-      "phi_ov": 0.0,
-      "r_ov": 35.05
+      "body_ov": 4.359,
+      "phi_ov": 0.68,
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7102,9 +7102,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.072,
-      "body_ov": 6.697,
-      "phi_ov": 33.3,
-      "r_ov": 35.05
+      "body_ov": 5.359,
+      "phi_ov": 34.97,
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7120,9 +7120,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.072,
-      "body_ov": 8.697,
-      "phi_ov": 101.87,
-      "r_ov": 35.05
+      "body_ov": 7.359,
+      "phi_ov": 103.54,
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7138,9 +7138,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.072,
-      "body_ov": 9.26,
-      "phi_ov": 108.68,
-      "r_ov": 35.05
+      "body_ov": 8.359,
+      "phi_ov": 114.02,
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7156,9 +7156,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 4.554,
-      "body_ov": 8.26,
-      "phi_ov": 74.4,
-      "r_ov": 35.05
+      "body_ov": 8.385,
+      "phi_ov": 79.74,
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7174,9 +7174,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 4.554,
-      "body_ov": 7.26,
-      "phi_ov": 40.11,
-      "r_ov": 35.05
+      "body_ov": 7.385,
+      "phi_ov": 45.45,
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7192,9 +7192,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 3.15,
-      "body_ov": 5.26,
+      "body_ov": 5.385,
       "phi_ov": 0.0,
-      "r_ov": 35.05
+      "r_ov": 26.23
     },
     {
       "tf": "MEF2A",
@@ -7210,9 +7210,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.166,
-      "body_ov": 7.03,
-      "phi_ov": 75.61,
-      "r_ov": 32.44
+      "body_ov": 6.519,
+      "phi_ov": 76.89,
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7228,9 +7228,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 7.166,
-      "body_ov": 6.536,
-      "phi_ov": 0.0,
-      "r_ov": 32.44
+      "body_ov": 7.066,
+      "phi_ov": 6.89,
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7246,9 +7246,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 5.166,
-      "body_ov": 8.536,
-      "phi_ov": 67.38,
-      "r_ov": 32.44
+      "body_ov": 9.066,
+      "phi_ov": 75.46,
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7264,9 +7264,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 4.166,
-      "body_ov": 9.536,
-      "phi_ov": 101.67,
-      "r_ov": 32.44
+      "body_ov": 9.519,
+      "phi_ov": 109.75,
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7282,9 +7282,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 3.166,
-      "body_ov": 9.03,
-      "phi_ov": 135.95,
-      "r_ov": 32.44
+      "body_ov": 8.519,
+      "phi_ov": 143.76,
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7300,9 +7300,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 2.166,
-      "body_ov": 8.03,
-      "phi_ov": 109.89,
-      "r_ov": 32.44
+      "body_ov": 7.519,
+      "phi_ov": 111.18,
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7318,9 +7318,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.166,
-      "body_ov": 6.03,
-      "phi_ov": 41.32,
-      "r_ov": 32.44
+      "body_ov": 5.519,
+      "phi_ov": 42.61,
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7336,9 +7336,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 5.03,
-      "phi_ov": 7.04,
-      "r_ov": 32.44
+      "body_ov": 4.519,
+      "phi_ov": 8.32,
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7354,9 +7354,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 4.03,
+      "body_ov": 3.519,
       "phi_ov": 0.0,
-      "r_ov": 32.44
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7372,9 +7372,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 3.03,
+      "body_ov": 2.519,
       "phi_ov": 0.0,
-      "r_ov": 32.44
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7390,9 +7390,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.03,
-      "phi_ov": 50.24,
-      "r_ov": 32.44
+      "body_ov": 0.519,
+      "phi_ov": 58.32,
+      "r_ov": 22.89
     },
     {
       "tf": "MEF2A",
@@ -7408,9 +7408,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.339,
-      "body_ov": 9.165,
-      "phi_ov": 75.14,
-      "r_ov": 32.35
+      "body_ov": 8.406,
+      "phi_ov": 77.02,
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7426,9 +7426,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 5.413,
-      "body_ov": 5.985,
+      "body_ov": 6.11,
       "phi_ov": 0.0,
-      "r_ov": 32.35
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7444,9 +7444,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 5.339,
-      "body_ov": 7.985,
-      "phi_ov": 56.26,
-      "r_ov": 32.35
+      "body_ov": 8.11,
+      "phi_ov": 63.75,
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7462,9 +7462,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 4.339,
-      "body_ov": 8.985,
-      "phi_ov": 90.55,
-      "r_ov": 32.35
+      "body_ov": 9.11,
+      "phi_ov": 98.03,
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7480,9 +7480,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 3.339,
-      "body_ov": 9.985,
-      "phi_ov": 124.84,
-      "r_ov": 32.35
+      "body_ov": 9.752,
+      "phi_ov": 132.32,
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7498,9 +7498,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.339,
-      "body_ov": 10.165,
-      "phi_ov": 109.42,
-      "r_ov": 32.35
+      "body_ov": 9.406,
+      "phi_ov": 111.31,
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7516,9 +7516,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.339,
-      "body_ov": 8.165,
-      "phi_ov": 40.85,
-      "r_ov": 32.35
+      "body_ov": 7.406,
+      "phi_ov": 42.74,
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7534,9 +7534,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 7.165,
-      "phi_ov": 6.57,
-      "r_ov": 32.35
+      "body_ov": 6.406,
+      "phi_ov": 8.45,
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7552,9 +7552,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 6.165,
+      "body_ov": 5.406,
       "phi_ov": 0.0,
-      "r_ov": 32.35
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7570,9 +7570,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 5.165,
+      "body_ov": 4.406,
       "phi_ov": 0.0,
-      "r_ov": 32.35
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7588,9 +7588,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 3.165,
-      "phi_ov": 39.12,
-      "r_ov": 32.35
+      "body_ov": 2.406,
+      "phi_ov": 46.6,
+      "r_ov": 24.08
     },
     {
       "tf": "MEF2A",
@@ -7606,9 +7606,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.292,
-      "body_ov": 9.299,
-      "phi_ov": 75.09,
-      "r_ov": 32.16
+      "body_ov": 7.744,
+      "phi_ov": 77.1,
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7618,15 +7618,15 @@
       "shift": -6,
       "n_atomic_clashes_2_5A": 0,
       "pfm_overlap_bp": 6,
-      "pred_balanced": true,
-      "pred_balanced_status": "body_clash",
-      "pred_strict": true,
-      "pred_strict_status": "body_clash",
+      "pred_balanced": false,
+      "pred_balanced_status": "compatible",
+      "pred_strict": false,
+      "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 3.299,
-      "phi_ov": 40.02,
-      "r_ov": 32.16
+      "body_ov": 1.744,
+      "phi_ov": 45.25,
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7642,9 +7642,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 5.299,
+      "body_ov": 3.744,
       "phi_ov": 0.0,
-      "r_ov": 32.16
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7660,9 +7660,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 6.299,
+      "body_ov": 4.744,
       "phi_ov": 0.0,
-      "r_ov": 32.16
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7678,9 +7678,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 7.299,
-      "phi_ov": 6.52,
-      "r_ov": 32.16
+      "body_ov": 5.744,
+      "phi_ov": 8.53,
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7696,9 +7696,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.292,
-      "body_ov": 8.299,
-      "phi_ov": 40.8,
-      "r_ov": 32.16
+      "body_ov": 6.744,
+      "phi_ov": 42.82,
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7714,9 +7714,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 2.292,
-      "body_ov": 10.299,
-      "phi_ov": 109.37,
-      "r_ov": 32.16
+      "body_ov": 8.744,
+      "phi_ov": 111.39,
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7732,9 +7732,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 3.292,
-      "body_ov": 9.883,
-      "phi_ov": 125.73,
-      "r_ov": 32.16
+      "body_ov": 9.744,
+      "phi_ov": 130.97,
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7750,9 +7750,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 4.292,
-      "body_ov": 8.883,
-      "phi_ov": 91.45,
-      "r_ov": 32.16
+      "body_ov": 9.14,
+      "phi_ov": 96.68,
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7768,9 +7768,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 5.292,
-      "body_ov": 7.883,
-      "phi_ov": 57.16,
-      "r_ov": 32.16
+      "body_ov": 8.14,
+      "phi_ov": 62.4,
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7786,9 +7786,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 5.314,
-      "body_ov": 5.883,
+      "body_ov": 6.14,
       "phi_ov": 0.0,
-      "r_ov": 32.16
+      "r_ov": 23.18
     },
     {
       "tf": "MEF2A",
@@ -7804,9 +7804,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.963,
-      "body_ov": 9.32,
-      "phi_ov": 74.28,
-      "r_ov": 33.29
+      "body_ov": 8.615,
+      "phi_ov": 74.98,
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7822,9 +7822,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 3.32,
-      "phi_ov": 27.97,
-      "r_ov": 33.29
+      "body_ov": 2.615,
+      "phi_ov": 35.48,
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7840,9 +7840,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 5.32,
+      "body_ov": 4.615,
       "phi_ov": 0.0,
-      "r_ov": 33.29
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7858,9 +7858,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.963,
-      "body_ov": 6.32,
+      "body_ov": 5.615,
       "phi_ov": 0.0,
-      "r_ov": 33.29
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7876,9 +7876,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.963,
-      "body_ov": 7.32,
-      "phi_ov": 5.71,
-      "r_ov": 33.29
+      "body_ov": 6.615,
+      "phi_ov": 6.41,
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7894,9 +7894,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.963,
-      "body_ov": 8.32,
-      "phi_ov": 39.99,
-      "r_ov": 33.29
+      "body_ov": 7.615,
+      "phi_ov": 40.7,
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7912,9 +7912,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.963,
-      "body_ov": 10.299,
-      "phi_ov": 108.57,
-      "r_ov": 33.29
+      "body_ov": 9.615,
+      "phi_ov": 109.27,
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7930,9 +7930,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 5.398,
-      "body_ov": 9.605,
-      "phi_ov": 113.69,
-      "r_ov": 33.29
+      "body_ov": 9.787,
+      "phi_ov": 121.19,
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7948,9 +7948,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 5.398,
-      "body_ov": 8.605,
-      "phi_ov": 79.4,
-      "r_ov": 33.29
+      "body_ov": 8.933,
+      "phi_ov": 86.91,
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7966,9 +7966,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 5.398,
-      "body_ov": 7.605,
-      "phi_ov": 45.11,
-      "r_ov": 33.29
+      "body_ov": 7.933,
+      "phi_ov": 52.62,
+      "r_ov": 25.13
     },
     {
       "tf": "MEF2A",
@@ -7984,9 +7984,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 5.398,
-      "body_ov": 5.605,
+      "body_ov": 5.933,
       "phi_ov": 0.0,
-      "r_ov": 33.29
+      "r_ov": 25.13
     },
     {
       "tf": "MEIS2",
@@ -8200,9 +8200,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 3.062,
-      "body_ov": 5.211,
+      "body_ov": 5.924,
       "phi_ov": 0.0,
-      "r_ov": 40.15
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8218,9 +8218,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 6.164,
-      "body_ov": 11.003,
-      "phi_ov": 124.81,
-      "r_ov": 40.15
+      "body_ov": 11.283,
+      "phi_ov": 132.06,
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8236,9 +8236,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 7.062,
-      "body_ov": 9.211,
-      "phi_ov": 125.92,
-      "r_ov": 40.15
+      "body_ov": 9.924,
+      "phi_ov": 128.15,
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8254,9 +8254,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 6.062,
-      "body_ov": 8.211,
-      "phi_ov": 91.63,
-      "r_ov": 40.15
+      "body_ov": 8.924,
+      "phi_ov": 93.86,
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8272,9 +8272,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 5.062,
-      "body_ov": 7.211,
-      "phi_ov": 57.34,
-      "r_ov": 40.15
+      "body_ov": 7.924,
+      "phi_ov": 59.58,
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8290,9 +8290,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.062,
-      "body_ov": 6.211,
-      "phi_ov": 23.06,
-      "r_ov": 40.15
+      "body_ov": 6.924,
+      "phi_ov": 25.29,
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8308,9 +8308,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 2.062,
-      "body_ov": 4.211,
-      "phi_ov": 4.81,
-      "r_ov": 40.15
+      "body_ov": 4.924,
+      "phi_ov": 12.06,
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8326,9 +8326,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.062,
-      "body_ov": 3.211,
-      "phi_ov": 39.09,
-      "r_ov": 40.15
+      "body_ov": 3.924,
+      "phi_ov": 46.34,
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8344,9 +8344,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.062,
-      "body_ov": 2.211,
-      "phi_ov": 73.38,
-      "r_ov": 40.15
+      "body_ov": 2.924,
+      "phi_ov": 80.63,
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8362,9 +8362,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.211,
-      "phi_ov": 107.67,
-      "r_ov": 40.15
+      "body_ov": 1.924,
+      "phi_ov": 114.92,
+      "r_ov": 20.37
     },
     {
       "tf": "NFAT5",
@@ -8381,8 +8381,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 135.28,
-      "r_ov": 40.15
+      "phi_ov": 137.1,
+      "r_ov": 20.37
     },
     {
       "tf": "NFIA",
@@ -8399,8 +8399,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 98.39,
-      "r_ov": 29.52
+      "phi_ov": 99.83,
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8418,7 +8418,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 29.52
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8435,8 +8435,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 7.75,
-      "r_ov": 29.52
+      "phi_ov": 11.23,
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8453,8 +8453,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 42.03,
-      "r_ov": 29.52
+      "phi_ov": 45.52,
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8471,8 +8471,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 76.32,
-      "r_ov": 29.52
+      "phi_ov": 79.81,
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8489,8 +8489,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 110.61,
-      "r_ov": 29.52
+      "phi_ov": 114.09,
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8507,8 +8507,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 64.11,
-      "r_ov": 29.52
+      "phi_ov": 65.54,
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8524,9 +8524,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.508,
-      "body_ov": 0.0,
-      "phi_ov": 29.82,
-      "r_ov": 29.52
+      "body_ov": 0.16,
+      "phi_ov": 31.25,
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8542,9 +8542,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.508,
-      "body_ov": 0.967,
+      "body_ov": 1.16,
       "phi_ov": 0.0,
-      "r_ov": 29.52
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8560,9 +8560,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 2.508,
-      "body_ov": 1.967,
+      "body_ov": 2.16,
       "phi_ov": 0.0,
-      "r_ov": 29.52
+      "r_ov": 24.42
     },
     {
       "tf": "NFIA",
@@ -8578,9 +8578,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 3,
       "dna_ov": 4.508,
-      "body_ov": 3.967,
+      "body_ov": 4.16,
       "phi_ov": 0.0,
-      "r_ov": 29.52
+      "r_ov": 24.42
     },
     {
       "tf": "NFKB1",
@@ -8596,9 +8596,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 4,
       "dna_ov": 6.717,
-      "body_ov": 6.091,
+      "body_ov": 6.767,
       "phi_ov": 0.0,
-      "r_ov": 41.67
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8614,9 +8614,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 0.717,
-      "body_ov": 0.091,
-      "phi_ov": 137.03,
-      "r_ov": 41.67
+      "body_ov": 0.767,
+      "phi_ov": 142.79,
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8632,9 +8632,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 2.717,
-      "body_ov": 2.091,
-      "phi_ov": 81.02,
-      "r_ov": 41.67
+      "body_ov": 2.767,
+      "phi_ov": 88.91,
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8650,9 +8650,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.717,
-      "body_ov": 3.091,
-      "phi_ov": 46.74,
-      "r_ov": 41.67
+      "body_ov": 3.767,
+      "phi_ov": 54.62,
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8662,15 +8662,15 @@
       "shift": -2,
       "n_atomic_clashes_2_5A": 105,
       "pfm_overlap_bp": 11,
-      "pred_balanced": false,
-      "pred_balanced_status": "compatible",
-      "pred_strict": false,
-      "pred_strict_status": "compatible",
+      "pred_balanced": true,
+      "pred_balanced_status": "groove_clash",
+      "pred_strict": true,
+      "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 4.717,
-      "body_ov": 4.091,
-      "phi_ov": 12.45,
-      "r_ov": 41.67
+      "body_ov": 4.767,
+      "phi_ov": 20.34,
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8686,9 +8686,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 4,
       "dna_ov": 5.717,
-      "body_ov": 5.091,
+      "body_ov": 5.767,
       "phi_ov": 0.0,
-      "r_ov": 41.67
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8704,9 +8704,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 7.717,
-      "body_ov": 7.091,
-      "phi_ov": 19.19,
-      "r_ov": 41.67
+      "body_ov": 7.767,
+      "phi_ov": 26.67,
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8722,9 +8722,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 8.717,
-      "body_ov": 8.091,
-      "phi_ov": 53.47,
-      "r_ov": 41.67
+      "body_ov": 8.767,
+      "phi_ov": 60.95,
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8740,9 +8740,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 9.717,
-      "body_ov": 9.091,
-      "phi_ov": 87.76,
-      "r_ov": 41.67
+      "body_ov": 9.767,
+      "phi_ov": 95.24,
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8758,9 +8758,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 10.717,
-      "body_ov": 10.091,
-      "phi_ov": 122.05,
-      "r_ov": 41.67
+      "body_ov": 10.767,
+      "phi_ov": 129.53,
+      "r_ov": 28.55
     },
     {
       "tf": "NFKB1",
@@ -8776,9 +8776,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 9.778,
-      "body_ov": 10.105,
-      "phi_ov": 98.17,
-      "r_ov": 41.67
+      "body_ov": 9.349,
+      "phi_ov": 106.05,
+      "r_ov": 28.55
     },
     {
       "tf": "NR2C2",
@@ -8794,9 +8794,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.902,
-      "phi_ov": 42.1,
-      "r_ov": 18.97
+      "body_ov": 0.907,
+      "phi_ov": 42.17,
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8813,8 +8813,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 12.59,
-      "r_ov": 18.97
+      "phi_ov": 12.63,
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8831,8 +8831,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 81.16,
-      "r_ov": 18.97
+      "phi_ov": 81.2,
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8849,8 +8849,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 115.45,
-      "r_ov": 18.97
+      "phi_ov": 115.49,
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8867,8 +8867,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 110.67,
-      "r_ov": 18.97
+      "phi_ov": 110.74,
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8885,8 +8885,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 76.39,
-      "r_ov": 18.97
+      "phi_ov": 76.46,
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8902,9 +8902,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.934,
-      "body_ov": 1.902,
-      "phi_ov": 7.81,
-      "r_ov": 18.97
+      "body_ov": 1.907,
+      "phi_ov": 7.89,
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8920,9 +8920,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.934,
-      "body_ov": 2.902,
+      "body_ov": 2.907,
       "phi_ov": 0.0,
-      "r_ov": 18.97
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8938,9 +8938,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 2.934,
-      "body_ov": 3.902,
+      "body_ov": 3.907,
       "phi_ov": 0.0,
-      "r_ov": 18.97
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8956,9 +8956,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 3.934,
-      "body_ov": 4.902,
+      "body_ov": 4.907,
       "phi_ov": 0.0,
-      "r_ov": 18.97
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -8974,9 +8974,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 5.934,
-      "body_ov": 6.902,
-      "phi_ov": 64.02,
-      "r_ov": 18.97
+      "body_ov": 6.907,
+      "phi_ov": 64.06,
+      "r_ov": 18.86
     },
     {
       "tf": "NR2C2",
@@ -9389,8 +9389,8 @@
       "groove_clash_bp": 2,
       "dna_ov": 1.163,
       "body_ov": 0.0,
-      "phi_ov": 95.37,
-      "r_ov": 20.38
+      "phi_ov": 95.43,
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9408,7 +9408,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 20.38
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9426,7 +9426,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 20.38
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9444,7 +9444,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 17.12,
-      "r_ov": 20.38
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9461,8 +9461,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 51.4,
-      "r_ov": 20.38
+      "phi_ov": 51.41,
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9480,7 +9480,7 @@
       "dna_ov": 0.163,
       "body_ov": 0.0,
       "phi_ov": 85.69,
-      "r_ov": 20.38
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9496,9 +9496,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 2.163,
-      "body_ov": 0.562,
-      "phi_ov": 61.09,
-      "r_ov": 20.38
+      "body_ov": 0.563,
+      "phi_ov": 61.14,
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9514,9 +9514,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 3.163,
-      "body_ov": 1.562,
-      "phi_ov": 26.8,
-      "r_ov": 20.38
+      "body_ov": 1.563,
+      "phi_ov": 26.86,
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9532,9 +9532,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 5,
       "dna_ov": 4.163,
-      "body_ov": 2.562,
+      "body_ov": 2.563,
       "phi_ov": 0.0,
-      "r_ov": 20.38
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9550,9 +9550,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 5.163,
-      "body_ov": 3.562,
+      "body_ov": 3.563,
       "phi_ov": 0.0,
-      "r_ov": 20.38
+      "r_ov": 20.09
     },
     {
       "tf": "NR4A2",
@@ -9568,9 +9568,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 4,
       "dna_ov": 7.163,
-      "body_ov": 5.562,
+      "body_ov": 5.563,
       "phi_ov": 0.0,
-      "r_ov": 20.38
+      "r_ov": 20.09
     },
     {
       "tf": "NRF1",
@@ -9586,9 +9586,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 4.17,
-      "body_ov": 2.969,
-      "phi_ov": 5.52,
-      "r_ov": 27.76
+      "body_ov": 3.099,
+      "phi_ov": 6.2,
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9604,9 +9604,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 6.023,
-      "body_ov": 7.449,
-      "phi_ov": 40.7,
-      "r_ov": 27.76
+      "body_ov": 7.507,
+      "phi_ov": 41.13,
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9622,9 +9622,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 8.023,
-      "body_ov": 6.969,
+      "body_ov": 7.099,
       "phi_ov": 0.0,
-      "r_ov": 27.76
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9640,9 +9640,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 7.17,
-      "body_ov": 5.969,
+      "body_ov": 6.099,
       "phi_ov": 0.0,
-      "r_ov": 27.76
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9658,9 +9658,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 6.17,
-      "body_ov": 4.969,
+      "body_ov": 5.099,
       "phi_ov": 0.0,
-      "r_ov": 27.76
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9676,9 +9676,9 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 5.17,
-      "body_ov": 3.969,
+      "body_ov": 4.099,
       "phi_ov": 0.0,
-      "r_ov": 27.76
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9694,9 +9694,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.17,
-      "body_ov": 1.969,
-      "phi_ov": 39.81,
-      "r_ov": 27.76
+      "body_ov": 2.099,
+      "phi_ov": 40.49,
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9712,9 +9712,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.17,
-      "body_ov": 0.969,
-      "phi_ov": 74.09,
-      "r_ov": 27.76
+      "body_ov": 1.099,
+      "phi_ov": 74.78,
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9730,9 +9730,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 1.17,
-      "body_ov": 0.0,
-      "phi_ov": 92.13,
-      "r_ov": 27.76
+      "body_ov": 0.099,
+      "phi_ov": 92.55,
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9749,8 +9749,8 @@
       "groove_clash_bp": 2,
       "dna_ov": 0.17,
       "body_ov": 0.0,
-      "phi_ov": 57.84,
-      "r_ov": 27.76
+      "phi_ov": 58.27,
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9768,7 +9768,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 27.76
+      "r_ov": 24.75
     },
     {
       "tf": "NRF1",
@@ -9784,9 +9784,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 5.486,
-      "body_ov": 7.428,
-      "phi_ov": 50.73,
-      "r_ov": 31.84
+      "body_ov": 7.046,
+      "phi_ov": 50.74,
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9802,9 +9802,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 8.202,
-      "body_ov": 10.144,
-      "phi_ov": 73.08,
-      "r_ov": 31.84
+      "body_ov": 8.22,
+      "phi_ov": 77.29,
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9820,9 +9820,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 8.202,
-      "body_ov": 10.144,
-      "phi_ov": 141.65,
-      "r_ov": 31.84
+      "body_ov": 8.22,
+      "phi_ov": 145.87,
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9838,9 +9838,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 8.202,
-      "body_ov": 10.144,
-      "phi_ov": 153.58,
-      "r_ov": 31.84
+      "body_ov": 8.22,
+      "phi_ov": 153.59,
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9856,9 +9856,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 7.486,
-      "body_ov": 9.428,
-      "phi_ov": 119.3,
-      "r_ov": 31.84
+      "body_ov": 8.22,
+      "phi_ov": 119.31,
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9874,9 +9874,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 6.486,
-      "body_ov": 8.428,
-      "phi_ov": 85.01,
-      "r_ov": 31.84
+      "body_ov": 8.046,
+      "phi_ov": 85.02,
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9892,9 +9892,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 4.486,
-      "body_ov": 6.428,
-      "phi_ov": 16.44,
-      "r_ov": 31.84
+      "body_ov": 6.046,
+      "phi_ov": 16.45,
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9910,9 +9910,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 3.486,
-      "body_ov": 5.428,
+      "body_ov": 5.046,
       "phi_ov": 0.0,
-      "r_ov": 31.84
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9928,9 +9928,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.486,
-      "body_ov": 4.428,
-      "phi_ov": 21.65,
-      "r_ov": 31.84
+      "body_ov": 4.046,
+      "phi_ov": 25.87,
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9946,9 +9946,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.486,
-      "body_ov": 3.428,
-      "phi_ov": 55.94,
-      "r_ov": 31.84
+      "body_ov": 3.046,
+      "phi_ov": 60.15,
+      "r_ov": 22.49
     },
     {
       "tf": "NRF1",
@@ -9964,9 +9964,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.428,
-      "phi_ov": 124.51,
-      "r_ov": 31.84
+      "body_ov": 1.046,
+      "phi_ov": 128.72,
+      "r_ov": 22.49
     },
     {
       "tf": "POU2F2",
@@ -9982,7 +9982,7 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 5.524,
-      "body_ov": 4.577,
+      "body_ov": 4.597,
       "phi_ov": 0.0,
       "r_ov": 19.34
     },
@@ -10001,7 +10001,7 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 78.25,
+      "phi_ov": 78.6,
       "r_ov": 19.34
     },
     {
@@ -10018,8 +10018,8 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.524,
-      "body_ov": 0.577,
-      "phi_ov": 21.06,
+      "body_ov": 0.597,
+      "phi_ov": 21.41,
       "r_ov": 19.34
     },
     {
@@ -10036,7 +10036,7 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 2.524,
-      "body_ov": 1.577,
+      "body_ov": 1.597,
       "phi_ov": 0.0,
       "r_ov": 19.34
     },
@@ -10054,7 +10054,7 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 3.524,
-      "body_ov": 2.577,
+      "body_ov": 2.597,
       "phi_ov": 0.0,
       "r_ov": 19.34
     },
@@ -10072,7 +10072,7 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 4.524,
-      "body_ov": 3.577,
+      "body_ov": 3.597,
       "phi_ov": 0.0,
       "r_ov": 19.34
     },
@@ -10090,8 +10090,8 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 6.524,
-      "body_ov": 5.577,
-      "phi_ov": 28.6,
+      "body_ov": 5.597,
+      "phi_ov": 28.61,
       "r_ov": 19.34
     },
     {
@@ -10108,7 +10108,7 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 7.069,
-      "body_ov": 6.577,
+      "body_ov": 6.597,
       "phi_ov": 62.89,
       "r_ov": 19.34
     },
@@ -10127,7 +10127,7 @@
       "groove_clash_bp": 5,
       "dna_ov": 6.935,
       "body_ov": 7.003,
-      "phi_ov": 78.25,
+      "phi_ov": 78.6,
       "r_ov": 19.34
     },
     {
@@ -10144,8 +10144,8 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 5.935,
-      "body_ov": 6.327,
-      "phi_ov": 78.25,
+      "body_ov": 6.161,
+      "phi_ov": 78.6,
       "r_ov": 19.34
     },
     {
@@ -10162,8 +10162,8 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 3.935,
-      "body_ov": 4.327,
-      "phi_ov": 38.2,
+      "body_ov": 4.161,
+      "phi_ov": 38.55,
       "r_ov": 19.34
     },
     {
@@ -10180,7 +10180,7 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 2,
       "dna_ov": 5.091,
-      "body_ov": 3.87,
+      "body_ov": 3.908,
       "phi_ov": 0.0,
       "r_ov": 14.37
     },
@@ -10199,7 +10199,7 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 68.34,
+      "phi_ov": 68.71,
       "r_ov": 14.37
     },
     {
@@ -10217,7 +10217,7 @@
       "groove_clash_bp": 0,
       "dna_ov": 1.091,
       "body_ov": 0.0,
-      "phi_ov": 41.85,
+      "phi_ov": 42.2,
       "r_ov": 14.37
     },
     {
@@ -10234,8 +10234,8 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 2.091,
-      "body_ov": 0.87,
-      "phi_ov": 7.56,
+      "body_ov": 0.908,
+      "phi_ov": 7.91,
       "r_ov": 14.37
     },
     {
@@ -10252,7 +10252,7 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 0,
       "dna_ov": 3.091,
-      "body_ov": 1.87,
+      "body_ov": 1.908,
       "phi_ov": 0.0,
       "r_ov": 14.37
     },
@@ -10270,7 +10270,7 @@
       "pred_strict_status": "opposite_groove_cooccupancy",
       "groove_clash_bp": 1,
       "dna_ov": 4.091,
-      "body_ov": 2.87,
+      "body_ov": 2.908,
       "phi_ov": 0.0,
       "r_ov": 14.37
     },
@@ -10288,8 +10288,8 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 6.091,
-      "body_ov": 4.87,
-      "phi_ov": 30.46,
+      "body_ov": 4.908,
+      "phi_ov": 30.49,
       "r_ov": 14.37
     },
     {
@@ -10306,8 +10306,8 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 7.091,
-      "body_ov": 5.87,
-      "phi_ov": 64.75,
+      "body_ov": 5.908,
+      "phi_ov": 64.77,
       "r_ov": 14.37
     },
     {
@@ -10324,8 +10324,8 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.304,
-      "body_ov": 6.87,
-      "phi_ov": 68.34,
+      "body_ov": 6.908,
+      "phi_ov": 68.71,
       "r_ov": 14.37
     },
     {
@@ -10342,8 +10342,8 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 6.416,
-      "body_ov": 6.589,
-      "phi_ov": 68.34,
+      "body_ov": 6.507,
+      "phi_ov": 68.71,
       "r_ov": 14.37
     },
     {
@@ -10360,8 +10360,8 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 4.416,
-      "body_ov": 4.589,
-      "phi_ov": 58.99,
+      "body_ov": 4.507,
+      "phi_ov": 59.34,
       "r_ov": 14.37
     },
     {
@@ -10378,9 +10378,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 3.532,
-      "body_ov": 5.737,
+      "body_ov": 5.825,
       "phi_ov": 0.0,
-      "r_ov": 30.16
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10397,8 +10397,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 84.13,
-      "r_ov": 30.16
+      "phi_ov": 85.59,
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10414,9 +10414,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.737,
-      "phi_ov": 45.87,
-      "r_ov": 30.16
+      "body_ov": 1.825,
+      "phi_ov": 48.22,
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10432,9 +10432,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.532,
-      "body_ov": 2.737,
-      "phi_ov": 11.59,
-      "r_ov": 30.16
+      "body_ov": 2.825,
+      "phi_ov": 13.94,
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10450,9 +10450,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.532,
-      "body_ov": 3.737,
+      "body_ov": 3.825,
       "phi_ov": 0.0,
-      "r_ov": 30.16
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10468,9 +10468,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 2.532,
-      "body_ov": 4.737,
+      "body_ov": 4.825,
       "phi_ov": 0.0,
-      "r_ov": 30.16
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10486,9 +10486,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 4.083,
-      "body_ov": 6.737,
+      "body_ov": 6.825,
       "phi_ov": 0.0,
-      "r_ov": 30.16
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10504,9 +10504,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 4,
       "dna_ov": 4.083,
-      "body_ov": 7.737,
+      "body_ov": 7.825,
       "phi_ov": 0.0,
-      "r_ov": 30.16
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10522,9 +10522,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 4.083,
-      "body_ov": 8.737,
-      "phi_ov": 32.7,
-      "r_ov": 30.16
+      "body_ov": 8.825,
+      "phi_ov": 34.17,
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10540,9 +10540,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 4.083,
-      "body_ov": 8.633,
-      "phi_ov": 66.99,
-      "r_ov": 30.16
+      "body_ov": 8.829,
+      "phi_ov": 68.45,
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10558,9 +10558,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 3.94,
-      "body_ov": 6.633,
-      "phi_ov": 63.02,
-      "r_ov": 30.16
+      "body_ov": 6.829,
+      "phi_ov": 65.37,
+      "r_ov": 23.63
     },
     {
       "tf": "SMAD3",
@@ -10576,9 +10576,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 2,
       "dna_ov": 4.422,
-      "body_ov": 6.264,
+      "body_ov": 6.453,
       "phi_ov": 0.0,
-      "r_ov": 28.95
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10594,9 +10594,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.264,
-      "phi_ov": 80.88,
-      "r_ov": 28.95
+      "body_ov": 0.453,
+      "phi_ov": 85.41,
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10612,9 +10612,9 @@
       "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 0.422,
-      "body_ov": 2.264,
-      "phi_ov": 43.5,
-      "r_ov": 28.95
+      "body_ov": 2.453,
+      "phi_ov": 47.12,
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10630,9 +10630,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.422,
-      "body_ov": 3.264,
-      "phi_ov": 9.21,
-      "r_ov": 28.95
+      "body_ov": 3.453,
+      "phi_ov": 12.83,
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10648,9 +10648,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 2.422,
-      "body_ov": 4.264,
+      "body_ov": 4.453,
       "phi_ov": 0.0,
-      "r_ov": 28.95
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10666,9 +10666,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 3.422,
-      "body_ov": 5.264,
+      "body_ov": 5.453,
       "phi_ov": 0.0,
-      "r_ov": 28.95
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10684,9 +10684,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 3,
       "dna_ov": 5.422,
-      "body_ov": 7.264,
+      "body_ov": 7.453,
       "phi_ov": 0.0,
-      "r_ov": 28.95
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10702,9 +10702,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 4,
       "dna_ov": 6.422,
-      "body_ov": 8.264,
+      "body_ov": 8.453,
       "phi_ov": 0.0,
-      "r_ov": 28.95
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10720,9 +10720,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.422,
-      "body_ov": 9.264,
-      "phi_ov": 29.45,
-      "r_ov": 28.95
+      "body_ov": 9.453,
+      "phi_ov": 33.98,
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10738,9 +10738,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 8.4,
-      "body_ov": 9.332,
-      "phi_ov": 63.74,
-      "r_ov": 28.95
+      "body_ov": 9.834,
+      "phi_ov": 68.26,
+      "r_ov": 22.83
     },
     {
       "tf": "SMAD3",
@@ -10756,9 +10756,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 7.26,
-      "body_ov": 7.332,
-      "phi_ov": 60.64,
-      "r_ov": 28.95
+      "body_ov": 7.834,
+      "phi_ov": 64.26,
+      "r_ov": 22.83
     },
     {
       "tf": "SREBF1",
@@ -10774,9 +10774,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 7.353,
-      "body_ov": 7.83,
-      "phi_ov": 38.0,
-      "r_ov": 52.8
+      "body_ov": 8.077,
+      "phi_ov": 36.83,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10792,9 +10792,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 4.832,
-      "body_ov": 3.611,
-      "phi_ov": 107.72,
-      "r_ov": 52.8
+      "body_ov": 3.921,
+      "phi_ov": 113.3,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10810,9 +10810,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 6.832,
-      "body_ov": 5.611,
-      "phi_ov": 159.03,
-      "r_ov": 52.8
+      "body_ov": 5.921,
+      "phi_ov": 158.21,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10828,9 +10828,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.832,
-      "body_ov": 6.611,
-      "phi_ov": 140.86,
-      "r_ov": 52.8
+      "body_ov": 6.921,
+      "phi_ov": 139.69,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10846,9 +10846,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 8.008,
-      "body_ov": 7.611,
-      "phi_ov": 106.57,
-      "r_ov": 52.8
+      "body_ov": 7.921,
+      "phi_ov": 105.4,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10864,9 +10864,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 8.008,
-      "body_ov": 8.019,
-      "phi_ov": 72.28,
-      "r_ov": 52.8
+      "body_ov": 8.309,
+      "phi_ov": 71.11,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10882,9 +10882,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 6.353,
-      "body_ov": 6.83,
-      "phi_ov": 3.71,
-      "r_ov": 52.8
+      "body_ov": 7.077,
+      "phi_ov": 2.54,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10900,9 +10900,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 5.353,
-      "body_ov": 5.83,
-      "phi_ov": 22.0,
-      "r_ov": 52.8
+      "body_ov": 6.077,
+      "phi_ov": 27.58,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10918,9 +10918,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.353,
-      "body_ov": 4.83,
-      "phi_ov": 56.29,
-      "r_ov": 52.8
+      "body_ov": 5.077,
+      "phi_ov": 61.87,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10936,9 +10936,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.353,
-      "body_ov": 3.83,
-      "phi_ov": 90.57,
-      "r_ov": 52.8
+      "body_ov": 4.077,
+      "phi_ov": 96.15,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10948,15 +10948,15 @@
       "shift": 6,
       "n_atomic_clashes_2_5A": 0,
       "pfm_overlap_bp": 4,
-      "pred_balanced": false,
-      "pred_balanced_status": "compatible",
-      "pred_strict": false,
-      "pred_strict_status": "compatible",
+      "pred_balanced": true,
+      "pred_balanced_status": "body_clash",
+      "pred_strict": true,
+      "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.353,
-      "body_ov": 1.83,
-      "phi_ov": 159.03,
-      "r_ov": 52.8
+      "body_ov": 2.077,
+      "phi_ov": 158.21,
+      "r_ov": 20.56
     },
     {
       "tf": "SREBF1",
@@ -10972,9 +10972,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 7.335,
-      "body_ov": 7.889,
-      "phi_ov": 37.2,
-      "r_ov": 53.82
+      "body_ov": 8.071,
+      "phi_ov": 36.97,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -10990,9 +10990,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 4.706,
-      "body_ov": 3.588,
-      "phi_ov": 103.57,
-      "r_ov": 53.82
+      "body_ov": 3.869,
+      "phi_ov": 110.32,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -11008,9 +11008,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 6,
       "dna_ov": 6.706,
-      "body_ov": 5.588,
-      "phi_ov": 158.2,
-      "r_ov": 53.82
+      "body_ov": 5.869,
+      "phi_ov": 158.46,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -11026,9 +11026,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 5,
       "dna_ov": 7.706,
-      "body_ov": 6.588,
-      "phi_ov": 140.06,
-      "r_ov": 53.82
+      "body_ov": 6.869,
+      "phi_ov": 139.83,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -11044,9 +11044,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 7.976,
-      "body_ov": 7.588,
-      "phi_ov": 105.77,
-      "r_ov": 53.82
+      "body_ov": 7.869,
+      "phi_ov": 105.54,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -11062,9 +11062,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 7.976,
-      "body_ov": 8.219,
-      "phi_ov": 71.49,
-      "r_ov": 53.82
+      "body_ov": 8.403,
+      "phi_ov": 71.25,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -11080,9 +11080,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 6.335,
-      "body_ov": 6.889,
-      "phi_ov": 2.92,
-      "r_ov": 53.82
+      "body_ov": 7.071,
+      "phi_ov": 2.68,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -11094,13 +11094,13 @@
       "pfm_overlap_bp": 8,
       "pred_balanced": true,
       "pred_balanced_status": "contact_clash",
-      "pred_strict": false,
-      "pred_strict_status": "compatible",
+      "pred_strict": true,
+      "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 5.335,
-      "body_ov": 5.889,
-      "phi_ov": 17.86,
-      "r_ov": 53.82
+      "body_ov": 6.071,
+      "phi_ov": 24.61,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -11116,9 +11116,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.335,
-      "body_ov": 4.889,
-      "phi_ov": 52.14,
-      "r_ov": 53.82
+      "body_ov": 5.071,
+      "phi_ov": 58.89,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -11134,9 +11134,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.335,
-      "body_ov": 3.889,
-      "phi_ov": 86.43,
-      "r_ov": 53.82
+      "body_ov": 4.071,
+      "phi_ov": 93.18,
+      "r_ov": 20.83
     },
     {
       "tf": "SREBF1",
@@ -11146,15 +11146,15 @@
       "shift": 6,
       "n_atomic_clashes_2_5A": 0,
       "pfm_overlap_bp": 4,
-      "pred_balanced": false,
-      "pred_balanced_status": "compatible",
-      "pred_strict": false,
-      "pred_strict_status": "compatible",
+      "pred_balanced": true,
+      "pred_balanced_status": "body_clash",
+      "pred_strict": true,
+      "pred_strict_status": "body_clash",
       "groove_clash_bp": 0,
       "dna_ov": 1.335,
-      "body_ov": 1.889,
-      "phi_ov": 155.0,
-      "r_ov": 53.82
+      "body_ov": 2.071,
+      "phi_ov": 158.46,
+      "r_ov": 20.83
     },
     {
       "tf": "SRF",
@@ -11170,9 +11170,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 4.036,
-      "body_ov": 5.386,
-      "phi_ov": 92.22,
-      "r_ov": 32.33
+      "body_ov": 5.571,
+      "phi_ov": 93.25,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11188,9 +11188,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 5.471,
-      "body_ov": 5.218,
-      "phi_ov": 57.03,
-      "r_ov": 32.33
+      "body_ov": 5.433,
+      "phi_ov": 69.2,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11206,9 +11206,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 6.93,
-      "body_ov": 7.218,
-      "phi_ov": 125.6,
-      "r_ov": 32.33
+      "body_ov": 7.433,
+      "phi_ov": 137.77,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11224,9 +11224,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 6.93,
-      "body_ov": 8.218,
-      "phi_ov": 159.88,
-      "r_ov": 32.33
+      "body_ov": 8.36,
+      "phi_ov": 172.05,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11242,9 +11242,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 6.036,
-      "body_ov": 7.386,
-      "phi_ov": 160.79,
-      "r_ov": 32.33
+      "body_ov": 7.571,
+      "phi_ov": 161.82,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11260,9 +11260,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 1,
       "dna_ov": 5.036,
-      "body_ov": 6.386,
-      "phi_ov": 126.51,
-      "r_ov": 32.33
+      "body_ov": 6.571,
+      "phi_ov": 127.53,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11278,9 +11278,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 3.036,
-      "body_ov": 4.386,
-      "phi_ov": 57.93,
-      "r_ov": 32.33
+      "body_ov": 4.571,
+      "phi_ov": 58.96,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11296,9 +11296,9 @@
       "pred_strict_status": "contact_clash",
       "groove_clash_bp": 0,
       "dna_ov": 2.036,
-      "body_ov": 3.386,
-      "phi_ov": 23.65,
-      "r_ov": 32.33
+      "body_ov": 3.571,
+      "phi_ov": 24.68,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11314,9 +11314,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 1.036,
-      "body_ov": 2.386,
-      "phi_ov": 5.6,
-      "r_ov": 32.33
+      "body_ov": 2.571,
+      "phi_ov": 17.77,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11332,9 +11332,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.036,
-      "body_ov": 1.386,
-      "phi_ov": 39.88,
-      "r_ov": 32.33
+      "body_ov": 1.571,
+      "phi_ov": 52.05,
+      "r_ov": 25.41
     },
     {
       "tf": "SRF",
@@ -11351,8 +11351,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 108.46,
-      "r_ov": 32.33
+      "phi_ov": 120.62,
+      "r_ov": 25.41
     },
     {
       "tf": "TBX1",
@@ -11368,9 +11368,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 1.799,
-      "phi_ov": 43.0,
-      "r_ov": 38.57
+      "body_ov": 0.463,
+      "phi_ov": 47.51,
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11382,13 +11382,13 @@
       "pfm_overlap_bp": 14,
       "pred_balanced": true,
       "pred_balanced_status": "groove_clash",
-      "pred_strict": false,
-      "pred_strict_status": "opposite_groove_cooccupancy",
+      "pred_strict": true,
+      "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 5.301,
-      "body_ov": 7.799,
-      "phi_ov": 14.75,
-      "r_ov": 38.57
+      "body_ov": 6.463,
+      "phi_ov": 28.44,
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11404,9 +11404,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 4,
       "dna_ov": 3.301,
-      "body_ov": 5.799,
-      "phi_ov": 83.32,
-      "r_ov": 38.57
+      "body_ov": 4.463,
+      "phi_ov": 97.01,
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11422,9 +11422,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 3,
       "dna_ov": 2.301,
-      "body_ov": 4.799,
-      "phi_ov": 117.61,
-      "r_ov": 38.57
+      "body_ov": 3.463,
+      "phi_ov": 131.3,
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11440,9 +11440,9 @@
       "pred_strict_status": "groove_clash",
       "groove_clash_bp": 2,
       "dna_ov": 1.301,
-      "body_ov": 3.799,
-      "phi_ov": 111.57,
-      "r_ov": 38.57
+      "body_ov": 2.463,
+      "phi_ov": 116.08,
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11454,13 +11454,13 @@
       "pfm_overlap_bp": 19,
       "pred_balanced": true,
       "pred_balanced_status": "groove_clash",
-      "pred_strict": true,
-      "pred_strict_status": "body_clash",
+      "pred_strict": false,
+      "pred_strict_status": "compatible",
       "groove_clash_bp": 1,
       "dna_ov": 0.301,
-      "body_ov": 2.799,
-      "phi_ov": 77.28,
-      "r_ov": 38.57
+      "body_ov": 1.463,
+      "phi_ov": 81.8,
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11476,9 +11476,9 @@
       "pred_strict_status": "compatible",
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
-      "body_ov": 0.799,
-      "phi_ov": 8.71,
-      "r_ov": 38.57
+      "body_ov": 0.0,
+      "phi_ov": 13.22,
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11496,7 +11496,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 38.57
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11514,7 +11514,7 @@
       "dna_ov": 0.0,
       "body_ov": 0.0,
       "phi_ov": 0.0,
-      "r_ov": 38.57
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11531,8 +11531,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 0.0,
-      "r_ov": 38.57
+      "phi_ov": 11.3,
+      "r_ov": 24.48
     },
     {
       "tf": "TBX1",
@@ -11549,8 +11549,8 @@
       "groove_clash_bp": 0,
       "dna_ov": 0.0,
       "body_ov": 0.0,
-      "phi_ov": 66.18,
-      "r_ov": 38.57
+      "phi_ov": 79.87,
+      "r_ov": 24.48
     }
   ]
 }

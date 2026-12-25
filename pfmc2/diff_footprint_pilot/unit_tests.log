@@ -10,9 +10,11 @@ test_local (test_dnaprodb_io.Adapter.test_local) ... ok
 test_single_and_array (test_dnaprodb_io.Adapter.test_single_and_array) ... ok
 test_wrong_and_duplicate (test_dnaprodb_io.Adapter.test_wrong_and_duplicate) ... ok
 test_boltzmann_model_gradients_rc_and_partition_conservation (test_footprint.FootprintTests.test_boltzmann_model_gradients_rc_and_partition_conservation) ... ok
+test_dbd_scoping_excludes_distal_domain (test_footprint.FootprintTests.test_dbd_scoping_excludes_distal_domain) ... ok
 test_diff_footprint_analytical_gradients_and_rc_equivariance (test_footprint.FootprintTests.test_diff_footprint_analytical_gradients_and_rc_equivariance) ... ok
 test_diff_footprint_exact_self_exclusion (test_footprint.FootprintTests.test_diff_footprint_exact_self_exclusion) ... ok
 test_diff_footprint_gradient_descent_learns_clash_and_opposite_groove_coop (test_footprint.FootprintTests.test_diff_footprint_gradient_descent_learns_clash_and_opposite_groove_coop) ... ok
+test_even_width_motif_no_picket_fence_interpolation (test_footprint.FootprintTests.test_even_width_motif_no_picket_fence_interpolation) ... ok
 test_flanking_overhang_clash_outside_pfm_windows (test_footprint.FootprintTests.test_flanking_overhang_clash_outside_pfm_windows) ... ok
 test_opposite_groove_cooccupancy_vs_same_groove_clash (test_footprint.FootprintTests.test_opposite_groove_cooccupancy_vs_same_groove_clash) ... ok
 test_pfmc2_v03_write_read_validate_roundtrip (test_footprint.FootprintTests.test_pfmc2_v03_write_read_validate_roundtrip) ... ok
@@ -34,6 +36,6 @@ test_pdb_fallback_detects_symmetry_duplex_and_mismatch (test_pfmc2_v3.SymmetryAn
 test_symmetry_assembly_chain_resolution (test_pfmc2_v3.SymmetryAndInventoryTests.test_symmetry_assembly_chain_resolution) ... ok
 
 ----------------------------------------------------------------------
-Ran 34 tests in 0.972s
+Ran 36 tests in 0.998s
 
 OK (skipped=2)

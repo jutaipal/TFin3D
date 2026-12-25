@@ -83,10 +83,67 @@ def adam_train_boltzmann(
         run_phase(epochs, train_footprints, lr, 0.0)
 
 
+from concurrent.futures import ProcessPoolExecutor
+
+
+def _run_one_seed(args_tuple):
+    n_tr, seed, fps, train_pairs, a_seen, y_seen, a_unseen, y_unseen, lab_unseen = args_tuple
+    K = len(fps)
+    a_tr, y_tr, _ = simulate_dataset(fps, train_pairs, n_tr, seed=100 * n_tr + seed)
+
+    def eval_preds(yp_seen, yp_unseen):
+        r2_s, rm_s = r2_and_rmse(y_seen, yp_seen)
+        r2_u, rm_u = r2_and_rmse(y_unseen, yp_unseen)
+        rm_cl = float(np.sqrt(np.mean([(y_unseen[i] - yp_unseen[i]) ** 2 for i, l in enumerate(lab_unseen) if l == "clash"])))
+        rm_op = float(np.sqrt(np.mean([(y_unseen[i] - yp_unseen[i]) ** 2 for i, l in enumerate(lab_unseen) if l == "opp_coop"])))
+        rm_cm = float(np.sqrt(np.mean([(y_unseen[i] - yp_unseen[i]) ** 2 for i, l in enumerate(lab_unseen) if l == "compatible"])))
+        return (r2_s, rm_s, r2_u, rm_u, rm_cl, rm_op, rm_cm)
+
+    out = {}
+    # 1. Additive baseline
+    def feat_add(a):
+        p = _sigmoid(a)
+        return np.column_stack([p[:, :K, :].sum(axis=2) + p[:, K:, :].sum(axis=2), np.ones(len(a))])
+    w_add = np.linalg.lstsq(feat_add(a_tr), y_tr, rcond=None)[0]
+    out["additive_baseline"] = eval_preds(feat_add(a_seen) @ w_add, feat_add(a_unseen) @ w_add)
+
+    # 2. Unconstrained 2-layer 1D CNN
+    cnn = UnconstrainedConvCNN(K, hidden=24, k_len=15, seed=seed)
+    adam_train(cnn, a_tr, y_tr, epochs=80, batch_size=64, lr=0.02, weight_decay=5e-4, is_cnn=True, seed=seed)
+    out["unconstrained_cnn"] = eval_preds(cnn.forward(a_seen)[0], cnn.forward(a_unseen)[0])
+
+    # 3. Previous Mean-Field frozen prior (reference)
+    mf = DifferentiableFootprintCooccupancyModel(K, half_window=8, n_steps=2, init_footprints=fps, seed=seed)
+    adam_train(mf, a_tr, y_tr, epochs=75, batch_size=64, lr=0.05, weight_decay=1e-4, train_footprints=False, seed=seed)
+    out["meanfield_prior_frozen"] = eval_preds(mf.forward(a_seen)[0], mf.forward(a_unseen)[0])
+
+    # 4. 1-step Boltzmann prior frozen
+    bf = BoltzmannFootprintCooccupancyModel(K, half_window=8, init_footprints=fps, seed=seed)
+    adam_train_boltzmann(bf, a_tr, y_tr, epochs=75, batch_size=64, lr=0.06, train_footprints=False, seed=seed)
+    out["boltzmann_prior_frozen"] = eval_preds(bf.forward(a_seen)[0], bf.forward(a_unseen)[0])
+
+    # 5. 1-step Boltzmann prior-anchored body6 fine-tune (warmup 30 + anchored fine-tune 45)
+    bb = BoltzmannFootprintCooccupancyModel(K, half_window=8, init_footprints=fps, seed=seed)
+    adam_train_boltzmann(bb, a_tr, y_tr, warmup_epochs=30, epochs=75, batch_size=64, lr=0.06, ft_lr=0.02, prior_anchor=0.05, train_footprints="body_only", seed=seed)
+    out["boltzmann_anchored_body6"] = eval_preds(bb.forward(a_seen)[0], bb.forward(a_unseen)[0])
+
+    # 6. 1-step Boltzmann prior-anchored full fine-tune (warmup 30 + anchored fine-tune 45)
+    ba = BoltzmannFootprintCooccupancyModel(K, half_window=8, init_footprints=fps, seed=seed)
+    adam_train_boltzmann(ba, a_tr, y_tr, warmup_epochs=30, epochs=75, batch_size=64, lr=0.06, ft_lr=0.015, prior_anchor=0.10, train_footprints="all", seed=seed)
+    out["boltzmann_anchored_all"] = eval_preds(ba.forward(a_seen)[0], ba.forward(a_unseen)[0])
+
+    # 7. 1-step Boltzmann de-novo random init (0 structural priors)
+    bd = BoltzmannFootprintCooccupancyModel(K, half_window=8, init_footprints=None, seed=seed)
+    adam_train_boltzmann(bd, a_tr, y_tr, epochs=90, batch_size=64, lr=0.05, prior_anchor=0.0, train_footprints="all", seed=seed)
+    out["boltzmann_denovo"] = eval_preds(bd.forward(a_seen)[0], bd.forward(a_unseen)[0])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--base", type=Path, default=Path("."))
     ap.add_argument("--out", type=Path, default=Path("diff_footprint_pilot"))
+    ap.add_argument("--workers", type=int, default=3)
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -119,53 +176,15 @@ def main():
     summary = []
     for n_tr in (100, 300, 600):
         per_model = {m: [] for m in models_order}
-        for seed in (11, 22, 33):
-            a_tr, y_tr, _ = simulate_dataset(fps, train_pairs, n_tr, seed=100 * n_tr + seed)
-
-            def eval_preds(yp_seen, yp_unseen):
-                r2_s, rm_s = r2_and_rmse(y_seen, yp_seen)
-                r2_u, rm_u = r2_and_rmse(y_unseen, yp_unseen)
-                rm_cl = float(np.sqrt(np.mean([(y_unseen[i] - yp_unseen[i]) ** 2 for i, l in enumerate(lab_unseen) if l == "clash"])))
-                rm_op = float(np.sqrt(np.mean([(y_unseen[i] - yp_unseen[i]) ** 2 for i, l in enumerate(lab_unseen) if l == "opp_coop"])))
-                rm_cm = float(np.sqrt(np.mean([(y_unseen[i] - yp_unseen[i]) ** 2 for i, l in enumerate(lab_unseen) if l == "compatible"])))
-                return (r2_s, rm_s, r2_u, rm_u, rm_cl, rm_op, rm_cm)
-
-            # 1. Additive baseline
-            def feat_add(a):
-                p = _sigmoid(a)
-                return np.column_stack([p[:, :K, :].sum(axis=2) + p[:, K:, :].sum(axis=2), np.ones(len(a))])
-            w_add = np.linalg.lstsq(feat_add(a_tr), y_tr, rcond=None)[0]
-            per_model["additive_baseline"].append(eval_preds(feat_add(a_seen) @ w_add, feat_add(a_unseen) @ w_add))
-
-            # 2. Unconstrained 2-layer 1D CNN
-            cnn = UnconstrainedConvCNN(K, hidden=24, k_len=15, seed=seed)
-            adam_train(cnn, a_tr, y_tr, epochs=80, batch_size=64, lr=0.02, weight_decay=5e-4, is_cnn=True, seed=seed)
-            per_model["unconstrained_cnn"].append(eval_preds(cnn.forward(a_seen)[0], cnn.forward(a_unseen)[0]))
-
-            # 3. Previous Mean-Field frozen prior (reference)
-            mf = DifferentiableFootprintCooccupancyModel(K, half_window=8, n_steps=2, init_footprints=fps, seed=seed)
-            adam_train(mf, a_tr, y_tr, epochs=75, batch_size=64, lr=0.05, weight_decay=1e-4, train_footprints=False, seed=seed)
-            per_model["meanfield_prior_frozen"].append(eval_preds(mf.forward(a_seen)[0], mf.forward(a_unseen)[0]))
-
-            # 4. 1-step Boltzmann prior frozen
-            bf = BoltzmannFootprintCooccupancyModel(K, half_window=8, init_footprints=fps, seed=seed)
-            adam_train_boltzmann(bf, a_tr, y_tr, epochs=75, batch_size=64, lr=0.06, train_footprints=False, seed=seed)
-            per_model["boltzmann_prior_frozen"].append(eval_preds(bf.forward(a_seen)[0], bf.forward(a_unseen)[0]))
-
-            # 5. 1-step Boltzmann prior-anchored body6 fine-tune (warmup 30 + anchored fine-tune 45)
-            bb = BoltzmannFootprintCooccupancyModel(K, half_window=8, init_footprints=fps, seed=seed)
-            adam_train_boltzmann(bb, a_tr, y_tr, warmup_epochs=30, epochs=75, batch_size=64, lr=0.06, ft_lr=0.02, prior_anchor=0.05, train_footprints="body_only", seed=seed)
-            per_model["boltzmann_anchored_body6"].append(eval_preds(bb.forward(a_seen)[0], bb.forward(a_unseen)[0]))
-
-            # 6. 1-step Boltzmann prior-anchored full fine-tune (warmup 30 + anchored fine-tune 45)
-            ba = BoltzmannFootprintCooccupancyModel(K, half_window=8, init_footprints=fps, seed=seed)
-            adam_train_boltzmann(ba, a_tr, y_tr, warmup_epochs=30, epochs=75, batch_size=64, lr=0.06, ft_lr=0.015, prior_anchor=0.10, train_footprints="all", seed=seed)
-            per_model["boltzmann_anchored_all"].append(eval_preds(ba.forward(a_seen)[0], ba.forward(a_unseen)[0]))
-
-            # 7. 1-step Boltzmann de-novo random init (0 structural priors)
-            bd = BoltzmannFootprintCooccupancyModel(K, half_window=8, init_footprints=None, seed=seed)
-            adam_train_boltzmann(bd, a_tr, y_tr, epochs=90, batch_size=64, lr=0.05, prior_anchor=0.0, train_footprints="all", seed=seed)
-            per_model["boltzmann_denovo"].append(eval_preds(bd.forward(a_seen)[0], bd.forward(a_unseen)[0]))
+        jobs = [(n_tr, seed, fps, train_pairs, a_seen, y_seen, a_unseen, y_unseen, lab_unseen) for seed in (11, 22, 33)]
+        if args.workers > 1:
+            with ProcessPoolExecutor(max_workers=min(args.workers, len(jobs))) as ex:
+                seed_results = list(ex.map(_run_one_seed, jobs))
+        else:
+            seed_results = [_run_one_seed(j) for j in jobs]
+        for sr in seed_results:
+            for mname in models_order:
+                per_model[mname].append(sr[mname])
 
         print(f"\n=== N_train = {n_tr} (mean over 3 seeds) ===", flush=True)
         for mname in models_order:

@@ -58,15 +58,23 @@ def params_from_pfmc2_footprint(fp, half_window=10, logit_scale=3.0):
     k_len = 2 * half_window + 1
     deltas = np.arange(-half_window, half_window + 1, dtype=float)
 
-    # 1. Inner groove/backbone 4-channel logits initialized from Row 25 + Row 24 DNA overhangs
-    g_prob = np.full((N_GROOVE_CH, k_len), 0.05, dtype=float)
+    # 1. Inner groove/backbone 4-channel logits initialized from Row 25 + Row 24 DNA overhangs.
+    # Use exact linear (tent) interpolation onto integer bins so even-width motifs (half-integer
+    # d_col = ±0.5, ±1.5, ...) distribute symmetrically without banker's-rounding picket-fencing.
+    occ = np.zeros((N_GROOVE_CH, k_len), dtype=float)
     for col_1based, m in enumerate(masks, 1):
-        d_col = col_1based - center
-        j = int(round(d_col + half_window))
-        if 0 <= j < k_len and m != "ND" and m is not None:
-            mi = int(m)
-            for b in range(4):
-                g_prob[b, j] = 0.95 if (mi & (1 << b)) else 0.05
+        if m == "ND" or m is None:
+            continue
+        mi = int(m)
+        x = (col_1based - center) + half_window
+        j_lo = int(math.floor(x))
+        frac = x - j_lo
+        for j, wt in ((j_lo, 1.0 - frac), (j_lo + 1, frac)):
+            if wt > 1e-9 and 0 <= j < k_len:
+                for b in range(4):
+                    if mi & (1 << b):
+                        occ[b, j] += wt
+    g_prob = 0.05 + 0.90 * np.clip(occ, 0.0, 1.0)
 
     # If DNA contact footprint overhangs beyond motif edges, smoothly populate backbone flanks
     dna_min = env.get("dna_pos_min")
@@ -623,14 +631,17 @@ def continuous_pair_clash_score(fp_a, g_start_a, strand_a, fp_b, g_start_b, stra
 class BoltzmannFootprintCooccupancyModel:
     """1-step differentiable Boltzmann partition-function 3D footprint CNN layer (pure NumPy).
 
-    Replaces iterative symmetric mean-field inhibition with exact statistical-mechanical
+    Replaces iterative symmetric mean-field inhibition with statistical-mechanical
     divisive partition normalization over a shell-L2-normalized C=10 DNA occupancy field:
-      z(b,u,x) = exp(a(b,u,x))
-      p(b,u,x) = z(b,u,x) / (1 + z(b,u,x) + Z_comp(b,u,x))
-    where Z_comp is the exact self-excluded competing Boltzmann weight from colliding TFs.
-    Guarantees p1 + p2 -> 1.0 for clashing pairs of arbitrary affinity ratio, p1 + p2 -> 2.0
-    for non-clashing pairs, zero oscillation, exact RC equivariance, and saturating
-    tanh(gamma * syn_raw) opposite-groove transcriptional synergy readout.
+      z(b,u,x)     = exp(a(b,u,x)),   p0 = z / (1 + z)
+      z_eff(b,u,x) = z(b,u,x) * exp(clip(w_opp_boost * tanh(E_opp(b,u,x)), -8, 8))
+      p(b,u,x)     = z_eff(b,u,x) / (1 + z_eff(b,u,x) + Z_comp(b,u,x))
+    where Z_comp is the exact self-excluded competing Boltzmann weight from colliding TFs
+    and E_opp is the exact self-excluded opposite-groove (Major x Minor) partner field.
+    Guarantees p1 + p2 -> 1.0 for same-groove clashing pairs of arbitrary affinity ratio,
+    p1 + p2 -> 2.0 for non-clashing pairs, cooperative rescue/enhancement for opposite-groove
+    pairs even under partial backbone/body overlap, zero oscillation, exact RC equivariance,
+    and width-invariant saturating tanh(gamma * syn_raw) transcriptional synergy readout.
     """
 
     def __init__(
@@ -680,6 +691,8 @@ class BoltzmannFootprintCooccupancyModel:
 
         # RC-symmetric clash weights: [lam_maj, lam_min, lam_bb, lam_body] (softplus >= 0)
         self.raw_clash = np.array([0.8, 0.8, 0.0, 0.8], dtype=float)
+        # Cooperative Boltzmann numerator boost for opposite-groove partners: exp(w_opp_boost * tanh(E_opp))
+        self.w_opp_boost = np.array(0.0, dtype=float)
         # Saturating opposite-groove transcriptional synergy: w_syn_opp * tanh(softplus(raw_syn_gain) * syn_raw)
         self.w_syn_opp = np.array(0.0, dtype=float)
         self.raw_syn_gain = np.array(0.5, dtype=float)
@@ -704,6 +717,7 @@ class BoltzmannFootprintCooccupancyModel:
         a = scale2 * a_raw + bias2
         a_clip = np.clip(a, -25.0, 10.0)
         z = np.exp(a_clip)  # [B, 2K, L]
+        p0 = z / (1.0 + z)  # [B, 2K, L], bounded initial single-TF occupancy in (0, 1)
 
         F, k_cache = render_kernels_forward_and_cache(
             self.groove_logits, self.body_d_min, self.body_d_max,
@@ -721,18 +735,34 @@ class BoltzmannFootprintCooccupancyModel:
         lam_Ft = lam_c[None, :, None] * F_tilde  # [2K, 10, L_K]
         S_self = np.einsum("ucj,ucj->u", F_tilde, lam_Ft)  # [2K]
 
+        # Opposite-groove cooperative partner field E_opp (Major ch 0 <-> Minor ch 1) with exact self-exclusion.
+        # Squaring F[:, :2, :] sharpens occupied vs unoccupied groove contrast (~400x) so baseline sigmoid(-3)
+        # tails never trigger spurious opposite-groove boosts during same-groove clashes.
+        F01 = F[:, :2, :]  # [2K, 2, L_K]
+        F01_sq = F01 * F01
+        n_opp = np.sqrt(np.sum(F01_sq * F01_sq, axis=(1, 2)) + 1e-2)  # [2K]
+        Ft_opp = F01_sq / n_opp[:, None, None]  # [2K, 2, L_K]
+
+        O_p0 = _splat_forward(p0, Ft_opp)  # [B, 2, L]
+        O_p0_swap = O_p0[:, [1, 0], :]  # [B, 2, L]
+        S_opp_self = 2.0 * np.einsum("uj,uj->u", Ft_opp[:, 0, :], Ft_opp[:, 1, :])  # [2K]
+        E_opp = _correlate_forward(O_p0_swap, Ft_opp) - p0 * S_opp_self[None, :, None]  # [B, 2K, L]
+        g_opp = np.tanh(E_opp)
+        u_boost = float(self.w_opp_boost) * g_opp
+        boost = np.exp(np.clip(u_boost, -8.0, 8.0))
+        z_eff = z * boost
+
         # 1-step Boltzmann partition competition
         Oz = _splat_forward(z, F_tilde)  # [B, 10, L]
         lam_Oz = lam_c[None, :, None] * Oz  # [B, 10, L]
         Z_raw = _correlate_forward(lam_Oz, F_tilde)  # [B, 2K, L]
         Z_comp = Z_raw - z * S_self[None, :, None]  # exact self-exclusion (>= 0)
-        D = 1.0 + z + Z_comp
-        p = z / D  # [B, 2K, L]
+        D = 1.0 + z_eff + Z_comp
+        p = z_eff / D  # [B, 2K, L]
 
-        # Saturating opposite-groove transcriptional synergy readout (Major ch 0 x Minor ch 1)
-        F01 = F[:, :2, :]  # [2K, 2, L_K]
-        O_p01 = _splat_forward(p, F01)  # [B, 2, L]
-        F01_self = np.einsum("uj,uj->u", F[:, 0, :], F[:, 1, :])  # [2K]
+        # Width-invariant saturating opposite-groove transcriptional synergy readout (Major ch 0 x Minor ch 1)
+        O_p01 = _splat_forward(p, Ft_opp)  # [B, 2, L]
+        F01_self = np.einsum("uj,uj->u", Ft_opp[:, 0, :], Ft_opp[:, 1, :])  # [2K]
         syn_raw = np.einsum("bl,bl->b", O_p01[:, 0, :], O_p01[:, 1, :]) - np.einsum("bul,u->b", p * p, F01_self)
         gamma = float(_softplus(self.raw_syn_gain))
         syn_sat = np.tanh(gamma * syn_raw)
@@ -741,9 +771,10 @@ class BoltzmannFootprintCooccupancyModel:
         y_hat = p_sum_tf @ self.readout_w + float(self.readout_b) + float(self.w_syn_opp) * syn_sat
 
         cache = dict(
-            a_raw=a_raw, a=a, z=z, F=F, k_cache=k_cache,
-            n_grv=n_grv, n_body=n_body, F_tilde=F_tilde,
+            a_raw=a_raw, a=a, z=z, p0=p0, F=F, k_cache=k_cache,
+            n_grv=n_grv, n_body=n_body, F_tilde=F_tilde, n_opp=n_opp, Ft_opp=Ft_opp,
             lam_c=lam_c, lam_Ft=lam_Ft, S_self=S_self,
+            O_p0_swap=O_p0_swap, S_opp_self=S_opp_self, g_opp=g_opp, u_boost=u_boost, boost=boost, z_eff=z_eff,
             Oz=Oz, lam_Oz=lam_Oz, D=D, p=p,
             O_p01=O_p01, F01_self=F01_self, syn_raw=syn_raw, gamma=gamma, syn_sat=syn_sat,
             p_sum_tf=p_sum_tf,
@@ -755,8 +786,11 @@ class BoltzmannFootprintCooccupancyModel:
         K = self.K
         F = cache["F"]
         F_tilde = cache["F_tilde"]
+        Ft_opp = cache["Ft_opp"]
         lam_c = cache["lam_c"]
         z = cache["z"]
+        p0 = cache["p0"]
+        boost = cache["boost"]
         D = cache["D"]
         p = cache["p"]
 
@@ -770,7 +804,8 @@ class BoltzmannFootprintCooccupancyModel:
         if dp_extra is not None:
             dp = dp + dp_extra
 
-        dF = np.zeros_like(F)
+        dFt = np.zeros_like(F_tilde)
+        dFt_opp = np.zeros_like(Ft_opp)
 
         # Backprop through saturating opposite-groove synergy: w_syn_opp * tanh(gamma * syn_raw)
         dsyn_sat = dy_hat * float(self.w_syn_opp)
@@ -782,23 +817,45 @@ class BoltzmannFootprintCooccupancyModel:
         dO_p01 = np.empty_like(O_p01)
         dO_p01[:, 0, :] = dsyn_raw[:, None] * O_p01[:, 1, :]
         dO_p01[:, 1, :] = dsyn_raw[:, None] * O_p01[:, 0, :]
-        dp_syn, dF01_splat = _splat_backward(dO_p01, p, F[:, :2, :])
+        dp_syn, dFt_opp_syn = _splat_backward(dO_p01, p, Ft_opp)
         dp += dp_syn - 2.0 * dsyn_raw[:, None, None] * p * cache["F01_self"][None, :, None]
-        dF[:, :2, :] += dF01_splat
+        dFt_opp += dFt_opp_syn
         dF01_s = -np.einsum("b,bul->u", dsyn_raw, p * p)
-        dF[:, 0, :] += dF01_s[:, None] * F[:, 1, :]
-        dF[:, 1, :] += dF01_s[:, None] * F[:, 0, :]
+        dFt_opp[:, 0, :] += dF01_s[:, None] * Ft_opp[:, 1, :]
+        dFt_opp[:, 1, :] += dF01_s[:, None] * Ft_opp[:, 0, :]
 
-        # Backprop through p = z / (1 + z + Z_comp)
-        dz = dp * (1.0 - p) / D
+        # Backprop through p = z_eff / (1 + z_eff + Z_comp)
+        dz_eff = dp * (1.0 - p) / D
         dZ_comp = -dp * p / D
+
+        # Backprop through z_eff = z * exp(clip(w_opp_boost * tanh(E_opp), -8, 8))
+        dz = dz_eff * boost
+        dboost = dz_eff * z
+        u_boost = cache["u_boost"]
+        g_opp = cache["g_opp"]
+        du_boost = dboost * boost * ((u_boost > -8.0) & (u_boost < 8.0))
+        d_w_opp_boost = np.array(float(np.sum(du_boost * g_opp)), dtype=float)
+        dE_opp = du_boost * float(self.w_opp_boost) * (1.0 - g_opp * g_opp)
+
+        # Backprop through E_opp = _correlate_forward(O_p0_swap, Ft_opp) - p0 * S_opp_self
+        dp0 = dE_opp * (-cache["S_opp_self"][None, :, None])
+        dS_opp_self = np.sum(dE_opp * (-p0), axis=(0, 2))  # [2K]
+        dO_p0_swap, dFt_opp_corr = _correlate_backward(dE_opp, cache["O_p0_swap"], Ft_opp)
+        dO_p0 = dO_p0_swap[:, [1, 0], :]
+        dp0_splat, dFt_opp_splat = _splat_backward(dO_p0, p0, Ft_opp)
+        dp0 += dp0_splat
+        dFt_opp += dFt_opp_corr + dFt_opp_splat
+        dFt_opp[:, 0, :] += 2.0 * dS_opp_self[:, None] * Ft_opp[:, 1, :]
+        dFt_opp[:, 1, :] += 2.0 * dS_opp_self[:, None] * Ft_opp[:, 0, :]
+        # Through p0 = z / (1 + z): dp0/dz = 1 / (1 + z)^2 = (1 - p0)^2
+        dz += dp0 * ((1.0 - p0) ** 2)
 
         # Backprop through Z_comp = _correlate_forward(lam_Oz, F_tilde) - z * S_self
         dz += dZ_comp * (-cache["S_self"][None, :, None])
         dS_self = np.sum(dZ_comp * (-z), axis=(0, 2))  # [2K]
 
         dlam_Oz, dFt_corr = _correlate_backward(dZ_comp, cache["lam_Oz"], F_tilde)
-        dFt = dFt_corr.copy()
+        dFt += dFt_corr
 
         # Backprop through lam_Oz = lam_c * Oz
         d_lam_c = np.einsum("bcl,bcl->c", dlam_Oz, cache["Oz"])
@@ -822,8 +879,15 @@ class BoltzmannFootprintCooccupancyModel:
         dFt_b = dFt[:, N_GROOVE_CH:, :]
         proj_g = np.sum(dFt_g * Ft_g, axis=(1, 2), keepdims=True)
         proj_b = np.sum(dFt_b * Ft_b, axis=(1, 2), keepdims=True)
-        dF[:, :N_GROOVE_CH, :] += (dFt_g - proj_g * Ft_g) / n_grv
-        dF[:, N_GROOVE_CH:, :] += (dFt_b - proj_b * Ft_b) / n_body
+        dF = np.empty_like(F)
+        dF[:, :N_GROOVE_CH, :] = (dFt_g - proj_g * Ft_g) / n_grv
+        dF[:, N_GROOVE_CH:, :] = (dFt_b - proj_b * Ft_b) / n_body
+
+        # Backprop through Ft_opp = (F[:, :2, :] ** 2) / n_opp -> F[:, :2, :]
+        n_opp = cache["n_opp"][:, None, None]
+        proj_opp = np.sum(dFt_opp * Ft_opp, axis=(1, 2), keepdims=True)
+        dF01_sq = (dFt_opp - proj_opp * Ft_opp) / n_opp
+        dF[:, :2, :] += 2.0 * F[:, :2, :] * dF01_sq
 
         # Backprop through lam_c -> raw_clash
         d_lam4 = np.array([
@@ -843,6 +907,7 @@ class BoltzmannFootprintCooccupancyModel:
 
         grads = dict(
             raw_clash=d_raw_clash,
+            w_opp_boost=d_w_opp_boost,
             w_syn_opp=d_w_syn_opp,
             raw_syn_gain=d_raw_syn_gain,
             aff_scale=d_aff_scale,
@@ -860,6 +925,7 @@ class BoltzmannFootprintCooccupancyModel:
     def param_dict(self, include_footprints="all"):
         d = dict(
             raw_clash=self.raw_clash,
+            w_opp_boost=self.w_opp_boost,
             w_syn_opp=self.w_syn_opp,
             raw_syn_gain=self.raw_syn_gain,
             aff_scale=self.aff_scale,

@@ -41,6 +41,7 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, commit the idea and test"
 - "think of a way to continue along this path, should we already introduce af3 or some kind of more explicit structural treatment, or is there simper things that are still wrong or could be adjusted to improve overall performance"
 - "both, please"
+- "OK, please go on"
 
 
 

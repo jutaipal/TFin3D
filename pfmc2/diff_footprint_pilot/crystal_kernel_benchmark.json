@@ -1,38 +1,16 @@
-[
-  {
-    "name": "Diff C=4 (groove+BB only)",
-    "auroc": 0.7331,
-    "best_f1": 70.48,
-    "best_sens": 90.03,
-    "best_spec": 32.3,
-    "best_nat_ok": 10.34,
-    "thr": 0.632,
-    "hi_spec_sens": 43.85,
-    "hi_spec_spec": 88.66,
-    "hi_spec_nat_ok": 81.03
+{
+  "n_pos": 295,
+  "n_neg": 305,
+  "body_c6": {
+    "auroc": 0.9259,
+    "best_f1": 0.8619
   },
-  {
-    "name": "Diff C=6 (outer body sectors)",
-    "auroc": 0.9017,
-    "best_f1": 83.5,
-    "best_sens": 96.68,
-    "best_spec": 63.92,
-    "best_nat_ok": 25.86,
-    "thr": 0.198,
-    "hi_spec_sens": 68.11,
-    "hi_spec_spec": 88.32,
-    "hi_spec_nat_ok": 65.52
+  "dual_c10": {
+    "auroc": 0.8833,
+    "best_f1": 0.8024
   },
-  {
-    "name": "Diff C=10 (dual-shell 4+6)",
-    "auroc": 0.8605,
-    "best_f1": 79.2,
-    "best_sens": 91.69,
-    "best_spec": 58.76,
-    "best_nat_ok": 20.69,
-    "thr": 1.082,
-    "hi_spec_sens": 60.47,
-    "hi_spec_spec": 88.32,
-    "hi_spec_nat_ok": 63.79
+  "groove_c4": {
+    "auroc": 0.7671,
+    "best_f1": 0.7098
   }
-]
+}

@@ -297,6 +297,7 @@ class FootprintTests(unittest.TestCase):
         a_raw = rng.normal(-2.0, 2.0, size=(B, 2 * K, L))
         y_true = rng.normal(1.0, 0.8, size=B)
         m = BoltzmannFootprintCooccupancyModel(K, half_window=3, seed=9)
+        m.w_opp_boost = np.array(1.4)
         m.w_syn_opp = np.array(0.75)
 
         def loss_fn():
@@ -324,14 +325,27 @@ class FootprintTests(unittest.TestCase):
         np.testing.assert_allclose(yh, y_rc, atol=1e-12)
         np.testing.assert_allclose(p_rc, np.concatenate([p_fin[:, K:, ::-1], p_fin[:, :K, ::-1]], axis=1), atol=1e-12)
 
-        # Partition-function conservation: two identical clashing sites (equal OR unequal affinity) sum to ~1.0!
+        # Exact single-TF self-exclusion even when TF occupies both Major and Minor grooves simultaneously
         bp, c1, c2, ez, t_cols, df, dr, prot_maj = _make_ideal_duplex_and_protein(8, (3, 6), "major")
+        _, _, _, _, _, _, _, prot_min = _make_ideal_duplex_and_protein(8, (3, 6), "minor")
         fp_maj = compute_structural_footprint(bp, c1, c2, ez, t_cols, df, dr, prot_maj, 8)
         fp_maj["width"] = 8
+        fp_min = compute_structural_footprint(bp, c1, c2, ez, t_cols, df, dr, prot_min, 8)
+        fp_min["width"] = 8
+        fp_both = dict(fp_maj)
+        fp_both["col_masks"] = [0, 0, 3, 3, 3, 3, 0, 0]
+        m_self = BoltzmannFootprintCooccupancyModel(1, half_window=5, init_footprints=[fp_both])
+        m_self.w_opp_boost = np.array(3.0)
+        m_self.w_syn_opp = np.array(2.0)
+        a_one = np.full((1, 2, 20), -25.0)
+        a_one[0, 0, 10] = 2.0
+        _, p_one, _ = m_self.forward(a_one)
+        self.assertAlmostEqual(float(p_one[0, 0, 10]), float(1.0 / (1.0 + np.exp(-2.0))), places=9)
+
+        # Partition-function conservation: two identical clashing sites (equal OR unequal affinity) sum to ~1.0!
         mb = BoltzmannFootprintCooccupancyModel(2, half_window=5, init_footprints=[fp_maj, fp_maj])
-        # Set total normalized clash weight lambda = 1.0 (0.5 groove + 0.5 body)
         mb.raw_clash = np.array([-0.43275, -0.43275, -0.43275, -0.43275])  # softplus(-0.43275) ~= 0.50
-        # Equal affinity clash (a1=4, a2=4) & unequal affinity clash (a1=5, a2=3) at identical pos 10
+        mb.w_opp_boost = np.array(2.5)  # must NOT alter same-groove clash!
         a_test = np.full((2, 4, 20), -25.0)
         a_test[0, 0, 10] = 4.0; a_test[0, 1, 10] = 4.0
         a_test[1, 0, 10] = 5.0; a_test[1, 1, 10] = 3.0
@@ -339,6 +353,50 @@ class FootprintTests(unittest.TestCase):
         self.assertAlmostEqual(float(p_t[0, 0, 10] + p_t[0, 1, 10]), 1.0, delta=0.05)
         self.assertAlmostEqual(float(p_t[1, 0, 10] + p_t[1, 1, 10]), 1.0, delta=0.05)
         self.assertGreater(float(p_t[1, 0, 10]), 5.0 * float(p_t[1, 1, 10]))
+
+        # Opposite-groove cooperative numerator boost rescues & enhances occupancy of Major + Minor pair
+        m_opp = BoltzmannFootprintCooccupancyModel(2, half_window=5, init_footprints=[fp_maj, fp_min])
+        m_opp.raw_clash = np.array([1.0, 1.0, 0.0, 1.0])
+        a_opp = np.full((1, 4, 20), -25.0)
+        a_opp[0, 0, 10] = 1.0; a_opp[0, 1, 10] = 1.0
+        m_opp.w_opp_boost = np.array(0.0)
+        _, p_no_boost, _ = m_opp.forward(a_opp)
+        m_opp.w_opp_boost = np.array(2.5)
+        _, p_boost, _ = m_opp.forward(a_opp)
+        self.assertGreater(float(p_boost[0, 0, 10]), float(p_no_boost[0, 0, 10]) + 0.1)
+        self.assertGreater(float(p_boost[0, 1, 10]), float(p_no_boost[0, 1, 10]) + 0.1)
+
+    def test_dbd_scoping_excludes_distal_domain(self):
+        bp, c1, c2, ez, t_cols, df, dr, prot = _make_ideal_duplex_and_protein(10, (3, 6), "major")
+        # Add a synthetic distal effector domain 40 A radially away and shifted +8 bp downstream
+        prot_with_distal = dict(prot)
+        for k in range(30):
+            pt = bp[5] + np.array([40.0 + 0.5 * (k % 5), 0.0, 8.0 * 3.38 + 0.5 * (k // 5)])
+            prot_with_distal[(1000 + k, " ")] = ("ALA", {"CA": (pt, "C")})
+        fp_full = compute_structural_footprint(bp, c1, c2, ez, t_cols, df, dr, prot_with_distal, 10, body_dna_cutoff_A=None)
+        fp_dbd = compute_structural_footprint(bp, c1, c2, ez, t_cols, df, dr, prot_with_distal, 10, body_dna_cutoff_A=20.0)
+        # Distal effector stretches full-chain body envelope, while 20 A DBD scoping cleanly excises it
+        self.assertGreater(fp_full["envelope"]["r_max_A"], 35.0)
+        self.assertLess(fp_dbd["envelope"]["r_max_A"], 25.0)
+        self.assertGreater(fp_full["envelope"]["body_pos_max"], fp_dbd["envelope"]["body_pos_max"] + 3.0)
+        self.assertEqual(fp_full["col_masks"], fp_dbd["col_masks"])
+
+    def test_even_width_motif_no_picket_fence_interpolation(self):
+        from diff_footprint import params_from_pfmc2_footprint, _sigmoid
+
+        # Even-width W=10 motif with contiguous Major-groove occupancy across columns 3..8
+        fp_even = dict(
+            width=10,
+            envelope=dict(dna_pos_min=3.0, dna_pos_max=8.0, body_pos_min=2.0, body_pos_max=9.0, phi_start=60.0, phi_span=120.0, r_min_A=4.0, r_max_A=24.0),
+            col_masks=[0, 0, 1, 1, 1, 1, 1, 1, 0, 0],
+        )
+        p = params_from_pfmc2_footprint(fp_even, half_window=8)
+        maj = _sigmoid(p["groove_logits"][0])
+        # Interior bins j=6,7,8,9,10 (offsets -2,-1,0,+1,+2) must all be solidly occupied (>0.9), zero picket-fence holes!
+        for j in range(6, 11):
+            self.assertGreater(float(maj[j]), 0.90, f"Picket-fence hole at j={j}: {maj}")
+        # Symmetry check around center j=8
+        np.testing.assert_allclose(maj, maj[::-1], atol=1e-12)
 
 
 if __name__ == "__main__":

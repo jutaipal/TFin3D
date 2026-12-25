@@ -184,6 +184,8 @@
       0
     ],
     "n_prot_atoms": 790,
-    "n_contact_atoms": 102
+    "n_body_atoms": 790,
+    "n_contact_atoms": 102,
+    "body_dna_cutoff_A": 20.0
   }
 }

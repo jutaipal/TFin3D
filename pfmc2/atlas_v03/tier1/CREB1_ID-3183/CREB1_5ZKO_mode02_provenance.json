@@ -157,12 +157,12 @@
     "envelope": {
       "dna_pos_min": 2.3116424552441206,
       "dna_pos_max": 7.109014690640816,
-      "body_pos_min": 1.492742974523901,
-      "body_pos_max": 9.103115518890712,
-      "phi_start": 112.08163586602538,
-      "phi_span": 171.60855315336707,
+      "body_pos_min": 1.1239237585302322,
+      "body_pos_max": 7.595463841400375,
+      "phi_start": 107.62966841250115,
+      "phi_span": 168.91689970283917,
       "r_min_A": 4.126010415768051,
-      "r_max_A": 54.53342005423329
+      "r_max_A": 24.507366010509635
     },
     "envelope_raw": {
       "body_pos_min_raw": 0.2886166228720074,
@@ -185,6 +185,8 @@
       0
     ],
     "n_prot_atoms": 448,
-    "n_contact_atoms": 57
+    "n_body_atoms": 277,
+    "n_contact_atoms": 57,
+    "body_dna_cutoff_A": 20.0
   }
 }
