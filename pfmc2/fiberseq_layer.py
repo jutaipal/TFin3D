@@ -1,0 +1,328 @@
+"""Differentiable 4-base & 5-base Fiber-seq 3D C=10 chromatin layer for TFin3D.
+
+Supports:
+  1. Exact 8-row Fiber-seq tensor layout matching PFMC3_ADMC3_SPEC.md:
+       [A, C, G, T, mA, TomA, mC, GomC]  (RC_PERM_8 = [3, 2, 1, 0, 5, 4, 7, 6])
+  2. Dual input modes sharing the exact same TFin3D C=10 TF + 1KX5 nucleosome biophysical core:
+       - input_mode="4base": input is [A, C, G, T]; predicts all 4 modification rows [mA, TomA, mC, GomC].
+       - input_mode="5base": input is [A, C, G, T] + endogenous [mC, GomC] (adds RC-equivariant
+         per-TF 5mC delta-affinity W_5mc and nucleosome 5mC stiffness w_5mc); predicts [mA, TomA]
+         (mC/GomC are strictly inputs, never targets, preventing leakage).
+  3. FiberSeqReadoutHead: RC-paired C=10 3D methyltransferase steric probe kernels reading the
+     shared DNA occupancy fields O_tf [B, 10, L] and O_nuc [B, 10, L] + narrow 7-bp enzyme sequence
+     preference, trained with exact base-masked binary cross-entropy.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+import numpy as np
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+from admc3 import RC_PERM_8
+from diff_footprint import N_CHANNELS, RC_PERM_10
+from torch_diff_footprint import DiffFootprintCooccupancyLayer
+
+
+def rc_x8_tensor(x8: torch.Tensor) -> torch.Tensor:
+    """Exact reverse-complement of [B, 8, L] tensor [A, C, G, T, mA, TomA, mC, GomC]."""
+    perm = torch.tensor(RC_PERM_8, dtype=torch.long, device=x8.device)
+    return x8.index_select(1, perm).flip(2)
+
+
+def rc_mod4_tensor(y4: torch.Tensor) -> torch.Tensor:
+    """Exact reverse-complement of [B, 4, L] modification tensor [mA, TomA, mC, GomC]."""
+    perm = torch.tensor([1, 0, 3, 2], dtype=torch.long, device=y4.device)
+    return y4.index_select(1, perm).flip(2)
+
+
+def split_x8_tensor(x8: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Split [B, 8, L] into (x_seq [B,4,L], y_mod4 [B,4,L], x_5mc [B,2,L])."""
+    return x8[:, 0:4, :], x8[:, 4:8, :], x8[:, 6:8, :]
+
+
+def fiberseq_masked_bce_loss(
+    logits: torch.Tensor,
+    targets: torch.Tensor,
+    mask: torch.Tensor,
+    *,
+    input_mode: str = "4base",
+    w_5mc_loss: float = 0.5,
+) -> tuple[torch.Tensor, dict[str, float]]:
+    """Exact base-masked BCE loss over [mA, TomA, mC, GomC].
+
+    In `4base` mode: scores mA/TomA (channels 0,1) + w_5mc_loss * mC/GomC (channels 2,3).
+    In `5base` mode: scores ONLY mA/TomA (channels 0,1) since mC/GomC are inputs.
+    """
+    bce = F.binary_cross_entropy_with_logits(logits, targets, reduction="none")
+    m_m6a = mask[:, 0:2, :]
+    loss_m6a = (bce[:, 0:2, :] * m_m6a).sum() / m_m6a.sum().clamp_min(1.0)
+
+    if input_mode == "5base":
+        return loss_m6a, {"loss_m6a": float(loss_m6a.detach()), "loss_m5c": 0.0}
+
+    m_m5c = mask[:, 2:4, :]
+    has_5mc = float(m_m5c.sum().detach()) > 0.0
+    if has_5mc:
+        loss_m5c = (bce[:, 2:4, :] * m_m5c).sum() / m_m5c.sum().clamp_min(1.0)
+        total = loss_m6a + float(w_5mc_loss) * loss_m5c
+        return total, {"loss_m6a": float(loss_m6a.detach()), "loss_m5c": float(loss_m5c.detach())}
+    return loss_m6a, {"loss_m6a": float(loss_m6a.detach()), "loss_m5c": 0.0}
+
+
+class FiberSeqReadoutHead(nn.Module):
+    """RC-equivariant C=10 3D methyltransferase steric probe predicting [mA, TomA, mC, GomC] logits."""
+
+    def __init__(
+        self,
+        *,
+        probe_half_window: int = 7,
+        seq_half_window: int = 3,
+        use_nucleosome: bool = True,
+        dtype: torch.dtype = torch.float32,
+    ) -> None:
+        super().__init__()
+        self.probe_hw = int(probe_half_window)
+        self.probe_len = 2 * self.probe_hw + 1
+        self.seq_hw = int(seq_half_window)
+        self.seq_len = 2 * self.seq_hw + 1
+        self.use_nucleosome = bool(use_nucleosome)
+
+        self.register_buffer("rc_perm_10", torch.tensor(RC_PERM_10, dtype=torch.long))
+
+        # Baseline modification log-odds (m6A ~ 5% baseline -> logit ~= -2.9; CpG 5mC ~ 70% -> logit ~= +0.8)
+        self.b_m6a = nn.Parameter(torch.tensor(-2.5, dtype=dtype))
+        self.b_m5c = nn.Parameter(torch.tensor(0.5, dtype=dtype))
+
+        # Local enzyme sequence preference (7 bp around target base, RC-paired).
+        self.W_m6a_seq_fwd = nn.Parameter(torch.zeros((1, 4, self.seq_len), dtype=dtype))
+        self.W_m5c_seq_fwd = nn.Parameter(torch.zeros((1, 4, self.seq_len), dtype=dtype))
+
+        # 3D C=10 methyltransferase steric probe over TF occupancy O_tf [B, 10, L]
+        # (positive values = steric blocking under the TF reduces methylation).
+        self.P_m6a_tf_fwd = nn.Parameter(
+            torch.full((1, N_CHANNELS, self.probe_len), 0.05 / self.probe_len, dtype=dtype)
+        )
+        self.P_m5c_tf_fwd = nn.Parameter(
+            torch.full((1, N_CHANNELS, self.probe_len), 0.02 / self.probe_len, dtype=dtype)
+        )
+
+        # Optional broader symmetric patch opening read from TF occupancy sum (captures local clearing
+        # even in no_nuc ablation, with exact even symmetry).
+        self.patch_hw = 30
+        self.raw_patch_m6a = nn.Parameter(
+            torch.full((1, 1, self.patch_hw + 1), 0.05 / (2 * self.patch_hw + 1), dtype=dtype)
+        )
+        self.raw_patch_m5c = nn.Parameter(torch.zeros((1, 1, self.patch_hw + 1), dtype=dtype))
+
+        if self.use_nucleosome:
+            # 3D C=10 steric probe over nucleosome occupancy O_nuc [B, 10, L].
+            # Initialized positively so nucleosome presence blocks Hia5 m6A methylation cleanly!
+            init_nuc_m6a = torch.full((1, N_CHANNELS, self.probe_len), 0.15 / self.probe_len, dtype=dtype)
+            self.P_m6a_nuc_fwd = nn.Parameter(init_nuc_m6a)
+            self.P_m5c_nuc_fwd = nn.Parameter(torch.zeros((1, N_CHANNELS, self.probe_len), dtype=dtype))
+            # Direct scalar nucleosome coverage coupling (even kernel, width 15)
+            self.cov_hw = 7
+            self.raw_cov_m6a = nn.Parameter(torch.full((1, 1, self.cov_hw + 1), 0.25 / (2 * self.cov_hw + 1), dtype=dtype))
+            self.raw_cov_m5c = nn.Parameter(torch.zeros((1, 1, self.cov_hw + 1), dtype=dtype))
+        else:
+            self.register_parameter("P_m6a_nuc_fwd", None)
+            self.register_parameter("P_m5c_nuc_fwd", None)
+            self.register_parameter("raw_cov_m6a", None)
+            self.register_parameter("raw_cov_m5c", None)
+
+    @staticmethod
+    def _even_kernel(half_k: torch.Tensor) -> torch.Tensor:
+        """Build exact even symmetric kernel [1, 1, 2*hw+1] from [1, 1, hw+1] (index 0 = center)."""
+        return torch.cat([half_k[:, :, 1:].flip(2), half_k], dim=2)
+
+    def _pair_c10(self, k_fwd: torch.Tensor) -> torch.Tensor:
+        k_rev = k_fwd.index_select(1, self.rc_perm_10).flip(2)
+        return torch.cat([k_fwd, k_rev], dim=0)  # [2, 10, L_p]
+
+    @staticmethod
+    def _pair_seq4(k_fwd: torch.Tensor) -> torch.Tensor:
+        k_rev = k_fwd.flip(1).flip(2)
+        return torch.cat([k_fwd, k_rev], dim=0)  # [2, 4, L_s]
+
+    def forward(
+        self,
+        x_seq: torch.Tensor,
+        O_tf: torch.Tensor,
+        *,
+        O_nuc: torch.Tensor | None = None,
+        cov_nuc: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Return [B, 4, L] logits for [mA, TomA, mC, GomC]."""
+        tf_tot = O_tf.mean(dim=1, keepdim=True)  # [B, 1, L], strictly RC-invariant!
+        k_patch_m6a = self._even_kernel(self.raw_patch_m6a)
+        k_patch_m5c = self._even_kernel(self.raw_patch_m5c)
+
+        # m6A: [mA, TomA]
+        m6a_logits = (
+            self.b_m6a
+            + F.conv1d(x_seq, self._pair_seq4(self.W_m6a_seq_fwd), padding=self.seq_hw)
+            - F.conv1d(O_tf, self._pair_c10(self.P_m6a_tf_fwd), padding=self.probe_hw)
+            + F.conv1d(tf_tot, k_patch_m6a, padding=self.patch_hw)
+        )
+        # 5mC: [mC, GomC]
+        m5c_logits = (
+            self.b_m5c
+            + F.conv1d(x_seq, self._pair_seq4(self.W_m5c_seq_fwd), padding=self.seq_hw)
+            - F.conv1d(O_tf, self._pair_c10(self.P_m5c_tf_fwd), padding=self.probe_hw)
+            + F.conv1d(tf_tot, k_patch_m5c, padding=self.patch_hw)
+        )
+
+        if self.use_nucleosome and O_nuc is not None and self.P_m6a_nuc_fwd is not None:
+            m6a_logits = m6a_logits - F.conv1d(O_nuc, self._pair_c10(self.P_m6a_nuc_fwd), padding=self.probe_hw)
+            m5c_logits = m5c_logits - F.conv1d(O_nuc, self._pair_c10(self.P_m5c_nuc_fwd), padding=self.probe_hw)
+            if cov_nuc is not None and self.raw_cov_m6a is not None:
+                c1 = cov_nuc.unsqueeze(1)  # [B, 1, L]
+                m6a_logits = m6a_logits - F.conv1d(c1, self._even_kernel(self.raw_cov_m6a), padding=self.cov_hw)
+                m5c_logits = m5c_logits - F.conv1d(c1, self._even_kernel(self.raw_cov_m5c), padding=self.cov_hw)
+
+        return torch.cat([m6a_logits, m5c_logits], dim=1)  # [B, 4, L]
+
+
+class FiberSeq3DModel(nn.Module):
+    """End-to-end TFin3D Fiber-seq model supporting 4-base DNA and 5-base (DNA + mC/GomC) modes.
+
+    Wraps:
+      - Fixed (or fine-tunable) RC-paired PWM scanner (`[2K, 4, W_pwm]`)
+      - Optional RC-paired 5mC Δ-affinity scanner (`W_5mc_fwd [K, 2, W_pwm]` in `5base` mode)
+      - `DiffFootprintCooccupancyLayer` (shared C=10 TF + 1KX5 3D nucleosome equilibrium)
+      - `FiberSeqReadoutHead` predicting per-base `[mA, TomA, mC, GomC]` logits.
+    """
+
+    def __init__(
+        self,
+        W_pwm: torch.Tensor,
+        init_footprints: list[dict | None],
+        *,
+        pwm_means: torch.Tensor | None = None,
+        pwm_stds: torch.Tensor | None = None,
+        pwm_shift: float = 2.5,
+        input_mode: str = "4base",
+        use_nucleosome: bool = True,
+        nucleosome_mode: str = "crystal_3d",
+        decouple_active_eviction: bool = True,
+        init_alpha_nuc: float = 0.05,
+        train_footprints: bool = False,
+        half_window: int = 10,
+        n_steps: int = 2,
+        nucleosome_footprint_path: str | Path | None = None,
+        seed: int = 0,
+        dtype: torch.dtype = torch.float32,
+    ) -> None:
+        super().__init__()
+        if input_mode not in ("4base", "5base"):
+            raise ValueError(f"Unknown input_mode: {input_mode}")
+        self.input_mode = input_mode
+        self.K = W_pwm.shape[0] // 2
+        self.pwm_len = int(W_pwm.shape[2])
+        self.pwm_pad = self.pwm_len // 2
+        self.pwm_shift = float(pwm_shift)
+
+        self.register_buffer("W_pwm", W_pwm.to(dtype=dtype))
+        if pwm_means is None:
+            pwm_means = torch.zeros(self.K, dtype=dtype)
+        if pwm_stds is None:
+            pwm_stds = torch.ones(self.K, dtype=dtype)
+        self.register_buffer("pwm_means", pwm_means.to(dtype=dtype))
+        self.register_buffer("pwm_stds", pwm_stds.to(dtype=dtype).clamp_min(1e-4))
+
+        if input_mode == "5base":
+            # Learnable RC-paired per-TF 5mC (mC, GomC) Δ-affinity kernel, zero-initialized.
+            self.W_5mc_fwd = nn.Parameter(torch.zeros((self.K, 2, self.pwm_len), dtype=dtype))
+        else:
+            self.register_parameter("W_5mc_fwd", None)
+
+        self.coocc = DiffFootprintCooccupancyLayer(
+            self.K,
+            out_dim=1,
+            half_window=half_window,
+            equilibrium="boltzmann",
+            n_steps=n_steps,
+            init_footprints=init_footprints,
+            train_footprints=train_footprints,
+            use_nucleosome=use_nucleosome,
+            nucleosome_mode=nucleosome_mode,
+            nucleosome_footprint_path=nucleosome_footprint_path,
+            init_alpha_nuc=init_alpha_nuc,
+            decouple_active_eviction=decouple_active_eviction,
+            use_5mc_input=(input_mode == "5base"),
+            seed=seed,
+            dtype=dtype,
+        )
+        self.head = FiberSeqReadoutHead(use_nucleosome=use_nucleosome, dtype=dtype)
+
+    def scan_affinities(
+        self,
+        x_seq: torch.Tensor,
+        *,
+        x_5mc: torch.Tensor | None = None,
+        a_seq_precomp: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        """Return [B, 2K, L] standardized affinities (+ 5mC Δ-affinity in 5base mode)."""
+        if a_seq_precomp is not None:
+            a = a_seq_precomp
+        else:
+            raw = F.conv1d(x_seq.to(dtype=self.W_pwm.dtype), self.W_pwm, padding=self.pwm_pad)
+            m2 = torch.cat([self.pwm_means, self.pwm_means])[None, :, None]
+            s2 = torch.cat([self.pwm_stds, self.pwm_stds])[None, :, None]
+            a = (raw - m2) / s2 - self.pwm_shift
+
+        if self.input_mode == "5base" and self.W_5mc_fwd is not None and x_5mc is not None:
+            W_5mc_rev = self.W_5mc_fwd.flip(1).flip(2)
+            W_5mc = torch.cat([self.W_5mc_fwd, W_5mc_rev], dim=0)  # [2K, 2, W_pwm]
+            a = a + F.conv1d(x_5mc.to(dtype=W_5mc.dtype), W_5mc, padding=self.pwm_pad)
+        return a
+
+    @torch.no_grad()
+    def calibrate_nucleosome(
+        self,
+        x_seq: torch.Tensor,
+        *,
+        x_5mc: torch.Tensor | None = None,
+        a_seq_precomp: torch.Tensor | None = None,
+        nuc_seq_feats=None,
+        f_5mc: torch.Tensor | None = None,
+    ) -> float:
+        a = self.scan_affinities(x_seq, x_5mc=x_5mc, a_seq_precomp=a_seq_precomp)
+        return self.coocc.calibrate_nucleosome_from_affinities(
+            a,
+            x_seq,
+            nuc_seq_feats=nuc_seq_feats,
+            x_5mc=x_5mc,
+            f_5mc=f_5mc,
+        )
+
+    def forward(
+        self,
+        x_seq: torch.Tensor,
+        *,
+        x_5mc: torch.Tensor | None = None,
+        a_seq_precomp: torch.Tensor | None = None,
+        nuc_seq_feats=None,
+        f_5mc: torch.Tensor | None = None,
+        log_w_nuc_override: torch.Tensor | None = None,
+        return_details: bool = False,
+    ):
+        a = self.scan_affinities(x_seq, x_5mc=x_5mc, a_seq_precomp=a_seq_precomp)
+        _, p, info = self.coocc(
+            a,
+            x_seq,
+            nuc_seq_feats=nuc_seq_feats,
+            x_5mc=x_5mc,
+            f_5mc=f_5mc,
+            log_w_nuc_override=log_w_nuc_override,
+            return_nuc_info=True,
+        )
+        O_tf = info["O_tf_occ"]
+        O_nuc = info.get("O_nuc_occ")
+        cov_nuc = info.get("cov_nuc")
+        logits = self.head(x_seq.to(dtype=O_tf.dtype), O_tf, O_nuc=O_nuc, cov_nuc=cov_nuc)
+        if return_details:
+            return logits, p, info
+        return logits, p

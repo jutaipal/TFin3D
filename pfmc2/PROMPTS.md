@@ -43,3 +43,10 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 2026-12-25 (branch `pfmc2-nucleosome-3d`):
 - "can we add a nucleosome model to TFin3D?"
 - "yes please"
+
+2026-12-25 (branch `admc3-fiberseq`):
+- "OK, can we also modify it so it can learn from fiberseq? so add 4 rows, mA, TomA (T opposite to mA), mC and GomC. explain first. Fiberseq would be good for nucleosome modelling."
+- "I want both, learning from fiber-seq, and then predicting based on 4 base or 5 base DNA (with mC). Try to construct first plan, load fiberseq from ENA or GEO etc."
+- "for the c2, still no text on the motifs, spec spearately. use admc2"
+- "OK, please go on. the order of rows: ACGT mA, TomA, mC, GomC. Do both .pfmc3 and admc3"
+

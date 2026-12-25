@@ -76,6 +76,8 @@ class Nucleosome3DCompetitionField(nn.Module):
         nuc_half_window: int = 73,
         core_half_window: int = 36,
         init_alpha_nuc: float = 0.02,
+        decouple_active_eviction: bool = False,
+        use_5mc_input: bool = False,
         dtype: torch.dtype = torch.float32,
     ) -> None:
         super().__init__()
@@ -83,6 +85,8 @@ class Nucleosome3DCompetitionField(nn.Module):
             raise ValueError(f"Unknown nucleosome mode: {mode}")
         self.K = int(K)
         self.mode = mode
+        self.decouple_active_eviction = bool(decouple_active_eviction)
+        self.use_5mc_input = bool(use_5mc_input)
         self.dtype = dtype
 
         if mode == "crystal_3d":
@@ -139,6 +143,10 @@ class Nucleosome3DCompetitionField(nn.Module):
         self.w_polyA = nn.Parameter(torch.tensor(0.60, dtype=dtype))
         self.w_rot = nn.Parameter(torch.tensor(0.30, dtype=dtype))
         self.w_polyA_arm = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+        if self.use_5mc_input:
+            self.w_5mc = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+        else:
+            self.register_parameter("w_5mc", None)
 
         # Two-zone H2A/H2B outer-arm (~36 bp) unwrapping weights relative to inner H3/H4 core (init 0.5).
         self.raw_w_arm_evict = nn.Parameter(torch.tensor(0.0, dtype=dtype))
@@ -151,6 +159,13 @@ class Nucleosome3DCompetitionField(nn.Module):
 
         # Residual per-TF sensitivity beyond 3D steric clash (sigmoid(+1.0) ~= 0.73).
         self.raw_nuc_sens = nn.Parameter(torch.full((self.K,), 1.0, dtype=dtype))
+        if self.decouple_active_eviction and mode == "crystal_3d":
+            # Active remodeler-mediated eviction per TF (allows low-clash pioneers to open chromatin!).
+            self.raw_active_evict_scale = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+            self.raw_pioneer_evict = nn.Parameter(torch.zeros((self.K,), dtype=dtype))
+        else:
+            self.register_parameter("raw_active_evict_scale", None)
+            self.register_parameter("raw_pioneer_evict", None)
 
     def alpha_nuc(self) -> torch.Tensor:
         return F.softplus(self.raw_alpha_nuc - self.alpha_shift)
@@ -203,11 +218,18 @@ class Nucleosome3DCompetitionField(nn.Module):
         f_polyA_arm = F.conv1d(aa_tt, self.h_arm_norm, padding=pad)
         return f_gc, f_polyA, f_rot, f_polyA_arm
 
+    def precompute_5mc_feature(self, x_5mc: torch.Tensor) -> torch.Tensor:
+        """Strictly RC-symmetric smoothed 5mC density field from [B, 2, L_ext] (mC, GomC)."""
+        mc_sum = (x_5mc[:, 0:1, :] + x_5mc[:, 1:2, :]).to(dtype=self.h_env.dtype)
+        return F.conv1d(mc_sum, self.h_env, padding=self.half_window)
+
     def sequence_affinity(
         self,
         x_oh: torch.Tensor | None = None,
         *,
         seq_feats: tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor] | None = None,
+        x_5mc: torch.Tensor | None = None,
+        f_5mc: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Compute strictly RC-symmetric nucleosome log-affinity field [B, 1, L_ext]."""
         if seq_feats is None:
@@ -221,6 +243,10 @@ class Nucleosome3DCompetitionField(nn.Module):
             + self.w_rot * f_rot
             - self.w_polyA_arm * f_polyA_arm
         )
+        if self.w_5mc is not None and (x_5mc is not None or f_5mc is not None):
+            if f_5mc is None:
+                f_5mc = self.precompute_5mc_feature(x_5mc)
+            a_nuc = a_nuc + 10.0 * self.w_5mc * f_5mc
         return a_nuc.clamp(-6.0, 6.0)
 
     def log_boltzmann_weight(
@@ -228,6 +254,8 @@ class Nucleosome3DCompetitionField(nn.Module):
         x_oh: torch.Tensor | None = None,
         *,
         seq_feats: tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor] | None = None,
+        x_5mc: torch.Tensor | None = None,
+        f_5mc: torch.Tensor | None = None,
         batch_size: int | None = None,
         seq_len_ext: int | None = None,
     ) -> torch.Tensor:
@@ -235,7 +263,9 @@ class Nucleosome3DCompetitionField(nn.Module):
             if batch_size is None or seq_len_ext is None:
                 raise ValueError("Provide x_oh/seq_feats or (batch_size, seq_len_ext)")
             return self.mu_nuc.clamp(-25.0, 25.0).view(1, 1, 1).expand(batch_size, 1, seq_len_ext)
-        return (self.mu_nuc + self.sequence_affinity(x_oh, seq_feats=seq_feats)).clamp(-25.0, 25.0)
+        return (
+            self.mu_nuc + self.sequence_affinity(x_oh, seq_feats=seq_feats, x_5mc=x_5mc, f_5mc=f_5mc)
+        ).clamp(-25.0, 25.0)
 
     def _normalized_tf_nuc_kernels(self, F_kern: torch.Tensor, lam_c: torch.Tensor) -> torch.Tensor:
         """Normalize [2K, 10, L_K] TF kernels by RC-symmetric channel weights for O(1) 3D clash."""
@@ -273,8 +303,17 @@ class Nucleosome3DCompetitionField(nn.Module):
             else:
                 O_ell_ext = O_ell
             F_ev = self.effective_footprint_evict().unsqueeze(0)  # [1, 10, L_nuc]
-            log_z_tf = F.conv1d(O_ell_ext, F_ev, padding=pad).clamp(0.0, 40.0)  # [B, 1, L_ext]
-            return log_z_tf, F_tf_nuc
+            log_z_tf = F.conv1d(O_ell_ext, F_ev, padding=pad)  # [B, 1, L_ext]
+            if self.raw_active_evict_scale is not None and self.raw_pioneer_evict is not None:
+                # Decoupled active remodeler-mediated eviction (pioneers can bind solvent face AND evict!).
+                p_ev = torch.sigmoid(self.raw_pioneer_evict)  # [K]
+                p_ev2 = torch.cat([p_ev, p_ev])[None, :, None]
+                ell_act = (p_ev2 * torch.log1p(q_pos)).sum(dim=1, keepdim=True)
+                if left_pad > 0 or right_pad > 0:
+                    ell_act = F.pad(ell_act, (left_pad, right_pad))
+                h_ev = self.h_core + self.w_arm_evict() * self.h_arm
+                log_z_tf = log_z_tf + F.softplus(self.raw_active_evict_scale) * F.conv1d(ell_act, h_ev, padding=pad)
+            return log_z_tf.clamp(0.0, 40.0), F_tf_nuc
 
         ell_tf = (s2 * torch.log1p(q_pos)).sum(dim=1, keepdim=True)  # [B, 1, L]
         if left_pad > 0 or right_pad > 0:
@@ -333,9 +372,13 @@ class Nucleosome3DCompetitionField(nn.Module):
             O_nuc_ins = O_nuc_ext[:, :, left_pad : left_pad + L]  # [B, 10, L]
             # Correlate with each TF's C=10 footprint -> rotational-phase-specific 3D histone clash!
             c_nuc = F.conv1d(O_nuc_ins, F_tf_nuc, padding=tf_half_window)  # [B, 2K, L]
+            # Bounded [B, 10, L] 3D nucleosome occupancy field (for downstream Fiber-seq MTase probing)
+            O_nuc_occ_ext = F.conv_transpose1d(p_nuc_dyad, F_nuc_mask.unsqueeze(0), padding=pad)
+            O_nuc_occ = O_nuc_occ_ext[:, :, left_pad : left_pad + L]
         else:
             r_nuc_ext = F.conv1d(ratio_d, h_mk, padding=pad)  # [B, 1, L_ext]
             c_nuc = r_nuc_ext[:, :, left_pad : left_pad + L]  # [B, 1, L] broadcast to [B, 2K, L]
+            O_nuc_occ = cov_nuc.unsqueeze(1).expand(-1, N_CHANNELS, -1)
 
         B_nuc = (alpha * s2 * (c_nuc * (1.0 + q_pos)).clamp(0.0, 100.0)).clamp(0.0, 1e4)
         p = q_pos / (1.0 + q_pos + B_nuc)
@@ -344,6 +387,7 @@ class Nucleosome3DCompetitionField(nn.Module):
             "c_nuc": c_nuc,
             "p_nuc_dyad": p_nuc_dyad,
             "log_z_tf": log_z_tf,
+            "O_nuc_occ": O_nuc_occ,
         }
         return p, cov_nuc, info
 
@@ -378,6 +422,8 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         init_alpha_nuc: float = 0.02,
         nuc_half_window: int = 73,
         nuc_core_half_window: int = 36,
+        decouple_active_eviction: bool = False,
+        use_5mc_input: bool = False,
         seed: int = 0,
         dtype: torch.dtype = torch.float32,
     ) -> None:
@@ -469,6 +515,8 @@ class DiffFootprintCooccupancyLayer(nn.Module):
                 nuc_half_window=nuc_half_window,
                 core_half_window=nuc_core_half_window,
                 init_alpha_nuc=init_alpha_nuc,
+                decouple_active_eviction=decouple_active_eviction,
+                use_5mc_input=use_5mc_input,
                 dtype=dtype,
             )
             self.w_nuc_basal = nn.Parameter(torch.zeros(self.out_dim, dtype=dtype))
@@ -625,6 +673,8 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         left_pad: int = 0,
         right_pad: int = 0,
         nuc_seq_feats: tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor] | None = None,
+        x_5mc: torch.Tensor | None = None,
+        f_5mc: torch.Tensor | None = None,
     ) -> float:
         """Set nucleosome chemical potential mu_nuc to median(log_z_tf) so p_nuc_dyad starts ~0.5."""
         if self.nucleosome is None:
@@ -640,7 +690,7 @@ class DiffFootprintCooccupancyLayer(nn.Module):
             right_pad=right_pad,
         )
         if x_oh is not None or nuc_seq_feats is not None:
-            a_nuc = self.nucleosome.sequence_affinity(x_oh, seq_feats=nuc_seq_feats)
+            a_nuc = self.nucleosome.sequence_affinity(x_oh, seq_feats=nuc_seq_feats, x_5mc=x_5mc, f_5mc=f_5mc)
             target = float(torch.median(log_z_tf - a_nuc).clamp(-20.0, 20.0).item())
         else:
             target = float(torch.median(log_z_tf).clamp(-20.0, 20.0).item())
@@ -655,6 +705,8 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         left_pad: int = 0,
         right_pad: int = 0,
         nuc_seq_feats: tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor] | None = None,
+        x_5mc: torch.Tensor | None = None,
+        f_5mc: torch.Tensor | None = None,
         log_w_nuc_override: torch.Tensor | None = None,
         return_nuc_info: bool = False,
     ):
@@ -673,6 +725,8 @@ class DiffFootprintCooccupancyLayer(nn.Module):
                 log_w_nuc = self.nucleosome.log_boltzmann_weight(
                     x_oh,
                     seq_feats=nuc_seq_feats,
+                    x_5mc=x_5mc,
+                    f_5mc=f_5mc,
                     batch_size=B,
                     seq_len_ext=L_ext,
                 )
@@ -700,7 +754,9 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         if self.out_dim == 1:
             y_hat = y_hat.squeeze(1)
         if return_nuc_info:
-            return y_hat, p, nuc_info
+            out_info = {} if nuc_info is None else dict(nuc_info)
+            out_info["O_tf_occ"] = O_fin
+            return y_hat, p, out_info
         return y_hat, p
 
 

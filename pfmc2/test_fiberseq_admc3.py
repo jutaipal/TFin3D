@@ -1,0 +1,295 @@
+"""Unit tests for .pfmc3 / .admc3 numbers-only motif formats and 4-base / 5-base Fiber-seq 3D layers."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from admc3 import (
+    ADMC3_NUM_ROWS,
+    DINUC_ORDER_16,
+    PFMC3_NUM_ROWS,
+    RC_PERM_8,
+    RC_PERM_16,
+    compute_empirical_dinuc_matrix,
+    pfmc2_to_admc3_record,
+    pfmc2_to_pfmc3_record,
+    rc_c3_record,
+    read_admc3,
+    read_pfmc3,
+    validate_c3_file,
+    write_admc3,
+    write_pfmc3,
+)
+from fiberseq_layer import (
+    FiberSeq3DModel,
+    fiberseq_masked_bce_loss,
+    rc_mod4_tensor,
+    rc_x8_tensor,
+    split_x8_tensor,
+)
+from pilot_nucleosome_3d import build_pwm_kernels
+
+BASE = Path(__file__).resolve().parent
+ATLAS_COMPACT = BASE / "atlas_v03" / "atlas_v03_compact.json"
+CTCF_PFMC2 = BASE / "atlas_v03" / "tier1" / "CTCF_ID-0002" / "CTCF_5K5H.pfmc2"
+
+
+def _load_tfs(*names: str):
+    entries = json.loads(ATLAS_COMPACT.read_text())["entries"]
+    by_tf = {}
+    for e in entries:
+        if e["tf"] not in by_tf:
+            by_tf[e["tf"]] = (np.asarray(e["pfm"], dtype=np.float64), e["footprint"])
+    pfms = [by_tf[n][0] for n in names]
+    fps = [by_tf[n][1] for n in names]
+    return build_pwm_kernels(pfms, k_len=21), fps
+
+
+def _random_x8(batch: int, length: int, seed: int = 0, dtype=torch.float64) -> tuple[torch.Tensor, torch.Tensor]:
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, 4, size=(batch, length))
+    x8 = np.zeros((batch, 8, length), dtype=np.float64)
+    mask = np.zeros((batch, 4, length), dtype=np.float64)
+    for b in range(batch):
+        x8[b, idx[b], np.arange(length)] = 1.0
+        # Additive mA at A, TomA at T, mC at CpG C, GomC at CpG G
+        is_a = idx[b] == 0
+        is_t = idx[b] == 3
+        is_cg = (idx[b, :-1] == 1) & (idx[b, 1:] == 2)
+        cpg_c = np.zeros(length, dtype=bool); cpg_c[:-1] = is_cg
+        cpg_g = np.zeros(length, dtype=bool); cpg_g[1:] = is_cg
+        x8[b, 4, is_a] = rng.uniform(0.0, 0.4, size=int(is_a.sum()))
+        x8[b, 5, is_t] = rng.uniform(0.0, 0.4, size=int(is_t.sum()))
+        x8[b, 6, cpg_c] = rng.uniform(0.0, 1.0, size=int(cpg_c.sum()))
+        x8[b, 7, cpg_g] = rng.uniform(0.0, 1.0, size=int(cpg_g.sum()))
+        mask[b, 0] = is_a.astype(np.float64)
+        mask[b, 1] = is_t.astype(np.float64)
+        mask[b, 2] = cpg_c.astype(np.float64)
+        mask[b, 3] = cpg_g.astype(np.float64)
+    return torch.tensor(x8, dtype=dtype), torch.tensor(mask, dtype=dtype)
+
+
+class FiberSeqAndADMC3Tests(unittest.TestCase):
+    def test_pfmc3_and_admc3_numbers_only_roundtrip_and_rc_involution(self):
+        rng = np.random.default_rng(7)
+        W = 17
+        mod_rows = np.round(rng.uniform(0.0, 1.0, size=(4, W)), 4)
+        dinuc_rows = compute_empirical_dinuc_matrix(
+            ["CCACCAGGGGGCGCGCG", "CCACTAGGGGGCGCTAG", "CCGCCAGAGGGCGCTGG"], width=W
+        )
+
+        rec_p3 = pfmc2_to_pfmc3_record(CTCF_PFMC2, mod_rows=mod_rows)
+        rec_a3 = pfmc2_to_admc3_record(CTCF_PFMC2, mod_rows=mod_rows, dinuc_rows=dinuc_rows)
+
+        with tempfile.TemporaryDirectory() as td:
+            p3_path = write_pfmc3(rec_p3, Path(td) / "CTCF.pfmc3")
+            a3_path = write_admc3(rec_a3, Path(td) / "CTCF.admc3")
+
+            self.assertEqual(validate_c3_file(p3_path), [])
+            self.assertEqual(validate_c3_file(a3_path), [])
+
+            p3_lines = [l for l in p3_path.read_text().splitlines() if l]
+            a3_lines = [l for l in a3_path.read_text().splitlines() if l]
+            self.assertEqual(len(p3_lines), PFMC3_NUM_ROWS)
+            self.assertEqual(len(a3_lines), ADMC3_NUM_ROWS)
+
+            # Verify zero row-header text in rows 1..8 (and dinuc rows 9..24)
+            for row_txt in p3_lines[:8] + a3_lines[:24]:
+                for tok in row_txt.split("\t"):
+                    if tok != "ND":
+                        float(tok)  # raises ValueError if any text label leaked in
+
+            p3_read = read_pfmc3(p3_path)
+            a3_read = read_admc3(a3_path)
+            self.assertEqual(p3_read, rec_p3)
+            self.assertEqual(a3_read, rec_a3)
+
+            # Exact RC involution & channel pairing (mA <-> TomA, mC <-> GomC, AA <-> TT, CG <-> CG)
+            rc_p3 = rc_c3_record(p3_read)
+            self.assertEqual(rc_c3_record(rc_p3), p3_read)
+            self.assertEqual(rc_p3["mod_rows"][0], list(reversed(p3_read["mod_rows"][1])))  # mA <- rev(TomA)
+            self.assertEqual(rc_p3["mod_rows"][2], list(reversed(p3_read["mod_rows"][3])))  # mC <- rev(GomC)
+
+            rc_a3 = rc_c3_record(a3_read)
+            self.assertEqual(rc_c3_record(rc_a3), a3_read)
+            cg_idx = DINUC_ORDER_16.index("CG")
+            self.assertEqual(RC_PERM_16[cg_idx], cg_idx)
+            self.assertEqual(rc_a3["dinuc_rows"][cg_idx], list(reversed(a3_read["dinuc_rows"][cg_idx])))
+
+        # Also test ND-only default (no observed modifications or dinucleotides)
+        rec_nd = pfmc2_to_admc3_record(CTCF_PFMC2)
+        with tempfile.TemporaryDirectory() as td:
+            p = write_admc3(rec_nd, Path(td) / "CTCF_nd.admc3")
+            self.assertEqual(validate_c3_file(p), [])
+            self.assertTrue(all(t == "ND" for r in read_admc3(p)["mod_rows"] for t in r))
+            self.assertTrue(all(t == "ND" for r in read_admc3(p)["dinuc_rows"] for t in r))
+
+    def test_exact_8row_rc_equivariance_4base_and_5base_all_nuc_modes(self):
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        x8, _ = _random_x8(2, 240, seed=19, dtype=torch.float64)
+        x8_rc = rc_x8_tensor(x8)
+        x_seq, _, x_5mc = split_x8_tensor(x8)
+        x_seq_rc, _, x_5mc_rc = split_x8_tensor(x8_rc)
+
+        for input_mode in ("4base", "5base"):
+            for use_nuc, nuc_mode in ((False, "crystal_3d"), (True, "1d_two_zone"), (True, "crystal_3d")):
+                model = FiberSeq3DModel(
+                    W_pwm,
+                    fps,
+                    input_mode=input_mode,
+                    use_nucleosome=use_nuc,
+                    nucleosome_mode=nuc_mode,
+                    decouple_active_eviction=True,
+                    init_alpha_nuc=0.5,
+                    seed=3,
+                    dtype=torch.float64,
+                )
+                with torch.no_grad():
+                    # Perturb all trainable kernels to non-trivial asymmetric values to catch any RC bug!
+                    rng = np.random.default_rng(31)
+                    if model.W_5mc_fwd is not None:
+                        model.W_5mc_fwd.copy_(torch.tensor(rng.normal(0, 0.3, model.W_5mc_fwd.shape), dtype=torch.float64))
+                    model.head.W_m6a_seq_fwd.copy_(torch.tensor(rng.normal(0, 0.2, model.head.W_m6a_seq_fwd.shape), dtype=torch.float64))
+                    model.head.W_m5c_seq_fwd.copy_(torch.tensor(rng.normal(0, 0.2, model.head.W_m5c_seq_fwd.shape), dtype=torch.float64))
+                    model.head.P_m6a_tf_fwd.copy_(torch.tensor(rng.normal(0, 0.2, model.head.P_m6a_tf_fwd.shape), dtype=torch.float64))
+                    model.head.P_m5c_tf_fwd.copy_(torch.tensor(rng.normal(0, 0.2, model.head.P_m5c_tf_fwd.shape), dtype=torch.float64))
+                    if model.head.P_m6a_nuc_fwd is not None:
+                        model.head.P_m6a_nuc_fwd.copy_(torch.tensor(rng.normal(0, 0.2, model.head.P_m6a_nuc_fwd.shape), dtype=torch.float64))
+                        model.head.P_m5c_nuc_fwd.copy_(torch.tensor(rng.normal(0, 0.2, model.head.P_m5c_nuc_fwd.shape), dtype=torch.float64))
+                    if model.coocc.nucleosome is not None:
+                        if model.coocc.nucleosome.w_5mc is not None:
+                            model.coocc.nucleosome.w_5mc.fill_(0.45)
+                        if model.coocc.nucleosome.raw_pioneer_evict is not None:
+                            model.coocc.nucleosome.raw_pioneer_evict.copy_(torch.tensor([1.2, -0.5, 0.3], dtype=torch.float64))
+                        model.calibrate_nucleosome(x_seq, x_5mc=x_5mc if input_mode == "5base" else None)
+
+                    in_5mc = x_5mc if input_mode == "5base" else None
+                    in_5mc_rc = x_5mc_rc if input_mode == "5base" else None
+                    logits1, p1 = model(x_seq, x_5mc=in_5mc)
+                    logits2, p2 = model(x_seq_rc, x_5mc=in_5mc_rc)
+
+                    logits1_rc = rc_mod4_tensor(logits1)
+                    K = model.K
+                    p1_rc = torch.cat([p1[:, K:, :], p1[:, :K, :]], dim=1).flip(2)
+
+                    self.assertLess(float((logits1_rc - logits2).abs().max()), 1e-11, f"{input_mode}/{use_nuc}/{nuc_mode}")
+                    self.assertLess(float((p1_rc - p2).abs().max()), 1e-11, f"{input_mode}/{use_nuc}/{nuc_mode}")
+
+    def test_base_masked_bce_and_5base_no_leakage(self):
+        x8, mask = _random_x8(2, 120, seed=55, dtype=torch.float32)
+        _, targets, _ = split_x8_tensor(x8)
+        logits = torch.randn((2, 4, 120))
+
+        l4, _ = fiberseq_masked_bce_loss(logits, targets, mask, input_mode="4base")
+        # Perturb logits at unmasked positions -> exact 0 change in loss
+        logits_pert = logits.clone()
+        logits_pert[mask == 0] += 99.0
+        l4_p, _ = fiberseq_masked_bce_loss(logits_pert, targets, mask, input_mode="4base")
+        self.assertAlmostEqual(float(l4), float(l4_p), places=6)
+
+        # In 5base mode, perturbing mC/GomC channels (2,3) has exact 0 effect on loss
+        l5, info5 = fiberseq_masked_bce_loss(logits, targets, mask, input_mode="5base")
+        logits_mc = logits.clone()
+        logits_mc[:, 2:4, :] += 50.0
+        l5_p, _ = fiberseq_masked_bce_loss(logits_mc, targets, mask, input_mode="5base")
+        self.assertEqual(info5["loss_m5c"], 0.0)
+        self.assertAlmostEqual(float(l5), float(l5_p), places=6)
+
+    def test_decoupled_pioneer_eviction_and_5mc_methyl_minus_ctcf(self):
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF")
+        model = FiberSeq3DModel(
+            W_pwm,
+            fps,
+            input_mode="5base",
+            use_nucleosome=True,
+            nucleosome_mode="crystal_3d",
+            decouple_active_eviction=True,
+            init_alpha_nuc=2.0,
+            seed=7,
+        )
+        L = 220
+        a_base = torch.full((1, 4, L), -15.0)
+        # Put a strong FOXK1 site at pos 85 and a probe CTCF site at pos 115 (inside same 147-bp nucleosome)
+        a_base[0, 0, 85] = 4.0  # FOXK1
+        a_base[0, 1, 115] = 1.5  # CTCF
+        x_seq = torch.zeros((1, 4, L)); x_seq[0, 1, 0::2] = 1.0; x_seq[0, 2, 1::2] = 1.0
+
+        with torch.no_grad():
+            model.coocc.nucleosome.mu_nuc.fill_(2.5)
+            model.coocc.nucleosome.raw_active_evict_scale.fill_(-20.0)  # passive-only eviction
+            _, p_passive, inf_p = model.coocc(a_base, x_seq, return_nuc_info=True)
+
+            model.coocc.nucleosome.raw_active_evict_scale.fill_(1.5)  # enable active pioneer eviction!
+            model.coocc.nucleosome.raw_pioneer_evict.copy_(torch.tensor([3.0, -3.0]))
+            _, p_active, inf_a = model.coocc(a_base, x_seq, return_nuc_info=True)
+
+            self.assertLess(float(inf_a["p_nuc_dyad"][0, 0, 100]), float(inf_p["p_nuc_dyad"][0, 0, 100]) - 0.1)
+            self.assertGreater(float(p_active[0, 1, 115]), float(p_passive[0, 1, 115]) + 0.02)
+
+            # Methyl-minus CTCF: setting negative W_5mc_fwd on CTCF drops CTCF affinity/occupancy when methylated!
+            a_ctcf = a_base.clone()
+            a_ctcf[0, 1, 115] = 3.5
+            model.W_5mc_fwd[1, :, 10] = -3.0
+            x_5mc_unmeth = torch.zeros((1, 2, L))
+            x_5mc_meth = torch.zeros((1, 2, L))
+            x_5mc_meth[0, 0, 115] = 1.0
+            x_5mc_meth[0, 1, 116] = 1.0
+            _, p_un = model(x_seq, x_5mc=x_5mc_unmeth, a_seq_precomp=a_ctcf)
+            _, p_me = model(x_seq, x_5mc=x_5mc_meth, a_seq_precomp=a_ctcf)
+            self.assertGreater(float(p_un[0, 1, 115]), 0.15)
+            self.assertLess(float(p_me[0, 1, 115]), float(p_un[0, 1, 115]) * 0.25)
+
+    def test_finite_nonzero_gradients_4base_and_5base(self):
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        x8, mask = _random_x8(3, 220, seed=71, dtype=torch.float32)
+        x_seq, targets, x_5mc = split_x8_tensor(x8)
+
+        for input_mode in ("4base", "5base"):
+            model = FiberSeq3DModel(
+                W_pwm,
+                fps,
+                input_mode=input_mode,
+                use_nucleosome=True,
+                nucleosome_mode="crystal_3d",
+                decouple_active_eviction=True,
+                init_alpha_nuc=0.2,
+                seed=5,
+            )
+            in_5mc = x_5mc if input_mode == "5base" else None
+            model.calibrate_nucleosome(x_seq, x_5mc=in_5mc)
+            logits, _ = model(x_seq, x_5mc=in_5mc)
+            loss, _ = fiberseq_masked_bce_loss(logits, targets, mask, input_mode=input_mode)
+            loss.backward()
+
+            check_params = [
+                ("head.b_m6a", model.head.b_m6a),
+                ("head.P_m6a_tf_fwd", model.head.P_m6a_tf_fwd),
+                ("head.P_m6a_nuc_fwd", model.head.P_m6a_nuc_fwd),
+                ("nuc.raw_alpha_nuc", model.coocc.nucleosome.raw_alpha_nuc),
+                ("nuc.mu_nuc", model.coocc.nucleosome.mu_nuc),
+                ("nuc.raw_w_arm_mask", model.coocc.nucleosome.raw_w_arm_mask),
+                ("nuc.raw_w_gyre", model.coocc.nucleosome.raw_w_gyre),
+                ("nuc.raw_active_evict_scale", model.coocc.nucleosome.raw_active_evict_scale),
+                ("nuc.raw_pioneer_evict", model.coocc.nucleosome.raw_pioneer_evict),
+            ]
+            if input_mode == "5base":
+                check_params.extend([
+                    ("W_5mc_fwd", model.W_5mc_fwd),
+                    ("nuc.w_5mc", model.coocc.nucleosome.w_5mc),
+                ])
+            else:
+                check_params.extend([
+                    ("head.b_m5c", model.head.b_m5c),
+                    ("head.P_m5c_nuc_fwd", model.head.P_m5c_nuc_fwd),
+                ])
+            for name, param in check_params:
+                self.assertIsNotNone(param.grad, f"No grad for {name} in {input_mode}")
+                self.assertTrue(torch.isfinite(param.grad).all(), f"Non-finite grad for {name}")
+                self.assertGreater(float(param.grad.abs().max()), 1e-10, f"Zero grad for {name} in {input_mode}")
+
+
+if __name__ == "__main__":
+    unittest.main()
