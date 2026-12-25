@@ -398,6 +398,52 @@ class FootprintTests(unittest.TestCase):
         # Symmetry check around center j=8
         np.testing.assert_allclose(maj, maj[::-1], atol=1e-12)
 
+    def test_pytorch_boltzmann_parity_and_rc(self):
+        try:
+            import torch
+            from torch_footprint import BoltzmannFootprintCooccupancyNet
+        except ImportError:
+            self.skipTest("PyTorch not installed")
+        from diff_footprint import BoltzmannFootprintCooccupancyModel
+
+        rng = np.random.default_rng(7)
+        B, K, L = 3, 2, 20
+        a_np = rng.normal(-1.5, 2.0, size=(B, 2 * K, L))
+        y_np = rng.normal(1.2, 0.7, size=B)
+
+        m_np = BoltzmannFootprintCooccupancyModel(K, half_window=4, seed=13)
+        m_np.w_opp_boost = np.array(1.35)
+        m_np.w_syn_opp = np.array(0.85)
+        yh_np, p_np, cache_np = m_np.forward(a_np)
+        g_np = m_np.backward((yh_np - y_np) / B, cache_np, train_footprints="all")
+
+        m_pt = BoltzmannFootprintCooccupancyNet(K, half_window=4, seed=99, dtype=torch.float64)
+        m_pt.load_from_numpy_model(m_np)
+        a_pt = torch.tensor(a_np, dtype=torch.float64)
+        y_pt = torch.tensor(y_np, dtype=torch.float64)
+        yh_pt, p_pt = m_pt(a_pt)
+        loss = 0.5 * ((yh_pt - y_pt) ** 2).mean()
+        loss.backward()
+
+        np.testing.assert_allclose(yh_np, yh_pt.detach().numpy(), atol=1e-12)
+        np.testing.assert_allclose(p_np, p_pt.detach().numpy(), atol=1e-12)
+        for name, g_a in g_np.items():
+            g_p = getattr(m_pt, name).grad.detach().numpy()
+            np.testing.assert_allclose(g_a, g_p, atol=1e-11, err_msg=f"PyTorch grad mismatch on {name}")
+
+        # Exact RC equivariance in PyTorch
+        a_rc = torch.cat([torch.flip(a_pt[:, K:, :], [2]), torch.flip(a_pt[:, :K, :], [2])], dim=1)
+        yh_rc, p_rc = m_pt(a_rc)
+        np.testing.assert_allclose(yh_pt.detach().numpy(), yh_rc.detach().numpy(), atol=1e-12)
+        p_exp = torch.cat([torch.flip(p_pt[:, K:, :], [2]), torch.flip(p_pt[:, :K, :], [2])], dim=1)
+        np.testing.assert_allclose(p_rc.detach().numpy(), p_exp.detach().numpy(), atol=1e-12)
+
+        # Prior anchor loss is zero at init and positive after perturbation
+        self.assertGreater(float(m_pt.prior_anchor_loss("all").detach()), 0.0)
+        m_pt.set_footprint_grad("body_only")
+        self.assertFalse(m_pt.groove_logits.requires_grad)
+        self.assertTrue(m_pt.body_d_min.requires_grad)
+
 
 if __name__ == "__main__":
     unittest.main()

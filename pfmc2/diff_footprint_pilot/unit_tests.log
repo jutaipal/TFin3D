@@ -18,6 +18,7 @@ test_even_width_motif_no_picket_fence_interpolation (test_footprint.FootprintTes
 test_flanking_overhang_clash_outside_pfm_windows (test_footprint.FootprintTests.test_flanking_overhang_clash_outside_pfm_windows) ... ok
 test_opposite_groove_cooccupancy_vs_same_groove_clash (test_footprint.FootprintTests.test_opposite_groove_cooccupancy_vs_same_groove_clash) ... ok
 test_pfmc2_v03_write_read_validate_roundtrip (test_footprint.FootprintTests.test_pfmc2_v03_write_read_validate_roundtrip) ... ok
+test_pytorch_boltzmann_parity_and_rc (test_footprint.FootprintTests.test_pytorch_boltzmann_parity_and_rc) ... ok
 test_reverse_complement_duplex_invariance (test_footprint.FootprintTests.test_reverse_complement_duplex_invariance) ... ok
 test_tier3_rc_alignment_flips_masks_and_envelope (test_footprint.FootprintTests.test_tier3_rc_alignment_flips_masks_and_envelope) ... ok
 test_bystander_chain_filter (test_homology_transfer.HomologyTransferTests.test_bystander_chain_filter) ... ok
@@ -36,6 +37,6 @@ test_pdb_fallback_detects_symmetry_duplex_and_mismatch (test_pfmc2_v3.SymmetryAn
 test_symmetry_assembly_chain_resolution (test_pfmc2_v3.SymmetryAndInventoryTests.test_symmetry_assembly_chain_resolution) ... ok
 
 ----------------------------------------------------------------------
-Ran 36 tests in 0.998s
+Ran 37 tests in 3.402s
 
 OK (skipped=2)

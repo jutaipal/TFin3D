@@ -1,0 +1,224 @@
+{
+  "HIC2_7TXC": {
+    "status": "ok",
+    "elapsed_s": 1504.5,
+    "cif_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3d54525c-075d-490d-92bd-23502f60da15/scratch/boltz_work/runs/boltz_results_HIC2_7TXC/predictions/HIC2_7TXC/HIC2_7TXC_model_0.cif",
+    "confidence": {
+      "confidence_score": 0.9814,
+      "ptm": 0.9746,
+      "iptm": 0.9743,
+      "complex_plddt": 0.9832,
+      "chains_ptm": {
+        "0": 0.9533,
+        "1": 0.9797,
+        "2": 0.9803,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      }
+    },
+    "geometry": {
+      "pfm_position": 5.385,
+      "phi_deg": 112.91,
+      "r_A": 7.46,
+      "axis_rms_A": 3.449,
+      "score_bits": 9.88,
+      "n_paired_bp": 16,
+      "n_prot_dna_atoms_3p5A": 37,
+      "n_prot_dna_atoms_4p5A": 106,
+      "envelope": {
+        "dna_pos_min": 0.09,
+        "dna_pos_max": 8.77,
+        "body_pos_min": 1.25,
+        "body_pos_max": 10.05,
+        "phi_start": 43.97,
+        "phi_span": 226.87,
+        "r_min_A": 2.18,
+        "r_max_A": 26.73
+      },
+      "col_masks": [
+        5,
+        1,
+        13,
+        9,
+        9,
+        13,
+        13,
+        13,
+        0
+      ]
+    },
+    "vs_crystal_7TXC": {
+      "ref_pfm_position": 5.339135,
+      "ref_phi_deg": 113.149063,
+      "ref_r_A": 7.733957,
+      "dpos_bp": 0.046,
+      "dphi_deg": 0.24,
+      "dr_A": 0.27,
+      "major_groove_jaccard": 1.0,
+      "ref_col_masks": [
+        5,
+        5,
+        13,
+        9,
+        9,
+        13,
+        13,
+        13,
+        0
+      ],
+      "pred_col_masks": [
+        5,
+        1,
+        13,
+        9,
+        9,
+        13,
+        13,
+        13,
+        0
+      ]
+    }
+  },
+  "OSR1_ID3720": {
+    "status": "ok",
+    "elapsed_s": 0.0,
+    "cif_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3d54525c-075d-490d-92bd-23502f60da15/scratch/boltz_work/runs/boltz_results_OSR1_ID3720/predictions/OSR1_ID3720/OSR1_ID3720_model_0.cif",
+    "confidence": {
+      "confidence_score": 0.976,
+      "ptm": 0.9683,
+      "iptm": 0.9681,
+      "complex_plddt": 0.978,
+      "chains_ptm": {
+        "0": 0.9633,
+        "1": 0.97,
+        "2": 0.9715,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      }
+    },
+    "geometry": {
+      "pfm_position": 6.875,
+      "phi_deg": 135.34,
+      "r_A": 0.53,
+      "axis_rms_A": 3.752,
+      "score_bits": 15.47,
+      "n_paired_bp": 16,
+      "n_prot_dna_atoms_3p5A": 29,
+      "n_prot_dna_atoms_4p5A": 97,
+      "envelope": {
+        "dna_pos_min": 0.92,
+        "dna_pos_max": 12.36,
+        "body_pos_min": 1.23,
+        "body_pos_max": 12.84,
+        "phi_start": 99.57,
+        "phi_span": 295.21,
+        "r_min_A": 0.45,
+        "r_max_A": 23.4
+      },
+      "col_masks": [
+        4,
+        5,
+        5,
+        13,
+        13,
+        9,
+        9,
+        13,
+        9,
+        9
+      ]
+    }
+  },
+  "OSR1_ID3720_shuf": {
+    "status": "ok",
+    "elapsed_s": 350.4,
+    "cif_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3d54525c-075d-490d-92bd-23502f60da15/scratch/boltz_work/runs/boltz_results_OSR1_ID3720_shuf/predictions/OSR1_ID3720_shuf/OSR1_ID3720_shuf_model_0.cif",
+    "confidence": {
+      "confidence_score": 0.8396,
+      "ptm": 0.9366,
+      "iptm": 0.9272,
+      "complex_plddt": 0.8177,
+      "chains_ptm": {
+        "0": 0.9426,
+        "1": 0.9706,
+        "2": 0.9682,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      }
+    },
+    "geometry": {
+      "pfm_position": 2.457,
+      "phi_deg": 116.76,
+      "r_A": 8.21,
+      "axis_rms_A": 3.655,
+      "score_bits": -9.09,
+      "n_paired_bp": 16,
+      "n_prot_dna_atoms_3p5A": 35,
+      "n_prot_dna_atoms_4p5A": 91,
+      "envelope": {
+        "dna_pos_min": -3.55,
+        "dna_pos_max": 6.74,
+        "body_pos_min": -3.66,
+        "body_pos_max": 7.39,
+        "phi_start": 358.7,
+        "phi_span": 227.16,
+        "r_min_A": 3.88,
+        "r_max_A": 25.86
+      },
+      "col_masks": [
+        13,
+        13,
+        13,
+        9,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "SOX2_POU5F1_6HT5": {
+    "status": "ok",
+    "elapsed_s": 0.0,
+    "cif_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/3d54525c-075d-490d-92bd-23502f60da15/scratch/boltz_work/runs/boltz_results_SOX2_POU5F1_6HT5/predictions/SOX2_POU5F1_6HT5/SOX2_POU5F1_6HT5_model_0.cif",
+    "confidence": {
+      "confidence_score": 0.9763,
+      "ptm": 0.9848,
+      "iptm": 0.9847,
+      "complex_plddt": 0.9743,
+      "chains_ptm": {
+        "0": 0.9883,
+        "1": 0.9798,
+        "2": 0.9875,
+        "3": 0.9854
+      }
+    },
+    "heterodimer_comparison": {
+      "boltz2": {
+        "n_paired_bp": 21,
+        "axis_rms_A": 4.68,
+        "dna_bend_deg": 31.1,
+        "prot_prot_clashes_2p5A": 1,
+        "prot_prot_contacts_4p5A": 81,
+        "sox_pou_com_dist_A": 28.3,
+        "sox_dna_atoms_4p5A": 132,
+        "pou_dna_atoms_4p5A": 117
+      },
+      "crystal_6HT5": {
+        "n_paired_bp": 21,
+        "axis_rms_A": 5.71,
+        "dna_bend_deg": 50.0,
+        "prot_prot_clashes_2p5A": 0,
+        "prot_prot_contacts_4p5A": 47,
+        "sox_pou_com_dist_A": 24.26,
+        "sox_dna_atoms_4p5A": 124,
+        "pou_dna_atoms_4p5A": 42
+      }
+    }
+  }
+}

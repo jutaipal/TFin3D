@@ -1,0 +1,44 @@
+Loaded 121 best monomeric single-TF PFMC2 v0.3 footprints.
+Found 101 CAP-SELEX rows with both TFs in atlas_v03.
+Unambiguously aligned 80/101 CAP-SELEX motifs (63 unique TF pairs; 80/80 zero-shared-PDB); skipped={'low_conf_or_collapsed': 21}
+
+=== EVAL 1: IN-PLACE MATCHED-SPACING ORIENTATION CONTROL (IDENTICAL 1D OVERLAP) ===
+  1D PFM overlap AUROC = 0.500 (exact random chance by design)
+  Within-motif paired AUROC (obs vs own 3 flips): Diff C=6=0.575 (p=0.07909) | Diff C=10=0.596 (p=0.0198)
+  Pooled Diff C=6 AUROC = 0.574 (mean clash obs=1.88 vs flip=2.15, perm p=0.4226)
+  Pooled Diff C=10 AUROC= 0.555 (mean clash obs=2.32 vs flip=2.44, perm p=0.5781)
+  Close/overlapping subset (n=63): Diff C=6 AUROC=0.600 (p=0.4865), Diff C=10 AUROC=0.575 (p=0.6603)
+  PFMC2 v0.3 compatible rate: balanced obs=63.8% vs flip=54.2% | strict obs=68.8% vs flip=59.6%
+
+=== EVAL 2: TIGHT SHIFTED DECOYS (-5..+5 bp) & OVERLAPPING RESCUE ===
+  AUROC vs tight shifts: 1D PFM=0.507 | 1D DNA-contact=0.512 | Diff C=6=0.524 | Diff C=10=0.513
+  Overlapping CAP-SELEX rescued by 3D footprint: PFM>=1bp: 29/56 (51.8%) | PFM>=2bp: 19/44 bal, 22/44 strict
+  Zero-shot opposite_groove_cooccupancy hits (1): ['TGIF2_TBX21(ID-2500, pfm_ov=5.0)']
+
+  Breakdown by CAP-SELEX type:
+    composite    (n=50): bal_ok= 62.0% str_ok= 66.0% | C6 obs=1.66 vs flip=1.91
+    NA           (n=24): bal_ok= 62.5% str_ok= 70.8% | C6 obs=2.73 vs flip=3.01
+    spacing      (n= 6): bal_ok= 83.3% str_ok= 83.3% | C6 obs=0.30 vs flip=0.66
+
+  Breakdown by TF family pair (n >= 3):
+    Homeodomain_T-box                (n=12): bal_ok= 25.0% | C6 obs=1.93 vs flip=2.68
+    Ets_T-box                        (n=11): bal_ok= 81.8% | C6 obs=0.39 vs flip=1.33
+    Homeodomain; POU_T-box           (n= 6): bal_ok= 16.7% | C6 obs=9.82 vs flip=6.49
+    Homeodomain; POU_Homeodomain     (n= 5): bal_ok= 80.0% | C6 obs=0.29 vs flip=3.19
+    Homeodomain; POU_Forkhead        (n= 5): bal_ok= 80.0% | C6 obs=2.80 vs flip=1.81
+    Ets_IRF                          (n= 4): bal_ok= 75.0% | C6 obs=0.26 vs flip=0.24
+    bZIP_T-box                       (n= 3): bal_ok= 33.3% | C6 obs=3.00 vs flip=3.15
+    GATA_CUT; Homeodomain            (n= 3): bal_ok= 66.7% | C6 obs=0.82 vs flip=2.56
+
+=== EVAL 3: 5-FOLD HELD-OUT UNSEEN-PAIR CV ON REAL CAP-SELEX ===
+  Fold 1/5 done in 76.8s (train=712, test=166)
+  Fold 2/5 done in 58.4s (train=647, test=231)
+  Fold 3/5 done in 62.2s (train=717, test=161)
+  Fold 4/5 done in 62.9s (train=725, test=153)
+  Fold 5/5 done in 61.0s (train=711, test=167)
+  unconstrained_cnn          | AUROC all=0.549 | same-dg orient=0.665 (within-motif=0.704, p=0.0001) | shifted=0.501
+  boltzmann_prior_frozen     | AUROC all=0.578 | same-dg orient=0.557 (within-motif=0.633, p=0.0031) | shifted=0.586
+  boltzmann_anchored_body6   | AUROC all=0.574 | same-dg orient=0.551 (within-motif=0.650, p=0.001) | shifted=0.583
+  boltzmann_denovo           | AUROC all=0.533 | same-dg orient=0.515 (within-motif=0.535, p=0.4029) | shifted=0.541
+
+Completed CAP-SELEX benchmark in 400.0s -> capselex_pilot/capselex_benchmark.json
