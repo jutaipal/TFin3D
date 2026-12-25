@@ -15,7 +15,9 @@ Provides:
 """
 from __future__ import annotations
 
+import json
 import math
+from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
@@ -31,12 +33,327 @@ from diff_footprint import (
     params_from_pfmc2_footprint,
 )
 
+DEFAULT_NUCLEOSOME_FOOTPRINT_PATH = (
+    Path(__file__).resolve().parent / "atlas_v03" / "nucleosome_1kx5_footprint.json"
+)
+
+
+def load_nucleosome_footprint_json(path: str | Path | None = None) -> dict:
+    """Load crystal-derived [10, 147] C=10 nucleosome footprint JSON (default: PDB 1KX5)."""
+    p = DEFAULT_NUCLEOSOME_FOOTPRINT_PATH if path is None else Path(path)
+    return json.loads(p.read_text())
+
+
+class Nucleosome3DCompetitionField(nn.Module):
+    """Crystal-derived 3D C=10 nucleosome competition field with Mirny collaborative eviction.
+
+    Operates in the exact same local base-pair cylindrical C=10 DNA coordinate frame as
+    `DiffFootprintCooccupancyLayer` (`[Major, Minor, FwdBB, RevBB, 6 x 60 deg body sectors]`):
+
+      - `mode="crystal_3d"` (default): loads the 1.9 A PDB 1KX5 147-bp nucleosome core particle
+        footprint separated into:
+          * `F_core` [10, 147] : H3/H4 tetrasome core (inner ~73 bp)
+          * `F_arm`  [10, 147] : H2A/H2B outer dimers (peelable outer ~36 bp arms)
+          * `F_gyre` [10, 147] : neighboring DNA superhelical gyre steric wall
+        TF occupancy odds are splatted into C=10 and correlated with the nucleosome 3D kernel
+        to compute steric-clash-weighted Mirny eviction `log_z_tf_3d(d)`, and nucleosome dyad
+        odds `ratio_d` are splatted through `F_nuc_mask = (F_core + w_arm_mask * F_arm + w_gyre * F_gyre) / L_nuc`
+        directly into the shared C=10 field `O_nuc [B, 10, L]` and correlated with TF C=10 kernels
+        `F_tf_nuc`, yielding rotational-phase-aware, strand-aware, TF-specific 3D histone clash.
+      - `mode="1d_two_zone"`: isotropic 1D two-zone 36-bp outer-wrap baseline (no C=10 rotational
+        phase or gyre wall) for controlled 3D-vs-1D benchmarking.
+
+    All sequence specificity, splatting, and correlation operations are strictly reverse-complement
+    equivariant (`< 1e-5` in float32, `< 1e-12` in float64).
+    """
+
+    def __init__(
+        self,
+        K: int,
+        *,
+        mode: str = "crystal_3d",
+        footprint_path: str | Path | None = None,
+        nuc_half_window: int = 73,
+        core_half_window: int = 36,
+        init_alpha_nuc: float = 0.02,
+        dtype: torch.dtype = torch.float32,
+    ) -> None:
+        super().__init__()
+        if mode not in ("crystal_3d", "1d_two_zone"):
+            raise ValueError(f"Unknown nucleosome mode: {mode}")
+        self.K = int(K)
+        self.mode = mode
+        self.dtype = dtype
+
+        if mode == "crystal_3d":
+            nuc_data = load_nucleosome_footprint_json(footprint_path)
+            F_core = np.asarray(nuc_data["F_core"], dtype=np.float64)
+            F_arm = np.asarray(nuc_data["F_arm"], dtype=np.float64)
+            F_gyre = np.asarray(nuc_data["F_gyre"], dtype=np.float64)
+            if F_core.ndim != 2 or F_core.shape[0] != N_CHANNELS or F_core.shape[1] % 2 != 1:
+                raise ValueError(f"Expected [10, odd] nucleosome footprint, got {F_core.shape}")
+            k_len = int(F_core.shape[1])
+            self.half_window = k_len // 2
+            self.k_len = k_len
+            self.register_buffer("F_core", torch.tensor(F_core, dtype=dtype))
+            self.register_buffer("F_arm", torch.tensor(F_arm, dtype=dtype))
+            self.register_buffer("F_gyre", torch.tensor(F_gyre, dtype=dtype))
+        else:
+            self.half_window = int(nuc_half_window)
+            self.k_len = 2 * self.half_window + 1
+            self.register_buffer("F_core", None)
+            self.register_buffer("F_arm", None)
+            self.register_buffer("F_gyre", None)
+
+        self.core_half_window = min(int(core_half_window), max(self.half_window - 1, 1))
+        d = np.arange(-self.half_window, self.half_window + 1, dtype=np.float64)
+
+        # Even sequence-affinity envelope (normalized to sum=1) and zero-mean 10.5-bp rotational kernel.
+        sigma = max(4.0, 0.55 * self.half_window)
+        h_env = np.exp(-0.5 * (d / sigma) ** 2)
+        h_env = h_env / h_env.sum()
+
+        h_rot = h_env * np.cos(2.0 * math.pi * d / 10.5)
+        h_rot = h_rot - h_rot.mean()
+        h_rot = h_rot / max(float(np.abs(h_rot).sum()), 1e-8)
+
+        h_core = (np.abs(d) <= self.core_half_window).astype(np.float64)
+        h_arm = (np.abs(d) > self.core_half_window).astype(np.float64)
+        h_arm_norm = h_arm / max(float(h_arm.sum()), 1.0)
+
+        self.register_buffer("h_env", torch.tensor(h_env, dtype=dtype).view(1, 1, self.k_len))
+        self.register_buffer("h_rot", torch.tensor(h_rot, dtype=dtype).view(1, 1, self.k_len))
+        self.register_buffer("h_core", torch.tensor(h_core, dtype=dtype).view(1, 1, self.k_len))
+        self.register_buffer("h_arm", torch.tensor(h_arm, dtype=dtype).view(1, 1, self.k_len))
+        self.register_buffer("h_arm_norm", torch.tensor(h_arm_norm, dtype=dtype).view(1, 1, self.k_len))
+
+        # Zero-anchored low-weight concentration coupling alpha_nuc = softplus(raw_alpha_nuc - alpha_shift).
+        a0 = max(float(init_alpha_nuc), 1e-4)
+        alpha_shift = -math.log(max(math.exp(a0) - 1.0, 1e-6))
+        self.register_buffer("alpha_shift", torch.tensor(alpha_shift, dtype=dtype))
+        self.raw_alpha_nuc = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+        self.mu_nuc = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+
+        # Weak RC-symmetric sequence specificity priors (all learnable, O(1) scale on random DNA).
+        self.w_gc = nn.Parameter(torch.tensor(0.50, dtype=dtype))
+        self.w_polyA = nn.Parameter(torch.tensor(0.60, dtype=dtype))
+        self.w_rot = nn.Parameter(torch.tensor(0.30, dtype=dtype))
+        self.w_polyA_arm = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+
+        # Two-zone H2A/H2B outer-arm (~36 bp) unwrapping weights relative to inner H3/H4 core (init 0.5).
+        self.raw_w_arm_evict = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+        self.raw_w_arm_mask = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+        if mode == "crystal_3d":
+            # Second-gyre DNA steric wall weight (sigmoid(0.85) ~= 0.70, matching 1KX5 clash atlas).
+            self.raw_w_gyre = nn.Parameter(torch.tensor(0.85, dtype=dtype))
+        else:
+            self.register_parameter("raw_w_gyre", None)
+
+        # Residual per-TF sensitivity beyond 3D steric clash (sigmoid(+1.0) ~= 0.73).
+        self.raw_nuc_sens = nn.Parameter(torch.full((self.K,), 1.0, dtype=dtype))
+
+    def alpha_nuc(self) -> torch.Tensor:
+        return F.softplus(self.raw_alpha_nuc - self.alpha_shift)
+
+    def w_arm_evict(self) -> torch.Tensor:
+        return torch.sigmoid(self.raw_w_arm_evict)
+
+    def w_arm_mask(self) -> torch.Tensor:
+        return torch.sigmoid(self.raw_w_arm_mask)
+
+    def w_gyre(self) -> torch.Tensor | None:
+        if self.raw_w_gyre is None:
+            return None
+        return torch.sigmoid(self.raw_w_gyre)
+
+    def effective_footprint_mask(self) -> torch.Tensor:
+        """Effective [10, L_nuc] 3D nucleosome masking kernel (unnormalized per-dyad occupancy)."""
+        if self.mode != "crystal_3d":
+            raise RuntimeError("effective_footprint_mask is only defined for mode='crystal_3d'")
+        return self.F_core + self.w_arm_mask() * self.F_arm + self.w_gyre() * self.F_gyre
+
+    def effective_footprint_evict(self) -> torch.Tensor:
+        """Effective [10, L_nuc] 3D nucleosome eviction kernel."""
+        if self.mode != "crystal_3d":
+            raise RuntimeError("effective_footprint_evict is only defined for mode='crystal_3d'")
+        return self.F_core + self.w_arm_evict() * self.F_arm + self.w_gyre() * self.F_gyre
+
+    def precompute_sequence_features(
+        self, x_oh: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Compute strictly RC-symmetric static sequence features (f_gc, f_polyA, f_rot, f_polyA_arm)."""
+        x = x_oh.to(dtype=self.h_env.dtype)
+        x_a, x_c, x_g, x_t = x[:, 0, :], x[:, 1, :], x[:, 2, :], x[:, 3, :]
+        ww = x_a + x_t
+        ss = x_c + x_g
+        gc_minus_at = (ss - ww).unsqueeze(1)  # [B, 1, L_ext]
+
+        def _sym_dimer(pair: torch.Tensor) -> torch.Tensor:
+            return 0.5 * (F.pad(pair, (0, 1)) + F.pad(pair, (1, 0)))
+
+        aa_tt = _sym_dimer(x_a[:, :-1] * x_a[:, 1:] + x_t[:, :-1] * x_t[:, 1:]).unsqueeze(1) - 0.125
+        ww_di = _sym_dimer(ww[:, :-1] * ww[:, 1:])
+        ss_di = _sym_dimer(ss[:, :-1] * ss[:, 1:])
+        rot_di = (ww_di - ss_di).unsqueeze(1)
+
+        pad = self.half_window
+        f_gc = F.conv1d(gc_minus_at, self.h_env, padding=pad)
+        f_polyA = F.conv1d(aa_tt, self.h_env, padding=pad)
+        f_rot = F.conv1d(rot_di, self.h_rot, padding=pad)
+        f_polyA_arm = F.conv1d(aa_tt, self.h_arm_norm, padding=pad)
+        return f_gc, f_polyA, f_rot, f_polyA_arm
+
+    def sequence_affinity(
+        self,
+        x_oh: torch.Tensor | None = None,
+        *,
+        seq_feats: tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor] | None = None,
+    ) -> torch.Tensor:
+        """Compute strictly RC-symmetric nucleosome log-affinity field [B, 1, L_ext]."""
+        if seq_feats is None:
+            if x_oh is None:
+                raise ValueError("Either x_oh or seq_feats must be provided")
+            seq_feats = self.precompute_sequence_features(x_oh)
+        f_gc, f_polyA, f_rot, f_polyA_arm = seq_feats
+        a_nuc = 5.0 * (
+            self.w_gc * f_gc
+            - self.w_polyA * f_polyA
+            + self.w_rot * f_rot
+            - self.w_polyA_arm * f_polyA_arm
+        )
+        return a_nuc.clamp(-6.0, 6.0)
+
+    def log_boltzmann_weight(
+        self,
+        x_oh: torch.Tensor | None = None,
+        *,
+        seq_feats: tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor] | None = None,
+        batch_size: int | None = None,
+        seq_len_ext: int | None = None,
+    ) -> torch.Tensor:
+        if x_oh is None and seq_feats is None:
+            if batch_size is None or seq_len_ext is None:
+                raise ValueError("Provide x_oh/seq_feats or (batch_size, seq_len_ext)")
+            return self.mu_nuc.clamp(-25.0, 25.0).view(1, 1, 1).expand(batch_size, 1, seq_len_ext)
+        return (self.mu_nuc + self.sequence_affinity(x_oh, seq_feats=seq_feats)).clamp(-25.0, 25.0)
+
+    def _normalized_tf_nuc_kernels(self, F_kern: torch.Tensor, lam_c: torch.Tensor) -> torch.Tensor:
+        """Normalize [2K, 10, L_K] TF kernels by RC-symmetric channel weights for O(1) 3D clash."""
+        lam_norm = lam_c / lam_c.mean().clamp_min(1e-6)
+        F_w = F_kern * lam_norm[None, :, None]
+        mass = F_w.sum(dim=(1, 2), keepdim=True).clamp_min(1e-6)
+        return F_w / mass
+
+    def compute_log_z_tf(
+        self,
+        q: torch.Tensor,
+        *,
+        F_kern: torch.Tensor | None = None,
+        lam_c: torch.Tensor | None = None,
+        tf_half_window: int = 10,
+        left_pad: int = 0,
+        right_pad: int = 0,
+    ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        """Compute Mirny eviction log_z_tf [B, 1, L_ext] (and F_tf_nuc when crystal_3d)."""
+        q_pos = q.clamp_min(0.0)
+        pad = self.half_window
+        sens = torch.sigmoid(self.raw_nuc_sens)  # [K]
+        s2 = torch.cat([sens, sens])[None, :, None]  # [1, 2K, 1]
+
+        if self.mode == "crystal_3d":
+            if F_kern is None or lam_c is None:
+                raise ValueError("mode='crystal_3d' requires F_kern and lam_c")
+            F_tf_nuc = self._normalized_tf_nuc_kernels(F_kern, lam_c)  # [2K, 10, L_K]
+            ell_u = s2 * torch.log1p(q_pos)  # [B, 2K, L]
+            # Exact adjoint of 3D C=10 nucleosome-TF steric clash:
+            # log_z_tf(d) = sum_{u, l} s_u * log(1 + q_{u,l}) * gamma_3d(u, l - d)
+            O_ell = F.conv_transpose1d(ell_u, F_tf_nuc, padding=tf_half_window)  # [B, 10, L]
+            if left_pad > 0 or right_pad > 0:
+                O_ell_ext = F.pad(O_ell, (left_pad, right_pad))  # [B, 10, L_ext]
+            else:
+                O_ell_ext = O_ell
+            F_ev = self.effective_footprint_evict().unsqueeze(0)  # [1, 10, L_nuc]
+            log_z_tf = F.conv1d(O_ell_ext, F_ev, padding=pad).clamp(0.0, 40.0)  # [B, 1, L_ext]
+            return log_z_tf, F_tf_nuc
+
+        ell_tf = (s2 * torch.log1p(q_pos)).sum(dim=1, keepdim=True)  # [B, 1, L]
+        if left_pad > 0 or right_pad > 0:
+            ell_tf_ext = F.pad(ell_tf, (left_pad, right_pad))
+        else:
+            ell_tf_ext = ell_tf
+        h_ev = self.h_core + self.w_arm_evict() * self.h_arm
+        log_z_tf = F.conv1d(ell_tf_ext, h_ev, padding=pad).clamp(0.0, 40.0)
+        return log_z_tf, None
+
+    def apply_competition(
+        self,
+        log_w_nuc: torch.Tensor,
+        q: torch.Tensor,
+        *,
+        F_kern: torch.Tensor | None = None,
+        lam_c: torch.Tensor | None = None,
+        tf_half_window: int = 10,
+        left_pad: int = 0,
+        right_pad: int = 0,
+    ) -> tuple[torch.Tensor, torch.Tensor, dict[str, torch.Tensor]]:
+        """Apply nucleosome-TF competition and return (p_post, cov_nuc, diagnostics)."""
+        pad = self.half_window
+        L = q.shape[2]
+        q_pos = q.clamp_min(0.0)
+        sens = torch.sigmoid(self.raw_nuc_sens)  # [K]
+        s2 = torch.cat([sens, sens])[None, :, None]  # [1, 2K, 1]
+
+        log_z_tf, F_tf_nuc = self.compute_log_z_tf(
+            q_pos,
+            F_kern=F_kern,
+            lam_c=lam_c,
+            tf_half_window=tf_half_window,
+            left_pad=left_pad,
+            right_pad=right_pad,
+        )
+
+        # Mirny dyad occupancy p_nuc(d) = sigmoid(log_w_nuc(d) - log_z_tf(d))
+        diff = (log_w_nuc - log_z_tf).clamp(-20.0, 20.0)
+        p_nuc_dyad = torch.sigmoid(diff)  # [B, 1, L_ext]
+
+        # Scalar nucleosome coverage over variable insert (normalized by physical 147-bp length).
+        h_mk = (self.h_core + self.w_arm_mask() * self.h_arm) / float(self.k_len)
+        cov_ext = F.conv1d(p_nuc_dyad, h_mk, padding=pad).squeeze(1)  # [B, L_ext]
+        cov_nuc = cov_ext[:, left_pad : left_pad + L]
+
+        # Leave-self-out nucleosome competition odds.
+        alpha = self.alpha_nuc()
+        ratio_d = torch.exp(diff.clamp(-30.0, 12.0))  # [B, 1, L_ext]
+
+        if self.mode == "crystal_3d":
+            assert F_tf_nuc is not None
+            # Splat nucleosome dyad odds through the 1KX5 [10, 147] 3D crystal footprint into C=10!
+            F_nuc_mask = self.effective_footprint_mask() / float(self.k_len)  # [10, L_nuc]
+            O_nuc_ext = F.conv_transpose1d(ratio_d, F_nuc_mask.unsqueeze(0), padding=pad)  # [B, 10, L_ext]
+            O_nuc_ins = O_nuc_ext[:, :, left_pad : left_pad + L]  # [B, 10, L]
+            # Correlate with each TF's C=10 footprint -> rotational-phase-specific 3D histone clash!
+            c_nuc = F.conv1d(O_nuc_ins, F_tf_nuc, padding=tf_half_window)  # [B, 2K, L]
+        else:
+            r_nuc_ext = F.conv1d(ratio_d, h_mk, padding=pad)  # [B, 1, L_ext]
+            c_nuc = r_nuc_ext[:, :, left_pad : left_pad + L]  # [B, 1, L] broadcast to [B, 2K, L]
+
+        B_nuc = (alpha * s2 * (c_nuc * (1.0 + q_pos)).clamp(0.0, 100.0)).clamp(0.0, 1e4)
+        p = q_pos / (1.0 + q_pos + B_nuc)
+        info = {
+            "cov_nuc": cov_nuc,
+            "c_nuc": c_nuc,
+            "p_nuc_dyad": p_nuc_dyad,
+            "log_z_tf": log_z_tf,
+        }
+        return p, cov_nuc, info
+
 
 class DiffFootprintCooccupancyLayer(nn.Module):
     """End-to-end differentiable C=10 3D footprint co-occupancy layer in PyTorch.
 
     Input:
       a_raw : [B, 2*K, L] raw per-TF, per-strand binding log-affinities (first K = '+', next K = '-')
+      x_oh  : optional [B, 4, L_ext] one-hot DNA (A, C, G, T) used when `use_nucleosome=True`
     Output:
       y_hat   : [B, out_dim] predicted sequence activity (squeeze to [B] if out_dim == 1)
       p_final : [B, 2*K, L] equilibrium per-site binding occupancies in (0, 1)
@@ -55,6 +372,12 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         tau_phi: float = 0.15,
         init_footprints: list[dict | None] | None = None,
         train_footprints: bool = True,
+        use_nucleosome: bool = False,
+        nucleosome_mode: str = "crystal_3d",
+        nucleosome_footprint_path: str | Path | None = None,
+        init_alpha_nuc: float = 0.02,
+        nuc_half_window: int = 73,
+        nuc_core_half_window: int = 36,
         seed: int = 0,
         dtype: torch.dtype = torch.float32,
     ) -> None:
@@ -71,6 +394,7 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         self.tau_z = float(tau_z)
         self.tau_phi = float(tau_phi)
         self.train_footprints = bool(train_footprints)
+        self.use_nucleosome = bool(use_nucleosome)
 
         rng = np.random.default_rng(seed)
         groove_logits = rng.normal(0.0, 0.3, size=(self.K, N_GROOVE_CH, self.k_len))
@@ -136,6 +460,21 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         self.aff_bias = nn.Parameter(torch.zeros(self.K, dtype=dtype))
         self.readout_w = nn.Parameter(torch.ones(self.K, self.out_dim, dtype=dtype))
         self.readout_b = nn.Parameter(torch.zeros(self.out_dim, dtype=dtype))
+
+        if self.use_nucleosome:
+            self.nucleosome: Nucleosome3DCompetitionField | None = Nucleosome3DCompetitionField(
+                self.K,
+                mode=nucleosome_mode,
+                footprint_path=nucleosome_footprint_path,
+                nuc_half_window=nuc_half_window,
+                core_half_window=nuc_core_half_window,
+                init_alpha_nuc=init_alpha_nuc,
+                dtype=dtype,
+            )
+            self.w_nuc_basal = nn.Parameter(torch.zeros(self.out_dim, dtype=dtype))
+        else:
+            self.nucleosome = None
+            self.register_parameter("w_nuc_basal", None)
 
     def set_footprints_trainable(self, flag: bool) -> None:
         self.train_footprints = bool(flag)
@@ -222,13 +561,14 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         # Exact match to F.conv1d(O, F_kern, padding=half_window)!
         return F.conv1d(O, F_kern, padding=self.half_window)
 
-    def forward(self, a_raw: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
-        K = self.K
+    def _compute_naked_odds(
+        self, a_raw: torch.Tensor, F_kern: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Compute pre-nucleosome TF equilibrium occupancy p_naked and effective odds q."""
         scale2 = torch.cat([self.aff_scale, self.aff_scale])[None, :, None]
         bias2 = torch.cat([self.aff_bias, self.aff_bias])[None, :, None]
         a = scale2 * a_raw + bias2
-
-        F_kern = self.render_kernels()  # [2K, 10, L_K]
+        lam_c = self._channel_clash_vec()
 
         if self.equilibrium == "mean_field":
             M = self._build_interaction_matrix()
@@ -240,45 +580,111 @@ class DiffFootprintCooccupancyLayer(nn.Module):
                 O = self._splat(p, F_kern)
                 MO = torch.einsum("cd,bdl->bcl", M, O)
                 E_net = self._correlate(MO, F_kern) - p * S_self[None, :, None]
-                q = torch.sigmoid(a + E_net)
-                p = (1.0 - eta) * p + eta * q
+                q_mf = torch.sigmoid(a + E_net)
+                p = (1.0 - eta) * p + eta * q_mf
+            q = p / (1.0 - p).clamp_min(1e-6)
+            return p, q, lam_c
+
+        # Affinity-invariant Boltzmann steric partition normalization in the shared C=10 field.
+        sqrt_lam = torch.sqrt(lam_c + 1e-12)
+        F_w = F_kern * sqrt_lam[None, :, None]  # [2K, 10, L_K]
+        self_norm = F_w.pow(2).sum(dim=(1, 2), keepdim=True).clamp_min(1e-6)  # [2K, 1, 1]
+        F_clash = F_w / torch.sqrt(self_norm)
+        S_clash_self = F_clash.pow(2).sum(dim=(1, 2))  # [2K], == 1.0
+
+        a_clamped = a.clamp(-15.0, 15.0)
+        w = torch.exp(a_clamped)  # [B, 2K, L]
+
+        O_w = self._splat(w, F_clash)
+        c_net = F.relu(self._correlate(O_w, F_clash) - w * S_clash_self[None, :, None])
+        kappa = F.softplus(self.raw_kappa)
+        q = w / (1.0 + kappa * c_net)
+        p = w / (1.0 + w + kappa * c_net)
+
+        if self.n_steps >= 2:
+            M_coop = self._build_coop_matrix()
+            MF_coop = torch.einsum("cd,udj->ucj", M_coop, F_kern)
+            S_coop_self = torch.einsum("ucj,ucj->u", F_kern, MF_coop)
+            O_p = self._splat(p, F_kern)
+            MO_p = torch.einsum("cd,bdl->bcl", M_coop, O_p)
+            E_coop = (self._correlate(MO_p, F_kern) - p * S_coop_self[None, :, None]).clamp(-8.0, 8.0)
+            w_eff = torch.exp((a_clamped + E_coop).clamp(-15.0, 15.0))
+            O_w2 = self._splat(w_eff, F_clash)
+            c_net2 = F.relu(self._correlate(O_w2, F_clash) - w_eff * S_clash_self[None, :, None])
+            q = w_eff / (1.0 + kappa * c_net2)
+            p = w_eff / (1.0 + w_eff + kappa * c_net2)
+
+        return p, q, lam_c
+
+    @torch.no_grad()
+    def calibrate_nucleosome_from_affinities(
+        self,
+        a_raw: torch.Tensor,
+        x_oh: torch.Tensor | None = None,
+        *,
+        left_pad: int = 0,
+        right_pad: int = 0,
+        nuc_seq_feats: tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor] | None = None,
+    ) -> float:
+        """Set nucleosome chemical potential mu_nuc to median(log_z_tf) so p_nuc_dyad starts ~0.5."""
+        if self.nucleosome is None:
+            return 0.0
+        F_kern = self.render_kernels()
+        _, q, lam_c = self._compute_naked_odds(a_raw, F_kern)
+        log_z_tf, _ = self.nucleosome.compute_log_z_tf(
+            q,
+            F_kern=F_kern,
+            lam_c=lam_c,
+            tf_half_window=self.half_window,
+            left_pad=left_pad,
+            right_pad=right_pad,
+        )
+        if x_oh is not None or nuc_seq_feats is not None:
+            a_nuc = self.nucleosome.sequence_affinity(x_oh, seq_feats=nuc_seq_feats)
+            target = float(torch.median(log_z_tf - a_nuc).clamp(-20.0, 20.0).item())
         else:
-            # Affinity-invariant Boltzmann steric partition normalization in the shared C=10 field.
-            # Normalize per-TF weighted clash energy so self-overlap == 1 and pairwise overlap <= 1
-            # (Cauchy-Schwarz bound), keeping competition scale-calibrated across all binding affinities.
-            lam_c = self._channel_clash_vec()  # [10], >= 0
-            sqrt_lam = torch.sqrt(lam_c + 1e-12)
-            F_w = F_kern * sqrt_lam[None, :, None]  # [2K, 10, L_K]
-            self_norm = F_w.pow(2).sum(dim=(1, 2), keepdim=True).clamp_min(1e-6)  # [2K, 1, 1]
-            # Per-channel normalized clash kernel: <F_clash[u], F_clash[u]> == 1, <u, v> in [0, 1].
-            F_clash = F_w / torch.sqrt(self_norm)
-            # Separate learnable global competition sharpness kappa (derived from sum(lam_c) scale)
-            # so strong clashes saturate smoothly while weak glances remain permissive.
-            # S_self for F_clash is identically 1.0 per (TF, strand).
-            S_clash_self = F_clash.pow(2).sum(dim=(1, 2))  # [2K], == 1.0
+            target = float(torch.median(log_z_tf).clamp(-20.0, 20.0).item())
+        self.nucleosome.mu_nuc.fill_(target)
+        return target
 
-            a_clamped = a.clamp(-15.0, 15.0)
-            w = torch.exp(a_clamped)  # [B, 2K, L]
+    def forward(
+        self,
+        a_raw: torch.Tensor,
+        x_oh: torch.Tensor | None = None,
+        *,
+        left_pad: int = 0,
+        right_pad: int = 0,
+        nuc_seq_feats: tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor] | None = None,
+        log_w_nuc_override: torch.Tensor | None = None,
+        return_nuc_info: bool = False,
+    ):
+        K = self.K
+        F_kern = self.render_kernels()  # [2K, 10, L_K]
+        p, q, lam_c = self._compute_naked_odds(a_raw, F_kern)
 
-            # Pass 1: exact Boltzmann steric partition competition.
-            O_w = self._splat(w, F_clash)
-            c_net = F.relu(self._correlate(O_w, F_clash) - w * S_clash_self[None, :, None])
-            # Scale c_net by learnable steric sharpness kappa >= 0.
-            kappa = F.softplus(self.raw_kappa)
-            p = w / (1.0 + w + kappa * c_net)
-
-            # Optional cooperative refinement pass (Major <-> Minor opposite-groove / adjacent-body).
-            if self.n_steps >= 2:
-                M_coop = self._build_coop_matrix()
-                MF_coop = torch.einsum("cd,udj->ucj", M_coop, F_kern)
-                S_coop_self = torch.einsum("ucj,ucj->u", F_kern, MF_coop)
-                O_p = self._splat(p, F_kern)
-                MO_p = torch.einsum("cd,bdl->bcl", M_coop, O_p)
-                E_coop = (self._correlate(MO_p, F_kern) - p * S_coop_self[None, :, None]).clamp(-8.0, 8.0)
-                w_eff = torch.exp((a_clamped + E_coop).clamp(-15.0, 15.0))
-                O_w2 = self._splat(w_eff, F_clash)
-                c_net2 = F.relu(self._correlate(O_w2, F_clash) - w_eff * S_clash_self[None, :, None])
-                p = w_eff / (1.0 + w_eff + kappa * c_net2)
+        nuc_info: dict[str, torch.Tensor] | None = None
+        cov_nuc: torch.Tensor | None = None
+        if self.nucleosome is not None:
+            B, _, L = a_raw.shape
+            L_ext = left_pad + L + right_pad
+            if log_w_nuc_override is not None:
+                log_w_nuc = log_w_nuc_override
+            else:
+                log_w_nuc = self.nucleosome.log_boltzmann_weight(
+                    x_oh,
+                    seq_feats=nuc_seq_feats,
+                    batch_size=B,
+                    seq_len_ext=L_ext,
+                )
+            p, cov_nuc, nuc_info = self.nucleosome.apply_competition(
+                log_w_nuc,
+                q,
+                F_kern=F_kern,
+                lam_c=lam_c,
+                tf_half_window=self.half_window,
+                left_pad=left_pad,
+                right_pad=right_pad,
+            )
 
         # Readout: equilibrium per-TF total occupancy + self-excluded opposite-groove synergy.
         O_fin = self._splat(p, F_kern)
@@ -287,8 +693,14 @@ class DiffFootprintCooccupancyLayer(nn.Module):
 
         p_sum_tf = p[:, :K, :].sum(dim=2) + p[:, K:, :].sum(dim=2)  # [B, K]
         y_hat = p_sum_tf @ self.readout_w + self.readout_b[None, :] + syn_feat[:, None] * self.w_syn_opp[None, :]
+        if self.nucleosome is not None and cov_nuc is not None and self.w_nuc_basal is not None:
+            basal_gate = torch.tanh(self.nucleosome.alpha_nuc())
+            y_hat = y_hat + (basal_gate * cov_nuc.mean(dim=1, keepdim=True)) * self.w_nuc_basal[None, :]
+
         if self.out_dim == 1:
             y_hat = y_hat.squeeze(1)
+        if return_nuc_info:
+            return y_hat, p, nuc_info
         return y_hat, p
 
 

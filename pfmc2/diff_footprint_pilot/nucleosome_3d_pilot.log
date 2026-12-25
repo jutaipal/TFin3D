@@ -1,0 +1,38 @@
+test_1kx5_footprint_and_159tf_clash_invariants (test_nucleosome_3d.Nucleosome3DTests.test_1kx5_footprint_and_159tf_clash_invariants) ... ok
+test_3d_rotational_phase_selectivity_pioneer_vs_wrapper (test_nucleosome_3d.Nucleosome3DTests.test_3d_rotational_phase_selectivity_pioneer_vs_wrapper)
+Pinned 1KX5 dyad: FOXK1 shows strong ~10.5-bp phase modulation; CTCF stays occluded. ... ok
+test_all_nucleosome_parameters_have_finite_nonzero_gradients (test_nucleosome_3d.Nucleosome3DTests.test_all_nucleosome_parameters_have_finite_nonzero_gradients) ... ok
+test_alpha_zero_recovers_exact_naked_dna (test_nucleosome_3d.Nucleosome3DTests.test_alpha_zero_recovers_exact_naked_dna) ... ok
+test_exact_rc_equivariance_and_precomputed_feats_parity (test_nucleosome_3d.Nucleosome3DTests.test_exact_rc_equivariance_and_precomputed_feats_parity) ... ok
+test_mirny_collaborative_eviction_and_polyA_preference (test_nucleosome_3d.Nucleosome3DTests.test_mirny_collaborative_eviction_and_polyA_preference) ... ok
+test_outer_36bp_h2a_h2b_arm_peel_off (test_nucleosome_3d.Nucleosome3DTests.test_outer_36bp_h2a_h2b_arm_peel_off)
+Lowering w_arm_mask relieves blocking across outer arms (|d| in [45,55]) much more than near dyad (|d|<=10). ... ok
+test_boltzmann_rc_equivariance_self_exclusion_and_affinity_invariance (test_torch_diff_footprint.TorchDiffFootprintTests.test_boltzmann_rc_equivariance_self_exclusion_and_affinity_invariance) ... /home/antigravity/jutaipal/TFin3D/pfmc2/test_torch_diff_footprint.py:99: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  self.assertGreater(float(p_as[0, 0, 18]), 0.80)
+ok
+test_exact_parity_with_numpy_mean_field (test_torch_diff_footprint.TorchDiffFootprintTests.test_exact_parity_with_numpy_mean_field) ... ok
+test_diff_footprint_analytical_gradients_and_rc_equivariance (test_footprint.FootprintTests.test_diff_footprint_analytical_gradients_and_rc_equivariance) ... ok
+test_diff_footprint_exact_self_exclusion (test_footprint.FootprintTests.test_diff_footprint_exact_self_exclusion) ... ok
+test_diff_footprint_gradient_descent_learns_clash_and_opposite_groove_coop (test_footprint.FootprintTests.test_diff_footprint_gradient_descent_learns_clash_and_opposite_groove_coop) ... ok
+test_flanking_overhang_clash_outside_pfm_windows (test_footprint.FootprintTests.test_flanking_overhang_clash_outside_pfm_windows) ... ok
+test_opposite_groove_cooccupancy_vs_same_groove_clash (test_footprint.FootprintTests.test_opposite_groove_cooccupancy_vs_same_groove_clash) ... ok
+test_pfmc2_v03_write_read_validate_roundtrip (test_footprint.FootprintTests.test_pfmc2_v03_write_read_validate_roundtrip) ... ok
+test_reverse_complement_duplex_invariance (test_footprint.FootprintTests.test_reverse_complement_duplex_invariance) ... ok
+test_tier3_rc_alignment_flips_masks_and_envelope (test_footprint.FootprintTests.test_tier3_rc_alignment_flips_masks_and_envelope) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.142s
+
+OK
+
+
+=== TFin3D Nucleosome 3D Pilot Summary (Agarwal 2025 held-out chr, N=4,000) ===
+  no_nuc                : mean_r=0.39462 | {'HepG2': 0.44648, 'K562': 0.30601, 'WTC11': 0.43138} | R2=0.15474
+  1d_two_zone_36bp      : mean_r=0.39646 | {'HepG2': 0.44363, 'K562': 0.30444, 'WTC11': 0.44131} | R2=0.15756
+  3d_crystal_1kx5_c10   : mean_r=0.38738 | {'HepG2': 0.43349, 'K562': 0.29193, 'WTC11': 0.43673} | R2=0.15133
+
+Paired Bootstrap (B=2,000):
+  1d_two_zone_36bp - no_nuc                 : delta_r=+0.00184 (SE=0.00201, z=+0.92, 95% CI [-0.00214, +0.00569])
+  3d_crystal_1kx5_c10 - no_nuc              : delta_r=-0.00724 (SE=0.00232, z=-3.13, 95% CI [-0.01180, -0.00235])
+  3d_crystal_1kx5_c10 - 1d_two_zone_36bp    : delta_r=-0.00908 (SE=0.00114, z=-7.98, 95% CI [-0.01129, -0.00680])

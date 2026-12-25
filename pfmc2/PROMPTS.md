@@ -40,7 +40,6 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, think also how we can have simplified form that is end to end differentiable for CNNs, to allow learning the clashes and co-occupancy rules"
 - "OK, commit the idea and test"
 
-
-
-
-
+2026-12-25 (branch `pfmc2-nucleosome-3d`):
+- "can we add a nucleosome model to TFin3D?"
+- "yes please"
