@@ -45,4 +45,4 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "1"
 - "OK, can we make a helper that uses motifscan to learn PWMs from HT-SELEX reads, and adds the structural data from existing c2 models, or rederives from Rohs database / PDB / Alphafold 3. Can you find few HT-SELEX read examples from ENA and try?"
 - "can you add small helpers to convert admc2 to .pfm and .adm?"
-
+- "can you add relevant references and links to other repos to the repo?"
