@@ -1,5 +1,7 @@
 # DNA-bound protein centre of mass relative to a PFM match
 
+**Commander's Intent (*Auftragstaktik*):** Read [MISSION.md](MISSION.md), [LEADERBOARD.tsv](LEADERBOARD.tsv), and [AGENTS.md](AGENTS.md) first. The objective is to turn biology into a quantitative, predictive hard science; **nothing is sacred except predictive performance**—all current formats (`PFMC2`, `ADMC2`, cylindrical COM, rigid steric envelopes) are replaceable baseline hypotheses. See also [`reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md).
+
 Standalone Python example; NumPy is the only required dependency, and Matplotlib
 is required only for `--plot`. Reads PDB (not mmCIF) with chain IDs supplied.
 The four-row A,C,G,T count matrix SPI1.pfm is exported without modifying the
