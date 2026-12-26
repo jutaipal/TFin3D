@@ -597,6 +597,65 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
             self.assertGreaterEqual(total_n, 24)
             self.assertEqual(batches[0][0].shape[1:], (8, 64))
 
+    def test_fseq_mmap_format_uint8_rc_and_htslib_compile(self):
+        import struct
+        from fiberseq_mmap import (
+            FSEQ_HEADER_BYTES,
+            FSEQ_MAGIC,
+            FseqMmapFile,
+            build_fseq_mmap_dataloader,
+            fseq_record_dtype,
+            load_hts_extractor_lib,
+            rc_fseq_u8,
+            unpack_fseq_u8_to_x8,
+        )
+
+        # Verify pure-C htslib+pthreads shared library compiles and loads cleanly
+        lib = load_hts_extractor_lib(compile_if_missing=True)
+        self.assertIsNotNone(lib)
+
+        # Exact equivalence of 2-op uint8 RC vs full 8-row RC across all 4 bases & 4 mod channels
+        rng = np.random.default_rng(77)
+        B, L = 8, 64
+        s_u8 = torch.from_numpy(rng.integers(0, 4, size=(B, L), dtype=np.uint8))
+        m_u8 = torch.from_numpy(rng.integers(0, 256, size=(B, L), dtype=np.uint8))
+        x8 = unpack_fseq_u8_to_x8(s_u8, m_u8, dtype=torch.float64)
+        s_rc, m_rc = rc_fseq_u8(s_u8, m_u8)
+        x8_from_rc = unpack_fseq_u8_to_x8(s_rc, m_rc, dtype=torch.float64)
+        self.assertLess(float((x8_from_rc - rc_x8_tensor(x8)).abs().max()), 1e-12)
+
+        # Write a valid flat .fseq file and verify zero-copy mmap + multi-worker DataLoader
+        dt = fseq_record_dtype(L)
+        rec = np.zeros(20, dtype=dt)
+        rec["coord"] = np.arange(20, dtype=np.int64) * 500 + 1000
+        rec["acc100_hp1"] = 0.20
+        rec["acc100_hp2"] = 0.35
+        rec["cov_hp1"] = 50.0
+        rec["cov_hp2"] = 50.0
+        rec["seq1"] = rng.integers(0, 4, size=(20, L), dtype=np.uint8)
+        rec["mod1"] = rng.integers(0, 256, size=(20, L), dtype=np.uint8)
+        rec["seq2"] = rng.integers(0, 4, size=(20, L), dtype=np.uint8)
+        rec["mod2"] = rng.integers(0, 256, size=(20, L), dtype=np.uint8)
+
+        with tempfile.TemporaryDirectory() as td:
+            fp = Path(td) / "test.fseq"
+            hdr = bytearray(FSEQ_HEADER_BYTES)
+            hdr[:8] = FSEQ_MAGIC
+            struct.pack_into("<IIIIQ", hdr, 8, 1, L, 32, dt.itemsize, len(rec))
+            with open(fp, "wb") as fh:
+                fh.write(hdr)
+                rec.tofile(fh)
+
+            mm = FseqMmapFile(fp)
+            self.assertEqual(len(mm), 20)
+            self.assertAlmostEqual(float(mm.delta_acc100[0]), 0.15, places=5)
+            ds, loader = build_fseq_mmap_dataloader(fp, batch_size=8, num_workers=2, rc_augment=True)
+            ds.set_epoch(1)
+            batches = list(loader)
+            self.assertGreaterEqual(sum(len(b[4]) for b in batches), 16)
+            self.assertEqual(batches[0][0].dtype, torch.uint8)
+            self.assertEqual(unpack_fseq_u8_to_x8(batches[0][0], batches[0][1]).shape[1:], (8, L))
+
 
 if __name__ == "__main__":
     unittest.main()

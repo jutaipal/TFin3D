@@ -36,6 +36,7 @@ from fiberseq_layer import (
     rc_x8_tensor,
     split_x8_tensor,
 )
+from fiberseq_mmap import FseqMmapFile, build_fseq_mmap_dataloader, unpack_fseq_u8_to_x8
 from fiberseq_shard_loader import build_shard_dataloader
 from pilot_fiberseq_121tf_vep_admc3 import (
     DEFAULT_ARM_DIR,
@@ -173,6 +174,17 @@ def load_split_from_shard_dir(split_dir: Path) -> dict:
     }
 
 
+def load_split_from_fseq(fseq_path: Path) -> dict:
+    """Zero-copy mmap wrapper for `.fseq` val/test evaluation (keeps packed uint8 until batch unpack)."""
+    mm = FseqMmapFile(fseq_path)
+    return {
+        "fseq_mmap": mm,
+        "delta_acc": mm.delta_acc100,
+        "delta_5mc": mm.delta_5mc100.astype(np.float32),
+        "w_snp": torch.from_numpy(mm.snp_weights().astype(np.float32)),
+    }
+
+
 def load_locus_anchor(d_pre, *, win_len: int = 256) -> dict[str, torch.Tensor]:
     """Central 256-bp crop of precomputed genome-wide chr20:1-41 Mb locus windows (open + closed chromatin)."""
     L_full = int(d_pre["tr_x8"].shape[-1])
@@ -201,11 +213,21 @@ def evaluate_allelic_split(
 ) -> tuple[dict, np.ndarray]:
     model.eval()
     N = len(split_data["delta_acc"])
+    mm = split_data.get("fseq_mmap")
     preds = []
     for s0 in range(0, N, batch_size):
         s1 = min(s0 + batch_size, N)
-        x1 = split_data["x8_1"][s0:s1].to(device=device, dtype=torch.float32, non_blocking=True)
-        x2 = split_data["x8_2"][s0:s1].to(device=device, dtype=torch.float32, non_blocking=True)
+        if mm is not None:
+            rec = mm.mmap[s0:s1]
+            s1_u8 = torch.from_numpy(np.array(rec["seq1"], copy=True)).to(device, non_blocking=True)
+            m1_u8 = torch.from_numpy(np.array(rec["mod1"], copy=True)).to(device, non_blocking=True)
+            s2_u8 = torch.from_numpy(np.array(rec["seq2"], copy=True)).to(device, non_blocking=True)
+            m2_u8 = torch.from_numpy(np.array(rec["mod2"], copy=True)).to(device, non_blocking=True)
+            x1 = unpack_fseq_u8_to_x8(s1_u8, m1_u8)
+            x2 = unpack_fseq_u8_to_x8(s2_u8, m2_u8)
+        else:
+            x1 = split_data["x8_1"][s0:s1].to(device=device, dtype=torch.float32, non_blocking=True)
+            x2 = split_data["x8_2"][s0:s1].to(device=device, dtype=torch.float32, non_blocking=True)
         xs1, _, x51 = split_x8_tensor(x1)
         xs2, _, x52 = split_x8_tensor(x2)
         m1 = _build_mask4(x1)
@@ -350,6 +372,7 @@ def run_one_arm(
     train_pwm_delta: bool,
     packed: dict,
     shard_tr_dir: Path | None,
+    fseq_tr_path: Path | None,
     locus_anchor: dict[str, torch.Tensor],
     d_pre,
     tfs: list[str],
@@ -461,7 +484,23 @@ def run_one_arm(
         sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=eff_lr * 0.1)
 
         shard_ds, shard_loader = None, None
-        if shard_tr_dir is not None:
+        is_fseq_stream = False
+        if fseq_tr_path is not None:
+            is_fseq_stream = True
+            shard_ds, shard_loader = build_fseq_mmap_dataloader(
+                fseq_tr_path,
+                batch_size=batch_size,
+                num_workers=io_workers,
+                prefetch_factor=4,
+                pin_memory=(device.type == "cuda"),
+                rc_augment=True,
+                shuffle=True,
+                max_pairs_epoch=epoch_pairs,
+                ddp_rank=ddp_rank,
+                ddp_world=ddp_world,
+                seed=seed,
+            )
+        elif shard_tr_dir is not None:
             shard_ds, shard_loader = build_shard_dataloader(
                 shard_tr_dir,
                 batch_size=batch_size,
@@ -489,7 +528,10 @@ def run_one_arm(
 
             if shard_loader is not None and shard_ds is not None:
                 shard_ds.set_epoch(ep)
-                batch_iter = ((x1, x2, w_s, False) for (x1, x2, w_s) in shard_loader)
+                if is_fseq_stream:
+                    batch_iter = (("fseq", b) for b in shard_loader)
+                else:
+                    batch_iter = (("shard", b) for b in shard_loader)
             else:
                 tr = packed["tr"]
                 N_tr = len(tr["delta_acc"])
@@ -503,20 +545,30 @@ def run_one_arm(
                         if len(idx) < 4:
                             continue
                         idx_t = torch.from_numpy(idx)
-                        yield tr["x8_1"][idx_t], tr["x8_2"][idx_t], tr["w_snp"][idx_t], True
+                        yield ("ram", (tr["x8_1"][idx_t], tr["x8_2"][idx_t], tr["w_snp"][idx_t]))
 
                 batch_iter = _ram_iter()
 
-            for x1_raw, x2_raw, w_raw, need_rc in batch_iter:
-                x1 = x1_raw.to(device=device, dtype=torch.float32, non_blocking=True)
-                x2 = x2_raw.to(device=device, dtype=torch.float32, non_blocking=True)
-                w_snp = w_raw.to(device=device, dtype=torch.float32, non_blocking=True)
-
-                if need_rc:
-                    flip_mask = torch.from_numpy(rng.random(len(x1)) < 0.5).to(device)
-                    if bool(flip_mask.any()):
-                        x1 = torch.where(flip_mask[:, None, None], rc_x8_tensor(x1), x1)
-                        x2 = torch.where(flip_mask[:, None, None], rc_x8_tensor(x2), x2)
+            for kind, batch_payload in batch_iter:
+                if kind == "fseq":
+                    s1_u8, m1_u8, s2_u8, m2_u8, w_raw = batch_payload
+                    s1_d = s1_u8.to(device, non_blocking=True)
+                    m1_d = m1_u8.to(device, non_blocking=True)
+                    s2_d = s2_u8.to(device, non_blocking=True)
+                    m2_d = m2_u8.to(device, non_blocking=True)
+                    x1 = unpack_fseq_u8_to_x8(s1_d, m1_d)
+                    x2 = unpack_fseq_u8_to_x8(s2_d, m2_d)
+                    w_snp = w_raw.to(device=device, dtype=torch.float32, non_blocking=True)
+                else:
+                    x1_raw, x2_raw, w_raw = batch_payload
+                    x1 = x1_raw.to(device=device, dtype=torch.float32, non_blocking=True)
+                    x2 = x2_raw.to(device=device, dtype=torch.float32, non_blocking=True)
+                    w_snp = w_raw.to(device=device, dtype=torch.float32, non_blocking=True)
+                    if kind == "ram":
+                        flip_mask = torch.from_numpy(rng.random(len(x1)) < 0.5).to(device)
+                        if bool(flip_mask.any()):
+                            x1 = torch.where(flip_mask[:, None, None], rc_x8_tensor(x1), x1)
+                            x2 = torch.where(flip_mask[:, None, None], rc_x8_tensor(x2), x2)
 
                 xs1, y1, x51 = split_x8_tensor(x1)
                 xs2, y2, x52 = split_x8_tensor(x2)
@@ -648,8 +700,9 @@ def run_one_arm(
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--allelic-data", type=Path, default=DEFAULT_ALLELIC_DATA)
-    ap.add_argument("--shard-dir", type=Path, default=None, help="Stream training directly from producer-consumer shards.")
-    ap.add_argument("--io-workers", type=int, default=2, help="CPU producer workers for --shard-dir DataLoader.")
+    ap.add_argument("--fseq-dir", type=Path, default=None, help="Zero-copy mmap .fseq directory (tr.fseq/va.fseq/te.fseq; 1 KB/pair).")
+    ap.add_argument("--shard-dir", type=Path, default=None, help="Stream training directly from producer-consumer .npz shards.")
+    ap.add_argument("--io-workers", type=int, default=2, help="CPU producer workers for --fseq-dir / --shard-dir DataLoader.")
     ap.add_argument("--precomp-locus", type=Path, default=DEFAULT_PRECOMP_121)
     ap.add_argument("--atlas", type=Path, default=DEFAULT_ATLAS)
     ap.add_argument("--arm-dir", type=Path, default=DEFAULT_ARM_DIR)
@@ -693,14 +746,26 @@ def main() -> None:
     if ddp_rank == 0:
         print(
             f"Device={device} (amp={use_amp}, ddp_world={ddp_world}, cpu_threads={torch.get_num_threads()}, "
-            f"shard_dir={args.shard_dir}, io_workers={args.io_workers}) | "
+            f"fseq_dir={args.fseq_dir}, shard_dir={args.shard_dir}, io_workers={args.io_workers}) | "
             f"n_steps={args.n_steps}, epochs={args.epochs}, epoch_pairs={args.epoch_pairs}, bs={args.batch_size}",
             flush=True,
         )
 
     d_pre = np.load(args.precomp_locus, allow_pickle=True)
     shard_tr_dir = None
-    if args.shard_dir is not None:
+    fseq_tr_path = None
+    if args.fseq_dir is not None:
+        manifest_path = args.fseq_dir / "manifest.json"
+        allelic_stats = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+        win_len = int(allelic_stats.get("win_len", 256))
+        contrast_len = int(allelic_stats.get("contrast_len", 100))
+        tr_cand = args.fseq_dir / "tr.fseq"
+        fseq_tr_path = tr_cand if tr_cand.exists() else (args.fseq_dir / "tr")
+        packed = {
+            "va": load_split_from_fseq(args.fseq_dir / "va.fseq"),
+            "te": load_split_from_fseq(args.fseq_dir / "te.fseq"),
+        }
+    elif args.shard_dir is not None:
         manifest_path = args.shard_dir / "manifest.json"
         allelic_stats = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
         win_len = int(allelic_stats.get("win_len", 256))
@@ -748,7 +813,7 @@ def main() -> None:
             continue
         res, dp = run_one_arm(
             run_name, base_arch, mode, warm_start, use_signed, train_pwmd,
-            packed, shard_tr_dir, locus_anchor, d_pre, tfs, W_pwm, fps, pwm_means, pwm_stds, args.arm_dir, args.out_dir,
+            packed, shard_tr_dir, fseq_tr_path, locus_anchor, d_pre, tfs, W_pwm, fps, pwm_means, pwm_stds, args.arm_dir, args.out_dir,
             win_len=win_len, contrast_len=contrast_len,
             n_steps=args.n_steps, epochs=args.epochs, epoch_pairs=args.epoch_pairs,
             batch_size=args.batch_size, anchor_batch_size=args.anchor_batch_size, io_workers=args.io_workers,

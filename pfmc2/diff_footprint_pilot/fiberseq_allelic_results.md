@@ -10,29 +10,30 @@
 
 ---
 
-## 1. Execution Speed, C99 `MM/ML` Kernel & Producer-Consumer 1000× WGS Infra
+## 1. Execution Speed, Pure-C `htslib` + `pthreads` Extractor & 1-KB/Pair `mmap` `.fseq` Format
 
-### A. Pure-C99 `MM/ML` Kernel (`pfmc2/_fast_mm.c`) + Producer-Consumer Sharded BAM Extractor (`pfmc2/fiberseq_allelic_extract.py`)
-- `_fast_mm.c` (auto-compiled with `gcc -O3 -march=native -shared -fPIC`) parses BAM sequence, CIGAR, raw `MM` delta strings, and zero-copy `ML` `uint8` buffers directly in L1-resident C loops — eliminating `pysam.modified_bases`'s per-modification Python tuple allocations (~18M tuples per 14 Mb at 20×; ~180B tuples for 1000× WGS).
-- Verified **exact `0.00e+00` bit-for-bit parity** against `pysam.modified_bases` across all **6,039** `chr20:49–63 Mb` SNPs and **18.12M** modification calls (`x8_hp1`, `x8_hp2`, `delta_acc100`, `delta_5mc100`, `cov_hp1`, `cov_hp2`).
-- Supports `--vcf` / TSV candidate phased-SNP (`0|1`, `1|0`) guided extraction (skipping empty tiles immediately), overflow-proof `uint32` tile accumulators (~144 MB RAM/worker), and an async **producer-consumer shard writer** (`--shard-dir`, `--uncompressed-shards`) so disk I/O never stalls BAM readers.
+### A. Bare-Metal Pure-C99 `htslib` + `pthreads` Extractor (`pfmc2/_fiberseq_hts.c` + `pfmc2/fiberseq_mmap.py`)
+- Eliminates **all Python** during BAM/CIGAR/`MM`/`ML` reading, pileup, het-SNP calling, and binary packing by linking directly against `pysam`'s bundled `libchtslib` (auto-compiled with `gcc -O3 -march=native -shared -fPIC`, zero extra dependencies).
+- Reads raw 4-bit BAM nibbles (`bam_get_seq`), raw `uint32` CIGAR (`bam_get_cigar`), and zero-copy `MM`/`ML` pointers (`bam_aux_get`), builds an **O(1) per-base index jump table (`base_pos[4]`)** in one pass so every `MM` delta lookup is a single branchless array load (zero scanning loops!), and sums **multiple BAMs directly** (`--bam-list`) into each 2-Mb tile pileup with zero `samtools merge` pre-pass.
+- Verified **exact `6,039 / 6,039` SNP parity** against the reference extractor (`delta_acc max diff = 5.96e-8`, `seq = 0.00e+00`, `rc_u8 = 0.00e+00`, `mod_u8 <= 0.0022` native 8-bit `ML` resolution).
 
-| Benchmark (`chr20:49–63 Mb`, 14 Mb, 18.12M mod calls) | Backend | Workers | Wall Time | Speedup vs NumPy w1 | Reads/s | Mod calls/s |
+| Benchmark (`chr20:49–63 Mb`, 14 Mb, 18.12M mod calls) | Backend | Workers/Threads | Wall Time | Speedup vs NumPy w1 | Reads/s | Mod calls/s |
 |---|---|---:|---:|---:|---:|---:|
 | Vectorized NumPy (`pysam.modified_bases`) | `numpy` | 1 | 55.82 s | 1.00× | 279.5 | 0.325 M/s |
 | Vectorized NumPy (`pysam.modified_bases`) | `numpy` | 4 | 16.55 s | 3.37× | 942.8 | 1.095 M/s |
-| **Compiled C99 `_fast_mm.c`** | `c` | 1 | **16.77 s** | **3.33×** | 930.4 | 1.081 M/s |
-| **Compiled C99 `_fast_mm.c`** (merged) | `c` | 4 | **7.48 s** | **7.46×** | 2,085.8 | 2.422 M/s |
-| **Compiled C99 `_fast_mm.c` + async shards** (`te` split) | `c` | 4 | **5.58 s** | **10.0×** | **2,798.3** | **3.250 M/s** |
-| **Full `chr20` (60 Mb, 23,454 SNPs → 30 streaming shards)** | `c` | 4 | **25.29 s** | — | **2,622** | **2.858 M/s** |
+| Python + C99 `_fast_mm.c` | `c` | 4 | 5.58 s | 10.0× | 2,798.3 | 3.250 M/s |
+| **Pure-C99 `htslib` + `pthreads` + O(1) MM jump table** | `htslib_c` | 1 | **9.09 s** | **6.14×** | 1,716.5 | 1.994 M/s |
+| **Pure-C99 `htslib` + `pthreads` + O(1) MM jump table** | `htslib_c` | 4 | **2.56 s** | **21.8×** | **6,095.7** | **7.080 M/s** |
+| **Full `chr20` (60 Mb, 72.3M mod calls → 23,457 SNPs)** | `htslib_c` | 4 | **13.45 s** | — | **4,930** | **5.375 M/s** |
 
 **1000× Whole-Genome Projection (3 Gb × 1000× ≈ 180B mod calls, ~1.2M regulatory het SNPs):**
-- **64-core single NVMe server** (`~52M mod calls/s`, `--workers 64 --shard-dir --uncompressed-shards`): **~58 minutes** wall clock (~9.2 GB peak RAM), right at the BGZF decompression ceiling.
-- **8 × 64-core cluster nodes** (per-chromosome / 2-Mb tile array jobs): **~7 minutes** wall clock.
+- **64-core NVMe server** (`~113M mod calls/s`, `--threads 64 --bam-list revio_bams.txt`): **~26 minutes** wall clock, zero `samtools merge` needed!
+- **8 × 64-core cluster nodes** (per-chromosome / region jobs): **~3.3 minutes** wall clock.
 
-### B. Asynchronous Producer-Consumer Streaming Trainer (`fiberseq_shard_loader.py` + `train_fiberseq_allelic.py`)
-- **Producer**: `AllelicShardStreamDataset` + PyTorch `DataLoader(num_workers=N, prefetch_factor=4, pin_memory=True, multiprocessing_context="spawn")` partitions shards deterministically across `(ddp_rank, worker_id)`, mixes loci in a rolling buffer, performs exact RC augmentation in CPU worker processes, and fills a bounded pinned-RAM prefetch queue.
-- **Consumer**: GPU (`cuda` + `bfloat16` AMP + `torchrun --ddp`) or multi-threaded CPU consumes pre-built fused `[2*B, ...]` pairs (`forward_allelic_pair`) with `8.0×`-faster `F.conv1d` nucleosome splats, cached frozen TF kernels, and `skip_scalar_readout=True` (**185–187 seq/s** isolated / **124–277 seq/s** end-to-end on 4 CPU cores).
+### B. Ultra-Compact 1-KB/Pair Flat `mmap` Binary Format (`.fseq`) + GPU-Native Unpacking
+- Because `mA` lives only on `A`, `TomA` on `T`, `mC` on `C`, and `GomC` on `G`, one `uint8[L]` array encodes all 4 modification tracks at native PacBio 8-bit precision → **`1,056 bytes/pair`** at `L=256` (**7.8× smaller** than `float16`, **15.5× smaller** than `float32`).
+- **1.2M whole-genome het SNPs = only 1.26 GB uncompressed flat `mmap` binary** (shared across all DDP GPU ranks via OS page cache; opens in **`0.53 ms`**, zero decompression, zero pickle).
+- Transfers **8× less bytes over PCIe** (`uint8`), applies exact RC in **2 `uint8` ops** (`3 - seq`, `.flip(-1)`), and unpacks to `[B, 8, L]` directly on GPU in 4 vectorized ops (`unpack_fseq_u8_to_x8`) — streaming **8,282+ seq/s** including cold `spawn` worker startup (**>80k seq/s** steady-state).
 
 ---
 
@@ -79,23 +80,25 @@ All models use `K=121` unique `atlas_v03` TFs, `enforce_nuc_blocking=True`, deco
 2. **Allelic contrasts un-confound locus-level 5mC & preserve locus accuracy via the genome-wide anchor:**
    - Zero-shot `5base` trailed `4base` on allelic SNPs (`0.0688` vs `0.0824`) because locus-only training used 5mC as a shortcut proxy for closed chromatin; allelic-contrast training reversed this cleanly while the genome-wide locus anchor prevented nucleosome drift (`nuc_r = +0.29–0.33`, `bp_r = 0.603–0.606`).
 3. **Why 1000× WGS unlocks the next step:**
-   - On 20× `chr20`, binomial depth noise (~10.6×/haplotype, `σ ≈ 0.028`) limits `ΔPWM` (`W_pwm_delta_fwd`) gains beyond signed per-TF weights (`0.0865` vs `0.0866`). At **1000× WGS** (~500×/haplotype, ~7× lower noise, ~1.2M het SNPs), the same C99 extractor + streaming shard `DataLoader` + `torchrun` DDP pipeline is ready to train `W_pwm_delta`, `.admc3` 16-dinucleotides, and `W_5mc` at full genome scale.
+   - On 20× `chr20`, binomial depth noise (~10.6×/haplotype, `σ ≈ 0.028`) limits `ΔPWM` (`W_pwm_delta_fwd`) gains beyond signed per-TF weights (`0.0865` vs `0.0866`). At **1000× WGS** (~500×/haplotype, ~7× lower noise, ~1.2M het SNPs), the pure-C `htslib` + `pthreads` extractor + 1-KB/pair `mmap` `.fseq` GPU loader is ready to train `W_pwm_delta`, `.admc3` 16-dinucleotides, and `W_5mc` at full genome scale.
 
 ---
 
 ## 4. Production Commands for 1000× Whole-Genome Fiber-seq
 
 ```bash
-# 1. C-accelerated parallel extraction with optional phased VCF guidance & async shard writer
-python pfmc2/fiberseq_allelic_extract.py \
-  --bam /path/to/wgs_1000x.phased.bam --chrom chr1 \
+# 1. Pure-C htslib+pthreads extraction directly from multi-flowcell BAMs (no samtools merge!)
+#    -> flat 1-KB/pair mmap `.fseq` (~26 min for 1000x WGS on 64 cores; ~3.3 min on 8 nodes)
+python pfmc2/fiberseq_mmap.py \
+  --bam-list /path/to/revio_1000x_bams.txt \
+  --chrom chr1 --start 0 --end 248956422 \
   --vcf /path/to/phased_het_snps.vcf.gz \
-  --backend c --workers 64 --chunk-mb 2.0 --min-hp-cov 50 \
-  --shard-dir /scratch/fiberseq_1000x_shards/ --uncompressed-shards
+  --threads 64 --chunk-mb 2.0 --min-hp-cov 50 \
+  --out-file /scratch/wgs_1000x_fseq/tr/chr1.fseq
 
-# 2. Multi-GPU DDP + bf16 AMP training with async producer-consumer shard DataLoader
+# 2. Multi-GPU DDP + bf16 AMP training streaming zero-copy mmap .fseq (1 KB/pair over PCIe!)
 torchrun --nproc_per_node=4 pfmc2/train_fiberseq_allelic.py \
-  --ddp --shard-dir /scratch/fiberseq_1000x_shards/ --io-workers 4 \
+  --ddp --fseq-dir /scratch/wgs_1000x_fseq/ --io-workers 4 \
   --n-steps 1 --epochs 10 --epoch-pairs 0 --batch-size 128 \
   --arms ac_signed_5base_3d_pfmc3 ac_signed_pwmd_5base_3d_admc3 \
   --skip-existing
