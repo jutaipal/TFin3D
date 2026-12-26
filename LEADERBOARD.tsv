@@ -1,0 +1,5 @@
+track	benchmark	branch_or_repo	baseline	baseline_metric	current_best	best_metric	status	notes
+atlas_coverage	Non-C2H2 human TF 3D atlas	pfmc2-homology-transfer	Direct PDB only	Tier 1 subset	Tiered PDB + ortholog + gated paralog	159 clean calibrated motifs / 121 human TFs (54.2% non-C2H2)	active	97 C2H2 ZF motifs reserved for Tier 4 co-folding
+steric_separation	Cross-TF 1D overlap (|Delta_p| <= 5 bp)	pfmc2-steric-envelope	1D motif overlap rule	Treats all 1D overlaps as clashes	3D B-DNA steric envelope kernel	Separates 32% 3D clashes from 57% 3D-compatible pairs (16 families)	active	Validated on 5-PDB ternary complex benchmark; expand held-out ternary PDB set
+downstream_vep	Flank-clash 1-bp VEP clutter	self-abstracting-networks: vep-3d-steric-clutter	Unconstrained / naive 1D CNN	100% baseline clutter	3D B-DNA steric prior (PFMC2)	~64-65% clutter reduction (supplied PWMs)	active	Also improves de novo VEP over unconstrained and naive 1D baselines
+cap_selex_spacing	Experimental dimeric spacing & affinity	pending	1D PWM / ADM additive baseline	TBD	TBD	TBD	open	High-priority target for next-generation 3D steric/cooperativity models
