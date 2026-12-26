@@ -52,4 +52,6 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, are we making progress? what to do next?"
 - "please do all of these, starting with your indicated order"
 - "OK, lets train on allelic contrasts. but we have 1000X genome fiber-seq, so focus on speed of execution and parallelisation from the outset. I do not want slow code"
+- "are we making progess?"
+- "do both. do we have producer consumer infra already set up, the speed is mainly limited by file loading if we do the C right, if not, CUDA or assembly. but for strings, CUDA is no good I think. correct me if I am wrong"
 

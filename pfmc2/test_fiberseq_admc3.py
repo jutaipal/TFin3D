@@ -446,6 +446,157 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
             self.assertTrue(torch.isfinite(param.grad).all(), f"Non-finite allelic grad for {name}")
             self.assertGreater(float(param.grad.abs().max()), 1e-12, f"Zero allelic grad for {name}")
 
+    def test_signed_tf_readout_and_pwm_delta_exact_rc_and_grads(self):
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        x8, mask = _random_x8(2, 220, seed=131, dtype=torch.float64)
+        x8_rc = rc_x8_tensor(x8)
+        xs, targets, x5 = split_x8_tensor(x8)
+        xs_rc, _, x5_rc = split_x8_tensor(x8_rc)
+
+        model = FiberSeq3DModel(
+            W_pwm,
+            fps,
+            input_mode="5base",
+            use_dinuc=True,
+            use_signed_tf_open=True,
+            train_pwm_delta=True,
+            use_nucleosome=True,
+            nucleosome_mode="crystal_3d",
+            enforce_nuc_blocking=True,
+            n_steps=1,
+            seed=19,
+            dtype=torch.float64,
+        )
+        rng = np.random.default_rng(132)
+        with torch.no_grad():
+            model.head.w_tf_open_m6a.copy_(torch.tensor([1.5, -1.2, 0.8], dtype=torch.float64))
+            model.head.w_tf_open_m5c.copy_(torch.tensor([-0.6, 0.4, -0.3], dtype=torch.float64))
+            model.W_pwm_delta_fwd.copy_(torch.tensor(rng.normal(0.0, 0.15, model.W_pwm_delta_fwd.shape), dtype=torch.float64))
+            model.W_dinuc_fwd.copy_(torch.tensor(rng.normal(0.0, 0.1, model.W_dinuc_fwd.shape), dtype=torch.float64))
+
+            l1, p1 = model(xs, x_5mc=x5)
+            l2, p2 = model(xs_rc, x_5mc=x5_rc)
+            self.assertLess(float((rc_mod4_tensor(l1) - l2).abs().max()), 1e-11)
+            K = model.K
+            p1_rc = torch.cat([p1[:, K:, :], p1[:, :K, :]], dim=1).flip(2)
+            self.assertLess(float((p1_rc - p2).abs().max()), 1e-11)
+
+            # Activator (TF 0, w=+1.5) strictly increases m6A logits vs Repressor (TF 1, w=-1.2)
+            O_zero = torch.zeros((1, 10, 100), dtype=torch.float64)
+            p_act = torch.zeros((1, 6, 100), dtype=torch.float64); p_act[0, 0, 50] = 0.8
+            p_rep = torch.zeros((1, 6, 100), dtype=torch.float64); p_rep[0, 1, 50] = 0.8
+            l_act = model.head(xs[:1, :, :100], O_zero, p_tf=p_act)[:, 0:2, 50].mean()
+            l_rep = model.head(xs[:1, :, :100], O_zero, p_tf=p_rep)[:, 0:2, 50].mean()
+            self.assertGreater(float(l_act), float(l_rep) + 0.05)
+
+        l, _ = model(xs, x_5mc=x5)
+        loss, _ = fiberseq_masked_bce_loss(l, targets, mask, input_mode="5base")
+        loss.backward()
+        for name, param in [
+            ("head.w_tf_open_m6a", model.head.w_tf_open_m6a),
+            ("head.raw_signed_patch_m6a", model.head.raw_signed_patch_m6a),
+            ("W_pwm_delta_fwd", model.W_pwm_delta_fwd),
+        ]:
+            self.assertIsNotNone(param.grad, f"No grad for {name}")
+            self.assertGreater(float(param.grad.abs().max()), 1e-12, f"Zero grad for {name}")
+
+    def test_fast_mm_c_kernel_fwd_rev_and_vcf_shard_streaming(self):
+        from fiberseq_allelic_extract import load_candidate_sites, load_fast_mm_lib
+        from fiberseq_shard_loader import build_shard_dataloader
+
+        lib = load_fast_mm_lib(compile_if_missing=True)
+        self.assertIsNotNone(lib, "_fast_mm.so failed to compile/load")
+
+        # Synthetic forward read (ref_start=10, tile [0, 30)): seq="AACGTACGTA"
+        clen = 30
+        base_cnt = np.zeros((4, clen), dtype=np.uint32)
+        cov = np.zeros(clen, dtype=np.uint32)
+        ma = np.zeros(clen, dtype=np.uint32)
+        toma = np.zeros(clen, dtype=np.uint32)
+        mc_s = np.zeros(clen, dtype=np.float32)
+        mc_o = np.zeros(clen, dtype=np.uint32)
+        gm_s = np.zeros(clen, dtype=np.float32)
+        gm_o = np.zeros(clen, dtype=np.uint32)
+        q_to_r = np.empty(64, dtype=np.int32)
+        cig_ops = np.array([0], dtype=np.int32)
+        cig_lens = np.array([10], dtype=np.int32)
+
+        # Forward read: A at qp=0,1,5,9; C at qp=2,6; T at qp=4,8.
+        # A+a,0,1 -> qp=0 (ml=250 >= 200 -> mA at rp=10) and qp=5 (ml=100 < 200 -> ignored)
+        # T-a,1 -> skip 1st T (qp=4), land on qp=8 (ml=240 -> TomA at rp=18)
+        # C+mh,0,0 -> qp=2 (m=255 -> mC=1.0 at rp=12, h=0 skipped), qp=6 (m=128 -> mC at rp=16)
+        ml_fwd = np.array([250, 100, 240, 255, 0, 128, 0], dtype=np.uint8)
+        rc = lib.accumulate_read_c(
+            b"AACGTACGTA", 10, 0, 10, 0, clen,
+            cig_ops.ctypes.data, cig_lens.ctypes.data, 1,
+            b"A+a,0,1;T-a,1;C+mh?,0,0;", ml_fwd.ctypes.data, len(ml_fwd), 200,
+            q_to_r.ctypes.data, base_cnt.ctypes.data, cov.ctypes.data,
+            ma.ctypes.data, toma.ctypes.data, mc_s.ctypes.data, mc_o.ctypes.data,
+            gm_s.ctypes.data, gm_o.ctypes.data,
+        )
+        self.assertEqual(rc, 7)
+        self.assertEqual(int(ma[10]), 1); self.assertEqual(int(ma[15]), 0)
+        self.assertEqual(int(toma[18]), 1); self.assertEqual(int(toma[14]), 0)
+        self.assertEqual(int(mc_o[12]), 1); self.assertAlmostEqual(float(mc_s[12]), 1.0, places=5)
+        self.assertEqual(int(mc_o[16]), 1); self.assertAlmostEqual(float(mc_s[16]), 128.0 / 255.0, places=5)
+
+        # Reverse read on same ref positions: MM walks backward with complemented base!
+        # A+a,0 -> target 'T' walking from qp=9 down -> lands on qp=8 (rp=18, TomA!)
+        # C+m,0 -> target 'G' walking from qp=9 down -> lands on qp=7 (rp=17, GomC!)
+        ml_rev = np.array([255, 200], dtype=np.uint8)
+        rc2 = lib.accumulate_read_c(
+            b"AACGTACGTA", 10, 1, 10, 0, clen,
+            cig_ops.ctypes.data, cig_lens.ctypes.data, 1,
+            b"A+a,0;C+m,0;", ml_rev.ctypes.data, len(ml_rev), 200,
+            q_to_r.ctypes.data, base_cnt.ctypes.data, cov.ctypes.data,
+            ma.ctypes.data, toma.ctypes.data, mc_s.ctypes.data, mc_o.ctypes.data,
+            gm_s.ctypes.data, gm_o.ctypes.data,
+        )
+        self.assertEqual(rc2, 2)
+        self.assertEqual(int(toma[18]), 2)
+        self.assertEqual(int(gm_o[17]), 1); self.assertAlmostEqual(float(gm_s[17]), 200.0 / 255.0, places=5)
+
+        # VCF candidate loader + streaming shard DataLoader producer-consumer check
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            vcf_p = td_p / "phased.vcf"
+            vcf_p.write_text(
+                "##fileformat=VCFv4.2\n"
+                "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tS1\n"
+                "chr20\t1001\t.\tA\tG\t.\tPASS\t.\tGT\t0|1\n"
+                "chr20\t2001\t.\tC\tT\t.\tPASS\t.\tGT\t1|1\n"
+                "chr20\t3001\t.\tAT\tA\t.\tPASS\t.\tGT\t0|1\n"
+                "chr20\t4001\t.\tG\tA\t.\tPASS\t.\tGT\t1|0\n"
+            )
+            sites = load_candidate_sites(vcf_p, "chr20")
+            self.assertEqual(sites.tolist(), [1000, 4000])
+
+            shard_dir = td_p / "shards"
+            shard_dir.mkdir()
+            for si in range(3):
+                x1, _ = _random_x8(10, 64, seed=200 + si, dtype=torch.float32)
+                x2, _ = _random_x8(10, 64, seed=300 + si, dtype=torch.float32)
+                np.savez(
+                    shard_dir / f"chr20_{si}.npz",
+                    coords=np.arange(10, dtype=np.int64) + si * 1000,
+                    x8_hp1=x1.numpy().astype(np.float16),
+                    x8_hp2=x2.numpy().astype(np.float16),
+                    cov_hp1=np.full(10, 12.0, dtype=np.float32),
+                    cov_hp2=np.full(10, 12.0, dtype=np.float32),
+                    acc100_hp1=np.full(10, 0.2, dtype=np.float32),
+                    acc100_hp2=np.full(10, 0.25, dtype=np.float32),
+                    delta_acc100=np.full(10, 0.05, dtype=np.float32),
+                    delta_5mc100=np.zeros(10, dtype=np.float32),
+                )
+            ds, loader = build_shard_dataloader(
+                shard_dir, batch_size=8, num_workers=2, prefetch_factor=2, rc_augment=True, shuffle=True
+            )
+            ds.set_epoch(1)
+            batches = list(loader)
+            total_n = sum(len(b[0]) for b in batches)
+            self.assertGreaterEqual(total_n, 24)
+            self.assertEqual(batches[0][0].shape[1:], (8, 64))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -213,6 +213,8 @@ class FiberSeqReadoutHead(nn.Module):
     def __init__(
         self,
         *,
+        n_tfs: int = 0,
+        use_signed_tf_open: bool = False,
         probe_half_window: int = 7,
         seq_half_window: int = 3,
         use_nucleosome: bool = True,
@@ -220,6 +222,8 @@ class FiberSeqReadoutHead(nn.Module):
         dtype: torch.dtype = torch.float32,
     ) -> None:
         super().__init__()
+        self.n_tfs = int(n_tfs)
+        self.use_signed_tf_open = bool(use_signed_tf_open)
         self.probe_hw = int(probe_half_window)
         self.probe_len = 2 * self.probe_hw + 1
         self.seq_hw = int(seq_half_window)
@@ -253,6 +257,23 @@ class FiberSeqReadoutHead(nn.Module):
             torch.full((1, 1, self.patch_hw + 1), 0.05 / (2 * self.patch_hw + 1), dtype=dtype)
         )
         self.raw_patch_m5c = nn.Parameter(torch.zeros((1, 1, self.patch_hw + 1), dtype=dtype))
+
+        if self.use_signed_tf_open and self.n_tfs > 0:
+            # Signed per-TF chromatin opening (+) / repression (-) drive, zero-initialized for exact
+            # warm-start parity with pretrained checkpoints, convolved with an even symmetric ±30 bp kernel.
+            self.w_tf_open_m6a = nn.Parameter(torch.zeros((self.n_tfs,), dtype=dtype))
+            self.w_tf_open_m5c = nn.Parameter(torch.zeros((self.n_tfs,), dtype=dtype))
+            # Gaussian-tapered initial symmetric patch kernel (centered at bound TF, σ ~= 15 bp)
+            d_grid = torch.arange(self.patch_hw + 1, dtype=dtype)
+            g_init = torch.exp(-0.5 * (d_grid / 15.0).pow(2))
+            g_init = g_init / (g_init[0] + 2.0 * g_init[1:].sum())
+            self.raw_signed_patch_m6a = nn.Parameter(g_init.view(1, 1, -1))
+            self.raw_signed_patch_m5c = nn.Parameter(g_init.view(1, 1, -1).clone())
+        else:
+            self.register_parameter("w_tf_open_m6a", None)
+            self.register_parameter("w_tf_open_m5c", None)
+            self.register_parameter("raw_signed_patch_m6a", None)
+            self.register_parameter("raw_signed_patch_m5c", None)
 
         if self.use_nucleosome:
             # 3D C=10 steric probe over nucleosome occupancy O_nuc [B, 10, L].
@@ -293,6 +314,7 @@ class FiberSeqReadoutHead(nn.Module):
         x_seq: torch.Tensor,
         O_tf: torch.Tensor,
         *,
+        p_tf: torch.Tensor | None = None,
         O_nuc: torch.Tensor | None = None,
         cov_nuc: torch.Tensor | None = None,
     ) -> torch.Tensor:
@@ -315,6 +337,19 @@ class FiberSeqReadoutHead(nn.Module):
             - F.conv1d(O_tf, self._pair_c10(self.P_m5c_tf_fwd), padding=self.probe_hw)
             + F.conv1d(tf_tot, k_patch_m5c, padding=self.patch_hw)
         )
+
+        # Signed per-TF activator (+) / repressor (-) chromatin opening field (strictly RC-equivariant!)
+        if self.use_signed_tf_open and p_tf is not None and self.w_tf_open_m6a is not None:
+            K = self.n_tfs
+            p_sym = p_tf[:, :K, :] + p_tf[:, K:, :]  # [B, K, L], RC(p_sym) == p_sym.flip(2)
+            drive_m6a = torch.einsum("bkl,k->bl", p_sym, self.w_tf_open_m6a).unsqueeze(1)
+            drive_m5c = torch.einsum("bkl,k->bl", p_sym, self.w_tf_open_m5c).unsqueeze(1)
+            m6a_logits = m6a_logits + F.conv1d(
+                drive_m6a, self._even_kernel(self.raw_signed_patch_m6a), padding=self.patch_hw
+            )
+            m5c_logits = m5c_logits + F.conv1d(
+                drive_m5c, self._even_kernel(self.raw_signed_patch_m5c), padding=self.patch_hw
+            )
 
         if self.use_nucleosome and O_nuc is not None and self.P_m6a_nuc_fwd is not None:
             p_nuc_m6a = F.softplus(self.P_m6a_nuc_fwd) if self.enforce_nuc_blocking else self.P_m6a_nuc_fwd
@@ -350,6 +385,8 @@ class FiberSeq3DModel(nn.Module):
         pwm_shift: float = 2.5,
         input_mode: str = "4base",
         use_dinuc: bool = False,
+        use_signed_tf_open: bool = False,
+        train_pwm_delta: bool = False,
         use_nucleosome: bool = True,
         nucleosome_mode: str = "crystal_3d",
         decouple_active_eviction: bool = True,
@@ -367,6 +404,8 @@ class FiberSeq3DModel(nn.Module):
             raise ValueError(f"Unknown input_mode: {input_mode}")
         self.input_mode = input_mode
         self.use_dinuc = bool(use_dinuc)
+        self.use_signed_tf_open = bool(use_signed_tf_open)
+        self.train_pwm_delta = bool(train_pwm_delta)
         self.K = W_pwm.shape[0] // 2
         self.pwm_len = int(W_pwm.shape[2])
         self.pwm_pad = self.pwm_len // 2
@@ -380,6 +419,12 @@ class FiberSeq3DModel(nn.Module):
             pwm_stds = torch.ones(self.K, dtype=dtype)
         self.register_buffer("pwm_means", pwm_means.to(dtype=dtype))
         self.register_buffer("pwm_stds", pwm_stds.to(dtype=dtype).clamp_min(1e-4))
+
+        if self.train_pwm_delta:
+            # Regularized RC-paired mononucleotide PWM delta [K, 4, W_pwm], zero-initialized.
+            self.W_pwm_delta_fwd = nn.Parameter(torch.zeros((self.K, 4, self.pwm_len), dtype=dtype))
+        else:
+            self.register_parameter("W_pwm_delta_fwd", None)
 
         if self.use_dinuc:
             # Exact RC-paired 16-dinucleotide ADMC3 residual kernel [K, 16, W_pwm - 1], zero-initialized.
@@ -411,6 +456,8 @@ class FiberSeq3DModel(nn.Module):
             dtype=dtype,
         )
         self.head = FiberSeqReadoutHead(
+            n_tfs=self.K,
+            use_signed_tf_open=self.use_signed_tf_open,
             use_nucleosome=use_nucleosome,
             enforce_nuc_blocking=enforce_nuc_blocking,
             dtype=dtype,
@@ -423,7 +470,7 @@ class FiberSeq3DModel(nn.Module):
         x_5mc: torch.Tensor | None = None,
         a_seq_precomp: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        """Return [B, 2K, L] standardized affinities (+ optional ADMC3 dinucleotide + 5mC Δ-affinity)."""
+        """Return [B, 2K, L] standardized affinities (+ optional PWM delta + ADMC3 dinuc + 5mC Δ-affinity)."""
         if a_seq_precomp is not None:
             a = a_seq_precomp
         else:
@@ -431,6 +478,11 @@ class FiberSeq3DModel(nn.Module):
             m2 = torch.cat([self.pwm_means, self.pwm_means])[None, :, None]
             s2 = torch.cat([self.pwm_stds, self.pwm_stds])[None, :, None]
             a = (raw - m2) / s2 - self.pwm_shift
+
+        if self.train_pwm_delta and self.W_pwm_delta_fwd is not None:
+            W_d_rev = self.W_pwm_delta_fwd.flip(1).flip(2)
+            W_d = torch.cat([self.W_pwm_delta_fwd, W_d_rev], dim=0)
+            a = a + F.conv1d(x_seq.to(dtype=W_d.dtype), W_d, padding=self.pwm_pad)
 
         if self.use_dinuc and self.W_dinuc_fwd is not None:
             x_di = seq4_to_dinuc16(x_seq.to(dtype=self.W_dinuc_fwd.dtype))  # [B, 16, L-1]
@@ -489,7 +541,7 @@ class FiberSeq3DModel(nn.Module):
         O_tf = info["O_tf_occ"]
         O_nuc = info.get("O_nuc_occ")
         cov_nuc = info.get("cov_nuc")
-        logits = self.head(x_seq.to(dtype=O_tf.dtype), O_tf, O_nuc=O_nuc, cov_nuc=cov_nuc)
+        logits = self.head(x_seq.to(dtype=O_tf.dtype), O_tf, p_tf=p, O_nuc=O_nuc, cov_nuc=cov_nuc)
         if return_details:
             return logits, p, info
         return logits, p

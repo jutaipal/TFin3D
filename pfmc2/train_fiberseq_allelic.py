@@ -3,18 +3,16 @@
 
 Engineered for speed and horizontal/GPU scaling (from 20x chr20 on 4 CPU cores to 1000x WGS on
 multi-GPU nodes):
-  - Memory-light on-the-fly scanning (<300 MB RAM even for 250k+ whole-genome het SNPs) with
+  - Asynchronous producer-consumer streaming shard DataLoader (`--shard-dir`, `--io-workers`,
+    `prefetch_factor=4`, `pin_memory=True` on CUDA) so file I/O & RC augmentation run in CPU
+    producer workers completely overlapped with GPU/CPU compute.
+  - Memory-light on-the-fly scanning (<300 MB RAM even for 1M+ whole-genome het SNPs) with
     fused `[2*B, ...]` paired-haplotype forward passes (`model.forward_allelic_pair`).
-  - Decoupled genome-wide locus anchor + allelic contrast training (inspired by Wang...Battle 2026):
-    pairs each diploid het-SNP allelic contrast batch with a genome-wide open+closed chromatin
-    locus anchor batch so allelic VEP improves WITHOUT degrading global locus m6A or nucleosome
-    calibration.
-  - Exact RC data augmentation per batch (`rc_x8_tensor` on-the-fly, or `_rc_pair_batch` for
-    precomputed features).
+  - Supports signed per-TF activator/repressor chromatin opening readout (`use_signed_tf_open`)
+    and regularized RC-paired mononucleotide PWM delta (`train_pwm_delta`), plus `.admc3` 16-dinuc.
+  - Decoupled genome-wide locus anchor + allelic contrast training (exact Wang...Battle analogue)
+    preserving global locus m6A and nucleosome calibration.
   - Automatic multi-thread CPU (`--threads`), CUDA + `bfloat16` AMP, and `torchrun` DDP (`--ddp`).
-  - Evaluates EVERY model on BOTH held-out `chr20:49-63 Mb` diploid het-SNP allelic VEP
-    (N=6,039 SNPs, effect-size std ratio `std(pred)/std(true)`, and B=1000 paired bootstrap)
-    AND held-out `chr20:49-63 Mb` locus-level `m6A` (N=800 x 500 bp: `bp_r`, `acc50_r`, `nuc_r`).
 """
 from __future__ import annotations
 
@@ -38,6 +36,7 @@ from fiberseq_layer import (
     rc_x8_tensor,
     split_x8_tensor,
 )
+from fiberseq_shard_loader import build_shard_dataloader
 from pilot_fiberseq_121tf_vep_admc3 import (
     DEFAULT_ARM_DIR,
     DEFAULT_ATLAS,
@@ -54,22 +53,24 @@ DEFAULT_ALLELIC_DATA = Path("/tmp/tfin3d_fiberseq/gm12878_chr20_allelic_256bp.np
 DEFAULT_OUT_DIR = Path("/tmp/tfin3d_fiberseq/allelic_contrast_runs")
 DEFAULT_OUT_JSON = BASE / "diff_footprint_pilot" / "fiberseq_allelic_results.json"
 
+# (run_name, base_arch_arm, mode, warm_start, use_signed_tf_open, train_pwm_delta)
 SUITE_ARMS = (
-    # (run_name, base_arch_arm, mode, warm_start)
-    ("zs_4base_no_nuc", "121tf_4base_no_nuc", "zero_shot", True),
-    ("zs_4base_1d", "121tf_4base_1d", "zero_shot", True),
-    ("zs_4base_3d_pfmc3", "121tf_4base_3d_pfmc3", "zero_shot", True),
-    ("zs_5base_3d_pfmc3", "121tf_5base_3d_pfmc3", "zero_shot", True),
-    ("zs_5base_3d_admc3", "121tf_5base_3d_admc3", "zero_shot", True),
-    # Strict matched-compute control: same warm-start & batches, allelic contrast weights = 0
-    ("ctrl_locus_only_5base_3d", "121tf_5base_3d_pfmc3", "locus_only", True),
-    # Allelic-contrast fine-tuning + genome-wide locus anchor across full biophysical staircase
-    ("ac_ft_4base_no_nuc", "121tf_4base_no_nuc", "allelic_contrast", True),
-    ("ac_ft_4base_3d_pfmc3", "121tf_4base_3d_pfmc3", "allelic_contrast", True),
-    ("ac_ft_5base_3d_pfmc3", "121tf_5base_3d_pfmc3", "allelic_contrast", True),
-    ("ac_ft_5base_3d_admc3", "121tf_5base_3d_admc3", "allelic_contrast", True),
-    # From-scratch joint genome-wide locus + allelic-contrast training
-    ("ac_scratch_5base_3d_pfmc3", "121tf_5base_3d_pfmc3", "allelic_contrast", False),
+    ("zs_4base_no_nuc", "121tf_4base_no_nuc", "zero_shot", True, False, False),
+    ("zs_4base_1d", "121tf_4base_1d", "zero_shot", True, False, False),
+    ("zs_4base_3d_pfmc3", "121tf_4base_3d_pfmc3", "zero_shot", True, False, False),
+    ("zs_5base_3d_pfmc3", "121tf_5base_3d_pfmc3", "zero_shot", True, False, False),
+    ("zs_5base_3d_admc3", "121tf_5base_3d_admc3", "zero_shot", True, False, False),
+    ("ctrl_locus_only_5base_3d", "121tf_5base_3d_pfmc3", "locus_only", True, False, False),
+    ("ac_ft_4base_no_nuc", "121tf_4base_no_nuc", "allelic_contrast", True, False, False),
+    ("ac_ft_4base_3d_pfmc3", "121tf_4base_3d_pfmc3", "allelic_contrast", True, False, False),
+    ("ac_ft_5base_3d_pfmc3", "121tf_5base_3d_pfmc3", "allelic_contrast", True, False, False),
+    ("ac_ft_5base_3d_admc3", "121tf_5base_3d_admc3", "allelic_contrast", True, False, False),
+    ("ac_scratch_5base_3d_pfmc3", "121tf_5base_3d_pfmc3", "allelic_contrast", False, False, False),
+    # Signed per-TF activator/repressor readout & regularized RC-paired PWM delta arms
+    ("ac_signed_4base_3d_pfmc3", "121tf_4base_3d_pfmc3", "allelic_contrast", True, True, False),
+    ("ac_signed_pwmd_4base_3d", "121tf_4base_3d_pfmc3", "allelic_contrast", True, True, True),
+    ("ac_signed_5base_3d_pfmc3", "121tf_5base_3d_pfmc3", "allelic_contrast", True, True, False),
+    ("ac_signed_pwmd_5base_3d_admc3", "121tf_5base_3d_admc3", "allelic_contrast", True, True, True),
 )
 
 
@@ -125,13 +126,12 @@ def load_allelic_splits(d_allelic) -> dict[str, dict]:
     """Load compact float16 haplotype pairs into RAM (~95 MB total for 23,454 chr20 pairs)."""
     packed = {}
     for sp in ("tr", "va", "te"):
-        x1_f16 = torch.from_numpy(d_allelic[f"{sp}_x8_hp1"])  # float16 [N, 8, L]
+        x1_f16 = torch.from_numpy(d_allelic[f"{sp}_x8_hp1"])
         x2_f16 = torch.from_numpy(d_allelic[f"{sp}_x8_hp2"])
         cov1 = torch.from_numpy(d_allelic[f"{sp}_cov_hp1"].astype(np.float32))
         cov2 = torch.from_numpy(d_allelic[f"{sp}_cov_hp2"].astype(np.float32))
         acc1 = torch.from_numpy(d_allelic[f"{sp}_acc100_hp1"].astype(np.float32))
         acc2 = torch.from_numpy(d_allelic[f"{sp}_acc100_hp2"].astype(np.float32))
-        # Symmetric precision weight: harmonic depth * cis-regulatory activity (zero HP1/HP2 sign bias!)
         cov_prec = (1.0 / (1.0 / cov1.clamp_min(1.0) + 1.0 / cov2.clamp_min(1.0))).clamp_max(25.0)
         act_w = 0.5 + 4.0 * torch.maximum(acc1, acc2)
         w_snp = cov_prec * act_w
@@ -143,6 +143,34 @@ def load_allelic_splits(d_allelic) -> dict[str, dict]:
             "w_snp": w_snp,
         }
     return packed
+
+
+def load_split_from_shard_dir(split_dir: Path) -> dict:
+    """Load a val/test split directory of `.npz` shards (compact float16)."""
+    paths = sorted(Path(split_dir).glob("*.npz"))
+    if not paths:
+        raise FileNotFoundError(f"No shards in {split_dir}")
+    keys = ("x8_hp1", "x8_hp2", "delta_acc100", "delta_5mc100", "cov_hp1", "cov_hp2", "acc100_hp1", "acc100_hp2")
+    cols = {k: [] for k in keys}
+    for p in paths:
+        with np.load(p) as d:
+            if len(d["coords"]) == 0:
+                continue
+            for k in keys:
+                cols[k].append(d[k])
+    cat = {k: np.concatenate(cols[k], axis=0) for k in keys}
+    cov1 = torch.from_numpy(cat["cov_hp1"].astype(np.float32))
+    cov2 = torch.from_numpy(cat["cov_hp2"].astype(np.float32))
+    acc1 = torch.from_numpy(cat["acc100_hp1"].astype(np.float32))
+    acc2 = torch.from_numpy(cat["acc100_hp2"].astype(np.float32))
+    cov_prec = (1.0 / (1.0 / cov1.clamp_min(1.0) + 1.0 / cov2.clamp_min(1.0))).clamp_max(25.0)
+    return {
+        "x8_1": torch.from_numpy(cat["x8_hp1"]),
+        "x8_2": torch.from_numpy(cat["x8_hp2"]),
+        "delta_acc": cat["delta_acc100"].astype(np.float32),
+        "delta_5mc": cat["delta_5mc100"].astype(np.float32),
+        "w_snp": cov_prec * (0.5 + 4.0 * torch.maximum(acc1, acc2)),
+    }
 
 
 def load_locus_anchor(d_pre, *, win_len: int = 256) -> dict[str, torch.Tensor]:
@@ -291,26 +319,25 @@ def paired_bootstrap_r(y: np.ndarray, p_a: np.ndarray, p_b: np.ndarray, *, B: in
 
 
 def top_tf_shifts(model: FiberSeq3DModel, init_state: dict | None, tfs: list[str], top_k: int = 10) -> dict:
-    """Summarize which TFs gained the strongest affinity/pioneer shifts under allelic contrast."""
-    if init_state is None:
-        return {}
+    """Summarize top TF affinity shifts, pioneers, and signed activator/repressor weights."""
     out = {}
     with torch.no_grad():
-        cur_bias = model.coocc.aff_bias.detach().cpu().numpy()
-        old_bias = init_state["coocc.aff_bias"].cpu().numpy()
-        db = cur_bias - old_bias
-        order_up = np.argsort(-db)[:top_k]
-        order_dn = np.argsort(db)[:top_k]
-        out["aff_bias_up"] = [(tfs[i], round(float(db[i]), 4)) for i in order_up]
-        out["aff_bias_down"] = [(tfs[i], round(float(db[i]), 4)) for i in order_dn]
-        if model.coocc.nucleosome is not None and model.coocc.nucleosome.raw_pioneer_evict is not None:
-            cur_p = F.softplus(model.coocc.nucleosome.raw_pioneer_evict.detach().cpu()).numpy()
-            old_p = F.softplus(init_state["coocc.nucleosome.raw_pioneer_evict"].cpu()).numpy()
-            dp = cur_p - old_p
-            top_p = np.argsort(-cur_p)[:top_k]
-            top_dp = np.argsort(-dp)[:top_k]
-            out["top_pioneers_final"] = [(tfs[i], round(float(cur_p[i]), 4)) for i in top_p]
-            out["pioneer_evict_up"] = [(tfs[i], round(float(dp[i]), 4)) for i in top_dp]
+        if model.head.w_tf_open_m6a is not None:
+            w_open = model.head.w_tf_open_m6a.detach().cpu().numpy()
+            out["signed_activators"] = [(tfs[i], round(float(w_open[i]), 4)) for i in np.argsort(-w_open)[:top_k]]
+            out["signed_repressors"] = [(tfs[i], round(float(w_open[i]), 4)) for i in np.argsort(w_open)[:top_k]]
+        if init_state is not None:
+            cur_bias = model.coocc.aff_bias.detach().cpu().numpy()
+            old_bias = init_state["coocc.aff_bias"].cpu().numpy()
+            db = cur_bias - old_bias
+            out["aff_bias_up"] = [(tfs[i], round(float(db[i]), 4)) for i in np.argsort(-db)[:top_k]]
+            out["aff_bias_down"] = [(tfs[i], round(float(db[i]), 4)) for i in np.argsort(db)[:top_k]]
+            if model.coocc.nucleosome is not None and model.coocc.nucleosome.raw_pioneer_evict is not None:
+                cur_p = F.softplus(model.coocc.nucleosome.raw_pioneer_evict.detach().cpu()).numpy()
+                old_p = F.softplus(init_state["coocc.nucleosome.raw_pioneer_evict"].cpu()).numpy()
+                dp = cur_p - old_p
+                out["top_pioneers_final"] = [(tfs[i], round(float(cur_p[i]), 4)) for i in np.argsort(-cur_p)[:top_k]]
+                out["pioneer_evict_up"] = [(tfs[i], round(float(dp[i]), 4)) for i in np.argsort(-dp)[:top_k]]
     return out
 
 
@@ -319,7 +346,10 @@ def run_one_arm(
     base_arch_arm: str,
     mode: str,
     warm_start: bool,
+    use_signed_tf_open: bool,
+    train_pwm_delta: bool,
     packed: dict,
+    shard_tr_dir: Path | None,
     locus_anchor: dict[str, torch.Tensor],
     d_pre,
     tfs: list[str],
@@ -337,6 +367,7 @@ def run_one_arm(
     epoch_pairs: int,
     batch_size: int,
     anchor_batch_size: int,
+    io_workers: int,
     lr: float,
     lambda_anchor: float,
     lambda_locus_pair: float,
@@ -366,6 +397,8 @@ def run_one_arm(
         pwm_stds=pwm_stds,
         input_mode=input_mode,
         use_dinuc=use_dinuc,
+        use_signed_tf_open=use_signed_tf_open,
+        train_pwm_delta=train_pwm_delta,
         use_nucleosome=use_nuc,
         nucleosome_mode=nuc_mode,
         decouple_active_eviction=True,
@@ -380,7 +413,8 @@ def run_one_arm(
     ckpt_path = arm_dir / f"state_{base_arch_arm}.pt"
     if warm_start and ckpt_path.exists():
         sd = torch.load(ckpt_path, map_location=device, weights_only=True)
-        base_model.load_state_dict(sd)
+        # strict=False seamlessly preserves zero-initialized w_tf_open / W_pwm_delta_fwd!
+        base_model.load_state_dict(sd, strict=False)
         init_state = {k: v.detach().cpu().clone() for k, v in base_model.state_dict().items()}
     elif use_nuc and base_model.coocc.nucleosome is not None:
         with torch.no_grad():
@@ -408,18 +442,41 @@ def run_one_arm(
         l_cor = float(lambda_corr) if mode == "allelic_contrast" else 0.0
 
         eff_lr = lr if warm_start else lr * 2.5
-        dinuc_params = [p for n, p in model.named_parameters() if p.requires_grad and ("W_dinuc" in n or "W_5mc" in n)]
-        other_params = [p for n, p in model.named_parameters() if p.requires_grad and not ("W_dinuc" in n or "W_5mc" in n)]
-        opt = torch.optim.AdamW([
-            {"params": other_params, "lr": eff_lr, "weight_decay": 1e-4},
-            {"params": dinuc_params, "lr": eff_lr * 0.5, "weight_decay": 1e-2},
-        ])
+        reg_params = [
+            p for n, p in model.named_parameters()
+            if p.requires_grad and ("W_dinuc" in n or "W_5mc" in n or "W_pwm_delta" in n)
+        ]
+        signed_params = [
+            p for n, p in model.named_parameters()
+            if p.requires_grad and ("w_tf_open" in n or "raw_signed_patch" in n)
+        ]
+        reg_ids = {id(p) for p in reg_params} | {id(p) for p in signed_params}
+        other_params = [p for p in model.parameters() if p.requires_grad and id(p) not in reg_ids]
+        param_groups = [{"params": other_params, "lr": eff_lr, "weight_decay": 1e-4}]
+        if reg_params:
+            param_groups.append({"params": reg_params, "lr": eff_lr * 0.5, "weight_decay": 2e-2})
+        if signed_params:
+            param_groups.append({"params": signed_params, "lr": eff_lr * 2.0, "weight_decay": 1e-3})
+        opt = torch.optim.AdamW(param_groups)
         sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=eff_lr * 0.1)
 
-        tr = packed["tr"]
-        N_tr = len(tr["delta_acc"])
+        shard_ds, shard_loader = None, None
+        if shard_tr_dir is not None:
+            shard_ds, shard_loader = build_shard_dataloader(
+                shard_tr_dir,
+                batch_size=batch_size,
+                num_workers=io_workers,
+                prefetch_factor=4,
+                pin_memory=(device.type == "cuda"),
+                rc_augment=True,
+                shuffle=True,
+                max_pairs_epoch=epoch_pairs,
+                ddp_rank=ddp_rank,
+                ddp_world=ddp_world,
+                seed=seed,
+            )
+
         N_anc = len(locus_anchor["x8"])
-        n_per_ep = min(N_tr, epoch_pairs) if epoch_pairs > 0 else N_tr
         best_score = -1e9
         best_state = {k: v.detach().cpu().clone() for k, v in base_model.state_dict().items()}
         tot_train_seqs = 0
@@ -427,32 +484,45 @@ def run_one_arm(
 
         for ep in range(1, epochs + 1):
             model.train()
-            perm_all = rng.permutation(N_tr)[:n_per_ep]
-            perm = perm_all[ddp_rank::ddp_world]
             ep_stats = {"loss_total": 0.0, "loss_anchor": 0.0, "loss_allelic": 0.0, "loss_corr": 0.0}
             n_b = 0
 
-            for s0 in range(0, len(perm), batch_size):
-                idx = perm[s0 : s0 + batch_size]
-                if len(idx) < 4:
-                    continue
-                idx_t = torch.from_numpy(idx)
-                x1 = tr["x8_1"][idx_t].to(device=device, dtype=torch.float32, non_blocking=True)
-                x2 = tr["x8_2"][idx_t].to(device=device, dtype=torch.float32, non_blocking=True)
-                w_snp = tr["w_snp"][idx_t].to(device, non_blocking=True)
+            if shard_loader is not None and shard_ds is not None:
+                shard_ds.set_epoch(ep)
+                batch_iter = ((x1, x2, w_s, False) for (x1, x2, w_s) in shard_loader)
+            else:
+                tr = packed["tr"]
+                N_tr = len(tr["delta_acc"])
+                n_per_ep = min(N_tr, epoch_pairs) if epoch_pairs > 0 else N_tr
+                perm_all = rng.permutation(N_tr)[:n_per_ep]
+                perm = perm_all[ddp_rank::ddp_world]
 
-                # Exact on-the-fly RC augmentation (identical flip on HP1 and HP2)
-                flip_mask = torch.from_numpy(rng.random(len(idx)) < 0.5).to(device)
-                if bool(flip_mask.any()):
-                    x1 = torch.where(flip_mask[:, None, None], rc_x8_tensor(x1), x1)
-                    x2 = torch.where(flip_mask[:, None, None], rc_x8_tensor(x2), x2)
+                def _ram_iter():
+                    for s0 in range(0, len(perm), batch_size):
+                        idx = perm[s0 : s0 + batch_size]
+                        if len(idx) < 4:
+                            continue
+                        idx_t = torch.from_numpy(idx)
+                        yield tr["x8_1"][idx_t], tr["x8_2"][idx_t], tr["w_snp"][idx_t], True
+
+                batch_iter = _ram_iter()
+
+            for x1_raw, x2_raw, w_raw, need_rc in batch_iter:
+                x1 = x1_raw.to(device=device, dtype=torch.float32, non_blocking=True)
+                x2 = x2_raw.to(device=device, dtype=torch.float32, non_blocking=True)
+                w_snp = w_raw.to(device=device, dtype=torch.float32, non_blocking=True)
+
+                if need_rc:
+                    flip_mask = torch.from_numpy(rng.random(len(x1)) < 0.5).to(device)
+                    if bool(flip_mask.any()):
+                        x1 = torch.where(flip_mask[:, None, None], rc_x8_tensor(x1), x1)
+                        x2 = torch.where(flip_mask[:, None, None], rc_x8_tensor(x2), x2)
 
                 xs1, y1, x51 = split_x8_tensor(x1)
                 xs2, y2, x52 = split_x8_tensor(x2)
                 m1 = _build_mask4(x1)
                 m2 = _build_mask4(x2)
 
-                # Paired genome-wide locus anchor batch (precomputed open + closed chr20 chromatin!)
                 a_idx = torch.from_numpy(rng.integers(0, N_anc, size=anchor_batch_size))
                 ax8 = locus_anchor["x8"][a_idx].to(device, non_blocking=True)
                 amask = locus_anchor["mask"][a_idx].to(device, non_blocking=True)
@@ -507,7 +577,7 @@ def run_one_arm(
                 ep_stats["loss_allelic"] += st["loss_allelic"]
                 ep_stats["loss_corr"] += st["loss_corr"]
                 n_b += 1
-                tot_train_seqs += (2 * len(idx) + anchor_batch_size) * ddp_world
+                tot_train_seqs += (2 * len(x1) + anchor_batch_size) * ddp_world
 
             sched.step()
             for k_s in ep_stats:
@@ -548,6 +618,8 @@ def run_one_arm(
         "base_arch": base_arch_arm,
         "mode": mode,
         "warm_start": warm_start,
+        "use_signed_tf_open": use_signed_tf_open,
+        "train_pwm_delta": train_pwm_delta,
         "n_steps": n_steps,
         "elapsed_s": round(time.perf_counter() - t0, 2),
         "train_seqs_per_s": round(train_seqs_per_s, 1),
@@ -566,7 +638,7 @@ def run_one_arm(
         f"[{run_name}] {res['elapsed_s']:.1f}s ({res['train_seqs_per_s']:.0f} seq/s) | "
         f"TE_VEP all_r={te_allelic['all_r']:.4f} rho={te_allelic['all_rho']:.4f} "
         f"strong_r={te_allelic['strong_r']} sign={te_allelic['strong_sign_acc']} "
-        f"std_rat={te_allelic['effect_std_ratio']:.3f} | "
+        f"gen_r={te_allelic['genetic_low5mc_r']} std_rat={te_allelic['effect_std_ratio']:.3f} | "
         f"TE_LOCUS bp_r={te_locus['m6a_bp_r']:.4f} acc50_r={te_locus['m6a_acc50_r']:.4f} nuc_r={te_locus['nuc_cov_r']}",
         flush=True,
     )
@@ -576,6 +648,8 @@ def run_one_arm(
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--allelic-data", type=Path, default=DEFAULT_ALLELIC_DATA)
+    ap.add_argument("--shard-dir", type=Path, default=None, help="Stream training directly from producer-consumer shards.")
+    ap.add_argument("--io-workers", type=int, default=2, help="CPU producer workers for --shard-dir DataLoader.")
     ap.add_argument("--precomp-locus", type=Path, default=DEFAULT_PRECOMP_121)
     ap.add_argument("--atlas", type=Path, default=DEFAULT_ATLAS)
     ap.add_argument("--arm-dir", type=Path, default=DEFAULT_ARM_DIR)
@@ -585,7 +659,7 @@ def main() -> None:
     ap.add_argument("--ddp", action="store_true", help="Enable torchrun DistributedDataParallel.")
     ap.add_argument("--n-steps", type=int, default=1)
     ap.add_argument("--epochs", type=int, default=4)
-    ap.add_argument("--epoch-pairs", type=int, default=2048, help="Uniform random training pairs/epoch (0=all).")
+    ap.add_argument("--epoch-pairs", type=int, default=1536, help="Uniform random training pairs/epoch (0=all).")
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--anchor-batch-size", type=int, default=16)
     ap.add_argument("--lr", type=float, default=0.006)
@@ -618,30 +692,42 @@ def main() -> None:
 
     if ddp_rank == 0:
         print(
-            f"Device={device} (amp={use_amp}, ddp_world={ddp_world}, cpu_threads={torch.get_num_threads()}) | "
-            f"n_steps={args.n_steps}, epochs={args.epochs}, epoch_pairs={args.epoch_pairs}, bs={args.batch_size}, "
-            f"anchor_bs={args.anchor_batch_size}, lr={args.lr}, l_corr={args.lambda_corr}",
+            f"Device={device} (amp={use_amp}, ddp_world={ddp_world}, cpu_threads={torch.get_num_threads()}, "
+            f"shard_dir={args.shard_dir}, io_workers={args.io_workers}) | "
+            f"n_steps={args.n_steps}, epochs={args.epochs}, epoch_pairs={args.epoch_pairs}, bs={args.batch_size}",
             flush=True,
         )
 
-    d_allelic = np.load(args.allelic_data, allow_pickle=True)
     d_pre = np.load(args.precomp_locus, allow_pickle=True)
-    allelic_stats = json.loads(str(d_allelic["stats_json"]))
-    win_len = int(allelic_stats.get("win_len", d_allelic["tr_x8_hp1"].shape[-1]))
-    contrast_len = int(allelic_stats.get("contrast_len", 100))
+    shard_tr_dir = None
+    if args.shard_dir is not None:
+        manifest_path = args.shard_dir / "manifest.json"
+        allelic_stats = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+        win_len = int(allelic_stats.get("win_len", 256))
+        contrast_len = int(allelic_stats.get("contrast_len", 100))
+        shard_tr_dir = args.shard_dir / "tr"
+        packed = {
+            "va": load_split_from_shard_dir(args.shard_dir / "va"),
+            "te": load_split_from_shard_dir(args.shard_dir / "te"),
+        }
+    else:
+        d_allelic = np.load(args.allelic_data, allow_pickle=True)
+        allelic_stats = json.loads(str(d_allelic["stats_json"]))
+        win_len = int(allelic_stats.get("win_len", d_allelic["tr_x8_hp1"].shape[-1]))
+        contrast_len = int(allelic_stats.get("contrast_len", 100))
+        packed = load_allelic_splits(d_allelic)
 
     tfs, pfms, fps = load_all_unique_tfs_panel(args.atlas)
     W_pwm = build_pwm_kernels(pfms, k_len=21)
     pwm_means = torch.from_numpy(d_pre["pwm_means"])
     pwm_stds = torch.from_numpy(d_pre["pwm_stds"])
-    packed = load_allelic_splits(d_allelic)
     locus_anchor = load_locus_anchor(d_pre, win_len=win_len)
 
     selected = SUITE_ARMS if not args.arms else [a for a in SUITE_ARMS if a[0] in set(args.arms)]
     results = {}
     preds = {}
     t_suite = time.perf_counter()
-    for run_name, base_arch, mode, warm_start in selected:
+    for run_name, base_arch, mode, warm_start, use_signed, train_pwmd in selected:
         res_file = args.out_dir / f"res_{run_name}.json"
         dp_file = args.out_dir / f"test_dp_{run_name}.npy"
         if args.skip_existing and res_file.exists() and dp_file.exists():
@@ -654,17 +740,19 @@ def main() -> None:
                 te_l = res["test_locus"]
                 print(
                     f"[{run_name}] CACHED | TE_VEP all_r={te_a['all_r']:.4f} rho={te_a['all_rho']:.4f} "
-                    f"strong_r={te_a['strong_r']} sign={te_a['strong_sign_acc']} std_rat={te_a['effect_std_ratio']:.3f} | "
+                    f"strong_r={te_a['strong_r']} sign={te_a['strong_sign_acc']} "
+                    f"gen_r={te_a['genetic_low5mc_r']} std_rat={te_a['effect_std_ratio']:.3f} | "
                     f"TE_LOCUS bp_r={te_l['m6a_bp_r']:.4f} acc50_r={te_l['m6a_acc50_r']:.4f} nuc_r={te_l['nuc_cov_r']}",
                     flush=True,
                 )
             continue
         res, dp = run_one_arm(
-            run_name, base_arch, mode, warm_start,
-            packed, locus_anchor, d_pre, tfs, W_pwm, fps, pwm_means, pwm_stds, args.arm_dir, args.out_dir,
+            run_name, base_arch, mode, warm_start, use_signed, train_pwmd,
+            packed, shard_tr_dir, locus_anchor, d_pre, tfs, W_pwm, fps, pwm_means, pwm_stds, args.arm_dir, args.out_dir,
             win_len=win_len, contrast_len=contrast_len,
             n_steps=args.n_steps, epochs=args.epochs, epoch_pairs=args.epoch_pairs,
-            batch_size=args.batch_size, anchor_batch_size=args.anchor_batch_size, lr=args.lr,
+            batch_size=args.batch_size, anchor_batch_size=args.anchor_batch_size, io_workers=args.io_workers,
+            lr=args.lr,
             lambda_anchor=args.lambda_anchor, lambda_locus_pair=args.lambda_locus_pair,
             lambda_allelic=args.lambda_allelic, lambda_base_diff=args.lambda_base_diff,
             lambda_corr=args.lambda_corr,
@@ -678,18 +766,20 @@ def main() -> None:
     if ddp_rank == 0:
         y_te = packed["te"]["delta_acc"]
         strong_te = np.abs(y_te) >= 0.10
+        gen_te = np.abs(packed["te"]["delta_5mc"]) < 0.05
         comparisons = [
-            ("zs_4base_no_nuc", "ac_ft_4base_no_nuc"),
-            ("zs_4base_3d_pfmc3", "ac_ft_4base_3d_pfmc3"),
+            ("zs_4base_3d_pfmc3", "ac_signed_4base_3d_pfmc3"),
+            ("ac_ft_4base_3d_pfmc3", "ac_signed_4base_3d_pfmc3"),
+            ("zs_4base_3d_pfmc3", "ac_signed_pwmd_4base_3d"),
+            ("ac_ft_4base_3d_pfmc3", "ac_signed_pwmd_4base_3d"),
             ("zs_5base_3d_pfmc3", "ac_ft_5base_3d_pfmc3"),
             ("ctrl_locus_only_5base_3d", "ac_ft_5base_3d_pfmc3"),
-            ("zs_5base_3d_admc3", "ac_ft_5base_3d_admc3"),
-            ("ac_ft_4base_no_nuc", "ac_ft_4base_3d_pfmc3"),
-            ("ac_ft_4base_3d_pfmc3", "ac_ft_5base_3d_pfmc3"),
-            ("ac_ft_5base_3d_pfmc3", "ac_ft_5base_3d_admc3"),
-            ("ac_scratch_5base_3d_pfmc3", "ac_ft_5base_3d_pfmc3"),
+            ("ac_ft_5base_3d_pfmc3", "ac_signed_5base_3d_pfmc3"),
+            ("zs_5base_3d_pfmc3", "ac_signed_5base_3d_pfmc3"),
+            ("zs_5base_3d_admc3", "ac_signed_pwmd_5base_3d_admc3"),
+            ("ac_ft_5base_3d_admc3", "ac_signed_pwmd_5base_3d_admc3"),
         ]
-        boot_all, boot_strong = {}, {}
+        boot_all, boot_strong, boot_gen = {}, {}, {}
         for a, b in comparisons:
             if a in preds and b in preds:
                 key = f"{b}__vs__{a}"
@@ -698,6 +788,10 @@ def main() -> None:
                     boot_strong[key] = paired_bootstrap_r(
                         y_te[strong_te], preds[a][strong_te], preds[b][strong_te], B=1000, seed=args.seed
                     )
+                if int(gen_te.sum()) >= 10:
+                    boot_gen[key] = paired_bootstrap_r(
+                        y_te[gen_te], preds[a][gen_te], preds[b][gen_te], B=1000, seed=args.seed
+                    )
 
         summary = {
             "hardware": {
@@ -705,28 +799,30 @@ def main() -> None:
                 "amp_bf16": use_amp,
                 "ddp_world": ddp_world,
                 "cpu_threads": torch.get_num_threads(),
+                "shard_streaming": args.shard_dir is not None,
+                "io_workers": args.io_workers,
                 "n_steps": args.n_steps,
                 "epochs": args.epochs,
                 "epoch_pairs": args.epoch_pairs,
                 "batch_size": args.batch_size,
                 "anchor_batch_size": args.anchor_batch_size,
                 "lr": args.lr,
-                "lambda_anchor": args.lambda_anchor,
-                "lambda_allelic": args.lambda_allelic,
-                "lambda_base_diff": args.lambda_base_diff,
-                "lambda_corr": args.lambda_corr,
                 "suite_wall_s": round(time.perf_counter() - t_suite, 2),
             },
             "extraction_stats": allelic_stats,
             "arms": results,
             "paired_bootstrap_all_snps": boot_all,
             "paired_bootstrap_strong_snps": boot_strong,
+            "paired_bootstrap_genetic_snps": boot_gen,
         }
         args.out_json.parent.mkdir(parents=True, exist_ok=True)
         args.out_json.write_text(json.dumps(summary, indent=2) + "\n")
         print(f"\nWrote allelic-contrast suite summary to {args.out_json} in {summary['hardware']['suite_wall_s']:.1f}s", flush=True)
         print("\nKEY PAIRED BOOTSTRAP (ALL 6,039 HELD-OUT SNPs):", flush=True)
         for k, v in boot_all.items():
+            print(f"  {k}: {v['r_base']:.4f} -> {v['r_new']:.4f} (delta={v['delta_r']:+.4f}, z={v['z']:+.2f})", flush=True)
+        print("\nKEY PAIRED BOOTSTRAP (GENETIC |d5mC|<0.05, N=%d):" % int(gen_te.sum()), flush=True)
+        for k, v in boot_gen.items():
             print(f"  {k}: {v['r_base']:.4f} -> {v['r_new']:.4f} (delta={v['delta_r']:+.4f}, z={v['z']:+.2f})", flush=True)
         print("\nKEY PAIRED BOOTSTRAP (STRONG ALLELIC |dAcc|>=0.10, N=%d):" % int(strong_te.sum()), flush=True)
         for k, v in boot_strong.items():
