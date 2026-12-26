@@ -139,6 +139,7 @@ def evaluate_single_mol_split(
                 xs,
                 x_5mc=x5 if input_mode == "5base" else None,
                 log_w_nuc_override=ov,
+                dyad_norm=(1.0 if cond_dyad else None),
                 return_details=True,
             )
         lg_f = lg.float()
@@ -367,6 +368,7 @@ def run_sm_arm(
                     xs,
                     x_5mc=x5 if input_mode == "5base" else None,
                     log_w_nuc_override=ov,
+                    dyad_norm=(1.0 if cond_dyad else None),
                     return_details=True,
                 )
                 loss_sm, _ = fiberseq_masked_bce_loss(lg.float(), y4, mask4, input_mode=input_mode)

@@ -283,18 +283,24 @@ class Nucleosome3DCompetitionField(nn.Module):
         tf_half_window: int = 10,
         left_pad: int = 0,
         right_pad: int = 0,
+        q_is_nonneg: bool = False,
+        s2_precomp: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor | None]:
         """Compute Mirny eviction log_z_tf [B, 1, L_ext] (and F_tf_nuc when crystal_3d)."""
-        q_pos = q.clamp_min(0.0)
+        q_pos = q if q_is_nonneg else q.clamp_min(0.0)
         pad = self.half_window
-        sens = torch.sigmoid(self.raw_nuc_sens)  # [K]
-        s2 = torch.cat([sens, sens])[None, :, None]  # [1, 2K, 1]
+        if s2_precomp is None:
+            sens = torch.sigmoid(self.raw_nuc_sens)  # [K]
+            s2 = torch.cat([sens, sens])[None, :, None]  # [1, 2K, 1]
+        else:
+            s2 = s2_precomp
+        log1p_q = torch.log1p(q_pos)  # computed ONCE and shared across 3D + active eviction!
 
         if self.mode == "crystal_3d":
             if F_kern is None or lam_c is None:
                 raise ValueError("mode='crystal_3d' requires F_kern and lam_c")
             F_tf_nuc = self._normalized_tf_nuc_kernels(F_kern, lam_c)  # [2K, 10, L_K]
-            ell_u = s2 * torch.log1p(q_pos)  # [B, 2K, L]
+            ell_u = s2 * log1p_q  # [B, 2K, L]
             # Exact adjoint of 3D C=10 nucleosome-TF steric clash:
             # log_z_tf(d) = sum_{u, l} s_u * log(1 + q_{u,l}) * gamma_3d(u, l - d)
             O_ell = F.conv_transpose1d(ell_u, F_tf_nuc, padding=tf_half_window)  # [B, 10, L]
@@ -307,15 +313,15 @@ class Nucleosome3DCompetitionField(nn.Module):
             if self.raw_active_evict_scale is not None and self.raw_pioneer_evict is not None:
                 # Decoupled active remodeler-mediated eviction (pioneers can bind solvent face AND evict!).
                 p_ev = torch.sigmoid(self.raw_pioneer_evict)  # [K]
-                p_ev2 = torch.cat([p_ev, p_ev])[None, :, None]
-                ell_act = (p_ev2 * torch.log1p(q_pos)).sum(dim=1, keepdim=True)
+                p_ev2 = torch.cat([p_ev, p_ev])
+                ell_act = torch.einsum("bul,u->bl", log1p_q, p_ev2).unsqueeze(1)
                 if left_pad > 0 or right_pad > 0:
                     ell_act = F.pad(ell_act, (left_pad, right_pad))
                 h_ev = self.h_core + self.w_arm_evict() * self.h_arm
                 log_z_tf = log_z_tf + F.softplus(self.raw_active_evict_scale) * F.conv1d(ell_act, h_ev, padding=pad)
             return log_z_tf.clamp(0.0, 40.0), F_tf_nuc
 
-        ell_tf = (s2 * torch.log1p(q_pos)).sum(dim=1, keepdim=True)  # [B, 1, L]
+        ell_tf = torch.einsum("bul,u->bl", log1p_q, s2.view(-1)).unsqueeze(1)  # [B, 1, L]
         if left_pad > 0 or right_pad > 0:
             ell_tf_ext = F.pad(ell_tf, (left_pad, right_pad))
         else:
@@ -334,11 +340,13 @@ class Nucleosome3DCompetitionField(nn.Module):
         tf_half_window: int = 10,
         left_pad: int = 0,
         right_pad: int = 0,
+        q_is_nonneg: bool = False,
+        dyad_norm: float | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor, dict[str, torch.Tensor]]:
         """Apply nucleosome-TF competition and return (p_post, cov_nuc, diagnostics)."""
         pad = self.half_window
         L = q.shape[2]
-        q_pos = q.clamp_min(0.0)
+        q_pos = q if q_is_nonneg else q.clamp_min(0.0)
         sens = torch.sigmoid(self.raw_nuc_sens)  # [K]
         s2 = torch.cat([sens, sens])[None, :, None]  # [1, 2K, 1]
 
@@ -349,14 +357,17 @@ class Nucleosome3DCompetitionField(nn.Module):
             tf_half_window=tf_half_window,
             left_pad=left_pad,
             right_pad=right_pad,
+            q_is_nonneg=True,
+            s2_precomp=s2,
         )
 
         # Mirny dyad occupancy p_nuc(d) = sigmoid(log_w_nuc(d) - log_z_tf(d))
         diff = (log_w_nuc - log_z_tf).clamp(-20.0, 20.0)
         p_nuc_dyad = torch.sigmoid(diff)  # [B, 1, L_ext]
 
-        # Scalar nucleosome coverage over variable insert (normalized by physical 147-bp length).
-        h_mk = (self.h_core + self.w_arm_mask() * self.h_arm) / float(self.k_len)
+        # Normalize by 147 bp for dense mean-field dyad density, or 1.0 for discrete single-molecule dyads.
+        norm_div = float(self.k_len) if dyad_norm is None else float(dyad_norm)
+        h_mk = (self.h_core + self.w_arm_mask() * self.h_arm) / norm_div
         cov_ext = F.conv1d(p_nuc_dyad, h_mk, padding=pad).squeeze(1)  # [B, L_ext]
         cov_nuc = cov_ext[:, left_pad : left_pad + L]
 
@@ -366,24 +377,23 @@ class Nucleosome3DCompetitionField(nn.Module):
 
         if self.mode == "crystal_3d":
             assert F_tf_nuc is not None
-            # Splat nucleosome dyad odds through the 1KX5 [10, 147] 3D crystal footprint into C=10.
-            # Mathematically identical to conv_transpose1d(x, F.unsqueeze(0), pad) and ~8x faster in MKL-DNN/cuDNN.
-            F_nuc_mask = self.effective_footprint_mask() / float(self.k_len)  # [10, L_nuc]
+            # Fused single conv1d over [ratio_d; p_nuc_dyad] for 2x better kernel L2 cache reuse.
+            F_nuc_mask = self.effective_footprint_mask() / norm_div  # [10, L_nuc]
             F_nuc_splat = F_nuc_mask.flip(1).unsqueeze(1).contiguous()  # [10, 1, L_nuc]
-            O_nuc_ext = F.conv1d(ratio_d, F_nuc_splat, padding=pad)  # [B, 10, L_ext]
+            O_both = F.conv1d(torch.cat([ratio_d, p_nuc_dyad], dim=0), F_nuc_splat, padding=pad)
+            O_nuc_ext, O_nuc_occ_ext = O_both.chunk(2, dim=0)
             O_nuc_ins = O_nuc_ext[:, :, left_pad : left_pad + L]  # [B, 10, L]
+            O_nuc_occ = O_nuc_occ_ext[:, :, left_pad : left_pad + L]
             # Correlate with each TF's C=10 footprint -> rotational-phase-specific 3D histone clash!
             c_nuc = F.conv1d(O_nuc_ins, F_tf_nuc, padding=tf_half_window)  # [B, 2K, L]
-            # Bounded [B, 10, L] 3D nucleosome occupancy field (for downstream Fiber-seq MTase probing)
-            O_nuc_occ_ext = F.conv1d(p_nuc_dyad, F_nuc_splat, padding=pad)
-            O_nuc_occ = O_nuc_occ_ext[:, :, left_pad : left_pad + L]
         else:
             r_nuc_ext = F.conv1d(ratio_d, h_mk, padding=pad)  # [B, 1, L_ext]
             c_nuc = r_nuc_ext[:, :, left_pad : left_pad + L]  # [B, 1, L] broadcast to [B, 2K, L]
             O_nuc_occ = cov_nuc.unsqueeze(1).expand(-1, N_CHANNELS, -1)
 
-        B_nuc = (alpha * s2 * (c_nuc * (1.0 + q_pos)).clamp(0.0, 100.0)).clamp(0.0, 1e4)
-        p = q_pos / (1.0 + q_pos + B_nuc)
+        one_plus_q = 1.0 + q_pos
+        B_nuc = ((alpha * s2) * (c_nuc * one_plus_q).clamp(0.0, 100.0)).clamp(0.0, 1e4)
+        p = q_pos / (one_plus_q + B_nuc)
         info = {
             "cov_nuc": cov_nuc,
             "c_nuc": c_nuc,
@@ -629,8 +639,8 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         return F.conv1d(O, F_kern, padding=self.half_window)
 
     def _compute_naked_odds(
-        self, a_raw: torch.Tensor, F_kern: torch.Tensor
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        self, a_raw: torch.Tensor, F_kern: torch.Tensor, *, need_p: bool = True
+    ) -> tuple[torch.Tensor | None, torch.Tensor, torch.Tensor]:
         """Compute pre-nucleosome TF equilibrium occupancy p_naked and effective odds q."""
         scale2 = torch.cat([self.aff_scale, self.aff_scale])[None, :, None]
         bias2 = torch.cat([self.aff_bias, self.aff_bias])[None, :, None]
@@ -665,10 +675,11 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         O_w = self._splat(w, F_clash)
         c_net = F.relu(self._correlate(O_w, F_clash) - w * S_clash_self[None, :, None])
         kappa = F.softplus(self.raw_kappa)
-        q = w / (1.0 + kappa * c_net)
-        p = w / (1.0 + w + kappa * c_net)
+        denom = 1.0 + kappa * c_net
+        q = w / denom
 
         if self.n_steps >= 2:
+            p = w / (denom + w)
             M_coop = self._build_coop_matrix()
             MF_coop = torch.einsum("cd,udj->ucj", M_coop, F_kern)
             S_coop_self = torch.einsum("ucj,ucj->u", F_kern, MF_coop)
@@ -678,9 +689,12 @@ class DiffFootprintCooccupancyLayer(nn.Module):
             w_eff = torch.exp((a_clamped + E_coop).clamp(-15.0, 15.0))
             O_w2 = self._splat(w_eff, F_clash)
             c_net2 = F.relu(self._correlate(O_w2, F_clash) - w_eff * S_clash_self[None, :, None])
-            q = w_eff / (1.0 + kappa * c_net2)
-            p = w_eff / (1.0 + w_eff + kappa * c_net2)
+            denom2 = 1.0 + kappa * c_net2
+            q = w_eff / denom2
+            p = w_eff / (denom2 + w_eff) if need_p else None
+            return p, q, lam_c
 
+        p = w / (denom + w) if need_p else None
         return p, q, lam_c
 
     @torch.no_grad()
@@ -699,7 +713,7 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         if self.nucleosome is None:
             return 0.0
         F_kern = self.render_kernels()
-        _, q, lam_c = self._compute_naked_odds(a_raw, F_kern)
+        _, q, lam_c = self._compute_naked_odds(a_raw, F_kern, need_p=False)
         log_z_tf, _ = self.nucleosome.compute_log_z_tf(
             q,
             F_kern=F_kern,
@@ -707,6 +721,7 @@ class DiffFootprintCooccupancyLayer(nn.Module):
             tf_half_window=self.half_window,
             left_pad=left_pad,
             right_pad=right_pad,
+            q_is_nonneg=True,
         )
         if x_oh is not None or nuc_seq_feats is not None:
             a_nuc = self.nucleosome.sequence_affinity(x_oh, seq_feats=nuc_seq_feats, x_5mc=x_5mc, f_5mc=f_5mc)
@@ -727,12 +742,13 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         x_5mc: torch.Tensor | None = None,
         f_5mc: torch.Tensor | None = None,
         log_w_nuc_override: torch.Tensor | None = None,
+        dyad_norm: float | None = None,
         return_nuc_info: bool = False,
         skip_scalar_readout: bool = False,
     ):
         K = self.K
         F_kern = self.render_kernels()  # [2K, 10, L_K]
-        p, q, lam_c = self._compute_naked_odds(a_raw, F_kern)
+        p, q, lam_c = self._compute_naked_odds(a_raw, F_kern, need_p=(self.nucleosome is None))
 
         nuc_info: dict[str, torch.Tensor] | None = None
         cov_nuc: torch.Tensor | None = None
@@ -758,6 +774,8 @@ class DiffFootprintCooccupancyLayer(nn.Module):
                 tf_half_window=self.half_window,
                 left_pad=left_pad,
                 right_pad=right_pad,
+                q_is_nonneg=True,
+                dyad_norm=dyad_norm,
             )
 
         # Shared C=10 equilibrium TF occupancy field.

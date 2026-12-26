@@ -128,6 +128,41 @@ def load_hts_extractor_lib(*, compile_if_missing: bool = True) -> ctypes.CDLL:
         ctypes.POINTER(_ExtractSummaryC), # out_summary
     ]
     lib.extract_single_molecules_to_fmol_c.restype = ctypes.c_int
+
+    lib.extract_region_fused_c.argtypes = [
+        ctypes.POINTER(ctypes.c_char_p),  # bam_paths
+        ctypes.c_int32,                   # n_bams
+        ctypes.c_char_p,                  # chrom
+        ctypes.c_int64,                   # reg_start
+        ctypes.c_int64,                   # reg_end
+        ctypes.c_int64,                   # chunk_bp
+        ctypes.c_int32,                   # n_threads
+        ctypes.c_int32,                   # bgzf_threads
+        ctypes.c_int32,                   # win_len
+        ctypes.c_int32,                   # contrast_len
+        ctypes.c_int32,                   # min_hp_cov
+        ctypes.c_double,                  # min_purity
+        ctypes.c_double,                  # min_acc
+        ctypes.c_int32,                   # max_diffs_contrast
+        ctypes.c_int32,                   # min_spacing
+        ctypes.c_int32,                   # m6a_ml_thresh
+        ctypes.c_int32,                   # min_mapq
+        ctypes.c_int32,                   # max_snps_tile
+        ctypes.c_void_p,                  # cand_sites
+        ctypes.c_int64,                   # n_cand_sites
+        ctypes.c_char_p,                  # out_fseq_path
+        ctypes.c_int32,                   # sm_win_len
+        ctypes.c_int32,                   # sm_stride_bp
+        ctypes.c_int32,                   # sm_max_per_locus
+        ctypes.c_int32,                   # sm_min_m6a
+        ctypes.c_int32,                   # sm_min_dyads
+        ctypes.c_int32,                   # sm_require_phased
+        ctypes.c_int32,                   # sm_max_mols_tile
+        ctypes.c_char_p,                  # out_fmol_path
+        ctypes.POINTER(_ExtractSummaryC), # out_fseq_summary
+        ctypes.POINTER(_ExtractSummaryC), # out_fmol_summary
+    ]
+    lib.extract_region_fused_c.restype = ctypes.c_int
     _HTS_LIB = lib
     return lib
 
@@ -544,6 +579,114 @@ def extract_single_molecules_hts_fmol(
         "bytes_per_mol": int(32 + 3 * win_len),
         "out_fmol": str(out_fmol),
     }
+
+
+def extract_region_hts_fused(
+    bam_paths: list[Path] | Path,
+    chrom: str,
+    reg_start: int,
+    reg_end: int,
+    out_fseq: Path,
+    out_fmol: Path,
+    *,
+    threads: int = 4,
+    bgzf_threads: int = 1,
+    chunk_bp: int = 2_000_000,
+    win_len: int = 256,
+    contrast_len: int = 100,
+    min_hp_cov: int = 5,
+    min_purity: float = 0.85,
+    min_acc: float = 0.06,
+    max_diffs_contrast: int = 3,
+    min_spacing: int = 250,
+    m6a_ml_thresh: int = 200,
+    min_mapq: int = 20,
+    max_snps_tile: int = 0,
+    candidate_sites: np.ndarray | None = None,
+    sm_win_len: int = 512,
+    sm_stride_bp: int = 2000,
+    sm_max_per_locus: int = 2,
+    sm_min_m6a: int = 3,
+    sm_min_dyads: int = 1,
+    sm_require_phased: bool = False,
+    sm_max_mols_tile: int = 0,
+) -> tuple[dict, dict]:
+    """Single-pass pure-C99 `htslib+pthreads` extractor emitting BOTH `.fseq` and `.fmol` in one BAM pass."""
+    t0 = time.perf_counter()
+    lib = load_hts_extractor_lib(compile_if_missing=True)
+    bam_list = [Path(bam_paths)] if isinstance(bam_paths, (str, Path)) else [Path(p) for p in bam_paths]
+    c_bams = (ctypes.c_char_p * len(bam_list))(*[str(p).encode("utf-8") for p in bam_list])
+    out_fseq, out_fmol = Path(out_fseq), Path(out_fmol)
+    out_fseq.parent.mkdir(parents=True, exist_ok=True)
+    out_fmol.parent.mkdir(parents=True, exist_ok=True)
+
+    cand_ptr = None
+    cand_n = 0
+    if candidate_sites is not None and len(candidate_sites) > 0:
+        cand_arr = np.ascontiguousarray(candidate_sites, dtype=np.int64)
+        cand_ptr = cand_arr.ctypes.data
+        cand_n = int(len(cand_arr))
+    else:
+        cand_arr = None
+
+    s_fseq = _ExtractSummaryC()
+    s_fmol = _ExtractSummaryC()
+    rc = lib.extract_region_fused_c(
+        c_bams, len(bam_list), chrom.encode("utf-8"),
+        int(reg_start), int(reg_end), int(chunk_bp), int(threads), int(bgzf_threads),
+        int(win_len), int(contrast_len), int(min_hp_cov), float(min_purity), float(min_acc),
+        int(max_diffs_contrast), int(min_spacing), int(m6a_ml_thresh), int(min_mapq),
+        int(max_snps_tile), cand_ptr, cand_n, str(out_fseq).encode("utf-8"),
+        int(sm_win_len), int(sm_stride_bp), int(sm_max_per_locus), int(sm_min_m6a),
+        int(sm_min_dyads), 1 if sm_require_phased else 0, int(sm_max_mols_tile),
+        str(out_fmol).encode("utf-8"), ctypes.byref(s_fseq), ctypes.byref(s_fmol),
+    )
+    if rc != 0:
+        raise RuntimeError(f"extract_region_fused_c failed with status {rc}")
+
+    wall_s = time.perf_counter() - t0
+    span_mb = (reg_end - reg_start) / 1e6
+    fseq_mb = out_fseq.stat().st_size / (1024 * 1024)
+    fmol_mb = out_fmol.stat().st_size / (1024 * 1024)
+    st_fseq = {
+        "region": f"{chrom}:{reg_start}-{reg_end}",
+        "backend": "htslib_c_pthreads_fused",
+        "n_bams": len(bam_list),
+        "vcf_guided": cand_n > 0,
+        "span_mb": round(span_mb, 2),
+        "threads": int(threads),
+        "bgzf_threads": int(bgzf_threads),
+        "n_tiles": int(s_fseq.n_tiles),
+        "wall_s": round(wall_s, 3),
+        "mb_per_s": round(span_mb / max(wall_s, 1e-6), 3),
+        "reads_scanned": int(s_fseq.reads_scanned),
+        "reads_used": int(s_fseq.reads_used),
+        "reads_used_per_s": round(s_fseq.reads_used / max(wall_s, 1e-6), 1),
+        "mod_calls_M": round(s_fseq.mod_calls / 1e6, 3),
+        "mod_calls_M_per_s": round((s_fseq.mod_calls / 1e6) / max(wall_s, 1e-6), 3),
+        "n_het_snps": int(s_fseq.n_snps),
+        "fseq_mb": round(fseq_mb, 3),
+        "bytes_per_pair": int(32 + 4 * win_len),
+        "out_fseq": str(out_fseq),
+    }
+    st_fmol = {
+        "region": f"{chrom}:{reg_start}-{reg_end}",
+        "backend": "htslib_c_pthreads_fused",
+        "n_bams": len(bam_list),
+        "span_mb": round(span_mb, 2),
+        "threads": int(threads),
+        "n_tiles": int(s_fmol.n_tiles),
+        "wall_s": round(wall_s, 3),
+        "mb_per_s": round(span_mb / max(wall_s, 1e-6), 3),
+        "reads_scanned": int(s_fmol.reads_scanned),
+        "reads_used": int(s_fmol.reads_used),
+        "n_molecules": int(s_fmol.n_snps),
+        "mols_per_s": round(s_fmol.n_snps / max(wall_s, 1e-6), 1),
+        "fmol_mb": round(fmol_mb, 3),
+        "bytes_per_mol": int(32 + 3 * sm_win_len),
+        "out_fmol": str(out_fmol),
+    }
+    return st_fseq, st_fmol
 
 
 def fmol_record_dtype(win_len: int) -> np.dtype:

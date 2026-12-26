@@ -792,6 +792,31 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
         self.assertEqual(pm.shape, (2,))
         self.assertTrue(torch.all(ps > 0.1))
 
+        # 5. Discrete single-molecule dyad_norm=1.0 produces unit-amplitude cov_nuc at positioned dyads
+        #    and single-pass fused C99 extractor symbol is exported cleanly.
+        from fiberseq_mmap import load_hts_extractor_lib
+        lib = load_hts_extractor_lib(compile_if_missing=True)
+        self.assertTrue(hasattr(lib, "extract_region_fused_c"))
+
+        W_pwm2, fps2 = _load_tfs("FOXK1", "CTCF")
+        m_sm = FiberSeq3DModel(
+            W_pwm2, fps2, input_mode="5base", use_dinuc=False,
+            use_signed_tf_open=True, use_nucleosome=True, nucleosome_mode="crystal_3d",
+            n_steps=1, dtype=torch.float64,
+        )
+        x8_sm, _ = _random_x8(1, 256, seed=91, dtype=torch.float64)
+        xs_sm, _, x5_sm = split_x8_tensor(x8_sm)
+        ov = torch.full((1, 1, 256), -12.0, dtype=torch.float64)
+        ov[0, 0, 128] = 12.0
+        with torch.no_grad():
+            _, _, info_unit = m_sm(xs_sm, x_5mc=x5_sm, log_w_nuc_override=ov, dyad_norm=1.0, return_details=True)
+            _, _, info_cont = m_sm(xs_sm, x_5mc=x5_sm, log_w_nuc_override=ov, dyad_norm=None, return_details=True)
+        self.assertGreater(float(info_unit["cov_nuc"][0, 128]), 0.90)
+        self.assertLess(float(info_cont["cov_nuc"][0, 128]), 0.02)
+        self.assertAlmostEqual(
+            float(info_unit["cov_nuc"][0, 128] / info_cont["cov_nuc"][0, 128]), 147.0, delta=0.5
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

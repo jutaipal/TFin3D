@@ -43,6 +43,7 @@ import pysam
 
 from fiberseq_mmap import (
     extract_region_hts_fseq,
+    extract_region_hts_fused,
     extract_single_molecules_hts_fmol,
     load_candidate_sites,
     load_hts_extractor_lib,
@@ -262,10 +263,43 @@ def run_extraction_stage(
         raise ValueError(f"--chrom-filter={chrom_filter!r} matched 0 tasks (available: {[t.tag for t in tasks]})")
 
     for task in selected:
+        out_fseq = fseq_dir / task.split / f"{task.tag}.fseq"
+        done_fseq = fseq_dir / task.split / f"{task.tag}.done.json"
+        out_fmol = fmol_dir / task.split / f"{task.tag}.fmol"
+        done_fmol = fmol_dir / task.split / f"{task.tag}.done.json"
+
+        need_fseq = (mode in ("allelic", "both")) and (force or not (done_fseq.exists() and out_fseq.exists()))
+        need_fmol = (mode in ("single-mol", "both")) and (force or not (done_fmol.exists() and out_fmol.exists()))
+
+        if need_fseq and need_fmol:
+            if vcf is not None and task.chrom not in cand_cache:
+                cand_cache[task.chrom] = load_candidate_sites(vcf, task.chrom)
+            cand = cand_cache.get(task.chrom)
+            tmp_fseq = out_fseq.with_suffix(".fseq.tmp")
+            tmp_fmol = out_fmol.with_suffix(".fmol.tmp")
+            st_e, st_s = extract_region_hts_fused(
+                bams, task.chrom, task.start, task.end, tmp_fseq, tmp_fmol,
+                threads=threads, bgzf_threads=bgzf_threads, chunk_bp=chunk_bp,
+                win_len=win_len, contrast_len=contrast_len, min_hp_cov=min_hp_cov, min_acc=min_acc,
+                candidate_sites=cand,
+                sm_win_len=sm_win_len, sm_stride_bp=sm_stride_bp, sm_max_per_locus=sm_max_per_locus,
+            )
+            tmp_fseq.replace(out_fseq)
+            tmp_fmol.replace(out_fmol)
+            st_e["out_fseq"], st_e["split"], st_e["tag"] = str(out_fseq), task.split, task.tag
+            st_s["out_fmol"], st_s["split"], st_s["tag"] = str(out_fmol), task.split, task.tag
+            done_fseq.write_text(json.dumps(st_e, indent=2) + "\n")
+            done_fmol.write_text(json.dumps(st_s, indent=2) + "\n")
+            print(
+                f"[fused {task.split}/{task.tag}] {st_e['wall_s']:.2f}s ({st_e['mb_per_s']:.2f} Mb/s, "
+                f"{st_e['mod_calls_M_per_s']:.2f}M mods/s) | {st_e['n_het_snps']:,} SNPs ({st_e['fseq_mb']:.2f} MB) + "
+                f"{st_s['n_molecules']:,} mols ({st_s['fmol_mb']:.2f} MB)",
+                flush=True,
+            )
+            continue
+
         if mode in ("allelic", "both"):
-            out_fseq = fseq_dir / task.split / f"{task.tag}.fseq"
-            done_fseq = fseq_dir / task.split / f"{task.tag}.done.json"
-            if done_fseq.exists() and out_fseq.exists() and not force:
+            if not need_fseq:
                 st = json.loads(done_fseq.read_text())
                 print(
                     f"[fseq {task.split}/{task.tag}] CACHED | {st['n_het_snps']:,} SNPs | {st['fseq_mb']:.2f} MB",
@@ -277,24 +311,13 @@ def run_extraction_stage(
                 cand = cand_cache.get(task.chrom)
                 tmp_fseq = out_fseq.with_suffix(".fseq.tmp")
                 st = extract_region_hts_fseq(
-                    bams,
-                    task.chrom,
-                    task.start,
-                    task.end,
-                    tmp_fseq,
-                    threads=threads,
-                    bgzf_threads=bgzf_threads,
-                    chunk_bp=chunk_bp,
-                    win_len=win_len,
-                    contrast_len=contrast_len,
-                    min_hp_cov=min_hp_cov,
-                    min_acc=min_acc,
+                    bams, task.chrom, task.start, task.end, tmp_fseq,
+                    threads=threads, bgzf_threads=bgzf_threads, chunk_bp=chunk_bp,
+                    win_len=win_len, contrast_len=contrast_len, min_hp_cov=min_hp_cov, min_acc=min_acc,
                     candidate_sites=cand,
                 )
                 tmp_fseq.replace(out_fseq)
-                st["out_fseq"] = str(out_fseq)
-                st["split"] = task.split
-                st["tag"] = task.tag
+                st["out_fseq"], st["split"], st["tag"] = str(out_fseq), task.split, task.tag
                 done_fseq.write_text(json.dumps(st, indent=2) + "\n")
                 print(
                     f"[fseq {task.split}/{task.tag}] {st['wall_s']:.2f}s ({st['mb_per_s']:.2f} Mb/s, "
@@ -303,9 +326,7 @@ def run_extraction_stage(
                 )
 
         if mode in ("single-mol", "both"):
-            out_fmol = fmol_dir / task.split / f"{task.tag}.fmol"
-            done_fmol = fmol_dir / task.split / f"{task.tag}.done.json"
-            if done_fmol.exists() and out_fmol.exists() and not force:
+            if not need_fmol:
                 st = json.loads(done_fmol.read_text())
                 print(
                     f"[fmol {task.split}/{task.tag}] CACHED | {st['n_molecules']:,} mols | {st['fmol_mb']:.2f} MB",
@@ -314,22 +335,12 @@ def run_extraction_stage(
             else:
                 tmp_fmol = out_fmol.with_suffix(".fmol.tmp")
                 st = extract_single_molecules_hts_fmol(
-                    bams,
-                    task.chrom,
-                    task.start,
-                    task.end,
-                    tmp_fmol,
-                    threads=threads,
-                    bgzf_threads=bgzf_threads,
-                    chunk_bp=chunk_bp,
-                    win_len=sm_win_len,
-                    stride_bp=sm_stride_bp,
-                    max_per_locus=sm_max_per_locus,
+                    bams, task.chrom, task.start, task.end, tmp_fmol,
+                    threads=threads, bgzf_threads=bgzf_threads, chunk_bp=chunk_bp,
+                    win_len=sm_win_len, stride_bp=sm_stride_bp, max_per_locus=sm_max_per_locus,
                 )
                 tmp_fmol.replace(out_fmol)
-                st["out_fmol"] = str(out_fmol)
-                st["split"] = task.split
-                st["tag"] = task.tag
+                st["out_fmol"], st["split"], st["tag"] = str(out_fmol), task.split, task.tag
                 done_fmol.write_text(json.dumps(st, indent=2) + "\n")
                 print(
                     f"[fmol {task.split}/{task.tag}] {st['wall_s']:.2f}s ({st['mols_per_s']:.0f} mol/s) | "

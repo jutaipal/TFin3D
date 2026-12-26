@@ -104,3 +104,35 @@ python3 run_wgs_1000x_fiberseq.py \
   --slurm-partition-cpu cpu --slurm-partition-gpu gpu
 bash /scratch/tfin3d_wgs1000x/slurm/submit_all.sh
 ```
+
+---
+
+## 5. Core-Loop Optimization & Discrete-Dyad Physics Update
+
+### 5.1 PyTorch & C99 Core-Loop Speedups (Hardware-Agnostic)
+1. **Single-Pass Fused C99 BAM Extractor (`extract_region_fused_c` in `_fiberseq_hts.c`)**:
+   - Reads and BGZF-decompresses each BAM block **once** to simultaneously emit both `.fseq` (diploid allelic pairs) and `.fmol` (single-molecule chromatin fibers) — wired automatically into `run_wgs_1000x_fiberseq.py --mode both`.
+   - Measured on GM12878 `chr20:49–63 Mb` (14 Mb, 4 threads): **`2.89 s`** total for **BOTH** `6,039` diploid het SNPs and `12,943` 512-bp fibers (`2.44×` faster than cold 2-pass `7.03 s`; `1.37×` faster than warm 2-pass `3.95 s`), with **exact SHA-256 bit-for-bit parity (`fseq=True, fmol=True`)**.
+2. **PyTorch Equilibrium & Readout Core-Loop Optimization (`torch_diff_footprint.py` + `fiberseq_layer.py`)**:
+   - Eliminated dead pre-nucleosome occupancy `p` when `nucleosome` is active (`n_steps=1`), deduplicated `log1p(q)` / `clamp_min(0)` / `1 + q` passes on `[B, 2K, L]` tensors, fused `[ratio_d; p_nuc_dyad]` into one `147-bp` nucleosome splat `conv1d`, pre-folded `(raw - m2)/s2 - pwm_shift` + `W_pwm_delta` + `W_5mc` into a single `F.conv1d` kernel, fused `m6A`/`5mC` readout convs (`10 → 5` conv launches), and wired `--compile` (`torch.compile` Inductor C++/Triton fusion).
+   - Measured on `L=512, B=32`, 121 TFs, 5-base 3D `1KX5` (4 CPU threads):
+     - Original eager: `397.9 ms/batch` (`80.4 seq/s`)
+     - Optimized eager: **`358.9 ms/batch`** (`89.2 seq/s`)
+     - With `torch.compile`: **`247.1 ms/batch`** (**`129.5 seq/s`, `1.61×` end-to-end forward+backward speedup on CPU**, `max diff = 4.77e-7`; on CUDA GPUs, Triton kernel fusion stacks further on top of `bf16` Tensor Cores).
+
+### 5.2 Discrete Single-Molecule `dyad_norm=1.0` Fix: `3D 1KX5 + .admc3` Beats `1D` on Every Metric
+In Suite 2A above, normalizing discrete Dirac-delta single-molecule dyads by `1/147` (the continuous mean-field density divisor) shrank single-molecule `cov_nuc` and `O_nuc_occ` by `147×`. Adding `dyad_norm=1.0` for discrete single-molecule positioned dyads (raw JSON: `fiberseq_single_mol_unit_dyad.json`) dramatically unlocked single-molecule accuracy and physical interpretability (`chr20:49–63 Mb`, 2,000 held-out fibers):
+
+| Arm (`dyad_norm=1.0`) | SM `m6A` BCE ↓ | SM `m6A` AUROC ↑ | Intra-Nuc `m6A` AUROC ↑ | `cov_nuc` vs `ns/nl` AUROC ↑ | Learned `w_arm` / `w_gyre` |
+|---|---:|---:|---:|---:|---|
+| `sm_cond_1d_two_zone` | `0.23550` | `0.8800` | `0.4942` *(flat)* | `0.9292` | `0.288` / — |
+| `sm_cond_3d_1kx5_pfmc3` | `0.23695` | `0.8785` | `0.5342` | `0.9277` | `0.310` / `0.527` |
+| **`sm_cond_5base_3d_admc3`** | **`0.23409`** | **`0.8825`** | **`0.5373`** | **`0.9305`** | **`0.333` / `0.612`** |
+
+- **`sm_cond_5base_3d_admc3` beats `1D` significantly on overall BCE (`z = +6.23`, `B=1,000`), beats `.pfmc3` by `z = +15.72`, AND gains `+0.0431` AUROC inside nucleosomes (`0.5373` vs `0.4942`)** purely from 3D `1KX5` rotational phase + 16-dinucleotide `.admc3` geometry!
+- Learned outer-36bp H2A/H2B arm masking converges cleanly to **`w_arm_mask ≈ 0.29–0.33`** (~31% of inner H3/H4 tetramer core masking) directly from individual chromatin fibers.
+
+### 5.3 Two-Phase Curriculum (`sm_unsup` / `sm_auxnuc` → `ac_signed_5base_3d_pfmc3`)
+- Initializing Phase-2 signed allelic-contrast training via `--init-checkpoint` from `sm_unsup_5base_3d_signed` or `sm_auxnuc_5base_3d_signed` reaches `all_r = 0.0859–0.0860` (`gen_r = 0.1145–0.1147` on `2,517` pure-genetic SNPs), vs `all_r = 0.0952` (`gen_r = 0.1185`, `z = -1.49` all / `-0.60` genetic) for bulk warm-start with zero-initialized `w_tf_open`.
+- **Mechanistic lesson**: Keeping per-TF signed opening weights `w_tf_open` initialized at **zero** at the start of allelic-contrast fine-tuning prevents locus-level clutter bias from leaking into causal allelic weights.
+

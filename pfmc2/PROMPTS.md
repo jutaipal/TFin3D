@@ -59,3 +59,4 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, are we making progress? what next? 3-5 sentences"
 - "What to do next?"
 - "do 2, and 3 then. I need to go to sleep, so run longer please, predict the branches if needed, I will comment tomorrow"
+- "focus on the core loops etc first, so 2 first, 3 then (we can adapt to our farm once we get the specs, I do not have them now)"

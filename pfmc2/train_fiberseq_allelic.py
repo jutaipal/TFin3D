@@ -464,6 +464,8 @@ def run_one_arm(
     use_amp: bool,
     ddp_rank: int = 0,
     ddp_world: int = 1,
+    init_checkpoint: Path | None = None,
+    use_compile: bool = False,
 ) -> tuple[dict, np.ndarray]:
     t0 = time.perf_counter()
     torch.manual_seed(seed + ddp_rank)
@@ -495,8 +497,8 @@ def run_one_arm(
     ).to(device)
 
     init_state = None
-    ckpt_path = arm_dir / f"state_{base_arch_arm}.pt"
-    if warm_start and ckpt_path.exists():
+    ckpt_path = init_checkpoint if (init_checkpoint is not None and init_checkpoint.exists()) else (arm_dir / f"state_{base_arch_arm}.pt")
+    if (init_checkpoint is not None and init_checkpoint.exists()) or (warm_start and ckpt_path.exists()):
         sd = torch.load(ckpt_path, map_location=device, weights_only=True)
         # strict=False seamlessly preserves zero-initialized w_tf_open / W_pwm_delta_fwd!
         base_model.load_state_dict(sd, strict=False)
@@ -532,7 +534,8 @@ def run_one_arm(
                 xs0, _, x50 = split_x8_tensor(x0)
                 base_model.calibrate_nucleosome(xs0, x_5mc=x50 if input_mode == "5base" else None)
 
-    model = DDP(base_model, device_ids=[device.index] if device.type == "cuda" else None) if ddp_world > 1 else base_model
+    exec_model = torch.compile(base_model) if use_compile else base_model
+    model = DDP(exec_model, device_ids=[device.index] if device.type == "cuda" else None) if ddp_world > 1 else exec_model
     train_seqs_per_s = 0.0
     history = []
     va_final = None
@@ -661,7 +664,7 @@ def run_one_arm(
                         xs1, xs2,
                         x_5mc_1=x51 if input_mode == "5base" else None,
                         x_5mc_2=x52 if input_mode == "5base" else None,
-                    ) if ddp_world == 1 else model(
+                    ) if (ddp_world == 1 and not use_compile) else model(
                         torch.cat([xs1, xs2], dim=0),
                         x_5mc=torch.cat([x51, x52], dim=0) if input_mode == "5base" else None,
                     )[0].chunk(2, dim=0)
@@ -812,6 +815,8 @@ def main() -> None:
     ap.add_argument("--lambda-base-diff", type=float, default=1.5)
     ap.add_argument("--lambda-corr", type=float, default=1.2)
     ap.add_argument("--seed", type=int, default=17)
+    ap.add_argument("--init-checkpoint", type=Path, default=None, help="Optional Phase-1 checkpoint to initialize from (e.g. single-molecule .fmol pretrain).")
+    ap.add_argument("--compile", action="store_true", help="Enable torch.compile (Inductor C++/Triton fusion; ~1.6x CPU / ~2-3x GPU speedup).")
     ap.add_argument("--arms", nargs="*", default=None, help="Optional subset of SUITE_ARMS run names.")
     ap.add_argument("--skip-existing", action="store_true", help="Reload already-completed arms from --out-dir.")
     args = ap.parse_args()
@@ -925,6 +930,7 @@ def main() -> None:
             lambda_corr=args.lambda_corr,
             seed=args.seed, device=device, use_amp=use_amp,
             ddp_rank=ddp_rank, ddp_world=ddp_world,
+            init_checkpoint=args.init_checkpoint, use_compile=args.compile,
         )
         if ddp_rank == 0:
             results[run_name] = res

@@ -950,6 +950,288 @@ typedef struct {
     int32_t bin_idx;
 } SliceHit;
 
+static void process_bam_record_sm(
+    const bam1_t *b,
+    const SmExtractCtx *ctx,
+    SmTileJob *job,
+    uint16_t *bin_cnt,
+    int32_t n_bins,
+    size_t rec_bytes,
+    uint8_t **bidx_p,
+    uint8_t **mod_q_p,
+    uint8_t **nfg_q_p,
+    int32_t *base_pos[4],
+    int32_t *scratch_cap_p
+) {
+    if (ctx->max_mols_tile > 0 && (int)job->out_count >= ctx->max_mols_tile) return;
+
+    const bam1_core_t *core = &b->core;
+    if ((core->flag & (BAM_FUNMAP | BAM_FSECONDARY | BAM_FSUPPLEMENTARY)) || core->qual < ctx->min_mapq) {
+        return;
+    }
+    const int win_len = ctx->win_len;
+    const int stride  = (ctx->stride_bp > 0) ? ctx->stride_bp : 2000;
+    const int32_t qlen = core->l_qseq;
+    const uint32_t n_cig = core->n_cigar;
+    if (qlen < win_len + 200 || n_cig == 0) return;
+
+    uint8_t hp_tag = 0;
+    uint8_t *hp_aux = bam_aux_get(b, "HP");
+    if (hp_aux) {
+        int64_t hv = bam_aux2i(hp_aux);
+        if (hv == 1 || hv == 2) hp_tag = (uint8_t)hv;
+    }
+    if (ctx->require_phased && hp_tag == 0) return;
+
+    /* 1. Fast CIGAR scan FIRST: find ungapped stride grid points still needing fibers. */
+    SliceHit hits[256];
+    int n_hits = 0;
+    const int64_t c0 = job->c0;
+    const int64_t c1 = job->c1;
+    const uint32_t *cigar = bam_get_cigar(b);
+    int32_t q_idx = 0;
+    int64_t r_idx = core->pos;
+    for (uint32_t ci = 0; ci < n_cig && n_hits < 256; ++ci) {
+        const uint32_t op = bam_cigar_op(cigar[ci]);
+        const int32_t  ln = (int32_t)bam_cigar_oplen(cigar[ci]);
+        if (op == BAM_CMATCH || op == BAM_CEQUAL || op == BAM_CDIFF) {
+            int64_t blk_s = r_idx;
+            int64_t blk_e = r_idx + ln;
+            if (blk_e > c0 && blk_s < c1 && ln >= win_len) {
+                int64_t lo = (blk_s > c0) ? blk_s : c0;
+                int64_t hi = (blk_e - win_len < c1 - win_len) ? (blk_e - win_len) : (c1 - win_len);
+                if (lo <= hi) {
+                    int64_t off = lo - c0;
+                    int32_t b_i = (int32_t)((off + stride - 1) / stride);
+                    int64_t g = c0 + (int64_t)b_i * stride;
+                    while (g <= hi && b_i < n_bins && n_hits < 256) {
+                        if ((int)bin_cnt[b_i] < ctx->max_per_locus) {
+                            int32_t qs = q_idx + (int32_t)(g - blk_s);
+                            if (qs >= 100 && qs + win_len <= qlen - 100) {
+                                hits[n_hits].r_start = g;
+                                hits[n_hits].q_start = qs;
+                                hits[n_hits].bin_idx = b_i;
+                                n_hits += 1;
+                            }
+                        }
+                        b_i += 1;
+                        g += stride;
+                    }
+                }
+            }
+            q_idx += ln;
+            r_idx = blk_e;
+        } else if (op == BAM_CINS || op == BAM_CSOFT_CLIP) {
+            q_idx += ln;
+        } else if (op == BAM_CDEL || op == BAM_CREF_SKIP) {
+            r_idx += ln;
+        }
+        if (r_idx >= c1) break;
+    }
+    if (n_hits == 0) return;
+
+    uint8_t *mm_aux = bam_aux_get(b, "MM");
+    uint8_t *ml_aux = mm_aux ? bam_aux_get(b, "ML") : NULL;
+    if (!mm_aux) {
+        mm_aux = bam_aux_get(b, "Mm");
+        ml_aux = mm_aux ? bam_aux_get(b, "Ml") : NULL;
+    }
+    if (!mm_aux) return;
+    const char *mm_str = bam_aux2Z(mm_aux);
+    if (!mm_str || mm_str[0] == '\0') return;
+
+    uint8_t *ns_aux = bam_aux_get(b, "ns");
+    uint8_t *nl_aux = bam_aux_get(b, "nl");
+    if (!ns_aux || !nl_aux) return;
+    uint32_t n_ns = bam_auxB_len(ns_aux);
+    uint32_t n_nl = bam_auxB_len(nl_aux);
+    uint32_t n_nucs = (n_ns < n_nl) ? n_ns : n_nl;
+
+    uint8_t *as_aux = bam_aux_get(b, "as");
+    uint8_t *al_aux = bam_aux_get(b, "al");
+    uint32_t n_msps = 0;
+    if (as_aux && al_aux) {
+        uint32_t n_as = bam_auxB_len(as_aux);
+        uint32_t n_al = bam_auxB_len(al_aux);
+        n_msps = (n_as < n_al) ? n_as : n_al;
+    }
+
+    const uint8_t *ml_arr = NULL;
+    int32_t ml_len = 0;
+    if (ml_aux && ml_aux[0] == 'B' && ml_aux[1] == 'C') {
+        uint32_t ulen = 0;
+        memcpy(&ulen, ml_aux + 2, sizeof(uint32_t));
+        ml_len = (int32_t)ulen;
+        ml_arr = ml_aux + 6;
+    }
+
+    if (qlen > *scratch_cap_p) {
+        int32_t nc = qlen * 2;
+        if (nc < 65536) nc = 65536;
+        *bidx_p  = (uint8_t *)realloc(*bidx_p, (size_t)nc);
+        *mod_q_p = (uint8_t *)realloc(*mod_q_p, (size_t)nc);
+        *nfg_q_p = (uint8_t *)realloc(*nfg_q_p, (size_t)nc);
+        for (int k = 0; k < 4; ++k) {
+            base_pos[k] = (int32_t *)realloc(base_pos[k], (size_t)nc * sizeof(int32_t));
+        }
+        *scratch_cap_p = nc;
+    }
+    uint8_t *bidx  = *bidx_p;
+    uint8_t *mod_q = *mod_q_p;
+    uint8_t *nfg_q = *nfg_q_p;
+
+    const uint8_t *bseq = bam_get_seq(b);
+    int32_t n_bp[4] = {0, 0, 0, 0};
+    int32_t pairs = qlen >> 1;
+    for (int32_t jj = 0; jj < pairs; ++jj) {
+        uint8_t byte = bseq[jj];
+        int32_t qi = jj << 1;
+        uint8_t b0 = BAM_NIB_TO_IDX[byte >> 4];
+        uint8_t b1 = BAM_NIB_TO_IDX[byte & 0x0F];
+        bidx[qi]     = b0;
+        bidx[qi + 1] = b1;
+        if (b0 < 4) base_pos[b0][n_bp[b0]++] = qi;
+        if (b1 < 4) base_pos[b1][n_bp[b1]++] = qi + 1;
+    }
+    if (qlen & 1) {
+        uint8_t bl = BAM_NIB_TO_IDX[bseq[pairs] >> 4];
+        bidx[qlen - 1] = bl;
+        if (bl < 4) base_pos[bl][n_bp[bl]++] = qlen - 1;
+    }
+
+    memset(mod_q, 0, (size_t)qlen);
+    memset(nfg_q, 0, (size_t)qlen);
+
+    const int is_rev = (core->flag & BAM_FREVERSE) ? 1 : 0;
+    int32_t ml_pos = 0;
+    const char *p = mm_str;
+    while (*p != '\0') {
+        while (*p == ';') ++p;
+        if (*p == '\0') break;
+        uint8_t mm_ch = (uint8_t)(*p++);
+        if (*p != '+' && *p != '-') { while (*p && *p != ';') ++p; continue; }
+        ++p;
+        char mod_codes[16];
+        int32_t n_codes = 0;
+        if (*p >= '0' && *p <= '9') {
+            while (*p >= '0' && *p <= '9') ++p;
+            mod_codes[0] = '?'; n_codes = 1;
+        } else {
+            while (*p && *p != ',' && *p != ';' && *p != '.' && *p != '?') {
+                if (n_codes < 16) mod_codes[n_codes++] = *p;
+                ++p;
+            }
+        }
+        if (*p == '.' || *p == '?') ++p;
+        if (n_codes == 0) { while (*p && *p != ';') ++p; continue; }
+        int32_t idx_a = -1, idx_m = -1;
+        for (int32_t c = 0; c < n_codes; ++c) {
+            if (mod_codes[c] == 'a') idx_a = c;
+            else if (mod_codes[c] == 'm') idx_m = c;
+        }
+        uint8_t mm_idx = char_to_idx(mm_ch);
+        int match_any = (mm_ch == 'N' || mm_ch == 'n');
+        uint8_t target_idx = is_rev ? comp_idx(mm_idx) : mm_idx;
+        const int32_t *t_arr = (!match_any && target_idx < 4) ? base_pos[target_idx] : NULL;
+        const int32_t  t_len = (!match_any && target_idx < 4) ? n_bp[target_idx] : qlen;
+        int32_t cur_k = is_rev ? (t_len - 1) : 0;
+        const int32_t step = is_rev ? -1 : 1;
+
+        while (*p == ',') {
+            ++p;
+            int32_t delta = 0;
+            while (*p >= '0' && *p <= '9') { delta = delta * 10 + (*p - '0'); ++p; }
+            if (idx_a < 0 && idx_m < 0) { ml_pos += n_codes; continue; }
+            cur_k += step * delta;
+            int32_t qp = -1;
+            if (cur_k >= 0 && cur_k < t_len) {
+                qp = match_any ? cur_k : t_arr[cur_k];
+                cur_k += step;
+            }
+            if (qp >= 0) {
+                uint8_t bi_q = bidx[qp];
+                if (idx_a >= 0 && (bi_q == 0 || bi_q == 3)) {
+                    int32_t mv = (ml_arr && (ml_pos + idx_a) < ml_len) ? (int32_t)ml_arr[ml_pos + idx_a] : 255;
+                    if (mv >= ctx->m6a_ml_thresh) mod_q[qp] = 255;
+                }
+                if (idx_m >= 0 && (bi_q == 1 || bi_q == 2)) {
+                    int32_t mv = (ml_arr && (ml_pos + idx_m) < ml_len) ? (int32_t)ml_arr[ml_pos + idx_m] : 255;
+                    mod_q[qp] = (uint8_t)mv;
+                }
+            }
+            ml_pos += n_codes;
+        }
+        while (*p && *p != ';') ++p;
+        if (*p == ';') ++p;
+    }
+
+    for (uint32_t ni = 0; ni < n_nucs; ++ni) {
+        int64_t s_mol = bam_auxB2i(ns_aux, ni);
+        int64_t l_mol = bam_auxB2i(nl_aux, ni);
+        if (l_mol < 90 || l_mol > 220) continue;
+        int32_t qs = is_rev ? (int32_t)(qlen - s_mol - l_mol) : (int32_t)s_mol;
+        int32_t qe = is_rev ? (int32_t)(qlen - s_mol) : (int32_t)(s_mol + l_mol);
+        if (qs < 0) qs = 0;
+        if (qe > qlen) qe = qlen;
+        if (qe <= qs) continue;
+        for (int32_t q = qs; q < qe; ++q) nfg_q[q] |= 0x01;
+        int32_t mid = (qs + qe) >> 1;
+        if (mid >= 0 && mid < qlen) nfg_q[mid] |= 0x02;
+    }
+
+    for (uint32_t mi = 0; mi < n_msps; ++mi) {
+        int64_t s_mol = bam_auxB2i(as_aux, mi);
+        int64_t l_mol = bam_auxB2i(al_aux, mi);
+        if (l_mol < 10) continue;
+        int32_t qs = is_rev ? (int32_t)(qlen - s_mol - l_mol) : (int32_t)s_mol;
+        int32_t qe = is_rev ? (int32_t)(qlen - s_mol) : (int32_t)(s_mol + l_mol);
+        if (qs < 0) qs = 0;
+        if (qe > qlen) qe = qlen;
+        for (int32_t q = qs; q < qe; ++q) nfg_q[q] |= 0x04;
+    }
+
+    int emitted_from_read = 0;
+    for (int hi = 0; hi < n_hits; ++hi) {
+        if (ctx->max_mols_tile > 0 && (int)job->out_count >= ctx->max_mols_tile) break;
+        int32_t b_i = hits[hi].bin_idx;
+        if ((int)bin_cnt[b_i] >= ctx->max_per_locus) continue;
+        int32_t qs = hits[hi].q_start;
+
+        int has_n = 0, n_m6a = 0, n_at = 0, n_dyads = 0;
+        for (int i = 0; i < win_len; ++i) {
+            uint8_t bi_q = bidx[qs + i];
+            if (bi_q >= 4) { has_n = 1; break; }
+            if (bi_q == 0 || bi_q == 3) {
+                n_at += 1;
+                if (mod_q[qs + i] >= 128) n_m6a += 1;
+            }
+            if (nfg_q[qs + i] & 0x02) n_dyads += 1;
+        }
+        if (has_n || n_m6a < ctx->min_m6a || n_dyads < ctx->min_dyads) continue;
+
+        if (ensure_sm_buf(job, rec_bytes) != 0) { job->error = 1; break; }
+        uint8_t *dst = job->out_buf + job->out_count * rec_bytes;
+        FmolRecMeta meta;
+        memset(&meta, 0, sizeof(meta));
+        meta.coord    = hits[hi].r_start;
+        meta.m6a_rate = (n_at > 0) ? ((float)n_m6a / (float)n_at) : 0.0f;
+        meta.n_m6a    = (uint16_t)n_m6a;
+        meta.n_dyads  = (uint16_t)n_dyads;
+        meta.mapq     = (uint16_t)core->qual;
+        meta.hp       = hp_tag;
+        meta.is_rev   = (uint8_t)is_rev;
+        memcpy(dst, &meta, sizeof(FmolRecMeta));
+        memcpy(dst + sizeof(FmolRecMeta), bidx + qs, (size_t)win_len);
+        memcpy(dst + sizeof(FmolRecMeta) + win_len, mod_q + qs, (size_t)win_len);
+        memcpy(dst + sizeof(FmolRecMeta) + 2 * win_len, nfg_q + qs, (size_t)win_len);
+
+        job->out_count += 1;
+        bin_cnt[b_i] += 1;
+        emitted_from_read = 1;
+    }
+    if (emitted_from_read) job->reads_used += 1;
+}
+
 static void *sm_worker_main(void *arg) {
     SmWorkerArg *wa = (SmWorkerArg *)arg;
     SmExtractCtx *ctx = (SmExtractCtx *)wa->ctx;
@@ -978,11 +1260,8 @@ static void *sm_worker_main(void *arg) {
     int32_t *base_pos[4];
     for (int k = 0; k < 4; ++k) base_pos[k] = (int32_t *)malloc((size_t)scratch_cap * sizeof(int32_t));
 
-    const int win_len = ctx->win_len;
-    const int stride  = (ctx->stride_bp > 0) ? ctx->stride_bp : 2000;
-    const size_t rec_bytes = sizeof(FmolRecMeta) + (size_t)(3 * win_len);
-
-    SliceHit hits[256];
+    const int stride = (ctx->stride_bp > 0) ? ctx->stride_bp : 2000;
+    const size_t rec_bytes = sizeof(FmolRecMeta) + (size_t)(3 * ctx->win_len);
 
     if (open_ok) {
         while (1) {
@@ -990,288 +1269,22 @@ static void *sm_worker_main(void *arg) {
             if (j >= ctx->n_jobs) break;
 
             SmTileJob *job = &ctx->jobs[j];
-            const int64_t c0 = job->c0;
-            const int64_t c1 = job->c1;
-            const int64_t clen = c1 - c0;
+            const int64_t clen = job->c1 - job->c0;
             const int32_t n_bins = (int32_t)((clen + stride - 1) / stride);
             uint16_t *bin_cnt = (uint16_t *)calloc((size_t)n_bins, sizeof(uint16_t));
             if (!bin_cnt) { job->error = 1; continue; }
 
             for (int bi = 0; bi < ctx->n_bams; ++bi) {
                 if (tids[bi] < 0) continue;
-                hts_itr_t *itr = sam_itr_queryi(idxs[bi], tids[bi], c0, c1);
+                hts_itr_t *itr = sam_itr_queryi(idxs[bi], tids[bi], job->c0, job->c1);
                 if (!itr) continue;
-
                 while (sam_itr_next(fps[bi], itr, b) >= 0) {
                     job->reads_scanned += 1;
                     if (ctx->max_mols_tile > 0 && (int)job->out_count >= ctx->max_mols_tile) break;
-
-                    const bam1_core_t *core = &b->core;
-                    if ((core->flag & (BAM_FUNMAP | BAM_FSECONDARY | BAM_FSUPPLEMENTARY)) || core->qual < ctx->min_mapq) {
-                        continue;
-                    }
-                    const int32_t qlen = core->l_qseq;
-                    const uint32_t n_cig = core->n_cigar;
-                    if (qlen < win_len + 200 || n_cig == 0) continue;
-
-                    uint8_t hp_tag = 0;
-                    uint8_t *hp_aux = bam_aux_get(b, "HP");
-                    if (hp_aux) {
-                        int64_t hv = bam_aux2i(hp_aux);
-                        if (hv == 1 || hv == 2) hp_tag = (uint8_t)hv;
-                    }
-                    if (ctx->require_phased && hp_tag == 0) continue;
-
-                    /* 1. Fast CIGAR scan FIRST: find ungapped stride grid points still needing fibers!
-                     *    Skips MM/ML and ns/nl decoding completely when read covers no unfilled grid point! */
-                    int n_hits = 0;
-                    const uint32_t *cigar = bam_get_cigar(b);
-                    int32_t q_idx = 0;
-                    int64_t r_idx = core->pos;
-                    for (uint32_t ci = 0; ci < n_cig && n_hits < 256; ++ci) {
-                        const uint32_t op = bam_cigar_op(cigar[ci]);
-                        const int32_t  ln = (int32_t)bam_cigar_oplen(cigar[ci]);
-                        if (op == BAM_CMATCH || op == BAM_CEQUAL || op == BAM_CDIFF) {
-                            int64_t blk_s = r_idx;
-                            int64_t blk_e = r_idx + ln;
-                            if (blk_e > c0 && blk_s < c1 && ln >= win_len) {
-                                int64_t lo = (blk_s > c0) ? blk_s : c0;
-                                int64_t hi = (blk_e - win_len < c1 - win_len) ? (blk_e - win_len) : (c1 - win_len);
-                                if (lo <= hi) {
-                                    /* Align first grid point >= lo relative to c0 */
-                                    int64_t off = lo - c0;
-                                    int32_t b_i = (int32_t)((off + stride - 1) / stride);
-                                    int64_t g = c0 + (int64_t)b_i * stride;
-                                    while (g <= hi && b_i < n_bins && n_hits < 256) {
-                                        if ((int)bin_cnt[b_i] < ctx->max_per_locus) {
-                                            int32_t qs = q_idx + (int32_t)(g - blk_s);
-                                            /* Require >= 100 bp margin inside read for edge nucleosome calls */
-                                            if (qs >= 100 && qs + win_len <= qlen - 100) {
-                                                hits[n_hits].r_start = g;
-                                                hits[n_hits].q_start = qs;
-                                                hits[n_hits].bin_idx = b_i;
-                                                n_hits += 1;
-                                            }
-                                        }
-                                        b_i += 1;
-                                        g += stride;
-                                    }
-                                }
-                            }
-                            q_idx += ln;
-                            r_idx = blk_e;
-                        } else if (op == BAM_CINS || op == BAM_CSOFT_CLIP) {
-                            q_idx += ln;
-                        } else if (op == BAM_CDEL || op == BAM_CREF_SKIP) {
-                            r_idx += ln;
-                        }
-                        if (r_idx >= c1) break;
-                    }
-                    if (n_hits == 0) continue;
-
-                    /* Check MM/ML and ns/nl tags only for reads with candidate slices! */
-                    uint8_t *mm_aux = bam_aux_get(b, "MM");
-                    uint8_t *ml_aux = mm_aux ? bam_aux_get(b, "ML") : NULL;
-                    if (!mm_aux) {
-                        mm_aux = bam_aux_get(b, "Mm");
-                        ml_aux = mm_aux ? bam_aux_get(b, "Ml") : NULL;
-                    }
-                    if (!mm_aux) continue;
-                    const char *mm_str = bam_aux2Z(mm_aux);
-                    if (!mm_str || mm_str[0] == '\0') continue;
-
-                    uint8_t *ns_aux = bam_aux_get(b, "ns");
-                    uint8_t *nl_aux = bam_aux_get(b, "nl");
-                    if (!ns_aux || !nl_aux) continue;
-                    uint32_t n_ns = bam_auxB_len(ns_aux);
-                    uint32_t n_nl = bam_auxB_len(nl_aux);
-                    uint32_t n_nucs = (n_ns < n_nl) ? n_ns : n_nl;
-
-                    uint8_t *as_aux = bam_aux_get(b, "as");
-                    uint8_t *al_aux = bam_aux_get(b, "al");
-                    uint32_t n_msps = 0;
-                    if (as_aux && al_aux) {
-                        uint32_t n_as = bam_auxB_len(as_aux);
-                        uint32_t n_al = bam_auxB_len(al_aux);
-                        n_msps = (n_as < n_al) ? n_as : n_al;
-                    }
-
-                    const uint8_t *ml_arr = NULL;
-                    int32_t ml_len = 0;
-                    if (ml_aux && ml_aux[0] == 'B' && ml_aux[1] == 'C') {
-                        uint32_t ulen = 0;
-                        memcpy(&ulen, ml_aux + 2, sizeof(uint32_t));
-                        ml_len = (int32_t)ulen;
-                        ml_arr = ml_aux + 6;
-                    }
-
-                    if (qlen > scratch_cap) {
-                        int32_t nc = qlen * 2;
-                        if (nc < 65536) nc = 65536;
-                        bidx  = (uint8_t *)realloc(bidx, (size_t)nc);
-                        mod_q = (uint8_t *)realloc(mod_q, (size_t)nc);
-                        nfg_q = (uint8_t *)realloc(nfg_q, (size_t)nc);
-                        for (int k = 0; k < 4; ++k) {
-                            base_pos[k] = (int32_t *)realloc(base_pos[k], (size_t)nc * sizeof(int32_t));
-                        }
-                        scratch_cap = nc;
-                    }
-
-                    /* Decode 4-bit BAM nibbles + O(1) base_pos[0..3] */
-                    const uint8_t *bseq = bam_get_seq(b);
-                    int32_t n_bp[4] = {0, 0, 0, 0};
-                    int32_t pairs = qlen >> 1;
-                    for (int32_t jj = 0; jj < pairs; ++jj) {
-                        uint8_t byte = bseq[jj];
-                        int32_t qi = jj << 1;
-                        uint8_t b0 = BAM_NIB_TO_IDX[byte >> 4];
-                        uint8_t b1 = BAM_NIB_TO_IDX[byte & 0x0F];
-                        bidx[qi]     = b0;
-                        bidx[qi + 1] = b1;
-                        if (b0 < 4) base_pos[b0][n_bp[b0]++] = qi;
-                        if (b1 < 4) base_pos[b1][n_bp[b1]++] = qi + 1;
-                    }
-                    if (qlen & 1) {
-                        uint8_t bl = BAM_NIB_TO_IDX[bseq[pairs] >> 4];
-                        bidx[qlen - 1] = bl;
-                        if (bl < 4) base_pos[bl][n_bp[bl]++] = qlen - 1;
-                    }
-
-                    /* Populate per-query-base single-molecule mod_q[] and nfg_q[] */
-                    memset(mod_q, 0, (size_t)qlen);
-                    memset(nfg_q, 0, (size_t)qlen);
-
-                    const int is_rev = (core->flag & BAM_FREVERSE) ? 1 : 0;
-                    int32_t ml_pos = 0;
-                    const char *p = mm_str;
-                    while (*p != '\0') {
-                        while (*p == ';') ++p;
-                        if (*p == '\0') break;
-                        uint8_t mm_ch = (uint8_t)(*p++);
-                        if (*p != '+' && *p != '-') { while (*p && *p != ';') ++p; continue; }
-                        ++p;
-                        char mod_codes[16];
-                        int32_t n_codes = 0;
-                        if (*p >= '0' && *p <= '9') {
-                            while (*p >= '0' && *p <= '9') ++p;
-                            mod_codes[0] = '?'; n_codes = 1;
-                        } else {
-                            while (*p && *p != ',' && *p != ';' && *p != '.' && *p != '?') {
-                                if (n_codes < 16) mod_codes[n_codes++] = *p;
-                                ++p;
-                            }
-                        }
-                        if (*p == '.' || *p == '?') ++p;
-                        if (n_codes == 0) { while (*p && *p != ';') ++p; continue; }
-                        int32_t idx_a = -1, idx_m = -1;
-                        for (int32_t c = 0; c < n_codes; ++c) {
-                            if (mod_codes[c] == 'a') idx_a = c;
-                            else if (mod_codes[c] == 'm') idx_m = c;
-                        }
-                        uint8_t mm_idx = char_to_idx(mm_ch);
-                        int match_any = (mm_ch == 'N' || mm_ch == 'n');
-                        uint8_t target_idx = is_rev ? comp_idx(mm_idx) : mm_idx;
-                        const int32_t *t_arr = (!match_any && target_idx < 4) ? base_pos[target_idx] : NULL;
-                        const int32_t  t_len = (!match_any && target_idx < 4) ? n_bp[target_idx] : qlen;
-                        int32_t cur_k = is_rev ? (t_len - 1) : 0;
-                        const int32_t step = is_rev ? -1 : 1;
-
-                        while (*p == ',') {
-                            ++p;
-                            int32_t delta = 0;
-                            while (*p >= '0' && *p <= '9') { delta = delta * 10 + (*p - '0'); ++p; }
-                            if (idx_a < 0 && idx_m < 0) { ml_pos += n_codes; continue; }
-                            cur_k += step * delta;
-                            int32_t qp = -1;
-                            if (cur_k >= 0 && cur_k < t_len) {
-                                qp = match_any ? cur_k : t_arr[cur_k];
-                                cur_k += step;
-                            }
-                            if (qp >= 0) {
-                                uint8_t bi_q = bidx[qp];
-                                if (idx_a >= 0 && (bi_q == 0 || bi_q == 3)) {
-                                    int32_t mv = (ml_arr && (ml_pos + idx_a) < ml_len) ? (int32_t)ml_arr[ml_pos + idx_a] : 255;
-                                    if (mv >= ctx->m6a_ml_thresh) mod_q[qp] = 255;
-                                }
-                                if (idx_m >= 0 && (bi_q == 1 || bi_q == 2)) {
-                                    int32_t mv = (ml_arr && (ml_pos + idx_m) < ml_len) ? (int32_t)ml_arr[ml_pos + idx_m] : 255;
-                                    mod_q[qp] = (uint8_t)mv;
-                                }
-                            }
-                            ml_pos += n_codes;
-                        }
-                        while (*p && *p != ';') ++p;
-                        if (*p == ';') ++p;
-                    }
-
-                    /* Project strand-verified molecular ns/nl nucleosomes & dyads onto query coordinates */
-                    for (uint32_t ni = 0; ni < n_nucs; ++ni) {
-                        int64_t s_mol = bam_auxB2i(ns_aux, ni);
-                        int64_t l_mol = bam_auxB2i(nl_aux, ni);
-                        if (l_mol < 90 || l_mol > 220) continue;
-                        int32_t qs = is_rev ? (int32_t)(qlen - s_mol - l_mol) : (int32_t)s_mol;
-                        int32_t qe = is_rev ? (int32_t)(qlen - s_mol) : (int32_t)(s_mol + l_mol);
-                        if (qs < 0) qs = 0;
-                        if (qe > qlen) qe = qlen;
-                        if (qe <= qs) continue;
-                        for (int32_t q = qs; q < qe; ++q) nfg_q[q] |= 0x01;
-                        int32_t mid = (qs + qe) >> 1;
-                        if (mid >= 0 && mid < qlen) nfg_q[mid] |= 0x02;
-                    }
-
-                    /* Project strand-verified molecular as/al MSP accessible patches (bit 2) */
-                    for (uint32_t mi = 0; mi < n_msps; ++mi) {
-                        int64_t s_mol = bam_auxB2i(as_aux, mi);
-                        int64_t l_mol = bam_auxB2i(al_aux, mi);
-                        if (l_mol < 10) continue;
-                        int32_t qs = is_rev ? (int32_t)(qlen - s_mol - l_mol) : (int32_t)s_mol;
-                        int32_t qe = is_rev ? (int32_t)(qlen - s_mol) : (int32_t)(s_mol + l_mol);
-                        if (qs < 0) qs = 0;
-                        if (qe > qlen) qe = qlen;
-                        for (int32_t q = qs; q < qe; ++q) nfg_q[q] |= 0x04;
-                    }
-
-                    /* Emit each valid slice hit into the tile's packed .fmol buffer */
-                    int emitted_from_read = 0;
-                    for (int hi = 0; hi < n_hits; ++hi) {
-                        if (ctx->max_mols_tile > 0 && (int)job->out_count >= ctx->max_mols_tile) break;
-                        int32_t b_i = hits[hi].bin_idx;
-                        if ((int)bin_cnt[b_i] >= ctx->max_per_locus) continue;
-                        int32_t qs = hits[hi].q_start;
-
-                        int has_n = 0, n_m6a = 0, n_at = 0, n_dyads = 0;
-                        for (int i = 0; i < win_len; ++i) {
-                            uint8_t bi_q = bidx[qs + i];
-                            if (bi_q >= 4) { has_n = 1; break; }
-                            if (bi_q == 0 || bi_q == 3) {
-                                n_at += 1;
-                                if (mod_q[qs + i] >= 128) n_m6a += 1;
-                            }
-                            if (nfg_q[qs + i] & 0x02) n_dyads += 1;
-                        }
-                        if (has_n || n_m6a < ctx->min_m6a || n_dyads < ctx->min_dyads) continue;
-
-                        if (ensure_sm_buf(job, rec_bytes) != 0) { job->error = 1; break; }
-                        uint8_t *dst = job->out_buf + job->out_count * rec_bytes;
-                        FmolRecMeta meta;
-                        memset(&meta, 0, sizeof(meta));
-                        meta.coord    = hits[hi].r_start;
-                        meta.m6a_rate = (n_at > 0) ? ((float)n_m6a / (float)n_at) : 0.0f;
-                        meta.n_m6a    = (uint16_t)n_m6a;
-                        meta.n_dyads  = (uint16_t)n_dyads;
-                        meta.mapq     = (uint16_t)core->qual;
-                        meta.hp       = hp_tag;
-                        meta.is_rev   = (uint8_t)is_rev;
-                        memcpy(dst, &meta, sizeof(FmolRecMeta));
-                        memcpy(dst + sizeof(FmolRecMeta), bidx + qs, (size_t)win_len);
-                        memcpy(dst + sizeof(FmolRecMeta) + win_len, mod_q + qs, (size_t)win_len);
-                        memcpy(dst + sizeof(FmolRecMeta) + 2 * win_len, nfg_q + qs, (size_t)win_len);
-
-                        job->out_count += 1;
-                        bin_cnt[b_i] += 1;
-                        emitted_from_read = 1;
-                    }
-                    if (emitted_from_read) job->reads_used += 1;
+                    process_bam_record_sm(
+                        b, ctx, job, bin_cnt, n_bins, rec_bytes,
+                        &bidx, &mod_q, &nfg_q, base_pos, &scratch_cap
+                    );
                 }
                 hts_itr_destroy(itr);
             }
@@ -1385,7 +1398,7 @@ int extract_single_molecules_to_fmol_c(
         hdr.version      = 1;
         hdr.win_len      = (uint32_t)win_len;
         hdr.record_bytes = (uint32_t)rec_bytes;
-        hdr.flags        = 1; /* includes bit2 MSP flags */
+        hdr.flags        = 1;
         hdr.n_records    = total_mols;
         if (fwrite(&hdr, sizeof(hdr), 1, ofp) != 1) any_err = 1;
         for (int j = 0; j < n_jobs && !any_err; ++j) {
@@ -1407,3 +1420,370 @@ int extract_single_molecules_to_fmol_c(
     return out_summary->status;
 }
 
+/* ============================================================================
+ * SINGLE-PASS FUSED EXTRACTOR: 1 BGZF BAM PASS -> BOTH `.fseq` AND `.fmol`!
+ * Halves disk I/O & BGZF decompression on 1000x whole-genome Fiber-seq BAMs.
+ * ============================================================================ */
+
+typedef struct {
+    ExtractCtx   *fseq_ctx;
+    SmExtractCtx *sm_ctx;
+    atomic_int    next_job;
+    int           n_jobs;
+} FusedExtractCtx;
+
+typedef struct {
+    FusedExtractCtx *ctx;
+    int tid;
+} FusedWorkerArg;
+
+static void *fused_worker_main(void *arg) {
+    FusedWorkerArg  *wa   = (FusedWorkerArg *)arg;
+    FusedExtractCtx *fctx = wa->ctx;
+    ExtractCtx      *ectx = fctx->fseq_ctx;
+    SmExtractCtx    *sctx = fctx->sm_ctx;
+
+    samFile   **fps  = (samFile **)calloc((size_t)ectx->n_bams, sizeof(samFile *));
+    bam_hdr_t **hdrs = (bam_hdr_t **)calloc((size_t)ectx->n_bams, sizeof(bam_hdr_t *));
+    hts_idx_t **idxs = (hts_idx_t **)calloc((size_t)ectx->n_bams, sizeof(hts_idx_t *));
+    int       *tids  = (int *)calloc((size_t)ectx->n_bams, sizeof(int));
+
+    int open_ok = 1;
+    for (int bi = 0; bi < ectx->n_bams; ++bi) {
+        fps[bi] = sam_open(ectx->bam_paths[bi], "r");
+        if (!fps[bi]) { open_ok = 0; break; }
+        if (ectx->bgzf_threads > 1) hts_set_threads(fps[bi], ectx->bgzf_threads);
+        hdrs[bi] = sam_hdr_read(fps[bi]);
+        idxs[bi] = sam_index_load(fps[bi], ectx->bam_paths[bi]);
+        if (!hdrs[bi] || !idxs[bi]) { open_ok = 0; break; }
+        tids[bi] = bam_name2id(hdrs[bi], ectx->chrom);
+    }
+
+    bam1_t *b = bam_init1();
+    int32_t fseq_cap = 65536;
+    int32_t *q_to_r = (int32_t *)malloc((size_t)fseq_cap * sizeof(int32_t));
+    uint8_t *bidx_f = (uint8_t *)malloc((size_t)fseq_cap);
+    int32_t *bp_f[4];
+    for (int k = 0; k < 4; ++k) bp_f[k] = (int32_t *)malloc((size_t)fseq_cap * sizeof(int32_t));
+
+    int32_t sm_cap = 65536;
+    uint8_t *bidx_s = (uint8_t *)malloc((size_t)sm_cap);
+    uint8_t *mod_q  = (uint8_t *)malloc((size_t)sm_cap);
+    uint8_t *nfg_q  = (uint8_t *)malloc((size_t)sm_cap);
+    int32_t *bp_s[4];
+    for (int k = 0; k < 4; ++k) bp_s[k] = (int32_t *)malloc((size_t)sm_cap * sizeof(int32_t));
+
+    int64_t max_clen = 0;
+    for (int j = 0; j < fctx->n_jobs; ++j) {
+        int64_t cl = ectx->jobs[j].c1 - ectx->jobs[j].c0;
+        if (cl > max_clen) max_clen = cl;
+    }
+
+    uint32_t *base_cnt[2] = {NULL, NULL}, *cov_hp[2] = {NULL, NULL};
+    uint32_t *ma_hp[2] = {NULL, NULL}, *toma_hp[2] = {NULL, NULL};
+    float    *mc_sum[2] = {NULL, NULL}, *gomc_sum[2] = {NULL, NULL};
+    uint32_t *mc_obs[2] = {NULL, NULL}, *gomc_obs[2] = {NULL, NULL};
+
+    const int sm_stride = (sctx->stride_bp > 0) ? sctx->stride_bp : 2000;
+    const size_t sm_rec_bytes = sizeof(FmolRecMeta) + (size_t)(3 * sctx->win_len);
+
+    if (open_ok && max_clen > 0) {
+        for (int h = 0; h < 2; ++h) {
+            base_cnt[h] = (uint32_t *)malloc((size_t)(4 * max_clen) * sizeof(uint32_t));
+            cov_hp[h]   = (uint32_t *)malloc((size_t)max_clen * sizeof(uint32_t));
+            ma_hp[h]    = (uint32_t *)malloc((size_t)max_clen * sizeof(uint32_t));
+            toma_hp[h]  = (uint32_t *)malloc((size_t)max_clen * sizeof(uint32_t));
+            mc_sum[h]   = (float *)malloc((size_t)max_clen * sizeof(float));
+            mc_obs[h]   = (uint32_t *)malloc((size_t)max_clen * sizeof(uint32_t));
+            gomc_sum[h] = (float *)malloc((size_t)max_clen * sizeof(float));
+            gomc_obs[h] = (uint32_t *)malloc((size_t)max_clen * sizeof(uint32_t));
+        }
+
+        while (1) {
+            int j = atomic_fetch_add(&fctx->next_job, 1);
+            if (j >= fctx->n_jobs) break;
+
+            TileJob   *ejob = &ectx->jobs[j];
+            SmTileJob *sjob = &sctx->jobs[j];
+            const int64_t clen = ejob->c1 - ejob->c0;
+            const int do_fseq = (
+                !ectx->cand_sites || ectx->n_cand_sites == 0 ||
+                lower_bound_i64(ectx->cand_sites, ectx->n_cand_sites, ejob->c1) >
+                lower_bound_i64(ectx->cand_sites, ectx->n_cand_sites, ejob->c0)
+            );
+
+            if (do_fseq) {
+                for (int h = 0; h < 2; ++h) {
+                    memset(base_cnt[h], 0, (size_t)(4 * clen) * sizeof(uint32_t));
+                    memset(cov_hp[h],   0, (size_t)clen * sizeof(uint32_t));
+                    memset(ma_hp[h],    0, (size_t)clen * sizeof(uint32_t));
+                    memset(toma_hp[h],  0, (size_t)clen * sizeof(uint32_t));
+                    memset(mc_sum[h],   0, (size_t)clen * sizeof(float));
+                    memset(mc_obs[h],   0, (size_t)clen * sizeof(uint32_t));
+                    memset(gomc_sum[h], 0, (size_t)clen * sizeof(float));
+                    memset(gomc_obs[h], 0, (size_t)clen * sizeof(uint32_t));
+                }
+            }
+
+            const int32_t n_bins = (int32_t)((clen + sm_stride - 1) / sm_stride);
+            uint16_t *bin_cnt = (uint16_t *)calloc((size_t)n_bins, sizeof(uint16_t));
+            if (!bin_cnt) { sjob->error = 1; continue; }
+
+            /* SINGLE BGZF DECOMPRESSION PASS FOR BOTH .fseq AND .fmol! */
+            for (int bi = 0; bi < ectx->n_bams; ++bi) {
+                if (tids[bi] < 0) continue;
+                hts_itr_t *itr = sam_itr_queryi(idxs[bi], tids[bi], ejob->c0, ejob->c1);
+                if (!itr) continue;
+                while (sam_itr_next(fps[bi], itr, b) >= 0) {
+                    ejob->reads_scanned += 1;
+                    sjob->reads_scanned += 1;
+                    if (do_fseq) {
+                        process_bam_record(
+                            b, ejob->c0, ejob->c1,
+                            ectx->m6a_ml_thresh, ectx->min_mapq,
+                            &q_to_r, &bidx_f, bp_f, &fseq_cap,
+                            base_cnt, cov_hp, ma_hp, toma_hp,
+                            mc_sum, mc_obs, gomc_sum, gomc_obs,
+                            &ejob->reads_used, &ejob->mod_calls
+                        );
+                    }
+                    process_bam_record_sm(
+                        b, sctx, sjob, bin_cnt, n_bins, sm_rec_bytes,
+                        &bidx_s, &mod_q, &nfg_q, bp_s, &sm_cap
+                    );
+                }
+                hts_itr_destroy(itr);
+            }
+            free(bin_cnt);
+
+            if (do_fseq) {
+                extract_snps_from_tile(
+                    ectx, ejob, base_cnt, cov_hp, ma_hp, toma_hp,
+                    mc_sum, mc_obs, gomc_sum, gomc_obs
+                );
+            }
+        }
+    }
+
+    for (int h = 0; h < 2; ++h) {
+        free(base_cnt[h]); free(cov_hp[h]); free(ma_hp[h]); free(toma_hp[h]);
+        free(mc_sum[h]); free(mc_obs[h]); free(gomc_sum[h]); free(gomc_obs[h]);
+    }
+    for (int k = 0; k < 4; ++k) { free(bp_f[k]); free(bp_s[k]); }
+    free(q_to_r); free(bidx_f);
+    free(bidx_s); free(mod_q); free(nfg_q);
+    bam_destroy1(b);
+    for (int bi = 0; bi < ectx->n_bams; ++bi) {
+        if (idxs[bi]) hts_idx_destroy(idxs[bi]);
+        if (hdrs[bi]) bam_hdr_destroy(hdrs[bi]);
+        if (fps[bi])  sam_close(fps[bi]);
+    }
+    free(fps); free(hdrs); free(idxs); free(tids);
+    return NULL;
+}
+
+int extract_region_fused_c(
+    const char *const *bam_paths,
+    int32_t n_bams,
+    const char *chrom,
+    int64_t reg_start,
+    int64_t reg_end,
+    int64_t chunk_bp,
+    int32_t n_threads,
+    int32_t bgzf_threads,
+    /* fseq params */
+    int32_t win_len,
+    int32_t contrast_len,
+    int32_t min_hp_cov,
+    double  min_purity,
+    double  min_acc,
+    int32_t max_diffs_contrast,
+    int32_t min_spacing,
+    int32_t m6a_ml_thresh,
+    int32_t min_mapq,
+    int32_t max_snps_tile,
+    const int64_t *cand_sites,
+    int64_t n_cand_sites,
+    const char *out_fseq_path,
+    /* fmol params */
+    int32_t sm_win_len,
+    int32_t sm_stride_bp,
+    int32_t sm_max_per_locus,
+    int32_t sm_min_m6a,
+    int32_t sm_min_dyads,
+    int32_t sm_require_phased,
+    int32_t sm_max_mols_tile,
+    const char *out_fmol_path,
+    ExtractSummary *out_fseq_summary,
+    ExtractSummary *out_fmol_summary
+) {
+    memset(out_fseq_summary, 0, sizeof(ExtractSummary));
+    memset(out_fmol_summary, 0, sizeof(ExtractSummary));
+    if (n_bams <= 0 || reg_end <= reg_start || chunk_bp <= 0) {
+        out_fseq_summary->status = -1;
+        out_fmol_summary->status = -1;
+        return -1;
+    }
+    if (n_threads < 1) n_threads = 1;
+
+    int max_jobs = (int)((reg_end - reg_start + chunk_bp - 1) / chunk_bp);
+    TileJob   *ejobs = (TileJob *)calloc((size_t)max_jobs, sizeof(TileJob));
+    SmTileJob *sjobs = (SmTileJob *)calloc((size_t)max_jobs, sizeof(SmTileJob));
+    if (!ejobs || !sjobs) {
+        free(ejobs); free(sjobs);
+        out_fseq_summary->status = -2;
+        out_fmol_summary->status = -2;
+        return -2;
+    }
+
+    int n_jobs = 0;
+    for (int64_t c0 = reg_start; c0 < reg_end; c0 += chunk_bp) {
+        int64_t c1 = (c0 + chunk_bp < reg_end) ? (c0 + chunk_bp) : reg_end;
+        ejobs[n_jobs].c0 = c0;
+        ejobs[n_jobs].c1 = c1;
+        sjobs[n_jobs].c0 = c0;
+        sjobs[n_jobs].c1 = c1;
+        n_jobs += 1;
+    }
+
+    ExtractCtx ectx;
+    memset(&ectx, 0, sizeof(ectx));
+    ectx.bam_paths          = bam_paths;
+    ectx.n_bams             = n_bams;
+    ectx.chrom              = chrom;
+    ectx.win_len            = win_len;
+    ectx.contrast_len       = contrast_len;
+    ectx.min_hp_cov         = min_hp_cov;
+    ectx.min_purity         = min_purity;
+    ectx.min_acc            = min_acc;
+    ectx.max_diffs_contrast = max_diffs_contrast;
+    ectx.min_spacing        = min_spacing;
+    ectx.m6a_ml_thresh      = m6a_ml_thresh;
+    ectx.min_mapq           = min_mapq;
+    ectx.max_snps_tile      = max_snps_tile;
+    ectx.bgzf_threads       = bgzf_threads;
+    ectx.cand_sites         = cand_sites;
+    ectx.n_cand_sites       = n_cand_sites;
+    ectx.jobs               = ejobs;
+    ectx.n_jobs             = n_jobs;
+
+    SmExtractCtx sctx;
+    memset(&sctx, 0, sizeof(sctx));
+    sctx.bam_paths      = bam_paths;
+    sctx.n_bams         = n_bams;
+    sctx.chrom          = chrom;
+    sctx.win_len        = sm_win_len;
+    sctx.stride_bp      = sm_stride_bp;
+    sctx.max_per_locus  = sm_max_per_locus;
+    sctx.min_m6a        = sm_min_m6a;
+    sctx.min_dyads      = sm_min_dyads;
+    sctx.m6a_ml_thresh  = m6a_ml_thresh;
+    sctx.min_mapq       = min_mapq;
+    sctx.require_phased = sm_require_phased;
+    sctx.max_mols_tile  = sm_max_mols_tile;
+    sctx.bgzf_threads   = bgzf_threads;
+    sctx.jobs           = sjobs;
+    sctx.n_jobs         = n_jobs;
+
+    FusedExtractCtx fctx;
+    fctx.fseq_ctx = &ectx;
+    fctx.sm_ctx   = &sctx;
+    fctx.n_jobs   = n_jobs;
+    atomic_init(&fctx.next_job, 0);
+
+    int actual_threads = (n_threads < n_jobs) ? n_threads : n_jobs;
+    if (actual_threads < 1) actual_threads = 1;
+    pthread_t      *ths  = (pthread_t *)calloc((size_t)actual_threads, sizeof(pthread_t));
+    FusedWorkerArg *args = (FusedWorkerArg *)calloc((size_t)actual_threads, sizeof(FusedWorkerArg));
+    for (int t = 0; t < actual_threads; ++t) {
+        args[t].ctx = &fctx;
+        args[t].tid = t;
+        pthread_create(&ths[t], NULL, fused_worker_main, &args[t]);
+    }
+    for (int t = 0; t < actual_threads; ++t) pthread_join(ths[t], NULL);
+    free(ths);
+    free(args);
+
+    /* Write .fseq */
+    const size_t fseq_rec_bytes = sizeof(FseqRecMeta) + (size_t)(4 * win_len);
+    uint64_t total_snps = 0;
+    int fseq_err = 0;
+    for (int j = 0; j < n_jobs; ++j) {
+        total_snps += (uint64_t)ejobs[j].out_count;
+        out_fseq_summary->reads_scanned += ejobs[j].reads_scanned;
+        out_fseq_summary->reads_used    += ejobs[j].reads_used;
+        out_fseq_summary->mod_calls     += ejobs[j].mod_calls;
+        if (ejobs[j].error) fseq_err = 1;
+    }
+    FILE *fp_e = fopen(out_fseq_path, "wb");
+    if (!fp_e) {
+        fseq_err = 1;
+    } else {
+        FseqFileHeader hdr;
+        memset(&hdr, 0, sizeof(hdr));
+        memcpy(hdr.magic, "FSEQ0001", 8);
+        hdr.version      = 1;
+        hdr.win_len      = (uint32_t)win_len;
+        hdr.contrast_len = (uint32_t)contrast_len;
+        hdr.record_bytes = (uint32_t)fseq_rec_bytes;
+        hdr.n_records    = total_snps;
+        if (fwrite(&hdr, sizeof(hdr), 1, fp_e) != 1) fseq_err = 1;
+        for (int j = 0; j < n_jobs && !fseq_err; ++j) {
+            if (ejobs[j].out_count > 0) {
+                if (fwrite(ejobs[j].out_buf, fseq_rec_bytes, ejobs[j].out_count, fp_e) != ejobs[j].out_count) {
+                    fseq_err = 1;
+                }
+            }
+        }
+        fclose(fp_e);
+    }
+
+    /* Write .fmol */
+    const size_t sm_rec_bytes = sizeof(FmolRecMeta) + (size_t)(3 * sm_win_len);
+    uint64_t total_mols = 0;
+    int sm_err = 0;
+    for (int j = 0; j < n_jobs; ++j) {
+        total_mols += (uint64_t)sjobs[j].out_count;
+        out_fmol_summary->reads_scanned += sjobs[j].reads_scanned;
+        out_fmol_summary->reads_used    += sjobs[j].reads_used;
+        if (sjobs[j].error) sm_err = 1;
+    }
+    FILE *fp_s = fopen(out_fmol_path, "wb");
+    if (!fp_s) {
+        sm_err = 1;
+    } else {
+        FmolFileHeader hdr;
+        memset(&hdr, 0, sizeof(hdr));
+        memcpy(hdr.magic, "FMOL0001", 8);
+        hdr.version      = 1;
+        hdr.win_len      = (uint32_t)sm_win_len;
+        hdr.record_bytes = (uint32_t)sm_rec_bytes;
+        hdr.flags        = 1;
+        hdr.n_records    = total_mols;
+        if (fwrite(&hdr, sizeof(hdr), 1, fp_s) != 1) sm_err = 1;
+        for (int j = 0; j < n_jobs && !sm_err; ++j) {
+            if (sjobs[j].out_count > 0) {
+                if (fwrite(sjobs[j].out_buf, sm_rec_bytes, sjobs[j].out_count, fp_s) != sjobs[j].out_count) {
+                    sm_err = 1;
+                }
+            }
+        }
+        fclose(fp_s);
+    }
+
+    for (int j = 0; j < n_jobs; ++j) {
+        free(ejobs[j].out_buf);
+        free(sjobs[j].out_buf);
+    }
+    free(ejobs);
+    free(sjobs);
+
+    out_fseq_summary->n_snps  = (int64_t)total_snps;
+    out_fseq_summary->n_tiles = n_jobs;
+    out_fseq_summary->status  = fseq_err ? -3 : 0;
+
+    out_fmol_summary->n_snps  = (int64_t)total_mols;
+    out_fmol_summary->n_tiles = n_jobs;
+    out_fmol_summary->status  = sm_err ? -3 : 0;
+    return (fseq_err || sm_err) ? -3 : 0;
+}

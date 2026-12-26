@@ -320,48 +320,43 @@ class FiberSeqReadoutHead(nn.Module):
     ) -> torch.Tensor:
         """Return [B, 4, L] logits for [mA, TomA, mC, GomC]."""
         tf_tot = O_tf.mean(dim=1, keepdim=True)  # [B, 1, L], strictly RC-invariant!
-        k_patch_m6a = self._even_kernel(self.raw_patch_m6a)
-        k_patch_m5c = self._even_kernel(self.raw_patch_m5c)
 
-        # m6A: [mA, TomA]
-        m6a_logits = (
-            self.b_m6a
-            + F.conv1d(x_seq, self._pair_seq4(self.W_m6a_seq_fwd), padding=self.seq_hw)
-            - F.conv1d(O_tf, self._pair_c10(self.P_m6a_tf_fwd), padding=self.probe_hw)
-            + F.conv1d(tf_tot, k_patch_m6a, padding=self.patch_hw)
-        )
-        # 5mC: [mC, GomC]
-        m5c_logits = (
-            self.b_m5c
-            + F.conv1d(x_seq, self._pair_seq4(self.W_m5c_seq_fwd), padding=self.seq_hw)
-            - F.conv1d(O_tf, self._pair_c10(self.P_m5c_tf_fwd), padding=self.probe_hw)
-            + F.conv1d(tf_tot, k_patch_m5c, padding=self.patch_hw)
+        # Fused 4-channel [mA, TomA, mC, GomC] sequence, TF steric probe, and symmetric patch convs.
+        b4 = torch.stack([self.b_m6a, self.b_m6a, self.b_m5c, self.b_m5c])
+        W_seq4 = torch.cat([self._pair_seq4(self.W_m6a_seq_fwd), self._pair_seq4(self.W_m5c_seq_fwd)], dim=0)
+        P_tf4 = torch.cat([self._pair_c10(self.P_m6a_tf_fwd), self._pair_c10(self.P_m5c_tf_fwd)], dim=0)
+        K_pat2 = torch.cat([self._even_kernel(self.raw_patch_m6a), self._even_kernel(self.raw_patch_m5c)], dim=0)
+
+        logits = (
+            F.conv1d(x_seq, W_seq4, bias=b4, padding=self.seq_hw)
+            - F.conv1d(O_tf, P_tf4, padding=self.probe_hw)
+            + F.conv1d(tf_tot, K_pat2, padding=self.patch_hw).repeat_interleave(2, dim=1)
         )
 
         # Signed per-TF activator (+) / repressor (-) chromatin opening field (strictly RC-equivariant!)
         if self.use_signed_tf_open and p_tf is not None and self.w_tf_open_m6a is not None:
             K = self.n_tfs
             p_sym = p_tf[:, :K, :] + p_tf[:, K:, :]  # [B, K, L], RC(p_sym) == p_sym.flip(2)
-            drive_m6a = torch.einsum("bkl,k->bl", p_sym, self.w_tf_open_m6a).unsqueeze(1)
-            drive_m5c = torch.einsum("bkl,k->bl", p_sym, self.w_tf_open_m5c).unsqueeze(1)
-            m6a_logits = m6a_logits + F.conv1d(
-                drive_m6a, self._even_kernel(self.raw_signed_patch_m6a), padding=self.patch_hw
-            )
-            m5c_logits = m5c_logits + F.conv1d(
-                drive_m5c, self._even_kernel(self.raw_signed_patch_m5c), padding=self.patch_hw
-            )
+            W_open = torch.stack([self.w_tf_open_m6a, self.w_tf_open_m5c], dim=0)  # [2, K]
+            drive2 = torch.einsum("bkl,ck->bcl", p_sym, W_open)  # [B, 2, L]
+            K_sig2 = torch.cat(
+                [self._even_kernel(self.raw_signed_patch_m6a), self._even_kernel(self.raw_signed_patch_m5c)],
+                dim=0,
+            )  # [2, 1, 2*hw+1]
+            sig2 = F.conv1d(drive2, K_sig2, padding=self.patch_hw, groups=2)
+            logits = logits + sig2.repeat_interleave(2, dim=1)
 
         if self.use_nucleosome and O_nuc is not None and self.P_m6a_nuc_fwd is not None:
             p_nuc_m6a = F.softplus(self.P_m6a_nuc_fwd) if self.enforce_nuc_blocking else self.P_m6a_nuc_fwd
-            m6a_logits = m6a_logits - F.conv1d(O_nuc, self._pair_c10(p_nuc_m6a), padding=self.probe_hw)
-            m5c_logits = m5c_logits - F.conv1d(O_nuc, self._pair_c10(self.P_m5c_nuc_fwd), padding=self.probe_hw)
+            P_nuc4 = torch.cat([self._pair_c10(p_nuc_m6a), self._pair_c10(self.P_m5c_nuc_fwd)], dim=0)
+            logits = logits - F.conv1d(O_nuc, P_nuc4, padding=self.probe_hw)
             if cov_nuc is not None and self.raw_cov_m6a is not None:
                 c1 = cov_nuc.unsqueeze(1)  # [B, 1, L]
                 cov_k_m6a = F.softplus(self.raw_cov_m6a) if self.enforce_nuc_blocking else self.raw_cov_m6a
-                m6a_logits = m6a_logits - F.conv1d(c1, self._even_kernel(cov_k_m6a), padding=self.cov_hw)
-                m5c_logits = m5c_logits - F.conv1d(c1, self._even_kernel(self.raw_cov_m5c), padding=self.cov_hw)
+                K_cov2 = torch.cat([self._even_kernel(cov_k_m6a), self._even_kernel(self.raw_cov_m5c)], dim=0)
+                logits = logits - F.conv1d(c1, K_cov2, padding=self.cov_hw).repeat_interleave(2, dim=1)
 
-        return torch.cat([m6a_logits, m5c_logits], dim=1)  # [B, 4, L]
+        return logits  # [B, 4, L]
 
 
 class FiberSeq3DModel(nn.Module):
@@ -471,18 +466,31 @@ class FiberSeq3DModel(nn.Module):
         a_seq_precomp: torch.Tensor | None = None,
     ) -> torch.Tensor:
         """Return [B, 2K, L] standardized affinities (+ optional PWM delta + ADMC3 dinuc + 5mC Δ-affinity)."""
+        has_5mc = self.input_mode == "5base" and self.W_5mc_fwd is not None and x_5mc is not None
         if a_seq_precomp is not None:
             a = a_seq_precomp
+            if self.train_pwm_delta and self.W_pwm_delta_fwd is not None:
+                W_d = torch.cat([self.W_pwm_delta_fwd, self.W_pwm_delta_fwd.flip(1).flip(2)], dim=0)
+                a = a + F.conv1d(x_seq.to(dtype=W_d.dtype), W_d, padding=self.pwm_pad)
+            if has_5mc:
+                W_5mc = torch.cat([self.W_5mc_fwd, self.W_5mc_fwd.flip(1).flip(2)], dim=0)
+                a = a + F.conv1d(x_5mc.to(dtype=W_5mc.dtype), W_5mc, padding=self.pwm_pad)
         else:
-            raw = F.conv1d(x_seq.to(dtype=self.W_pwm.dtype), self.W_pwm, padding=self.pwm_pad)
-            m2 = torch.cat([self.pwm_means, self.pwm_means])[None, :, None]
-            s2 = torch.cat([self.pwm_stds, self.pwm_stds])[None, :, None]
-            a = (raw - m2) / s2 - self.pwm_shift
-
-        if self.train_pwm_delta and self.W_pwm_delta_fwd is not None:
-            W_d_rev = self.W_pwm_delta_fwd.flip(1).flip(2)
-            W_d = torch.cat([self.W_pwm_delta_fwd, W_d_rev], dim=0)
-            a = a + F.conv1d(x_seq.to(dtype=W_d.dtype), W_d, padding=self.pwm_pad)
+            # Fold (raw - m2)/s2 - pwm_shift (+ W_pwm_delta + W_5mc) into one 80-KB kernel -> ONE conv1d!
+            m2 = torch.cat([self.pwm_means, self.pwm_means])
+            s2 = torch.cat([self.pwm_stds, self.pwm_stds])
+            W_eff = self.W_pwm / s2[:, None, None]
+            b_eff = -m2 / s2 - self.pwm_shift
+            if self.train_pwm_delta and self.W_pwm_delta_fwd is not None:
+                W_d = torch.cat([self.W_pwm_delta_fwd, self.W_pwm_delta_fwd.flip(1).flip(2)], dim=0)
+                W_eff = W_eff + W_d
+            if has_5mc:
+                W_5mc = torch.cat([self.W_5mc_fwd, self.W_5mc_fwd.flip(1).flip(2)], dim=0)
+                x_cat = torch.cat([x_seq.to(dtype=W_eff.dtype), x_5mc.to(dtype=W_eff.dtype)], dim=1)
+                W_cat = torch.cat([W_eff, W_5mc.to(dtype=W_eff.dtype)], dim=1)
+                a = F.conv1d(x_cat, W_cat, bias=b_eff, padding=self.pwm_pad)
+            else:
+                a = F.conv1d(x_seq.to(dtype=W_eff.dtype), W_eff, bias=b_eff, padding=self.pwm_pad)
 
         if self.use_dinuc and self.W_dinuc_fwd is not None:
             x_di = seq4_to_dinuc16(x_seq.to(dtype=self.W_dinuc_fwd.dtype))  # [B, 16, L-1]
@@ -490,11 +498,6 @@ class FiberSeq3DModel(nn.Module):
             W_di_rev = self.W_dinuc_fwd.index_select(1, self.rc_perm_16).flip(2)
             W_di = torch.cat([self.W_dinuc_fwd, W_di_rev], dim=0)  # [2K, 16, pwm_len - 1]
             a = a + F.conv1d(x_di_pad, W_di)
-
-        if self.input_mode == "5base" and self.W_5mc_fwd is not None and x_5mc is not None:
-            W_5mc_rev = self.W_5mc_fwd.flip(1).flip(2)
-            W_5mc = torch.cat([self.W_5mc_fwd, W_5mc_rev], dim=0)  # [2K, 2, W_pwm]
-            a = a + F.conv1d(x_5mc.to(dtype=W_5mc.dtype), W_5mc, padding=self.pwm_pad)
         return a
 
     @torch.no_grad()
@@ -525,6 +528,7 @@ class FiberSeq3DModel(nn.Module):
         nuc_seq_feats=None,
         f_5mc: torch.Tensor | None = None,
         log_w_nuc_override: torch.Tensor | None = None,
+        dyad_norm: float | None = None,
         return_details: bool = False,
     ):
         a = self.scan_affinities(x_seq, x_5mc=x_5mc, a_seq_precomp=a_seq_precomp)
@@ -535,6 +539,7 @@ class FiberSeq3DModel(nn.Module):
             x_5mc=x_5mc,
             f_5mc=f_5mc,
             log_w_nuc_override=log_w_nuc_override,
+            dyad_norm=dyad_norm,
             return_nuc_info=True,
             skip_scalar_readout=True,
         )
