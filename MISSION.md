@@ -17,6 +17,9 @@ Within `TFin3D`, that mission reduces to a concrete structural-modelling target:
 
 For the broader experimental-science rationale behind wide predictive modelling versus narrow concept extraction, see [`jutaipal/reasoning_helper/THEORY_OF_EXPERIMENTAL_SCIENCE.md`](https://github.com/jutaipal/reasoning_helper/blob/main/THEORY_OF_EXPERIMENTAL_SCIENCE.md).
 
+### Theory and practice together
+**Principled solutions push through the fog of war.** Pure biophysical theory without empirical testing drifts into rigid over-abstraction; pure empirical fitting without physical structure wastes samples and fails out-of-distribution. Combine 3D structural and thermodynamic principles with ruthless empirical testing on held-out complexes, SELEX, and downstream expression—keeping every principle that improves prediction and replacing any that does not.
+
 ---
 
 ## 2. Nothing Is Sacred (Explicit Authorisation to Future Models)
