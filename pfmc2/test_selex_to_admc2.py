@@ -141,6 +141,86 @@ class TestSelexToAdmc2(unittest.TestCase):
         np.testing.assert_allclose(res_fr['pfm_probs'].sum(axis=0), 1.0, atol=1e-6)
         self.assertEqual(''.join('ACGT'[i] for i in np.argmax(res_fr['pfm_probs'], axis=0)), 'AGGAAG')
 
+    def test_probound_fastread_40n_high_ic_palindrome_no_drift(self):
+        """Regression test: 40N high-IC palindromic motif (CEBPB-like) must not drift or clip log_ns."""
+        from selex_to_admc2 import refine_selex_energy_fastread
+
+        rng = np.random.default_rng(42)
+        cons = np.array([0, 3, 3, 2, 1, 2, 1, 0, 0, 3])  # ATTGCGCAAT
+        W, L = 10, 40
+        true_eps = np.full((4, W), -2.5, dtype=np.float64)
+        for j, b in enumerate(cons):
+            true_eps[b, j] = 0.0
+        c1 = rng.integers(0, 4, size=(2000, L), dtype=np.uint8)
+        c4 = rng.integers(0, 4, size=(2000, L), dtype=np.uint8)
+        for arr, frac, mut_p in ((c1, 200, 0.15), (c4, 1700, 0.08)):
+            for i in range(frac):
+                p = int(rng.integers(0, L - W + 1))
+                site = cons.copy()
+                for j in range(W):
+                    if rng.random() < mut_p:
+                        site[j] = int(rng.integers(0, 4))
+                arr[i, p:p + W] = site
+        init_counts = np.exp(true_eps * 0.8) * 1000.0
+        res = refine_selex_energy_fastread(
+            [(1, c1), (4, c4)], init_counts, active_dinuc_steps=[2, 4, 6],
+            n_iters=25, max_reads_per_round=2000,
+        )
+        em = res['eps_mono']
+        learned_cons = ''.join('ACGT'[i] for i in np.argmax(em, axis=0))
+        tc = true_eps - true_eps.mean(axis=0, keepdims=True)
+        ec = em - em.mean(axis=0, keepdims=True)
+        corr = float(np.dot(tc.ravel(), ec.ravel()) / (np.linalg.norm(tc) * np.linalg.norm(ec) + 1e-12))
+        self.assertEqual(learned_cons, 'ATTGCGCAAT')
+        self.assertGreater(corr, 0.95)
+        self.assertGreater(res['alpha_ns'], 1e-5)
+        self.assertLess(res['alpha_ns'], 0.2)
+
+    def test_probound_fastread_adapter_overhang_and_homopolymer_guard(self):
+        """Regression tests for 5'/3' adapter-overhang padding (ELF1-like) and poly-C artifact filtering (FOXA1-like)."""
+        from selex_to_admc2 import refine_selex_energy_fastread
+
+        rng = np.random.default_rng(123)
+        # 1. Adapter-junction overhang: core CGGAAGTA (positions 3..10 of ACCCGGAAGTG) starts at read index 0!
+        full_cons = np.array(['ACGT'.index(ch) for ch in 'ACCCGGAAGTG'], dtype=np.uint8)
+        W, L = 11, 40
+        init_c = np.full((4, W), 40.0)
+        for j, b in enumerate(full_cons):
+            init_c[b, j] = 900.0
+        c1 = rng.integers(0, 4, size=(1500, L), dtype=np.uint8)
+        c4 = rng.integers(0, 4, size=(1500, L), dtype=np.uint8)
+        for i in range(900):
+            if i % 2 == 0:
+                c4[i, 0:8] = full_cons[3:11]  # overhanging 5' end!
+            else:
+                p = int(rng.integers(2, L - W))
+                c4[i, p:p + W] = full_cons
+        res_ov = refine_selex_energy_fastread(
+            [(1, c1), (4, c4)], init_c, active_dinuc_steps=[3, 7], n_iters=20, max_reads_per_round=1500
+        )
+        learned_ov = ''.join('ACGT'[i] for i in np.argmax(res_ov['eps_mono'], axis=0))
+        self.assertEqual(learned_ov[3:10], 'CGGAAGT')
+        self.assertGreater(res_ov['flank_pad'], 0)
+
+        # 2. Poly-C artifact contamination (15% >60% C junk reads in C4 + modest TGTAAACA signal)
+        foxa_cons = np.array(['ACGT'.index(ch) for ch in 'TGTAAACA'], dtype=np.uint8)
+        init_f = np.full((4, 8), 50.0)
+        for j, b in enumerate(foxa_cons):
+            init_f[b, j] = 800.0
+        f1 = rng.integers(0, 4, size=(2000, L), dtype=np.uint8)
+        f4 = rng.integers(0, 4, size=(2000, L), dtype=np.uint8)
+        for i in range(300):
+            # 15% poly-C artifact reads (>75% C)
+            f4[i] = rng.choice([0, 1, 2, 3], size=L, p=[0.05, 0.80, 0.05, 0.10]).astype(np.uint8)
+        for i in range(300, 700):
+            p = int(rng.integers(0, L - 8 + 1))
+            f4[i, p:p + 8] = foxa_cons
+        res_f = refine_selex_energy_fastread(
+            [(1, f1), (4, f4)], init_f, active_dinuc_steps=[2, 4], n_iters=20, max_reads_per_round=2000
+        )
+        learned_f = ''.join('ACGT'[i] for i in np.argmax(res_f['eps_mono'], axis=0))
+        self.assertEqual(learned_f, 'TGTAAACA')
+
 
 if __name__ == '__main__':
     unittest.main()
