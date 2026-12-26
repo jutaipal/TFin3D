@@ -1,0 +1,89 @@
+{
+  "tf": "INO2",
+  "motif_id": "MA0321.1",
+  "motif_width": 9,
+  "uniprot_accessions": [
+    "P26798"
+  ],
+  "generator_version": "0.5.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 1,
+  "structures_retained": 1,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "7XQ5_2",
+      "pdb": "7XQ5",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_organism",
+      "resolution": [
+        2.25
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": true,
+      "n_modes": 1,
+      "n_distinct_orientations": 1,
+      "orientation_ambiguity": "unique",
+      "any_partial": false,
+      "any_geometry_ok": true,
+      "any_annotated": true,
+      "any_calibrated_sig": true,
+      "best_score_bits": 16.20042260534287,
+      "failure_reasons": [],
+      "written_files": [
+        "/home/antigravity/jutaipal/TFin3D/pfmc2/yeast_atlas/INO2_7XQ5.pfmc2"
+      ],
+      "modes": [
+        {
+          "pfmc2_file": "INO2_7XQ5.pfmc2",
+          "mode_index": 1,
+          "protein_chain": "B",
+          "motif_chain": "C",
+          "partner_chain": "D",
+          "offset": 3,
+          "is_partial": false,
+          "overlap_bp": 9,
+          "information_fraction": 1.0,
+          "matched": "GCATGTGAA",
+          "matched_padded": "GCATGTGAA",
+          "score_bits": 16.20042260534287,
+          "score_gap_bits": 16.23165852834287,
+          "empirical_p": 0.009900990099009901,
+          "score_z": 5.180401355165904,
+          "min_heavy_dist_A": 2.6725200919371224,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 4.986842171091892,
+          "phi": 191.59759324274907,
+          "r": 16.37285188955898,
+          "z": 14.022508193712762,
+          "anchor_offset_bp": 0,
+          "n_paired_bp": 14,
+          "axis_rms_A": 3.0179003898611905,
+          "mean_rise_A": 3.2548156865388753,
+          "resolution_A": 2.25,
+          "annotation_source": "DNAproDB",
+          "annotation_status": "dnaprodb_annotated",
+          "known_base_cells": 36,
+          "possible_base_cells": 36,
+          "direct_base_hbonds": 2,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 1
+        }
+      ]
+    }
+  ]
+}

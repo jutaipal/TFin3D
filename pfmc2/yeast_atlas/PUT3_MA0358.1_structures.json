@@ -1,0 +1,91 @@
+{
+  "tf": "PUT3",
+  "motif_id": "MA0358.1",
+  "motif_width": 8,
+  "uniprot_accessions": [
+    "P25502"
+  ],
+  "generator_version": "0.5.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 1,
+  "structures_retained": 1,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "1ZME_3",
+      "pdb": "1ZME",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_organism",
+      "resolution": [
+        2.5
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": true,
+      "n_modes": 1,
+      "n_distinct_orientations": 1,
+      "orientation_ambiguity": "unique",
+      "any_partial": true,
+      "any_geometry_ok": true,
+      "any_annotated": true,
+      "any_calibrated_sig": false,
+      "best_score_bits": 6.444411424153317,
+      "failure_reasons": [
+        "mapping:filtered_1_bystander_out_of_motif_0hb"
+      ],
+      "written_files": [
+        "/home/antigravity/jutaipal/TFin3D/pfmc2/yeast_atlas/PUT3_1ZME.pfmc2"
+      ],
+      "modes": [
+        {
+          "pfmc2_file": "PUT3_1ZME.pfmc2",
+          "mode_index": 1,
+          "protein_chain": "C",
+          "motif_chain": "A",
+          "partner_chain": "B",
+          "offset": -1,
+          "is_partial": true,
+          "overlap_bp": 7,
+          "information_fraction": 0.9297385900656495,
+          "matched": "ACGGGAA",
+          "matched_padded": "-ACGGGAA",
+          "score_bits": 6.444411424153317,
+          "score_gap_bits": 12.944345353153317,
+          "empirical_p": 0.07920792079207921,
+          "score_z": 1.9269543307466792,
+          "min_heavy_dist_A": 2.712115168160297,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 4.9707583978769705,
+          "phi": 234.13172565440362,
+          "r": 17.50882821959999,
+          "z": 13.20568889866379,
+          "anchor_offset_bp": -2,
+          "n_paired_bp": 16,
+          "axis_rms_A": 4.630305471624859,
+          "mean_rise_A": 3.175822509009691,
+          "resolution_A": 2.5,
+          "annotation_source": "DNAproDB",
+          "annotation_status": "dnaprodb_annotated",
+          "known_base_cells": 24,
+          "possible_base_cells": 32,
+          "direct_base_hbonds": 4,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 2
+        }
+      ]
+    }
+  ]
+}

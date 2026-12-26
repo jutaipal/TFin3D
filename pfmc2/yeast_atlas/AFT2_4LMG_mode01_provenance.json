@@ -1,0 +1,162 @@
+{
+  "motif": {
+    "motif_ID": "MA0270.1",
+    "ID": "MA0270.1",
+    "symbol": "AFT2",
+    "organism": "Saccharomyces_cerevisiae",
+    "experiment": "local_pfm",
+    "study": "local",
+    "filename": "AFT2_MA0270.1.pfm"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-26",
+  "PDB_revision": {
+    "deposit_date": "2013-07-10T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2014-03-05T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 2,
+    "revision_date": "2024-02-28T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "2.5.5",
+  "biopython": "1.89",
+  "PDB_entity": "4LMG_1",
+  "identity_verification": "uniprot_exact_organism",
+  "uniprot_accessions": [
+    "Q08957"
+  ],
+  "resolution": [
+    2.2
+  ],
+  "resolution_A": 2.2,
+  "coordinate_source": "rcsb_asu_cif",
+  "symmetry_remapped": false,
+  "annotation_source": "DNAproDB",
+  "annotation_status": "dnaprodb_annotated",
+  "dnaprodb_status": "available",
+  "DNAproDB_processed_date": "2024-05-31",
+  "program_versions": {
+    "msms": "2.6.1",
+    "reduce": "3.24.130724",
+    "curves": "5.3",
+    "hbplus": "3.2",
+    "x3dna-snap": "beta-r10-2017apr10",
+    "pdb2pqr": "2.1.1",
+    "x3dna": "2.3",
+    "dssr": "1.6.9",
+    "dssp": "2.0.4"
+  },
+  "num_models": 1,
+  "mode_index": 1,
+  "total_modes_in_structure": 2,
+  "distinct_orientation_clusters": 2,
+  "orientation_ambiguity": "multimer_multiple_orientations",
+  "symmetry_group_id": 1,
+  "symmetry_group_size": 1,
+  "is_symmetry_representative": true,
+  "multimer_chain_count": 1,
+  "target_interface_chains": [
+    "A"
+  ],
+  "cofactor_chains": [],
+  "match": "TGCACCCA",
+  "match_padded": "TGCACCCA",
+  "is_partial_match": false,
+  "motif_start_0based": 0,
+  "motif_end_0based": 8,
+  "overlap_bp": 8,
+  "information_fraction": 1.0,
+  "score_bits": 8.426286434966936,
+  "max_overlap_bits": 12.946806508077572,
+  "score_gap_bits": 8.219394070966937,
+  "min_score": 0.0,
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "shuffled_calibration": {
+    "n_shuffles": 100,
+    "valid_shuffles": 100,
+    "empirical_p": 0.009900990099009901,
+    "null_mean": -2.9322340478365856,
+    "null_std": 3.456993515235428,
+    "null_p95": 3.4827060558134963,
+    "null_max": 4.4527890063917,
+    "score_z": 3.285664388071606
+  },
+  "minimum_heavy_atom_distance_A": 2.5896769091610095,
+  "dnaprodb_contact_nucleotides": 5,
+  "geometry_status": "ok",
+  "geometry_error": null,
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": 8.426286434966936,
+      "score_gap_bits": 8.219394070966937,
+      "empirical_p": 0.009900990099009901,
+      "motif_start": 1,
+      "overlap_bp": 8,
+      "min_heavy_dist_A": 2.5896769091610095
+    },
+    "struct_fit": {
+      "resolution_A": 2.2,
+      "n_paired_bp": 12,
+      "axis_rms_A": 2.690903217535243,
+      "mean_rise_A": 3.440163936701318,
+      "symmetry_flag": 0,
+      "total_modes": 2,
+      "symmetry_group_size": 1
+    }
+  },
+  "footprint": {
+    "envelope": {
+      "dna_pos_min": -2.5437406641830926,
+      "dna_pos_max": 5.578198831419633,
+      "body_pos_min": -5.67700241107148,
+      "body_pos_max": 6.294175180675745,
+      "phi_start": 13.616366952717371,
+      "phi_span": 80.4648052332856,
+      "r_min_A": 4.90698115392555,
+      "r_max_A": 38.12171171064398
+    },
+    "envelope_raw": {
+      "body_pos_min_raw": -7.547060844185448,
+      "body_pos_max_raw": 7.239881707926854,
+      "phi_start_raw": 0.29000378503983665,
+      "phi_span_raw": 108.39643853626944,
+      "contact_phi_start": 0.29000378503983665,
+      "contact_phi_span": 108.39643853626944,
+      "r_max_raw_A": 41.53711628900788
+    },
+    "col_masks": [
+      9,
+      9,
+      8,
+      8,
+      0,
+      0,
+      0,
+      0
+    ],
+    "n_prot_atoms": 1009,
+    "n_contact_atoms": 102
+  },
+  "structure_Pmid": 24591629,
+  "geometry_version": "0.5.0",
+  "pfmc2_format_version": "0.3",
+  "chains": {
+    "motif_chain": "H",
+    "partner_chain": "G",
+    "protein_chain": "A",
+    "author_motif_chain": "H",
+    "author_partner_chain": "G",
+    "author_protein_chain": "A",
+    "asm_motif_chain": "H",
+    "asm_partner_chain": "G",
+    "asm_protein_chain": "A"
+  },
+  "chemical_modifications": {
+    "5_methylated_cytosine": false,
+    "non-standard_nucleotides": false
+  },
+  "n_pairs": 12,
+  "n_mismatched_pairs": 0
+}
