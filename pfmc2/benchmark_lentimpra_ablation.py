@@ -96,8 +96,10 @@ def run_cell_ablation(
     base_cache_dir,
     ablation_cache_dir,
     pair_rank=4,
+    device="cpu",
 ):
-    print(f"\n================ {cell_name} Anchored Ablation Trial (N={n_train}) ================", flush=True)
+    device = torch.device(device)
+    print(f"\n================ {cell_name} Anchored Ablation Trial (N={n_train}, device={device}) ================", flush=True)
     (tr_seqs, tr_y), (va_seqs, va_y), (te_seqs, te_y), split_info = load_lentimpra_splits(
         tsv_path, max_train_pool=max(20000, n_train + 4000), n_val=2000, n_test=4000, seed=42,
     )
@@ -109,11 +111,11 @@ def run_cell_ablation(
     y_tr_all = torch.from_numpy(tr_y)
     y_va_t = torch.from_numpy(va_y)
 
-    scanner_frozen = RawDNAPWMScanner(pfms, trainable=False)
+    scanner_frozen = RawDNAPWMScanner(pfms, trainable=False).to(device)
     with torch.no_grad():
-        A_tr_all = torch.cat([scanner_frozen(X_tr_dna[i : i + 512]) for i in range(0, len(X_tr_dna), 512)], dim=0)
-        A_va = torch.cat([scanner_frozen(X_va_dna[i : i + 512]) for i in range(0, len(X_va_dna), 512)], dim=0)
-        A_te = torch.cat([scanner_frozen(X_te_dna[i : i + 512]) for i in range(0, len(X_te_dna), 512)], dim=0)
+        A_tr_all = torch.cat([scanner_frozen(X_tr_dna[i : i + 512].to(device)).cpu() for i in range(0, len(X_tr_dna), 512)], dim=0)
+        A_va = torch.cat([scanner_frozen(X_va_dna[i : i + 512].to(device)).cpu() for i in range(0, len(X_va_dna), 512)], dim=0)
+        A_te = torch.cat([scanner_frozen(X_te_dna[i : i + 512].to(device)).cpu() for i in range(0, len(X_te_dna), 512)], dim=0)
 
     K = len(pfms)
     hw = 8
@@ -157,19 +159,19 @@ def run_cell_ablation(
         abl_recs = {}
 
         # A. pwm_additive_anchored (frozen AdditiveOccHead warmup -> anchored PWM fine-tune, zero 3D layer)
-        m_add0 = AdditiveOccHead(K)
+        m_add0 = AdditiveOccHead(K).to(device)
         with torch.no_grad():
             m_add0.readout_b.fill_(y_va_mean)
-        dt0 = train_with_val_early_stop(m_add0, A_tr, y_tr, A_va, y_va_t, epochs=32, batch_size=256, lr=0.05, seed=sd)
-        m_add_e2e = EndToEndAdditiveMPRA(pfms, trainable_pwm=True)
+        dt0 = train_with_val_early_stop(m_add0, A_tr, y_tr, A_va, y_va_t, epochs=32, batch_size=256, lr=0.05, seed=sd, device=device)
+        m_add_e2e = EndToEndAdditiveMPRA(pfms, trainable_pwm=True).to(device)
         m_add_e2e.head.load_state_dict(m_add0.state_dict())
         dt1 = train_with_val_early_stop(
             m_add_e2e, X_tr, y_tr, X_va_dna, y_va_t,
             epochs=10, batch_size=256, lr=8e-3, weight_decay=1e-4,
             anchor_fn=lambda: 0.5 * m_add_e2e.scanner.pwm_anchor_loss(),
-            seed=sd,
+            seed=sd, device=device,
         )
-        pr = _predict_batched(m_add_e2e, X_te_dna)
+        pr = _predict_batched(m_add_e2e, X_te_dna, device=device)
         abl_recs["pwm_additive_anchored"] = dict(
             params=count_trainable_params(m_add_e2e), train_s=round(dt0 + dt1, 2), **compute_metrics(te_y, pr),
         )
@@ -179,24 +181,24 @@ def run_cell_ablation(
         while np.any(perm_fp == np.arange(K)):
             perm_fp = np.roll(perm_fp, 1)
         fps_shuf = [fps[i] for i in perm_fp]
-        m_bs0 = BoltzmannFootprintCooccupancyNet(K, half_window=hw, init_footprints=fps_shuf, use_opp_bb_clamping=True, seed=sd)
+        m_bs0 = BoltzmannFootprintCooccupancyNet(K, half_window=hw, init_footprints=fps_shuf, use_opp_bb_clamping=True, seed=sd).to(device)
         m_bs0.set_footprint_grad(False)
         with torch.no_grad():
             m_bs0.readout_w.zero_()
             m_bs0.readout_b.fill_(y_va_mean)
         dt0 = train_with_val_early_stop(
-            m_bs0, A_tr, y_tr, A_va, y_va_t, epochs=26, batch_size=256, lr=0.04, returns_tuple=True, seed=sd,
+            m_bs0, A_tr, y_tr, A_va, y_va_t, epochs=26, batch_size=256, lr=0.04, returns_tuple=True, seed=sd, device=device,
         )
-        m_bs_e2e = EndToEndBoltzmannMPRA(pfms, fps_shuf, half_window=hw, use_opp_bb=True, trainable_pwm=True, seed=sd)
+        m_bs_e2e = EndToEndBoltzmannMPRA(pfms, fps_shuf, half_window=hw, use_opp_bb=True, trainable_pwm=True, seed=sd).to(device)
         m_bs_e2e.boltz.load_state_dict(m_bs0.state_dict())
         m_bs_e2e.boltz.set_footprint_grad("body_only")
         dt1 = train_with_val_early_stop(
             m_bs_e2e, X_tr, y_tr, X_va_dna, y_va_t,
             epochs=10, batch_size=256, lr=8e-3, weight_decay=1e-4,
             anchor_fn=lambda: 2.0 * m_bs_e2e.boltz.prior_anchor_loss("body_only") + 0.5 * m_bs_e2e.scanner.pwm_anchor_loss(),
-            seed=sd,
+            seed=sd, device=device,
         )
-        pr = _predict_batched(m_bs_e2e, X_te_dna)
+        pr = _predict_batched(m_bs_e2e, X_te_dna, device=device)
         abl_recs["pwm_boltz_shuffled_3d_anchored"] = dict(
             params=count_trainable_params(m_bs_e2e), train_s=round(dt0 + dt1, 2), **compute_metrics(te_y, pr),
         )
@@ -204,18 +206,18 @@ def run_cell_ablation(
         # C. pwm_boltz_v03_paircoop_anchored (true PFMC2 v0.3 + rank-R bilinear pair-conditioned 3D coop)
         m_pc0 = BoltzmannFootprintCooccupancyNet(
             K, half_window=hw, init_footprints=fps, use_opp_bb_clamping=True, pair_coop_rank=pair_rank, seed=sd,
-        )
+        ).to(device)
         m_pc0.set_footprint_grad(False)
         with torch.no_grad():
             m_pc0.readout_w.zero_()
             m_pc0.readout_b.fill_(y_va_mean)
         dt0 = train_with_val_early_stop(
             m_pc0, A_tr, y_tr, A_va, y_va_t, epochs=26, batch_size=256, lr=0.04,
-            returns_tuple=True, anchor_fn=lambda: 0.05 * m_pc0.pair_coop_reg(), seed=sd,
+            returns_tuple=True, anchor_fn=lambda: 0.05 * m_pc0.pair_coop_reg(), seed=sd, device=device,
         )
         m_pc_e2e = EndToEndPairCoopBoltzmannMPRA(
             pfms, fps, half_window=hw, pair_coop_rank=pair_rank, trainable_pwm=True, seed=sd,
-        )
+        ).to(device)
         m_pc_e2e.boltz.load_state_dict(m_pc0.state_dict())
         m_pc_e2e.boltz.set_footprint_grad("body_only")
         dt1 = train_with_val_early_stop(
@@ -226,9 +228,9 @@ def run_cell_ablation(
                 + 0.5 * m_pc_e2e.scanner.pwm_anchor_loss()
                 + 0.05 * m_pc_e2e.boltz.pair_coop_reg()
             ),
-            seed=sd,
+            seed=sd, device=device,
         )
-        pr = _predict_batched(m_pc_e2e, X_te_dna)
+        pr = _predict_batched(m_pc_e2e, X_te_dna, device=device)
         abl_recs["pwm_boltz_v03_paircoop_anchored"] = dict(
             params=count_trainable_params(m_pc_e2e), train_s=round(dt0 + dt1, 2), **compute_metrics(te_y, pr),
         )
@@ -350,8 +352,10 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="+", default=[11, 22, 33])
     ap.add_argument("--pair-rank", type=int, default=4)
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--device", default="auto", help="Torch device: auto | cuda | cpu")
     args = ap.parse_args()
 
+    device = ("cuda" if torch.cuda.is_available() else "cpu") if args.device == "auto" else args.device
     torch.set_num_threads(args.threads)
     t0 = time.monotonic()
     tfs, fps, pfms, _ = load_panel_36(args.atlas)
@@ -366,6 +370,7 @@ def main():
             base_cache_dir=args.base_cache,
             ablation_cache_dir=args.ablation_cache,
             pair_rank=args.pair_rank,
+            device=device,
         )
         cell_results.append(res)
 

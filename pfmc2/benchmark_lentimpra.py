@@ -256,15 +256,18 @@ def compute_metrics(y_true, y_pred):
     )
 
 
-def _predict_batched(model, X_t, *, batch_size=512, returns_tuple=False):
+def _predict_batched(model, X_t, *, batch_size=512, returns_tuple=False, device=None):
     model.eval()
+    if device is None:
+        device = next(model.parameters()).device
     preds = []
     with torch.no_grad():
         for i in range(0, len(X_t), batch_size):
-            out = model(X_t[i : i + batch_size])
+            xb = X_t[i : i + batch_size].to(device=device, dtype=torch.float32)
+            out = model(xb)
             if returns_tuple:
                 out = out[0]
-            preds.append(out.numpy())
+            preds.append(out.detach().cpu().numpy())
     return np.concatenate(preds, axis=0)
 
 
@@ -282,13 +285,20 @@ def train_with_val_early_stop(
     returns_tuple=False,
     anchor_fn=None,
     seed=0,
+    device=None,
 ):
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
+    if device is None:
+        device = next(model.parameters()).device
+    else:
+        device = torch.device(device)
+        model.to(device)
     opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=lr, weight_decay=weight_decay)
     N = len(X_tr)
     best_va = float("inf")
     best_state = None
+    y_va_np = y_va.detach().cpu().numpy()
     t0 = time.monotonic()
 
     for ep in range(epochs):
@@ -296,10 +306,12 @@ def train_with_val_early_stop(
         perm = rng.permutation(N)
         for i in range(0, N, batch_size):
             idx = perm[i : i + batch_size]
+            xb = X_tr[idx].to(device=device, dtype=torch.float32)
+            yb = y_tr[idx].to(device=device, dtype=torch.float32)
             opt.zero_grad()
-            out = model(X_tr[idx])
+            out = model(xb)
             yh = out[0] if returns_tuple else out
-            loss = F.mse_loss(yh, y_tr[idx])
+            loss = F.mse_loss(yh, yb)
             if anchor_fn is not None:
                 loss = loss + anchor_fn() / max(1, N)
             loss.backward()
@@ -307,19 +319,20 @@ def train_with_val_early_stop(
             opt.step()
 
         if (ep + 1) % 2 == 0 or ep == epochs - 1:
-            va_pred = _predict_batched(model, X_va, returns_tuple=returns_tuple)
-            va_mse = float(np.mean((va_pred - y_va.numpy()) ** 2))
+            va_pred = _predict_batched(model, X_va, returns_tuple=returns_tuple, device=device)
+            va_mse = float(np.mean((va_pred - y_va_np) ** 2))
             if va_mse < best_va:
                 best_va = va_mse
-                best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
 
     if best_state is not None:
-        model.load_state_dict(best_state)
+        model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
     return round(time.monotonic() - t0, 2)
 
 
-def run_cell_type(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_cache_dir):
-    print(f"\n================ {cell_name} lentiMPRA (Agarwal et al. 2025) ================", flush=True)
+def run_cell_type(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_cache_dir, device="cpu"):
+    device = torch.device(device)
+    print(f"\n================ {cell_name} lentiMPRA (Agarwal et al. 2025) [device={device}] ================", flush=True)
     (tr_seqs, tr_y), (va_seqs, va_y), (te_seqs, te_y), split_info = load_lentimpra_splits(
         tsv_path, max_train_pool=max(20000, max(n_trains) + 4000), n_val=2000, n_test=4000, seed=42,
     )
@@ -333,12 +346,12 @@ def run_cell_type(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_
     y_va_t = torch.from_numpy(va_y)
 
     # Precompute frozen HT-SELEX PWM scans once for fast head training
-    scanner_frozen = RawDNAPWMScanner(pfms, trainable=False)
+    scanner_frozen = RawDNAPWMScanner(pfms, trainable=False).to(device)
     t_sc = time.monotonic()
     with torch.no_grad():
-        A_tr_all = torch.cat([scanner_frozen(X_tr_dna[i : i + 512]) for i in range(0, len(X_tr_dna), 512)], dim=0)
-        A_va = torch.cat([scanner_frozen(X_va_dna[i : i + 512]) for i in range(0, len(X_va_dna), 512)], dim=0)
-        A_te = torch.cat([scanner_frozen(X_te_dna[i : i + 512]) for i in range(0, len(X_te_dna), 512)], dim=0)
+        A_tr_all = torch.cat([scanner_frozen(X_tr_dna[i : i + 512].to(device)).cpu() for i in range(0, len(X_tr_dna), 512)], dim=0)
+        A_va = torch.cat([scanner_frozen(X_va_dna[i : i + 512].to(device)).cpu() for i in range(0, len(X_va_dna), 512)], dim=0)
+        A_te = torch.cat([scanner_frozen(X_te_dna[i : i + 512].to(device)).cpu() for i in range(0, len(X_te_dna), 512)], dim=0)
     print(f"Precomputed frozen 36-TF HT-SELEX PWM scans in {time.monotonic()-t_sc:.1f}s (shape={tuple(A_te.shape)})", flush=True)
 
     K = len(pfms)
@@ -375,34 +388,34 @@ def run_cell_type(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_
             gchk_local = None
 
             # 1. pwm_additive (in vitro PWMs only, zero 3D interaction)
-            m_add = AdditiveOccHead(K)
+            m_add = AdditiveOccHead(K).to(device)
             with torch.no_grad():
                 m_add.readout_b.fill_(y_va_mean)
-            dt = train_with_val_early_stop(m_add, A_tr, y_tr, A_va, y_va_t, epochs=32, batch_size=256, lr=0.05, seed=sd)
-            pr = _predict_batched(m_add, A_te)
+            dt = train_with_val_early_stop(m_add, A_tr, y_tr, A_va, y_va_t, epochs=32, batch_size=256, lr=0.05, seed=sd, device=device)
+            pr = _predict_batched(m_add, A_te, device=device)
             run_recs["pwm_additive"] = dict(params=count_trainable_params(m_add), train_s=dt, **compute_metrics(te_y, pr))
 
             # 2. pwm_boltz_v03_frozen (in vitro PWMs + frozen PFMC2 v0.3 3D + opp-BB clamping)
-            m_bf = BoltzmannFootprintCooccupancyNet(K, half_window=hw, init_footprints=fps, use_opp_bb_clamping=True, seed=sd)
+            m_bf = BoltzmannFootprintCooccupancyNet(K, half_window=hw, init_footprints=fps, use_opp_bb_clamping=True, seed=sd).to(device)
             m_bf.set_footprint_grad(False)
             with torch.no_grad():
                 m_bf.readout_w.zero_()
                 m_bf.readout_b.fill_(y_va_mean)
             dt = train_with_val_early_stop(
-                m_bf, A_tr, y_tr, A_va, y_va_t, epochs=26, batch_size=256, lr=0.04, returns_tuple=True, seed=sd,
+                m_bf, A_tr, y_tr, A_va, y_va_t, epochs=26, batch_size=256, lr=0.04, returns_tuple=True, seed=sd, device=device,
             )
-            pr = _predict_batched(m_bf, A_te, returns_tuple=True)
+            pr = _predict_batched(m_bf, A_te, returns_tuple=True, device=device)
             run_recs["pwm_boltz_v03_frozen"] = dict(params=count_trainable_params(m_bf), train_s=dt, **compute_metrics(te_y, pr))
-            lc = F.softplus(m_bf.raw_clash).detach().numpy()
-            top_w = sorted(zip(tfs, m_bf.readout_w.detach().numpy().tolist()), key=lambda z: -abs(z[1]))[:6]
+            lc = F.softplus(m_bf.raw_clash).detach().cpu().numpy()
+            top_w = sorted(zip(tfs, m_bf.readout_w.detach().cpu().numpy().tolist()), key=lambda z: -abs(z[1]))[:6]
             lphys = dict(
                 cell=cell_name, n_train=n_tr, seed=sd,
                 lam_maj=round(float(lc[0]), 3), lam_min=round(float(lc[1]), 3),
                 lam_bb=round(float(lc[2]), 3), lam_body=round(float(lc[3]), 3),
-                w_opp_boost=round(float(m_bf.w_opp_boost.detach()), 3),
-                w_syn_opp=round(float(m_bf.w_syn_opp.detach()), 3),
-                w_bb_boost=round(float(m_bf.w_bb_boost.detach()), 3),
-                w_syn_bb=round(float(m_bf.w_syn_bb.detach()), 3),
+                w_opp_boost=round(float(m_bf.w_opp_boost.detach().cpu()), 3),
+                w_syn_opp=round(float(m_bf.w_syn_opp.detach().cpu()), 3),
+                w_bb_boost=round(float(m_bf.w_bb_boost.detach().cpu()), 3),
+                w_syn_bb=round(float(m_bf.w_syn_bb.detach().cpu()), 3),
                 top_tf_weights=[(t, round(w, 3)) for t, w in top_w],
             )
 
@@ -411,19 +424,19 @@ def run_cell_type(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_
             while np.any(perm_fp == np.arange(K)):
                 perm_fp = np.roll(perm_fp, 1)
             fps_shuf = [fps[i] for i in perm_fp]
-            m_bs = BoltzmannFootprintCooccupancyNet(K, half_window=hw, init_footprints=fps_shuf, use_opp_bb_clamping=True, seed=sd)
+            m_bs = BoltzmannFootprintCooccupancyNet(K, half_window=hw, init_footprints=fps_shuf, use_opp_bb_clamping=True, seed=sd).to(device)
             m_bs.set_footprint_grad(False)
             with torch.no_grad():
                 m_bs.readout_w.zero_()
                 m_bs.readout_b.fill_(y_va_mean)
             dt = train_with_val_early_stop(
-                m_bs, A_tr, y_tr, A_va, y_va_t, epochs=26, batch_size=256, lr=0.04, returns_tuple=True, seed=sd,
+                m_bs, A_tr, y_tr, A_va, y_va_t, epochs=26, batch_size=256, lr=0.04, returns_tuple=True, seed=sd, device=device,
             )
-            pr = _predict_batched(m_bs, A_te, returns_tuple=True)
+            pr = _predict_batched(m_bs, A_te, returns_tuple=True, device=device)
             run_recs["pwm_boltz_shuffled_3d"] = dict(params=count_trainable_params(m_bs), train_s=dt, **compute_metrics(te_y, pr))
 
             # 4. pwm_boltz_v03_anchored (end-to-end joint PWM + body6 prior-anchored fine-tuning!)
-            m_e2e = EndToEndBoltzmannMPRA(pfms, fps, half_window=hw, use_opp_bb=True, trainable_pwm=True, seed=sd)
+            m_e2e = EndToEndBoltzmannMPRA(pfms, fps, half_window=hw, use_opp_bb=True, trainable_pwm=True, seed=sd).to(device)
             m_e2e.boltz.load_state_dict(m_bf.state_dict())
             m_e2e.boltz.set_footprint_grad("body_only")
             m_e2e.scanner.W_pwm.requires_grad_(True)
@@ -432,9 +445,9 @@ def run_cell_type(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_
                 m_e2e, X_tr, y_tr, X_va_dna, y_va_t,
                 epochs=10, batch_size=256, lr=8e-3, weight_decay=1e-4,
                 anchor_fn=lambda: 2.0 * m_e2e.boltz.prior_anchor_loss("body_only") + 0.5 * m_e2e.scanner.pwm_anchor_loss(),
-                seed=sd,
+                seed=sd, device=device,
             )
-            pr = _predict_batched(m_e2e, X_te_dna)
+            pr = _predict_batched(m_e2e, X_te_dna, device=device)
             run_recs["pwm_boltz_v03_anchored"] = dict(
                 params=count_trainable_params(m_e2e), train_s=round(run_recs["pwm_boltz_v03_frozen"]["train_s"] + dt_ft, 2),
                 **compute_metrics(te_y, pr),
@@ -442,7 +455,7 @@ def run_cell_type(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_
 
             # GAME Native vs Local HTTP equivalence check on the real HepG2 test set (once, seed 11, max N)
             if cell_name == "HepG2" and n_tr == max(n_trains) and sd == seeds[0]:
-                pred_wrap = TorchSeq2ExprPredictor(m_e2e, model_name="tfin3d_boltz_hepg2_anchored")
+                pred_wrap = TorchSeq2ExprPredictor(m_e2e, model_name="tfin3d_boltz_hepg2_anchored", device=device)
                 te_400 = te_seqs[:400]
                 gc_out = verify_native_vs_http(pred_wrap, te_400, batch_size=64, atol=1e-5)
                 gchk_local = dict(
@@ -457,15 +470,15 @@ def run_cell_type(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_
                 game_check = gchk_local
 
             # 5. pwm_unconstrained_cnn (in vitro PWMs + unconstrained RC-averaged ConvNet)
-            m_ucnn = UnconstrainedPWMHead(K, hidden=32, k_len=15, seed=sd)
-            dt = train_with_val_early_stop(m_ucnn, A_tr, y_tr, A_va, y_va_t, epochs=22, batch_size=256, lr=3e-3, weight_decay=5e-4, seed=sd)
-            pr = _predict_batched(m_ucnn, A_te)
+            m_ucnn = UnconstrainedPWMHead(K, hidden=32, k_len=15, seed=sd).to(device)
+            dt = train_with_val_early_stop(m_ucnn, A_tr, y_tr, A_va, y_va_t, epochs=22, batch_size=256, lr=3e-3, weight_decay=5e-4, seed=sd, device=device)
+            pr = _predict_batched(m_ucnn, A_te, device=device)
             run_recs["pwm_unconstrained_cnn"] = dict(params=count_trainable_params(m_ucnn), train_s=dt, **compute_metrics(te_y, pr))
 
             # 6. denovo_res_cnn (end-to-end RC-invariant ResCNN from scratch on raw 200-bp DNA)
-            m_dn = DeNovoResCNN(channels=48, seed=sd)
-            dt = train_with_val_early_stop(m_dn, X_tr, y_tr, X_va_dna, y_va_t, epochs=22, batch_size=256, lr=2e-3, weight_decay=5e-4, seed=sd)
-            pr = _predict_batched(m_dn, X_te_dna)
+            m_dn = DeNovoResCNN(channels=48, seed=sd).to(device)
+            dt = train_with_val_early_stop(m_dn, X_tr, y_tr, X_va_dna, y_va_t, epochs=22, batch_size=256, lr=2e-3, weight_decay=5e-4, seed=sd, device=device)
+            pr = _predict_batched(m_dn, X_te_dna, device=device)
             run_recs["denovo_res_cnn"] = dict(params=count_trainable_params(m_dn), train_s=dt, **compute_metrics(te_y, pr))
 
             if cfile is not None:
@@ -579,8 +592,10 @@ def main():
     ap.add_argument("--n-trains", type=int, nargs="+", default=[500, 2000, 8000])
     ap.add_argument("--seeds", type=int, nargs="+", default=[11, 22, 33])
     ap.add_argument("--threads", type=int, default=4)
+    ap.add_argument("--device", default="auto", help="Torch device: auto | cuda | cpu")
     args = ap.parse_args()
 
+    device = ("cuda" if torch.cuda.is_available() else "cpu") if args.device == "auto" else args.device
     torch.set_num_threads(args.threads)
     t0 = time.monotonic()
     tfs, fps, pfms, _ = load_panel_36(args.atlas)
@@ -592,6 +607,7 @@ def main():
         res = run_cell_type(
             cell, tsv, tfs, fps, pfms,
             n_trains=args.n_trains, seeds=args.seeds, fold_cache_dir=args.fold_cache,
+            device=device,
         )
         if res.get("game_check") is not None:
             game_check = res["game_check"]

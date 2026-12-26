@@ -231,25 +231,36 @@ def analyze_single_tf_cif(cif_path, pfm, prot_cid="A"):
     r_A = float(np.hypot(vx, vy))
     phi_deg = float(np.rad2deg(np.arctan2(vy, vx)) % 360.0)
 
-    # Footprint Row 24 + Row 25
+    # Footprint Row 24 + Row 25 + Row 26 (body_sec6)
     fp = compute_structural_footprint(bp, c1_pts, c2_pts, ez, t_cols, chains[m_cid], chains[p_cid], chains[prot_cid], w)
     # Count direct protein-DNA contacts <= 4.0 A
     dna_xyz = np.vstack([_heavy_atom_coords(chains[m_cid]), _heavy_atom_coords(chains[p_cid])])
     dmin_all = np.linalg.norm(pts[:, None, :] - dna_xyz[None, :, :], axis=2).min(axis=1)
     n_close_3p5 = int(np.sum(dmin_all <= 3.5))
     n_close_4p5 = int(np.sum(dmin_all <= 4.5))
+    min_heavy_dist_A = float(np.min(dmin_all)) if len(dmin_all) else None
+    mean_rise_A = float(np.mean(np.diff(z_bp))) if len(z_bp) >= 2 else None
+    motif_start = int(off + 1)
+    overlap_bp = int(hit.get("overlap", w))
 
     return dict(
-        pfm_position=round(pfm_pos, 3),
-        phi_deg=round(phi_deg, 2),
-        r_A=round(r_A, 2),
-        axis_rms_A=round(axis_rms_A, 3),
-        score_bits=round(float(hit["score"]), 2),
+        pfm_position=round(pfm_pos, 6),
+        phi_deg=round(phi_deg, 6),
+        r_A=round(r_A, 6),
+        z_A=round(z_com, 6),
+        axis_rms_A=round(axis_rms_A, 4),
+        mean_rise_A=round(mean_rise_A, 4) if mean_rise_A is not None else None,
+        score_bits=round(float(hit["score"]), 4),
+        motif_start=motif_start,
+        overlap_bp=overlap_bp,
+        min_heavy_dist_A=round(min_heavy_dist_A, 3) if min_heavy_dist_A is not None else None,
         n_paired_bp=len(pairs),
         n_prot_dna_atoms_3p5A=n_close_3p5,
         n_prot_dna_atoms_4p5A=n_close_4p5,
         envelope={k: (round(v, 2) if v is not None else None) for k, v in fp["envelope"].items()},
+        envelope_raw=fp.get("envelope_raw") or {},
         col_masks=fp["col_masks"],
+        body_sec6=fp.get("body_sec6"),
     )
 
 

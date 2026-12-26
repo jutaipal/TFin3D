@@ -1,16 +1,18 @@
 {
   "elapsed_s": 80.62,
   "motifs_covered": {
-    "tier1": 66,
-    "tier2": 13,
+    "tier1": 82,
+    "tier2": 14,
     "tier3": 80,
-    "total": 159
+    "tier4": 25,
+    "total": 201
   },
   "files_emitted": {
-    "tier1": 227,
-    "tier2": 31,
+    "tier1": 282,
+    "tier2": 33,
     "tier3": 157,
-    "total": 415
+    "tier4": 25,
+    "total": 497
   },
   "validation_errors": 0,
   "validation_error_sample": [],
@@ -248,5 +250,12 @@
       "med_major_cols": 5.0,
       "med_minor_cols": 0.0
     }
+  },
+  "unique_tfs": {
+    "tier1": 70,
+    "tier2": 12,
+    "tier3": 61,
+    "tier4": 23,
+    "total": 160
   }
 }

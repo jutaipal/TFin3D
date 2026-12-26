@@ -8,35 +8,51 @@ co-folding beyond Tiers 1-3:
      the HT-SELEX consensus duplex (+ 3-bp GC-balanced flanks) + Zn2+ ions, and pairing
      EVERY target with a mandatory composition-matched shuffled-DNA negative control.
   2. Tight composite heterodimers flagged by straight-DNA CAP-SELEX / crystal benchmarks
-     (e.g. `POU + T-box` CAP-SELEX composites and DNA-bending heterodimers).
+     (5 `POU + T-box` CAP-SELEX composites) using UniProt-cropped POU and T-box DBDs,
+     also paired with composition-matched shuffled-DNA negative controls.
 
 Enforces 4 mandatory Tier-4 acceptance gates (derived from the OSR1 shuffled-DNA control):
   - Gate 1: complex_pLDDT >= 0.90 AND confidence_score >= 0.90
   - Gate 2: Shuffled-DNA specificity delta: (conf_true - conf_shuf >= 0.05) OR (pLDDT_true - pLDDT_shuf >= 0.05)
   - Gate 3: Centered in-motif groove occupancy (>= 50% of motif columns with Major/Minor contact <= 4.5 A)
-  - Gate 4: Strict Tier-4 provenance (evidence_flag=4, com_scope_flag=1, 12 experimental contact rows strictly ND)
+  - Gate 4: Strict Tier-4 provenance (evidence_flag=4, com_scope_flag=1, 12 experimental contact rows strictly ND,
+            plus Row 26 body_sec6 and validated `_provenance.json` sidecar)
 
-Supports `--dry-run` (CPU-safe manifest + YAML generation & validation) and `--run` with
-`--accelerator gpu` (plus `--shard i/N` for multi-GPU / SLURM arrays).
+Supports `--dry-run` (CPU-safe manifest + YAML generation & validation), shared MSA
+deduplication across identical protein sequences (`true` vs `shuf` + multi-motif TFs),
+batched directory GPU inference, and `--shard i/N` for multi-GPU / SLURM arrays.
 """
 import argparse
 import csv
+import hashlib
 import json
 import re
 import subprocess
 import time
+from datetime import date
 from pathlib import Path
 
 import numpy as np
 
-from dna_motif_vector import read_pfm
-from footprint import read_pfmc2_footprint
-from generate_pfmc2 import FORMAT_VERSION, _fmt_num
+from audit_tiered_atlas import validate_pfmc2_file
+from benchmark_footprint_cooccupancy import _count_clashes
+from dna_motif_vector import read_pfm, unit
+from footprint import _heavy_atom_coords, format_body_sec6_row, read_pfmc2_footprint
+from generate_pfmc2 import FORMAT_VERSION, ROOT, VERSION, _all_dna_strand, _detect_pdb_duplexes, _fmt_num, fetch, read_cif
 from pilot_orthologs import fetch_human_uniprot_seq
 from pilot_tier4_boltz2 import _rc_dna, analyze_single_tf_cif
 
 C2H2_REGEX = re.compile(r"C.{2,4}C.{12}H.{3,5}H")
 BASES = "ACGT"
+
+# Verified human UniProt 1-based DBD boundaries (+5 aa flanks) for flagged POU + T-box CAP-SELEX dimers
+POU_TBX_DBD_BOUNDS = {
+    "POU2F1": ("P14859", 275, 443),  # POU-specific (280-354) + Homeobox (379-438)
+    "POU4F1": ("Q01851", 256, 419),  # POU-specific (261-338) + Homeobox (356-415)
+    "POU2F2": ("P09086", 190, 361),  # POU-specific (195-269) + Homeobox (297-356)
+    "EOMES":  ("O95936", 271, 461),  # T-box (276-456)
+    "TBX21":  ("Q9UL17", 136, 331),  # T-box (141-326)
+}
 
 
 def extract_c2h2_dbd(seq, *, flank_aa=6, max_fingers=12):
@@ -80,10 +96,13 @@ def make_consensus_and_shuffled(pfm, *, flank="CGA", seed=42):
     return flank + cons + flank, flank + best_shuf + flank, cons, best_shuf, int(best_matches)
 
 
-def write_yaml(out_path, proteins, dna_fwd, n_zn=0):
+def write_yaml(out_path, proteins, dna_fwd, n_zn=0, msa_map=None):
     lines = ["version: 1", "sequences:"]
+    msa_map = msa_map or {}
     for cid, seq in proteins:
         lines.extend(["  - protein:", f"      id: {cid}", f"      sequence: {seq}"])
+        if seq in msa_map and msa_map[seq]:
+            lines.append(f"      msa: {msa_map[seq]}")
     dna_ids = ("C", "D") if len(proteins) == 2 else ("B", "C")
     lines.extend([
         "  - dna:", f"      id: {dna_ids[0]}", f"      sequence: {dna_fwd}",
@@ -121,57 +140,256 @@ def evaluate_tier4_gates(true_conf, shuf_conf, true_geom, width, *, min_plddt=0.
         reasons=reasons,
         conf_true=round(c_true, 4),
         plddt_true=round(p_true, 4),
+        conf_shuf=round(c_shuf, 4) if shuf_conf else None,
+        plddt_shuf=round(p_shuf, 4) if shuf_conf else None,
         conf_delta=round(c_true - c_shuf, 4) if shuf_conf else None,
         plddt_delta=round(p_true - p_shuf, 4) if shuf_conf else None,
         groove_frac=round(groove_frac, 3),
     )
 
 
-def emit_tier4_pfmc2(out_path, pfm, motif_id, geom):
-    """Write validated 25-row Tier-4 (evidence_flag=4, com_scope_flag=1) PFMC2 v0.3 file."""
+def emit_tier4_pfmc2(
+    out_path,
+    pfm,
+    motif_id,
+    geom,
+    *,
+    motif_meta=None,
+    job=None,
+    true_conf=None,
+    shuf_conf=None,
+    gate=None,
+    cache_dir=None,
+):
+    """Write validated 26-row Tier-4 (evidence_flag=4, com_scope_flag=1, Row 26 body_sec6) PFMC2 v0.3 file + provenance JSON."""
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     w = pfm.shape[1]
     env = geom["envelope"]
+    z_val = geom.get("z_A")
+    if z_val is None:
+        z_val = (float(geom["pfm_position"]) - 1.0) * 3.4
+    motif_start = geom.get("motif_start", 4)
+    overlap_bp = geom.get("overlap_bp", w)
+    min_heavy = geom.get("min_heavy_dist_A")
+    mean_rise = geom.get("mean_rise_A")
+    study = (motif_meta or {}).get("study", "")
+    motif_pmid = "23332764" if "2013" in study else "31819256"
+
     lines = [
         "\t".join(str(int(round(x))) if abs(x - round(x)) < 1e-6 else f"{x:.6g}" for x in pfm[row])
         for row in range(4)
     ]
     lines.extend(["\t".join(["ND"] * w) for _ in range(12)])
-    lines.append("\t".join([_fmt_num(geom["pfm_position"], 6), _fmt_num(geom["phi_deg"], 6), _fmt_num(geom["r_A"], 6)]))
-    lines.append("31819256\tND")
-    lines.append(f"{motif_id}\tBOLTZ2")
+    lines.append("\t".join([
+        _fmt_num(geom["pfm_position"], 6),
+        _fmt_num(geom["phi_deg"], 6),
+        _fmt_num(geom["r_A"], 6),
+        _fmt_num(z_val, 6),
+    ]))
+    lines.append(f"{motif_pmid}\tND\tBOLTZ2\t{motif_id}")
+    lines.append(f"dna_motif_vector\t{VERSION}")
     lines.append("ND\tND")
-    lines.append(f"{FORMAT_VERSION}\t0.5.0\tB\tC\tA\tboltz2\t4\t0\t1")
-    lines.append(f"{geom['score_bits']:.2f}\tND\tND\t4\t{w}\tND")
-    lines.append(f"ND\t{geom['n_paired_bp']}\t{geom['axis_rms_A']:.3f}\tND\t0\t1\t1")
+    lines.append(f"{FORMAT_VERSION}\t1\tB\tC\tA\tboltz2\t4\t0\t1")
+    lines.append("\t".join([
+        _fmt_num(geom.get("score_bits"), 4),
+        "ND",
+        "ND",
+        _fmt_num(motif_start, 0),
+        _fmt_num(overlap_bp, 0),
+        _fmt_num(min_heavy, 3),
+    ]))
+    lines.append("\t".join([
+        "ND",
+        _fmt_num(geom.get("n_paired_bp"), 0),
+        _fmt_num(geom.get("axis_rms_A"), 4),
+        _fmt_num(mean_rise, 4),
+        "0",
+        "1",
+        "1",
+    ]))
     lines.append("\t".join(_fmt_num(env[k], 2) for k in ("dna_pos_min", "dna_pos_max", "body_pos_min", "body_pos_max", "phi_start", "phi_span", "r_min_A", "r_max_A")))
     lines.append("\t".join("ND" if x == "ND" else str(int(x)) for x in geom["col_masks"]))
+    lines.append(format_body_sec6_row(geom.get("body_sec6")))
     out_path.write_text("\n".join(lines) + "\n")
+
+    if motif_meta is not None or gate is not None:
+        prov = dict(
+            motif=motif_meta or dict(motif_ID=motif_id, filename=(job or {}).get("pfm_filename", "")),
+            motif_source=ROOT,
+            run_date=str(date.today()),
+            pfmc2_format_version=FORMAT_VERSION,
+            footprint_version=VERSION,
+            evidence_tier=4,
+            evidence_method="boltz2_cofolding",
+            uniprot_accessions=[job["uniprot"]] if job and job.get("uniprot") else [],
+            dbd_info=dict(
+                n_zf=(job or {}).get("n_zf"),
+                dbd_len=(job or {}).get("dbd_len"),
+                n_tokens=(job or {}).get("n_tokens"),
+                consensus=(job or {}).get("consensus"),
+                shuf_core=(job or {}).get("shuf_core"),
+                shuf_max_match=(job or {}).get("shuf_max_match"),
+            ),
+            fit_stats=dict(
+                motif_fit=dict(
+                    score_bits=geom.get("score_bits"),
+                    score_gap_bits=None,
+                    empirical_p=None,
+                    motif_start=motif_start,
+                    overlap_bp=overlap_bp,
+                    min_heavy_dist_A=min_heavy,
+                ),
+                struct_fit=dict(
+                    resolution_A=None,
+                    n_paired_bp=geom.get("n_paired_bp"),
+                    axis_rms_A=geom.get("axis_rms_A"),
+                    mean_rise_A=mean_rise,
+                    symmetry_flag=0,
+                    total_modes=1,
+                    symmetry_group_size=1,
+                ),
+            ),
+            footprint=dict(
+                envelope=env,
+                envelope_raw=geom.get("envelope_raw") or {},
+                col_masks=geom["col_masks"],
+                body_sec6=geom.get("body_sec6"),
+            ),
+            boltz2_confidence=true_conf,
+            shuffled_control_confidence=shuf_conf,
+            tier4_gate=gate,
+        )
+        prov_path = out_path.with_name(out_path.stem + "_provenance.json")
+        prov_path.write_text(json.dumps(prov, indent=2, allow_nan=False) + "\n")
+        if cache_dir is not None:
+            errs = validate_pfmc2_file(out_path, 4, cache_dir)
+            if errs:
+                raise ValueError(f"Tier-4 validation failed for {out_path.name}: {errs}")
+
     parsed = read_pfmc2_footprint(out_path)
     assert parsed["width"] == w and parsed["evidence_flag"] == 4 and parsed["com_scope_flag"] == 1
     return parsed
 
 
-def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir, out_dir, *, max_tokens=420):
+def analyze_pou_tbx_dimer_cif(cif_path, cid_pou="A", cid_tbx="B"):
+    """Analyze a Boltz-2 co-folded POU + T-box ternary DNA complex."""
+    chains = read_cif(cif_path)
+    dups = _detect_pdb_duplexes(chains)
+    if not dups:
+        return dict(error="no_duplex_detected")
+    dup = max(dups, key=lambda d: len(d["pairs"]))
+    c1_id, c2_id = dup["chain1"], dup["chain2"]
+    s1, s2 = _all_dna_strand(chains, c1_id), _all_dna_strand(chains, c2_id)
+    idx1 = {nid: i for i, nid in enumerate(dup["strand1_nucs"])}
+    idx2 = {nid: i for i, nid in enumerate(dup["strand2_nucs"])}
+    pairs = [(idx1[a], idx2[b]) for a, b, _ in dup["pairs"] if a in idx1 and b in idx2]
+    bp = np.array([0.5 * (s1[i1][2]["C1'"][0] + s2[i2][2]["C1'"][0]) for i1, i2 in pairs], dtype=float)
+    ctr = bp.mean(axis=0)
+    _, _, vt = np.linalg.svd(bp - ctr)
+    ez = unit(vt[0])
+    if np.dot(bp[-1] - bp[0], ez) < 0:
+        ez = -ez
+    proj = (bp - ctr) @ ez
+    perp = (bp - ctr) - proj[:, None] * ez[None, :]
+    axis_rms_A = float(np.sqrt(np.mean(np.sum(perp * perp, axis=1))))
+    mid = len(bp) // 2
+    v1 = unit(bp[mid] - bp[0])
+    v2 = unit(bp[-1] - bp[mid])
+    bend_deg = float(np.rad2deg(np.arccos(np.clip(np.dot(v1, v2), -1.0, 1.0))))
+    p_pou = _heavy_atom_coords(chains[cid_pou])
+    p_tbx = _heavy_atom_coords(chains[cid_tbx])
+    dna_xyz = np.vstack([_heavy_atom_coords(chains[c1_id]), _heavy_atom_coords(chains[c2_id])])
+    n_clash = _count_clashes(p_pou, p_tbx, cut_A=2.5)
+    n_ppi = _count_clashes(p_pou, p_tbx, cut_A=4.5)
+    com_dist = float(np.linalg.norm(p_pou.mean(axis=0) - p_tbx.mean(axis=0)))
+    pou_dna = int(np.sum(np.linalg.norm(p_pou[:, None, :] - dna_xyz[None, :, :], axis=2).min(axis=1) <= 4.5))
+    tbx_dna = int(np.sum(np.linalg.norm(p_tbx[:, None, :] - dna_xyz[None, :, :], axis=2).min(axis=1) <= 4.5))
+    return dict(
+        n_paired_bp=len(pairs),
+        axis_rms_A=round(axis_rms_A, 3),
+        dna_bend_deg=round(bend_deg, 1),
+        prot_prot_clashes_2p5A=int(n_clash),
+        prot_prot_contacts_4p5A=int(n_ppi),
+        pou_tbx_com_dist_A=round(com_dist, 2),
+        pou_dna_atoms_4p5A=pou_dna,
+        tbx_dna_atoms_4p5A=tbx_dna,
+    )
+
+
+def prefetch_unique_msas(seq_list, msa_cache_dir, *, batch_size=12):
+    """Fetch ColabFold MMseqs2 monomer MSAs once per unique protein sequence (cached by SHA1)."""
+    from boltz.data.msa.mmseqs2 import run_mmseqs2
+
+    msa_cache_dir = Path(msa_cache_dir).resolve()
+    msa_cache_dir.mkdir(parents=True, exist_ok=True)
+    uniq = sorted(set(seq_list))
+    seq_to_a3m = {}
+    missing = []
+    for s in uniq:
+        h = hashlib.sha1(s.encode("utf-8")).hexdigest()[:16]
+        p = msa_cache_dir / f"{h}.a3m"
+        seq_to_a3m[s] = str(p)
+        if not p.exists() or p.stat().st_size < len(s):
+            missing.append((s, p))
+
+    if not missing:
+        print(f"All {len(uniq)} unique protein MSAs already cached in {msa_cache_dir}", flush=True)
+        return seq_to_a3m
+
+    print(f"Pre-fetching {len(missing)}/{len(uniq)} unique protein MSAs in batches of {batch_size}...", flush=True)
+    for start in range(0, len(missing), batch_size):
+        chunk = missing[start : start + batch_size]
+        seqs = [s for s, _ in chunk]
+        tmp_prefix = str(msa_cache_dir / f"mmseqs_batch_{start}")
+        a3m_lines = run_mmseqs2(seqs, tmp_prefix, use_env=True, use_filter=True, use_pairing=False)
+        for (s, p), text in zip(chunk, a3m_lines):
+            # Strip NUL bytes if any (ColabFold tar output sometimes embeds \x00)
+            clean = text.replace("\x00", "")
+            p.write_text(clean)
+        print(f"  Fetched MSAs {start + len(chunk)}/{len(missing)}", flush=True)
+    return seq_to_a3m
+
+
+def _ensure_cache_pfm(cache_dir, mmeta, *, subdir=None):
+    fname = Path(mmeta["filename"]).name
+    dst = (cache_dir / subdir / fname) if subdir else (cache_dir / fname)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if not dst.exists():
+        try:
+            fetch(ROOT + "Data/PWMs/pfms_tab/" + fname, dst)
+        except Exception:
+            rel = mmeta["filename"].lstrip("./")
+            fetch(ROOT + rel, dst)
+    return dst
+
+
+def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir, out_dir, *, max_tokens=420, msa_map=None):
     """Build complete Tier-4 target manifest and Boltz-2 YAML files (C2H2 ZFs + POU/T-box composites)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     yaml_dir = out_dir / "yamls"
     yaml_dir.mkdir(parents=True, exist_ok=True)
+    cache_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Identify all covered (tf, motif_id) in atlas_v03
+    # Ensure metadata.tsv exists in cache_dir
+    meta_path = fetch(ROOT + "Data/SELEX-motif-collection/metadata_final.tsv", cache_dir / "metadata.tsv")
+
+    # 1. Identify all covered (tf, motif_id) in atlas_v03 (excluding tier4 so reruns are idempotent)
     covered = set()
     with (atlas_dir / "atlas_v03_index.tsv").open() as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
-            covered.add((r["tf"].upper(), r["motif_id"]))
+            if str(r.get("tier", "")) != "4":
+                covered.add((r["tf"].upper(), r["motif_id"]))
 
-    # Load metadata.tsv for exact PFM filenames
     meta_by_mid = {}
-    with (cache_dir / "metadata.tsv").open() as fh:
+    with meta_path.open() as fh:
         for r in csv.DictReader(fh, delimiter="\t"):
             meta_by_mid[r.get("motif_ID", "")] = r
 
     t1 = json.loads(tier1_summary.read_text())
     manifest = []
     skipped = []
+    protein_seqs = {}  # job_id -> list[(cid, seq)]
 
     # 2. Unmodeled human C2H2 ZFs
     for idx, r in enumerate(t1):
@@ -198,10 +416,7 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
         if not mmeta:
             skipped.append((tf, mid, "no_meta_pfm"))
             continue
-        pfm_path = cache_dir / Path(mmeta["filename"]).name
-        if not pfm_path.exists():
-            skipped.append((tf, mid, "missing_cached_pfm"))
-            continue
+        pfm_path = _ensure_cache_pfm(cache_dir, mmeta)
         pfm = read_pfm(pfm_path)
         w = int(pfm.shape[1])
         dna_true, dna_shuf, cons, shuf_core, max_m = make_consensus_and_shuffled(pfm, seed=100 + idx)
@@ -213,8 +428,10 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
         job_id = f"{tf}_{mid}"
         y_true = yaml_dir / f"{job_id}_true.yaml"
         y_shuf = yaml_dir / f"{job_id}_shuf.yaml"
-        write_yaml(y_true, [("A", dbd_seq)], dna_true, n_zn=n_zf)
-        write_yaml(y_shuf, [("A", dbd_seq)], dna_shuf, n_zn=n_zf)
+        prots = [("A", dbd_seq)]
+        protein_seqs[job_id] = (prots, dna_true, dna_shuf, n_zf)
+        write_yaml(y_true, prots, dna_true, n_zn=n_zf, msa_map=msa_map)
+        write_yaml(y_shuf, prots, dna_shuf, n_zn=n_zf, msa_map=msa_map)
         manifest.append(dict(
             job_id=job_id,
             category="c2h2_zf",
@@ -233,16 +450,11 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
             yaml_shuf=str(y_shuf.relative_to(out_dir)),
         ))
 
-    # 3. High-clash composite CAP-SELEX heterodimers (e.g. POU + T-box)
+    # 3. High-clash composite CAP-SELEX heterodimers (5 POU + T-box motifs with UniProt DBD crops)
     if capselex_json and capselex_json.exists():
         cap = json.loads(capselex_json.read_text())
-        # Map TF -> uniprot from t1
-        tf_up = {}
-        for r in t1:
-            ups = (r.get("summary") or {}).get("uniprot_accessions") or []
-            if ups and r["tf"].upper() not in tf_up:
-                tf_up[r["tf"].upper()] = ups[0]
         seen_cap = set()
+        cap_idx = 0
         for item in cap.get("aligned_motifs", []):
             if "POU" in item.get("fam_pair", "") and "T-box" in item.get("fam_pair", "") and item.get("bal_clash"):
                 mid = item["motif_id"]
@@ -252,28 +464,41 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
                 mmeta = meta_by_mid.get(mid)
                 if not mmeta:
                     continue
-                cap_pfm_p = cache_dir / "capselex_pfms" / Path(mmeta["filename"]).name
-                if not cap_pfm_p.exists():
-                    continue
+                cap_pfm_p = _ensure_cache_pfm(cache_dir, mmeta, subdir="capselex_pfms")
                 cap_pfm = read_pfm(cap_pfm_p)
-                cons = "".join(BASES[int(np.argmax(cap_pfm[:, i]))] for i in range(cap_pfm.shape[1]))
-                dna_cap = "CG" + cons + "CG"
+                tf1, tf2 = item["tf1"].upper(), item["tf2"].upper()
+                b1, b2 = POU_TBX_DBD_BOUNDS.get(tf1), POU_TBX_DBD_BOUNDS.get(tf2)
+                if b1 is None or b2 is None:
+                    continue
+                up1, s1, e1 = b1
+                up2, s2, e2 = b2
+                dbd1 = fetch_human_uniprot_seq(up1, cache_dir)[s1 - 1 : e1]
+                dbd2 = fetch_human_uniprot_seq(up2, cache_dir)[s2 - 1 : e2]
+                dna_true, dna_shuf, cons, shuf_core, max_m = make_consensus_and_shuffled(cap_pfm, flank="CGA", seed=900 + cap_idx)
+                cap_idx += 1
+                job_id = f"{item['symbol']}_{mid}"
+                y_true = yaml_dir / f"{job_id}_true.yaml"
+                y_shuf = yaml_dir / f"{job_id}_shuf.yaml"
+                prots = [("A", dbd1), ("B", dbd2)]
+                protein_seqs[job_id] = (prots, dna_true, dna_shuf, 0)
+                write_yaml(y_true, prots, dna_true, n_zn=0, msa_map=msa_map)
+                write_yaml(y_shuf, prots, dna_shuf, n_zn=0, msa_map=msa_map)
                 manifest.append(dict(
-                    job_id=f"{item['symbol']}_{mid}",
+                    job_id=job_id,
                     category="capselex_composite_clash",
                     tf=item["symbol"],
                     motif_id=mid,
-                    uniprot=f"{tf_up.get(item['tf1'],'ND')}+{tf_up.get(item['tf2'],'ND')}",
+                    uniprot=f"{up1}+{up2}",
                     n_zf=0,
-                    dbd_len=0,
+                    dbd_len=len(dbd1) + len(dbd2),
                     motif_width=int(cap_pfm.shape[1]),
-                    n_tokens=230 + 2 * len(dna_cap),
+                    n_tokens=len(dbd1) + len(dbd2) + 2 * len(dna_true),
                     consensus=cons,
-                    shuf_core="NA",
-                    shuf_max_match=0,
+                    shuf_core=shuf_core,
+                    shuf_max_match=max_m,
                     pfm_filename=Path(mmeta["filename"]).name,
-                    yaml_true="TBD_dbd_crop",
-                    yaml_shuf="NA",
+                    yaml_true=str(y_true.relative_to(out_dir)),
+                    yaml_shuf=str(y_shuf.relative_to(out_dir)),
                 ))
 
     # Write manifest TSV & summary JSON
@@ -286,7 +511,7 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
 
     c2h2_jobs = [m for m in manifest if m["category"] == "c2h2_zf"]
     cap_jobs = [m for m in manifest if m["category"] == "capselex_composite_clash"]
-    est_gpu_min = round(len(c2h2_jobs) * 2 * 0.12 + len(cap_jobs) * 0.25, 1)  # ~7s/structure on A100/L4
+    est_gpu_min = round(len(c2h2_jobs) * 2 * 0.12 + len(cap_jobs) * 2 * 0.25, 1)
     summary = dict(
         n_c2h2_ready=len(c2h2_jobs),
         n_c2h2_skipped=len(skipped),
@@ -303,7 +528,28 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
         ),
     )
     (out_dir / "tier4_manifest_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    return manifest, summary
+    return manifest, summary, protein_seqs, meta_by_mid
+
+
+def _run_boltz_batch_dir(yaml_dir, out_dir, boltz_cache, *, accelerator="gpu", recycling=3, sampling_steps=50, no_kernels=False):
+    cmd = [
+        "boltz", "predict", str(yaml_dir),
+        "--out_dir", str(out_dir),
+        "--cache", str(boltz_cache),
+        "--model", "boltz2",
+        "--accelerator", accelerator,
+        "--recycling_steps", str(recycling),
+        "--sampling_steps", str(sampling_steps),
+        "--diffusion_samples", "1",
+        "--output_format", "mmcif",
+        "--num_workers", "2",
+        "--preprocessing-threads", "4",
+        "--seed", "42",
+    ]
+    if accelerator == "cpu" or no_kernels:
+        cmd.append("--no_kernels")
+    subprocess.run(cmd, check=True)
+    return out_dir / f"boltz_results_{yaml_dir.name}" / "predictions"
 
 
 def main():
@@ -313,68 +559,178 @@ def main():
     ap.add_argument("--capselex-json", type=Path, default=Path("capselex_pilot/capselex_benchmark.json"))
     ap.add_argument("--cache", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=Path("tier4_boltz2_batch"))
-    ap.add_argument("--boltz-cache", type=Path, default=None)
+    ap.add_argument("--boltz-cache", type=Path, default=Path.home() / ".boltz")
+    ap.add_argument("--msa-cache", type=Path, default=None)
     ap.add_argument("--accelerator", choices=("gpu", "cpu"), default="gpu")
+    ap.add_argument("--no-kernels", action="store_true", help="Pass --no_kernels to boltz (needed if cuequivariance_torch is not installed)")
     ap.add_argument("--shard", default="1/1", help="Shard index/total (e.g. 1/4) for parallel GPU arrays")
     ap.add_argument("--dry-run", action="store_true", help="Build manifest & YAMLs without running Boltz-2")
     ap.add_argument("--recycling", type=int, default=3)
     ap.add_argument("--sampling-steps", type=int, default=50)
+    ap.add_argument("--skip-dimers", action="store_true", help="Skip the 5 POU+T-box CAP-SELEX dimer co-folding jobs")
     args = ap.parse_args()
 
     t0 = time.monotonic()
-    manifest, summary = build_manifest_and_yamls(
+    manifest, summary, protein_seqs, meta_by_mid = build_manifest_and_yamls(
         args.atlas, args.tier1_summary, args.capselex_json, args.cache, args.out,
     )
-    print(f"Built Tier-4 batch manifest in {time.monotonic()-t0:.1f}s:")
-    print(json.dumps(summary, indent=2))
+    print(f"Built Tier-4 batch manifest in {time.monotonic()-t0:.1f}s:", flush=True)
+    print(json.dumps(summary, indent=2), flush=True)
     if args.dry_run:
         print("Dry-run complete (no Boltz-2 inference launched). Use without --dry-run on a GPU node to execute.")
         return
 
-    # Sharded GPU execution with mandatory paired shuffled-DNA gating
+    # Auto-detect whether cuequivariance_torch is available; fall back cleanly to --no_kernels
+    use_no_kernels = args.no_kernels
+    if not use_no_kernels and args.accelerator == "gpu":
+        try:
+            import cuequivariance_torch  # noqa: F401
+        except ImportError:
+            print("cuequivariance_torch not installed; using --no_kernels on GPU.", flush=True)
+            use_no_kernels = True
+
     shard_i, shard_n = [int(x) for x in args.shard.split("/")]
     c2h2_jobs = [m for m in manifest if m["category"] == "c2h2_zf"]
-    my_jobs = [j for idx, j in enumerate(c2h2_jobs) if idx % shard_n == (shard_i - 1)]
-    print(f"Running shard {shard_i}/{shard_n}: {len(my_jobs)} C2H2 ZF targets ({2*len(my_jobs)} Boltz-2 predictions) on {args.accelerator}")
+    my_c2h2 = [j for idx, j in enumerate(c2h2_jobs) if idx % shard_n == (shard_i - 1)]
+    cap_jobs = [] if args.skip_dimers else [m for m in manifest if m["category"] == "capselex_composite_clash"]
+    my_cap = cap_jobs if shard_i == 1 else []
 
+    all_selected = my_c2h2 + my_cap
+    # 1. Deduplicated MSA prefetch across all unique protein sequences (true & shuf share exact identical MSA!)
+    msa_dir = args.msa_cache or (args.cache / "boltz_msas")
+    uniq_seqs = [seq for j in all_selected for _, seq in protein_seqs[j["job_id"]][0]]
+    msa_map = prefetch_unique_msas(uniq_seqs, msa_dir, batch_size=12)
+
+    # 2. Rewrite selected shard YAMLs into a dedicated shard directory with embedded `msa:` paths
+    shard_yaml_dir = args.out / f"shard_{shard_i}_of_{shard_n}_yamls"
+    shard_yaml_dir.mkdir(parents=True, exist_ok=True)
+    for j in all_selected:
+        jid = j["job_id"]
+        prots, dna_true, dna_shuf, n_zf = protein_seqs[jid]
+        write_yaml(shard_yaml_dir / f"{jid}_true.yaml", prots, dna_true, n_zn=n_zf, msa_map=msa_map)
+        write_yaml(shard_yaml_dir / f"{jid}_shuf.yaml", prots, dna_shuf, n_zn=n_zf, msa_map=msa_map)
+
+    print(
+        f"Running shard {shard_i}/{shard_n}: {len(my_c2h2)} C2H2 ZF + {len(my_cap)} POU+T-box dimer targets "
+        f"({2 * len(all_selected)} Boltz-2 predictions) in ONE batched GPU call on {args.accelerator}",
+        flush=True,
+    )
     run_dir = args.out / "runs"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    t_gpu = time.monotonic()
+    preds_root = _run_boltz_batch_dir(
+        shard_yaml_dir,
+        run_dir,
+        args.boltz_cache,
+        accelerator=args.accelerator,
+        recycling=args.recycling,
+        sampling_steps=args.sampling_steps,
+        no_kernels=use_no_kernels,
+    )
+    gpu_s = time.monotonic() - t_gpu
+    print(f"Boltz-2 GPU batch completed in {gpu_s/60.0:.2f} min ({gpu_s/max(1, 2*len(all_selected)):.2f} s/structure)", flush=True)
+
+    # 3. Evaluate all 4 automated Tier-4 gates on C2H2 ZFs & emit validated 26-row .pfmc2 + provenance JSON
     pfmc2_dir = args.out / "tier4_pfmc2"
     pfmc2_dir.mkdir(parents=True, exist_ok=True)
-    bcache = args.boltz_cache or (args.out / "boltz_cache")
     results = []
-    for job in my_jobs:
+    n_pass = 0
+    for job in my_c2h2:
         jid = job["job_id"]
         out_pair = {}
-        for tag, yrel in (("true", job["yaml_true"]), ("shuf", job["yaml_shuf"])):
-            ypath = args.out / yrel
-            cmd = [
-                "boltz", "predict", str(ypath),
-                "--out_dir", str(run_dir),
-                "--cache", str(bcache),
-                "--model", "boltz2",
-                "--accelerator", args.accelerator,
-                "--use_msa_server",
-                "--recycling_steps", str(args.recycling),
-                "--sampling_steps", str(args.sampling_steps),
-                "--diffusion_samples", "1",
-                "--output_format", "mmcif",
-                "--seed", "42",
-            ]
-            if args.accelerator == "cpu":
-                cmd.append("--no_kernels")
-            subprocess.run(cmd, check=True)
-            pdir = run_dir / f"boltz_results_{ypath.stem}" / "predictions" / ypath.stem
-            out_pair[tag] = (sorted(pdir.glob("*.cif"))[0], json.loads(sorted(pdir.glob("confidence_*.json"))[0].read_text()))
+        missing = False
+        for tag in ("true", "shuf"):
+            stem = f"{jid}_{tag}"
+            pdir = preds_root / stem
+            cifs = sorted(pdir.glob("*.cif")) if pdir.exists() else []
+            confs = sorted(pdir.glob("confidence_*.json")) if pdir.exists() else []
+            if not cifs or not confs:
+                missing = True
+                break
+            out_pair[tag] = (cifs[0], json.loads(confs[0].read_text()))
+        if missing:
+            results.append(dict(job_id=jid, tf=job["tf"], motif_id=job["motif_id"], category="c2h2_zf", status="missing_prediction"))
+            continue
 
         pfm = read_pfm(args.cache / job["pfm_filename"])
         geom_true = analyze_single_tf_cif(out_pair["true"][0], pfm, prot_cid="A")
         gate = evaluate_tier4_gates(out_pair["true"][1], out_pair["shuf"][1], geom_true, job["motif_width"])
         pfmc2_out = None
         if gate["passed"]:
+            n_pass += 1
             pfmc2_out = pfmc2_dir / f"{jid}_boltz2_t4.pfmc2"
-            emit_tier4_pfmc2(pfmc2_out, pfm, job["motif_id"], geom_true)
-        results.append(dict(job_id=jid, gate=gate, pfmc2_file=str(pfmc2_out) if pfmc2_out else None))
-        (args.out / f"shard_{shard_i}_of_{shard_n}_results.json").write_text(json.dumps(results, indent=2) + "\n")
+            emit_tier4_pfmc2(
+                pfmc2_out,
+                pfm,
+                job["motif_id"],
+                geom_true,
+                motif_meta=meta_by_mid.get(job["motif_id"]),
+                job=job,
+                true_conf=out_pair["true"][1],
+                shuf_conf=out_pair["shuf"][1],
+                gate=gate,
+                cache_dir=args.cache,
+            )
+        results.append(dict(
+            job_id=jid,
+            tf=job["tf"],
+            motif_id=job["motif_id"],
+            uniprot=job["uniprot"],
+            n_zf=job["n_zf"],
+            n_tokens=job["n_tokens"],
+            category="c2h2_zf",
+            gate=gate,
+            geom_summary={k: geom_true.get(k) for k in ("pfm_position", "phi_deg", "r_A", "z_A", "axis_rms_A", "score_bits", "n_paired_bp", "n_prot_dna_atoms_4p5A", "error") if k in geom_true},
+            pfmc2_file=str(pfmc2_out) if pfmc2_out else None,
+        ))
+
+    # 4. Evaluate the 5 flagged POU + T-box CAP-SELEX ternary dimers (true vs shuffled DNA)
+    dimer_results = []
+    for job in my_cap:
+        jid = job["job_id"]
+        rec = dict(job_id=jid, tf=job["tf"], motif_id=job["motif_id"], uniprot=job["uniprot"], consensus=job["consensus"], n_tokens=job["n_tokens"])
+        for tag in ("true", "shuf"):
+            stem = f"{jid}_{tag}"
+            pdir = preds_root / stem
+            cifs = sorted(pdir.glob("*.cif")) if pdir.exists() else []
+            confs = sorted(pdir.glob("confidence_*.json")) if pdir.exists() else []
+            if cifs and confs:
+                cobj = json.loads(confs[0].read_text())
+                rec[f"conf_{tag}"] = dict(
+                    confidence_score=round(float(cobj.get("confidence_score", 0.0)), 4),
+                    complex_plddt=round(float(cobj.get("complex_plddt", 0.0)), 4),
+                    iptm=round(float(cobj.get("iptm", 0.0)), 4),
+                    ptm=round(float(cobj.get("ptm", 0.0)), 4),
+                )
+                rec[f"geom_{tag}"] = analyze_pou_tbx_dimer_cif(cifs[0], cid_pou="A", cid_tbx="B")
+        if "conf_true" in rec and "conf_shuf" in rec:
+            rec["conf_delta"] = round(rec["conf_true"]["confidence_score"] - rec["conf_shuf"]["confidence_score"], 4)
+            rec["plddt_delta"] = round(rec["conf_true"]["complex_plddt"] - rec["conf_shuf"]["complex_plddt"], 4)
+            rec["resolved_clash"] = bool(
+                rec.get("geom_true", {}).get("prot_prot_clashes_2p5A", 99) == 0
+                and rec.get("geom_true", {}).get("pou_dna_atoms_4p5A", 0) >= 10
+                and rec.get("geom_true", {}).get("tbx_dna_atoms_4p5A", 0) >= 10
+            )
+        dimer_results.append(rec)
+
+    out_payload = dict(
+        shard=args.shard,
+        accelerator=args.accelerator,
+        gpu_batch_s=round(gpu_s, 1),
+        n_c2h2_evaluated=len(results),
+        n_c2h2_passed=n_pass,
+        n_unique_c2h2_tfs_passed=len({r["tf"] for r in results if r.get("gate", {}).get("passed")}),
+        c2h2_results=results,
+        capselex_pou_tbx_dimers=dimer_results,
+    )
+    res_path = args.out / f"shard_{shard_i}_of_{shard_n}_results.json"
+    res_path.write_text(json.dumps(out_payload, indent=2) + "\n")
+    print(
+        f"Tier-4 batch done: {n_pass}/{len(results)} C2H2 ZF motifs passed all 4 gates "
+        f"({out_payload['n_unique_c2h2_tfs_passed']} unique human TFs); "
+        f"{len(dimer_results)} POU+T-box dimers analyzed -> {res_path}",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

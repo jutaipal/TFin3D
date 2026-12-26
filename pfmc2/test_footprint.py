@@ -829,6 +829,88 @@ class FootprintTests(unittest.TestCase):
         self.assertIn("M_bb", mats)
         self.assertLess(float(np.max(np.abs(mats["M_bb"] - mats["M_bb"].T))), 1e-12)
 
+    def test_tier4_emit_26row_and_validate_roundtrip(self):
+        import tempfile
+        from batch_tier4_boltz2 import emit_tier4_pfmc2
+        from audit_tiered_atlas import validate_pfmc2_file
+
+        pfm = np.zeros((4, 8), dtype=float)
+        for j, b in enumerate("GACCACCC"):
+            pfm["ACGT".index(b), j] = 100.0
+        geom = dict(
+            pfm_position=4.5,
+            phi_deg=120.5,
+            r_A=11.25,
+            z_A=11.9,
+            axis_rms_A=0.42,
+            mean_rise_A=3.38,
+            score_bits=14.2,
+            motif_start=4,
+            overlap_bp=8,
+            min_heavy_dist_A=2.85,
+            n_paired_bp=14,
+            envelope=dict(
+                dna_pos_min=0.5, dna_pos_max=8.5,
+                body_pos_min=0.0, body_pos_max=9.0,
+                phi_start=60.0, phi_span=180.0,
+                r_min_A=3.2, r_max_A=24.5,
+            ),
+            col_masks=[5, 5, 13, 9, 9, 5, 5, 1],
+            body_sec6=dict(pos_start=1, masks=[3, 7, 14, 28, 56, 48, 33, 3]),
+        )
+        gate = dict(passed=True, reasons=[], conf_true=0.95, plddt_true=0.94, conf_delta=0.12, plddt_delta=0.09, groove_frac=1.0)
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            pfm_p = td / "TEST_ZF.pfm"
+            pfm_p.write_text("\n".join("\t".join(str(int(x)) for x in pfm[r]) for r in range(4)) + "\n")
+            out_pf = td / "TESTZF_ID-9999_boltz2_t4.pfmc2"
+            parsed = emit_tier4_pfmc2(
+                out_pf, pfm, "ID-9999", geom,
+                motif_meta=dict(motif_ID="ID-9999", filename="TEST_ZF.pfm", study="Jolma2013"),
+                job=dict(uniprot="P00000", n_zf=3, dbd_len=90, n_tokens=121, consensus="GACCACCC", shuf_core="CCCAAGCC", shuf_max_match=3),
+                true_conf=dict(confidence_score=0.95, complex_plddt=0.94),
+                shuf_conf=dict(confidence_score=0.83, complex_plddt=0.85),
+                gate=gate,
+                cache_dir=td,
+            )
+            self.assertEqual(len(out_pf.read_text().splitlines()), 26)
+            self.assertEqual(parsed["evidence_flag"], 4)
+            self.assertEqual(parsed["com_scope_flag"], 1)
+            self.assertEqual(parsed["body_sec6"], geom["body_sec6"])
+            self.assertEqual(validate_pfmc2_file(out_pf, 4, td), [])
+
+    def test_human_legnet_and_hybrid_boltzmann_rc_invariance(self):
+        try:
+            import torch
+            from benchmark_lentimpra_gpu import HumanLegNet, HybridBoltzmannDeNovoMPRA, encode_dna_uint8
+        except ImportError:
+            self.skipTest("PyTorch not installed")
+
+        seqs = ["ACGT" * 50, "GACCACCCAC" * 20]
+        x = torch.from_numpy(encode_dna_uint8(seqs).astype(np.float32))
+        x_rc = torch.flip(x, dims=[-2, -1])
+
+        leg = HumanLegNet(seed=3)
+        leg.eval()
+        with torch.no_grad():
+            self.assertLess(float((leg(x) - leg(x_rc)).abs().max()), 1e-6)
+
+        pfm = np.full((4, 8), 10.0)
+        pfm[0, :4] = 100.0
+        fp = dict(
+            width=8,
+            envelope=dict(dna_pos_min=1.0, dna_pos_max=8.0, body_pos_min=1.0, body_pos_max=8.0, phi_start=45.0, phi_span=120.0, r_min_A=3.0, r_max_A=20.0),
+            col_masks=[5, 5, 5, 5, 9, 9, 9, 9],
+        )
+        hyb = HybridBoltzmannDeNovoMPRA([pfm, pfm], [fp, fp], backbone="rescnn", half_window=6, seed=3)
+        hyb.eval()
+        with torch.no_grad():
+            yh = hyb(x)
+            yh_rc = hyb(x_rc)
+            yb = hyb.boltz_branch(x)
+            self.assertLess(float((yh - yh_rc).abs().max()), 1e-6)
+            self.assertLess(float((yh - yb).abs().max()), 1e-6)
+
 
 if __name__ == "__main__":
     unittest.main()

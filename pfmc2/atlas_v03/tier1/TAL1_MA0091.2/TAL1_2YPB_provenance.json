@@ -1,0 +1,176 @@
+{
+  "motif": {
+    "ID": "MA0091.2",
+    "motif_ID": "MA0091.2",
+    "symbol": "TAL1",
+    "family": "bHLH",
+    "organism": "Homo_sapiens",
+    "study": "JASPAR_SELEX_PMID8289805",
+    "experiment": "SELEX",
+    "representative": "YES",
+    "filename": "TAL1_JASPAR_MA0091.2_ACCATCTGTT.pfm",
+    "length": "10",
+    "consensus": "ACCATCTGTT"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-26",
+  "PDB_revision": {
+    "deposit_date": "2012-10-30T00:00:00.000+00:00",
+    "has_released_experimental_data": "Y",
+    "initial_release_date": "2013-07-31T00:00:00.000+00:00",
+    "major_revision": 1,
+    "minor_revision": 1,
+    "revision_date": "2023-12-20T00:00:00.000+00:00",
+    "status_code": "REL"
+  },
+  "numpy": "1.26.4",
+  "biopython": "1.84",
+  "PDB_entity": "2YPB_1",
+  "identity_verification": "uniprot_exact_human",
+  "uniprot_accessions": [
+    "P17542"
+  ],
+  "resolution": [
+    2.87
+  ],
+  "resolution_A": 2.87,
+  "coordinate_source": "rcsb_assembly1_cif",
+  "symmetry_remapped": false,
+  "annotation_source": "PDB_fallback",
+  "annotation_status": "pdb_fallback_no_contacts",
+  "dnaprodb_status": "unavailable: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1001)>",
+  "DNAproDB_processed_date": "ND",
+  "program_versions": {},
+  "num_models": 1,
+  "mode_index": 1,
+  "total_modes_in_structure": 1,
+  "distinct_orientation_clusters": 1,
+  "orientation_ambiguity": "unique",
+  "symmetry_group_id": 1,
+  "symmetry_group_size": 1,
+  "is_symmetry_representative": true,
+  "multimer_chain_count": 1,
+  "target_interface_chains": [
+    "A"
+  ],
+  "cofactor_chains": [],
+  "match": "ACCATCTGTT",
+  "match_padded": "ACCATCTGTT",
+  "is_partial_match": false,
+  "motif_start_0based": 0,
+  "motif_end_0based": 10,
+  "overlap_bp": 10,
+  "information_fraction": 1.0,
+  "score_bits": 16.099749722889612,
+  "max_overlap_bits": 16.099749722889612,
+  "score_gap_bits": 3.203188069889613,
+  "min_score": 0.0,
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "shuffled_calibration": {
+    "n_shuffles": 200,
+    "valid_shuffles": 200,
+    "empirical_p": 0.004975124378109453,
+    "null_mean": -3.663007140431775,
+    "null_std": 4.501052131238173,
+    "null_p95": 4.261782213730009,
+    "null_max": 8.417457351458777,
+    "score_z": 4.3906971719265435
+  },
+  "minimum_heavy_atom_distance_A": 2.4709327483931,
+  "dnaprodb_contact_nucleotides": 0,
+  "geometry_status": "ok",
+  "geometry_error": null,
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": 16.099749722889612,
+      "score_gap_bits": 3.203188069889613,
+      "empirical_p": 0.004975124378109453,
+      "motif_start": 1,
+      "overlap_bp": 10,
+      "min_heavy_dist_A": 2.4709327483931
+    },
+    "struct_fit": {
+      "resolution_A": 2.87,
+      "n_paired_bp": 11,
+      "axis_rms_A": 3.139403297133178,
+      "mean_rise_A": 3.2148727595025455,
+      "symmetry_flag": 0,
+      "total_modes": 1,
+      "symmetry_group_size": 1
+    }
+  },
+  "footprint": {
+    "envelope": {
+      "dna_pos_min": 2.606219761216572,
+      "dna_pos_max": 9.728172360597108,
+      "body_pos_min": 0.36414869702173774,
+      "body_pos_max": 9.756980278678508,
+      "phi_start": 218.84388292851457,
+      "phi_span": 172.8353373438698,
+      "r_min_A": 4.711587204390093,
+      "r_max_A": 29.216722538901344
+    },
+    "envelope_raw": {
+      "body_pos_min_raw": -0.044501922452518716,
+      "body_pos_max_raw": 11.11801629505399,
+      "phi_start_raw": 202.41096538645868,
+      "phi_span_raw": 202.25448770977874,
+      "contact_phi_start": 230.21241852137152,
+      "contact_phi_span": 164.97097035772188,
+      "r_max_raw_A": 42.83738868734851
+    },
+    "col_masks": [
+      0,
+      4,
+      4,
+      4,
+      5,
+      4,
+      5,
+      9,
+      9,
+      9
+    ],
+    "body_sec6": {
+      "pos_start": -1,
+      "masks": [
+        0,
+        32,
+        48,
+        16,
+        8,
+        12,
+        14,
+        14,
+        14,
+        14,
+        6,
+        2,
+        2,
+        0
+      ]
+    },
+    "n_prot_atoms": 560,
+    "n_body_atoms": 460,
+    "n_contact_atoms": 70,
+    "body_dna_cutoff_A": 20.0
+  },
+  "structure_Pmid": 23831025,
+  "geometry_version": "0.5.0",
+  "pfmc2_format_version": "0.3",
+  "chains": {
+    "motif_chain": "E",
+    "partner_chain": "F",
+    "protein_chain": "A",
+    "author_motif_chain": "E",
+    "author_partner_chain": "F",
+    "author_protein_chain": "A",
+    "asm_motif_chain": "E",
+    "asm_partner_chain": "F",
+    "asm_protein_chain": "A"
+  },
+  "chemical_modifications": {},
+  "n_pairs": 11,
+  "n_mismatched_pairs": 0
+}

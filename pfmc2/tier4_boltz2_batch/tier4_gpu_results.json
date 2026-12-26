@@ -1,0 +1,3045 @@
+{
+  "shard": "1/1",
+  "accelerator": "gpu",
+  "gpu_batch_s": 2907.5,
+  "n_c2h2_evaluated": 84,
+  "n_c2h2_oom_12gb": 4,
+  "n_c2h2_passed": 25,
+  "n_unique_c2h2_tfs_passed": 23,
+  "c2h2_results": [
+    {
+      "job_id": "BCL11B_ID-3732",
+      "tf": "BCL11B",
+      "motif_id": "ID-3732",
+      "uniprot": "Q9C0K0",
+      "n_zf": 3,
+      "n_tokens": 145,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.005,dpLDDT=-0.005)",
+          "off_motif_docking(grv_frac=0.47)"
+        ],
+        "conf_true": 0.967,
+        "plddt_true": 0.9695,
+        "conf_shuf": 0.9718,
+        "plddt_shuf": 0.975,
+        "conf_delta": -0.0048,
+        "plddt_delta": -0.0055,
+        "groove_frac": 0.474
+      },
+      "geom_summary": {
+        "pfm_position": 12.264385,
+        "phi_deg": 164.189504,
+        "r_A": 11.534356,
+        "z_A": 37.119285,
+        "axis_rms_A": 2.9922,
+        "score_bits": 28.9414,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 65
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "BCL6B_ID-0001",
+      "tf": "BCL6B",
+      "motif_id": "ID-0001",
+      "uniprot": "Q8N143",
+      "n_zf": 5,
+      "n_tokens": 197,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.026,dpLDDT=+0.029)"
+        ],
+        "conf_true": 0.9699,
+        "plddt_true": 0.9715,
+        "conf_shuf": 0.9444,
+        "plddt_shuf": 0.9424,
+        "conf_delta": 0.0256,
+        "plddt_delta": 0.0291,
+        "groove_frac": 0.765
+      },
+      "geom_summary": {
+        "pfm_position": 5.79236,
+        "phi_deg": 112.87785,
+        "r_A": 6.846382,
+        "z_A": 16.31433,
+        "axis_rms_A": 3.0322,
+        "score_bits": 31.802,
+        "n_paired_bp": 23,
+        "n_prot_dna_atoms_4p5A": 162
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "BCL6B_ID-3924",
+      "tf": "BCL6B",
+      "motif_id": "ID-3924",
+      "uniprot": "Q8N143",
+      "n_zf": 5,
+      "n_tokens": 195,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.955,
+        "plddt_true": 0.9533,
+        "conf_shuf": 0.9068,
+        "plddt_shuf": 0.8972,
+        "conf_delta": 0.0482,
+        "plddt_delta": 0.0561,
+        "groove_frac": 0.875
+      },
+      "geom_summary": {
+        "pfm_position": 6.880584,
+        "phi_deg": 132.846276,
+        "r_A": 5.98572,
+        "z_A": 19.939234,
+        "axis_rms_A": 3.1561,
+        "score_bits": 24.7691,
+        "n_paired_bp": 22,
+        "n_prot_dna_atoms_4p5A": 152
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/BCL6B_ID-3924_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "BCL6B_ID-3925",
+      "tf": "BCL6B",
+      "motif_id": "ID-3925",
+      "uniprot": "Q8N143",
+      "n_zf": 5,
+      "n_tokens": 195,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.028,dpLDDT=+0.036)"
+        ],
+        "conf_true": 0.9616,
+        "plddt_true": 0.9642,
+        "conf_shuf": 0.9332,
+        "plddt_shuf": 0.928,
+        "conf_delta": 0.0284,
+        "plddt_delta": 0.0362,
+        "groove_frac": 0.625
+      },
+      "geom_summary": {
+        "pfm_position": 7.256574,
+        "phi_deg": 166.311219,
+        "r_A": 5.574235,
+        "z_A": 21.371764,
+        "axis_rms_A": 3.0731,
+        "score_bits": 26.0146,
+        "n_paired_bp": 22,
+        "n_prot_dna_atoms_4p5A": 128
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "GFI1B_ID-3724",
+      "tf": "GFI1B",
+      "motif_id": "ID-3724",
+      "uniprot": "Q5VTD9",
+      "n_zf": 6,
+      "n_tokens": 232,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.881,pLDDT=0.864)",
+          "failed_shuffled_control(dconf=-0.051,dpLDDT=-0.063)"
+        ],
+        "conf_true": 0.8807,
+        "plddt_true": 0.8643,
+        "conf_shuf": 0.9321,
+        "plddt_shuf": 0.9268,
+        "conf_delta": -0.0514,
+        "plddt_delta": -0.0625,
+        "groove_frac": 0.667
+      },
+      "geom_summary": {
+        "pfm_position": 9.534942,
+        "phi_deg": 101.667921,
+        "r_A": 7.405738,
+        "z_A": 27.813072,
+        "axis_rms_A": 3.6002,
+        "score_bits": 28.1435,
+        "n_paired_bp": 27,
+        "n_prot_dna_atoms_4p5A": 162
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "GLI2_ID-0010",
+      "tf": "GLI2",
+      "motif_id": "ID-0010",
+      "uniprot": "P10070",
+      "n_zf": 4,
+      "n_tokens": 207,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9574,
+        "plddt_true": 0.9594,
+        "conf_shuf": 0.8968,
+        "plddt_shuf": 0.8805,
+        "conf_delta": 0.0605,
+        "plddt_delta": 0.0789,
+        "groove_frac": 0.929
+      },
+      "geom_summary": {
+        "pfm_position": 8.53466,
+        "phi_deg": 107.965312,
+        "r_A": 10.751684,
+        "z_A": 24.20353,
+        "axis_rms_A": 4.0932,
+        "score_bits": 19.4609,
+        "n_paired_bp": 20,
+        "n_prot_dna_atoms_4p5A": 146
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/GLI2_ID-0010_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "GLI2_ID-0011",
+      "tf": "GLI2",
+      "motif_id": "ID-0011",
+      "uniprot": "P10070",
+      "n_zf": 4,
+      "n_tokens": 203,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.009,dpLDDT=+0.011)"
+        ],
+        "conf_true": 0.9637,
+        "plddt_true": 0.9658,
+        "conf_shuf": 0.9542,
+        "plddt_shuf": 0.9545,
+        "conf_delta": 0.0095,
+        "plddt_delta": 0.0113,
+        "groove_frac": 0.917
+      },
+      "geom_summary": {
+        "pfm_position": 10.373269,
+        "phi_deg": 148.736042,
+        "r_A": 9.457232,
+        "z_A": 30.636945,
+        "axis_rms_A": 3.5655,
+        "score_bits": 19.5488,
+        "n_paired_bp": 18,
+        "n_prot_dna_atoms_4p5A": 124
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "GLIS1_ID-0012",
+      "tf": "GLIS1",
+      "motif_id": "ID-0012",
+      "uniprot": "Q8NBF1",
+      "n_zf": 4,
+      "n_tokens": 210,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.016,dpLDDT=+0.021)"
+        ],
+        "conf_true": 0.9674,
+        "plddt_true": 0.9708,
+        "conf_shuf": 0.9512,
+        "plddt_shuf": 0.95,
+        "conf_delta": 0.0162,
+        "plddt_delta": 0.0208,
+        "groove_frac": 0.875
+      },
+      "geom_summary": {
+        "pfm_position": 9.775888,
+        "phi_deg": 131.535774,
+        "r_A": 11.931508,
+        "z_A": 28.170104,
+        "axis_rms_A": 4.1782,
+        "score_bits": 28.0764,
+        "n_paired_bp": 22,
+        "n_prot_dna_atoms_4p5A": 142
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "GLIS1_ID-3837",
+      "tf": "GLIS1",
+      "motif_id": "ID-3837",
+      "uniprot": "Q8NBF1",
+      "n_zf": 4,
+      "n_tokens": 208,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.006,dpLDDT=+0.005)"
+        ],
+        "conf_true": 0.971,
+        "plddt_true": 0.9739,
+        "conf_shuf": 0.9652,
+        "plddt_shuf": 0.9688,
+        "conf_delta": 0.0058,
+        "plddt_delta": 0.0051,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 8.798098,
+        "phi_deg": 101.77156,
+        "r_A": 11.791963,
+        "z_A": 24.956145,
+        "axis_rms_A": 4.1881,
+        "score_bits": 21.371,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 144
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "HIC1_ID-3932",
+      "tf": "HIC1",
+      "motif_id": "ID-3932",
+      "uniprot": "Q14526",
+      "n_zf": 4,
+      "n_tokens": 153,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.898,pLDDT=0.883)",
+          "failed_shuffled_control(dconf=-0.066,dpLDDT=-0.081)"
+        ],
+        "conf_true": 0.898,
+        "plddt_true": 0.8825,
+        "conf_shuf": 0.964,
+        "plddt_shuf": 0.9635,
+        "conf_delta": -0.066,
+        "plddt_delta": -0.081,
+        "groove_frac": 0.7
+      },
+      "geom_summary": {
+        "pfm_position": 1.955009,
+        "phi_deg": 55.385772,
+        "r_A": 4.00677,
+        "z_A": 3.22388,
+        "axis_rms_A": 3.2273,
+        "score_bits": 14.0738,
+        "n_paired_bp": 16,
+        "n_prot_dna_atoms_4p5A": 96
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "KLF10_ID-3807",
+      "tf": "KLF10",
+      "motif_id": "ID-3807",
+      "uniprot": "Q13118",
+      "n_zf": 3,
+      "n_tokens": 152,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.007,dpLDDT=+0.003)"
+        ],
+        "conf_true": 0.9615,
+        "plddt_true": 0.9735,
+        "conf_shuf": 0.9544,
+        "plddt_shuf": 0.9706,
+        "conf_delta": 0.007,
+        "plddt_delta": 0.0029,
+        "groove_frac": 0.5
+      },
+      "geom_summary": {
+        "pfm_position": 12.060459,
+        "phi_deg": 95.242225,
+        "r_A": 6.215584,
+        "z_A": 35.321446,
+        "axis_rms_A": 4.0332,
+        "score_bits": 35.077,
+        "n_paired_bp": 28,
+        "n_prot_dna_atoms_4p5A": 121
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "KLF13_ID-0021",
+      "tf": "KLF13",
+      "motif_id": "ID-0021",
+      "uniprot": "Q9Y2Y9",
+      "n_zf": 3,
+      "n_tokens": 144,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.030,dpLDDT=+0.026)"
+        ],
+        "conf_true": 0.9707,
+        "plddt_true": 0.9729,
+        "conf_shuf": 0.9405,
+        "plddt_shuf": 0.9465,
+        "conf_delta": 0.0302,
+        "plddt_delta": 0.0263,
+        "groove_frac": 0.556
+      },
+      "geom_summary": {
+        "pfm_position": 7.914471,
+        "phi_deg": 178.532804,
+        "r_A": 1.987021,
+        "z_A": 21.919855,
+        "axis_rms_A": 3.8341,
+        "score_bits": 28.2441,
+        "n_paired_bp": 24,
+        "n_prot_dna_atoms_4p5A": 102
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "KLF13_ID-3813",
+      "tf": "KLF13",
+      "motif_id": "ID-3813",
+      "uniprot": "Q9Y2Y9",
+      "n_zf": 3,
+      "n_tokens": 134,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.013,dpLDDT=+0.009)"
+        ],
+        "conf_true": 0.9762,
+        "plddt_true": 0.9805,
+        "conf_shuf": 0.9633,
+        "plddt_shuf": 0.971,
+        "conf_delta": 0.0129,
+        "plddt_delta": 0.0095,
+        "groove_frac": 0.769
+      },
+      "geom_summary": {
+        "pfm_position": 6.775647,
+        "phi_deg": 168.171247,
+        "r_A": 2.50859,
+        "z_A": 18.707086,
+        "axis_rms_A": 3.8936,
+        "score_bits": 18.5236,
+        "n_paired_bp": 19,
+        "n_prot_dna_atoms_4p5A": 105
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "KLF17_ID-3819",
+      "tf": "KLF17",
+      "motif_id": "ID-3819",
+      "uniprot": "Q5JT82",
+      "n_zf": 3,
+      "n_tokens": 138,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9759,
+        "plddt_true": 0.976,
+        "conf_shuf": 0.9015,
+        "plddt_shuf": 0.89,
+        "conf_delta": 0.0745,
+        "plddt_delta": 0.086,
+        "groove_frac": 0.733
+      },
+      "geom_summary": {
+        "pfm_position": 6.98233,
+        "phi_deg": 185.735501,
+        "r_A": 2.198036,
+        "z_A": 19.583882,
+        "axis_rms_A": 3.8129,
+        "score_bits": 23.2965,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 134
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/KLF17_ID-3819_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "OSR1_ID-3720",
+      "tf": "OSR1",
+      "motif_id": "ID-3720",
+      "uniprot": "Q8TAX0",
+      "n_zf": 3,
+      "n_tokens": 124,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.007,dpLDDT=-0.007)"
+        ],
+        "conf_true": 0.9703,
+        "plddt_true": 0.9726,
+        "conf_shuf": 0.9771,
+        "plddt_shuf": 0.98,
+        "conf_delta": -0.0067,
+        "plddt_delta": -0.0074,
+        "groove_frac": 0.9
+      },
+      "geom_summary": {
+        "pfm_position": 7.102675,
+        "phi_deg": 60.805846,
+        "r_A": 0.629795,
+        "z_A": 19.964501,
+        "axis_rms_A": 3.7577,
+        "score_bits": 15.4713,
+        "n_paired_bp": 16,
+        "n_prot_dna_atoms_4p5A": 96
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "OVOL1_ID-3879",
+      "tf": "OVOL1",
+      "motif_id": "ID-3879",
+      "uniprot": "O14753",
+      "n_zf": 4,
+      "n_tokens": 173,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9709,
+        "plddt_true": 0.9722,
+        "conf_shuf": 0.8612,
+        "plddt_shuf": 0.85,
+        "conf_delta": 0.1096,
+        "plddt_delta": 0.1222,
+        "groove_frac": 0.571
+      },
+      "geom_summary": {
+        "pfm_position": 6.955402,
+        "phi_deg": 8.083121,
+        "r_A": 5.845405,
+        "z_A": 19.193828,
+        "axis_rms_A": 3.0264,
+        "score_bits": 19.101,
+        "n_paired_bp": 20,
+        "n_prot_dna_atoms_4p5A": 123
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/OVOL1_ID-3879_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "PRDM1_ID-0025",
+      "tf": "PRDM1",
+      "motif_id": "ID-0025",
+      "uniprot": "O75626",
+      "n_zf": 4,
+      "n_tokens": 163,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.004,dpLDDT=+0.006)"
+        ],
+        "conf_true": 0.9668,
+        "plddt_true": 0.9668,
+        "conf_shuf": 0.9627,
+        "plddt_shuf": 0.9607,
+        "conf_delta": 0.0041,
+        "plddt_delta": 0.0062,
+        "groove_frac": 0.867
+      },
+      "geom_summary": {
+        "pfm_position": 5.94325,
+        "phi_deg": 104.841155,
+        "r_A": 5.860487,
+        "z_A": 15.874398,
+        "axis_rms_A": 3.2628,
+        "score_bits": 23.7013,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 120
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "PRDM1_ID-3859",
+      "tf": "PRDM1",
+      "motif_id": "ID-3859",
+      "uniprot": "O75626",
+      "n_zf": 4,
+      "n_tokens": 157,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.006,dpLDDT=+0.006)"
+        ],
+        "conf_true": 0.9755,
+        "plddt_true": 0.9786,
+        "conf_shuf": 0.97,
+        "plddt_shuf": 0.9725,
+        "conf_delta": 0.0056,
+        "plddt_delta": 0.0061,
+        "groove_frac": 0.833
+      },
+      "geom_summary": {
+        "pfm_position": 3.018238,
+        "phi_deg": 61.425477,
+        "r_A": 4.020168,
+        "z_A": 6.373912,
+        "axis_rms_A": 3.2447,
+        "score_bits": 16.5476,
+        "n_paired_bp": 18,
+        "n_prot_dna_atoms_4p5A": 114
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "PRDM4_ID-0743",
+      "tf": "PRDM4",
+      "motif_id": "ID-0743",
+      "uniprot": "Q9UKN5",
+      "n_zf": 6,
+      "n_tokens": 232,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.880,pLDDT=0.862)",
+          "failed_shuffled_control(dconf=-0.054,dpLDDT=-0.064)"
+        ],
+        "conf_true": 0.8799,
+        "plddt_true": 0.8624,
+        "conf_shuf": 0.934,
+        "plddt_shuf": 0.9259,
+        "conf_delta": -0.0541,
+        "plddt_delta": -0.0636,
+        "groove_frac": 0.692
+      },
+      "geom_summary": {
+        "pfm_position": 3.826264,
+        "phi_deg": 7.444381,
+        "r_A": 5.882811,
+        "z_A": 8.663086,
+        "axis_rms_A": 3.2676,
+        "score_bits": 25.4268,
+        "n_paired_bp": 19,
+        "n_prot_dna_atoms_4p5A": 105
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "SCRT1_ID-0026",
+      "tf": "SCRT1",
+      "motif_id": "ID-0026",
+      "uniprot": "Q9BWW7",
+      "n_zf": 4,
+      "n_tokens": 164,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9751,
+        "plddt_true": 0.9793,
+        "conf_shuf": 0.7745,
+        "plddt_shuf": 0.7447,
+        "conf_delta": 0.2006,
+        "plddt_delta": 0.2346,
+        "groove_frac": 0.733
+      },
+      "geom_summary": {
+        "pfm_position": 7.285331,
+        "phi_deg": 150.725648,
+        "r_A": 1.941801,
+        "z_A": 20.281473,
+        "axis_rms_A": 3.2968,
+        "score_bits": 22.66,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 121
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/SCRT1_ID-0026_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "SP2_ID-3791",
+      "tf": "SP2",
+      "motif_id": "ID-3791",
+      "uniprot": "Q02086",
+      "n_zf": 3,
+      "n_tokens": 142,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.040,dpLDDT=+0.023)"
+        ],
+        "conf_true": 0.973,
+        "plddt_true": 0.973,
+        "conf_shuf": 0.9325,
+        "plddt_shuf": 0.9497,
+        "conf_delta": 0.0405,
+        "plddt_delta": 0.0233,
+        "groove_frac": 0.588
+      },
+      "geom_summary": {
+        "pfm_position": 9.907427,
+        "phi_deg": 43.271653,
+        "r_A": 1.747562,
+        "z_A": 29.120636,
+        "axis_rms_A": 3.6582,
+        "score_bits": 26.1772,
+        "n_paired_bp": 23,
+        "n_prot_dna_atoms_4p5A": 106
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "YY1_ID-3884",
+      "tf": "YY1",
+      "motif_id": "ID-3884",
+      "uniprot": "P25490",
+      "n_zf": 4,
+      "n_tokens": 184,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.004,dpLDDT=-0.002)",
+          "off_motif_docking(grv_frac=0.43)"
+        ],
+        "conf_true": 0.968,
+        "plddt_true": 0.9753,
+        "conf_shuf": 0.9717,
+        "plddt_shuf": 0.9775,
+        "conf_delta": -0.0038,
+        "plddt_delta": -0.0023,
+        "groove_frac": 0.435
+      },
+      "geom_summary": {
+        "pfm_position": 5.283777,
+        "phi_deg": 3.900425,
+        "r_A": 1.648887,
+        "z_A": 15.073707,
+        "axis_rms_A": 4.1601,
+        "score_bits": 31.4775,
+        "n_paired_bp": 29,
+        "n_prot_dna_atoms_4p5A": 109
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "YY2_ID-0034",
+      "tf": "YY2",
+      "motif_id": "ID-0034",
+      "uniprot": "O15391",
+      "n_zf": 4,
+      "n_tokens": 160,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.009,dpLDDT=+0.010)"
+        ],
+        "conf_true": 0.9765,
+        "plddt_true": 0.9804,
+        "conf_shuf": 0.9673,
+        "plddt_shuf": 0.9702,
+        "conf_delta": 0.0092,
+        "plddt_delta": 0.0102,
+        "groove_frac": 0.909
+      },
+      "geom_summary": {
+        "pfm_position": 8.199768,
+        "phi_deg": 83.925406,
+        "r_A": 6.244049,
+        "z_A": 23.322162,
+        "axis_rms_A": 3.33,
+        "score_bits": 16.4399,
+        "n_paired_bp": 17,
+        "n_prot_dna_atoms_4p5A": 120
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZBTB12_ID-3916",
+      "tf": "ZBTB12",
+      "motif_id": "ID-3916",
+      "uniprot": "Q9Y330",
+      "n_zf": 4,
+      "n_tokens": 160,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9536,
+        "plddt_true": 0.9573,
+        "conf_shuf": 0.8807,
+        "plddt_shuf": 0.8735,
+        "conf_delta": 0.0729,
+        "plddt_delta": 0.0838,
+        "groove_frac": 0.714
+      },
+      "geom_summary": {
+        "pfm_position": 4.344494,
+        "phi_deg": 90.867699,
+        "r_A": 7.395781,
+        "z_A": 11.257676,
+        "axis_rms_A": 3.1546,
+        "score_bits": 22.3616,
+        "n_paired_bp": 20,
+        "n_prot_dna_atoms_4p5A": 104
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZBTB12_ID-3916_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZBTB12_ID-3917",
+      "tf": "ZBTB12",
+      "motif_id": "ID-3917",
+      "uniprot": "Q9Y330",
+      "n_zf": 4,
+      "n_tokens": 160,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.870,pLDDT=0.857)"
+        ],
+        "conf_true": 0.8701,
+        "plddt_true": 0.8567,
+        "conf_shuf": 0.7537,
+        "plddt_shuf": 0.7123,
+        "conf_delta": 0.1164,
+        "plddt_delta": 0.1444,
+        "groove_frac": 0.714
+      },
+      "geom_summary": {
+        "pfm_position": 4.892482,
+        "phi_deg": 114.859833,
+        "r_A": 7.647027,
+        "z_A": 12.812278,
+        "axis_rms_A": 3.006,
+        "score_bits": 24.8646,
+        "n_paired_bp": 20,
+        "n_prot_dna_atoms_4p5A": 112
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZBTB14_ID-3913",
+      "tf": "ZBTB14",
+      "motif_id": "ID-3913",
+      "uniprot": "O43829",
+      "n_zf": 5,
+      "n_tokens": 195,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.024,dpLDDT=+0.029)"
+        ],
+        "conf_true": 0.9547,
+        "plddt_true": 0.9552,
+        "conf_shuf": 0.9307,
+        "plddt_shuf": 0.9265,
+        "conf_delta": 0.0241,
+        "plddt_delta": 0.0287,
+        "groove_frac": 0.812
+      },
+      "geom_summary": {
+        "pfm_position": 9.493785,
+        "phi_deg": 192.181284,
+        "r_A": 3.190191,
+        "z_A": 27.476315,
+        "axis_rms_A": 3.484,
+        "score_bits": 28.6759,
+        "n_paired_bp": 22,
+        "n_prot_dna_atoms_4p5A": 162
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZBTB18_ID-3929",
+      "tf": "ZBTB18",
+      "motif_id": "ID-3929",
+      "uniprot": "Q99592",
+      "n_zf": 4,
+      "n_tokens": 172,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9602,
+        "plddt_true": 0.9601,
+        "conf_shuf": 0.8742,
+        "plddt_shuf": 0.8562,
+        "conf_delta": 0.086,
+        "plddt_delta": 0.1038,
+        "groove_frac": 0.846
+      },
+      "geom_summary": {
+        "pfm_position": 7.923922,
+        "phi_deg": 178.430344,
+        "r_A": 4.17509,
+        "z_A": 21.892876,
+        "axis_rms_A": 3.3827,
+        "score_bits": 19.3705,
+        "n_paired_bp": 19,
+        "n_prot_dna_atoms_4p5A": 136
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZBTB18_ID-3929_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZBTB26_ID-3754",
+      "tf": "ZBTB26",
+      "motif_id": "ID-3754",
+      "uniprot": "Q9HCK0",
+      "n_zf": 4,
+      "n_tokens": 155,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9744,
+        "plddt_true": 0.9775,
+        "conf_shuf": 0.908,
+        "plddt_shuf": 0.8975,
+        "conf_delta": 0.0664,
+        "plddt_delta": 0.08,
+        "groove_frac": 0.667
+      },
+      "geom_summary": {
+        "pfm_position": 6.194492,
+        "phi_deg": 95.438185,
+        "r_A": 7.489149,
+        "z_A": 16.602539,
+        "axis_rms_A": 3.1898,
+        "score_bits": 16.4931,
+        "n_paired_bp": 18,
+        "n_prot_dna_atoms_4p5A": 85
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZBTB26_ID-3754_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZBTB32_ID-3914",
+      "tf": "ZBTB32",
+      "motif_id": "ID-3914",
+      "uniprot": "Q9Y2Y4",
+      "n_zf": 3,
+      "n_tokens": 141,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.859,pLDDT=0.840)",
+          "failed_shuffled_control(dconf=-0.082,dpLDDT=-0.101)",
+          "off_motif_docking(grv_frac=0.42)"
+        ],
+        "conf_true": 0.8592,
+        "plddt_true": 0.8397,
+        "conf_shuf": 0.9411,
+        "plddt_shuf": 0.9408,
+        "conf_delta": -0.0818,
+        "plddt_delta": -0.1011,
+        "groove_frac": 0.421
+      },
+      "geom_summary": {
+        "pfm_position": 15.71813,
+        "phi_deg": 114.451225,
+        "r_A": 2.34459,
+        "z_A": 48.739343,
+        "axis_rms_A": 3.7651,
+        "score_bits": 33.28,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 85
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZBTB37_ID-3931",
+      "tf": "ZBTB37",
+      "motif_id": "ID-3931",
+      "uniprot": "Q5TC79",
+      "n_zf": 3,
+      "n_tokens": 139,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.025,dpLDDT=+0.031)",
+          "off_motif_docking(grv_frac=0.47)"
+        ],
+        "conf_true": 0.9659,
+        "plddt_true": 0.9669,
+        "conf_shuf": 0.9408,
+        "plddt_shuf": 0.9363,
+        "conf_delta": 0.025,
+        "plddt_delta": 0.0306,
+        "groove_frac": 0.471
+      },
+      "geom_summary": {
+        "pfm_position": 5.81687,
+        "phi_deg": 296.138542,
+        "r_A": 0.89946,
+        "z_A": 16.057993,
+        "axis_rms_A": 3.9171,
+        "score_bits": 26.1493,
+        "n_paired_bp": 23,
+        "n_prot_dna_atoms_4p5A": 71
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZBTB49_ID-0744",
+      "tf": "ZBTB49",
+      "motif_id": "ID-0744",
+      "uniprot": "Q6ZSB9",
+      "n_zf": 7,
+      "n_tokens": 254,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.006,dpLDDT=-0.006)"
+        ],
+        "conf_true": 0.9631,
+        "plddt_true": 0.9651,
+        "conf_shuf": 0.9692,
+        "plddt_shuf": 0.9713,
+        "conf_delta": -0.006,
+        "plddt_delta": -0.0063,
+        "groove_frac": 0.941
+      },
+      "geom_summary": {
+        "pfm_position": 8.241625,
+        "phi_deg": 95.49086,
+        "r_A": 2.375012,
+        "z_A": 23.107433,
+        "axis_rms_A": 3.4021,
+        "score_bits": 27.7691,
+        "n_paired_bp": 23,
+        "n_prot_dna_atoms_4p5A": 219
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZBTB7A_ID-0037",
+      "tf": "ZBTB7A",
+      "motif_id": "ID-0037",
+      "uniprot": "O95365",
+      "n_zf": 3,
+      "n_tokens": 128,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9441,
+        "plddt_true": 0.9441,
+        "conf_shuf": 0.8849,
+        "plddt_shuf": 0.8876,
+        "conf_delta": 0.0592,
+        "plddt_delta": 0.0564,
+        "groove_frac": 0.667
+      },
+      "geom_summary": {
+        "pfm_position": 7.661301,
+        "phi_deg": 8.484417,
+        "r_A": 2.682509,
+        "z_A": 22.170093,
+        "axis_rms_A": 3.2378,
+        "score_bits": 18.3752,
+        "n_paired_bp": 18,
+        "n_prot_dna_atoms_4p5A": 80
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZBTB7A_ID-0037_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZFP1_ID-3898",
+      "tf": "ZFP1",
+      "motif_id": "ID-3898",
+      "uniprot": "Q6P2D0",
+      "n_zf": 8,
+      "n_tokens": 278,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.901,pLDDT=0.899)",
+          "failed_shuffled_control(dconf=+0.008,dpLDDT=+0.007)"
+        ],
+        "conf_true": 0.9015,
+        "plddt_true": 0.8991,
+        "conf_shuf": 0.8935,
+        "plddt_shuf": 0.8918,
+        "conf_delta": 0.0079,
+        "plddt_delta": 0.0073,
+        "groove_frac": 0.8
+      },
+      "geom_summary": {
+        "pfm_position": 0.996057,
+        "phi_deg": 309.522235,
+        "r_A": 11.14276,
+        "z_A": -0.014598,
+        "axis_rms_A": 3.4612,
+        "score_bits": 22.5331,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 181
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZFP41_ID-3728",
+      "tf": "ZFP41",
+      "motif_id": "ID-3728",
+      "uniprot": "Q8N8Y5",
+      "n_zf": 4,
+      "n_tokens": 162,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.022,dpLDDT=-0.026)"
+        ],
+        "conf_true": 0.9237,
+        "plddt_true": 0.9155,
+        "conf_shuf": 0.9454,
+        "plddt_shuf": 0.9415,
+        "conf_delta": -0.0217,
+        "plddt_delta": -0.026,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 7.427759,
+        "phi_deg": 130.795822,
+        "r_A": 5.699157,
+        "z_A": 21.317565,
+        "axis_rms_A": 3.2898,
+        "score_bits": 24.5489,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 143
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZIC1_ID-3842",
+      "tf": "ZIC1",
+      "motif_id": "ID-3842",
+      "uniprot": "Q15915",
+      "n_zf": 3,
+      "n_tokens": 138,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.001,dpLDDT=-0.000)"
+        ],
+        "conf_true": 0.9552,
+        "plddt_true": 0.9551,
+        "conf_shuf": 0.9539,
+        "plddt_shuf": 0.9555,
+        "conf_delta": 0.0013,
+        "plddt_delta": -0.0005,
+        "groove_frac": 0.533
+      },
+      "geom_summary": {
+        "pfm_position": 14.03652,
+        "phi_deg": 143.160068,
+        "r_A": 5.312734,
+        "z_A": 41.075651,
+        "axis_rms_A": 4.0762,
+        "score_bits": 23.3236,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 93
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF12_ID-3904",
+      "tf": "ZNF12",
+      "motif_id": "ID-3904",
+      "uniprot": "P17014",
+      "n_zf": 12,
+      "n_tokens": 407,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.871,pLDDT=0.871)"
+        ],
+        "conf_true": 0.8712,
+        "plddt_true": 0.8706,
+        "conf_shuf": 0.8237,
+        "plddt_shuf": 0.8081,
+        "conf_delta": 0.0475,
+        "plddt_delta": 0.0625,
+        "groove_frac": 0.952
+      },
+      "geom_summary": {
+        "pfm_position": 7.340044,
+        "phi_deg": 85.375206,
+        "r_A": 5.646405,
+        "z_A": 20.670377,
+        "axis_rms_A": 3.9445,
+        "score_bits": 31.5147,
+        "n_paired_bp": 27,
+        "n_prot_dna_atoms_4p5A": 279
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF140_ID-3897",
+      "tf": "ZNF140",
+      "motif_id": "ID-3897",
+      "uniprot": "P52738",
+      "n_zf": 10,
+      "n_tokens": 335,
+      "category": "c2h2_zf",
+      "status": "oom_12gb_vram",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "oom_12gb_vram"
+        ]
+      }
+    },
+    {
+      "job_id": "ZNF143_ID-0043",
+      "tf": "ZNF143",
+      "motif_id": "ID-0043",
+      "uniprot": "P52747",
+      "n_zf": 7,
+      "n_tokens": 265,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9735,
+        "plddt_true": 0.9755,
+        "conf_shuf": 0.9128,
+        "plddt_shuf": 0.9041,
+        "conf_delta": 0.0608,
+        "plddt_delta": 0.0715,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 8.717995,
+        "phi_deg": 115.632889,
+        "r_A": 2.093683,
+        "z_A": 24.71707,
+        "axis_rms_A": 3.7181,
+        "score_bits": 26.2315,
+        "n_paired_bp": 22,
+        "n_prot_dna_atoms_4p5A": 224
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF143_ID-0043_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF174_ID-3765",
+      "tf": "ZNF174",
+      "motif_id": "ID-3765",
+      "uniprot": "Q15697",
+      "n_zf": 3,
+      "n_tokens": 133,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.010,dpLDDT=-0.006)"
+        ],
+        "conf_true": 0.9523,
+        "plddt_true": 0.9576,
+        "conf_shuf": 0.9623,
+        "plddt_shuf": 0.9633,
+        "conf_delta": -0.0099,
+        "plddt_delta": -0.0056,
+        "groove_frac": 0.625
+      },
+      "geom_summary": {
+        "pfm_position": 11.938517,
+        "phi_deg": 138.529479,
+        "r_A": 3.490502,
+        "z_A": 36.663521,
+        "axis_rms_A": 3.4132,
+        "score_bits": 22.8539,
+        "n_paired_bp": 22,
+        "n_prot_dna_atoms_4p5A": 114
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF177_ID-3906",
+      "tf": "ZNF177",
+      "motif_id": "ID-3906",
+      "uniprot": "Q13360",
+      "n_zf": 7,
+      "n_tokens": 266,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.854,pLDDT=0.837)",
+          "failed_shuffled_control(dconf=-0.030,dpLDDT=-0.038)"
+        ],
+        "conf_true": 0.8539,
+        "plddt_true": 0.8368,
+        "conf_shuf": 0.8838,
+        "plddt_shuf": 0.8752,
+        "conf_delta": -0.0299,
+        "plddt_delta": -0.0384,
+        "groove_frac": 0.957
+      },
+      "geom_summary": {
+        "pfm_position": 13.396464,
+        "phi_deg": 86.612393,
+        "r_A": 2.335168,
+        "z_A": 41.46086,
+        "axis_rms_A": 3.4326,
+        "score_bits": 30.34,
+        "n_paired_bp": 29,
+        "n_prot_dna_atoms_4p5A": 218
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF23_ID-3902",
+      "tf": "ZNF23",
+      "motif_id": "ID-3902",
+      "uniprot": "P17027",
+      "n_zf": 12,
+      "n_tokens": 403,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.771,pLDDT=0.741)",
+          "failed_shuffled_control(dconf=-0.019,dpLDDT=-0.030)"
+        ],
+        "conf_true": 0.7709,
+        "plddt_true": 0.7409,
+        "conf_shuf": 0.79,
+        "plddt_shuf": 0.7713,
+        "conf_delta": -0.0191,
+        "plddt_delta": -0.0304,
+        "groove_frac": 0.947
+      },
+      "geom_summary": {
+        "pfm_position": 19.500234,
+        "phi_deg": 102.225647,
+        "r_A": 8.776414,
+        "z_A": 61.607455,
+        "axis_rms_A": 3.6233,
+        "score_bits": 29.2039,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 212
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF232_ID-0745",
+      "tf": "ZNF232",
+      "motif_id": "ID-0745",
+      "uniprot": "Q9UNY5",
+      "n_zf": 5,
+      "n_tokens": 200,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.875,pLDDT=0.881)"
+        ],
+        "conf_true": 0.8749,
+        "plddt_true": 0.8811,
+        "conf_shuf": 0.7132,
+        "plddt_shuf": 0.6626,
+        "conf_delta": 0.1617,
+        "plddt_delta": 0.2185,
+        "groove_frac": 0.684
+      },
+      "geom_summary": {
+        "pfm_position": 14.27732,
+        "phi_deg": 26.541234,
+        "r_A": 4.317455,
+        "z_A": 43.748,
+        "axis_rms_A": 3.5847,
+        "score_bits": 31.8064,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 140
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF250_ID-3890",
+      "tf": "ZNF250",
+      "motif_id": "ID-3890",
+      "uniprot": "P15622",
+      "n_zf": 12,
+      "n_tokens": 385,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.693,pLDDT=0.686)",
+          "failed_shuffled_control(dconf=-0.020,dpLDDT=-0.024)"
+        ],
+        "conf_true": 0.6927,
+        "plddt_true": 0.6855,
+        "conf_shuf": 0.7125,
+        "plddt_shuf": 0.7092,
+        "conf_delta": -0.0199,
+        "plddt_delta": -0.0236,
+        "groove_frac": 0.9
+      },
+      "geom_summary": {
+        "pfm_position": 2.73721,
+        "phi_deg": 99.881551,
+        "r_A": 2.723007,
+        "z_A": 5.166792,
+        "axis_rms_A": 3.4869,
+        "score_bits": 13.4616,
+        "n_paired_bp": 16,
+        "n_prot_dna_atoms_4p5A": 136
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF263_ID-3766",
+      "tf": "ZNF263",
+      "motif_id": "ID-3766",
+      "uniprot": "O14978",
+      "n_zf": 9,
+      "n_tokens": 351,
+      "category": "c2h2_zf",
+      "status": "oom_12gb_vram",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "oom_12gb_vram"
+        ]
+      }
+    },
+    {
+      "job_id": "ZNF274_ID-3777",
+      "tf": "ZNF274",
+      "motif_id": "ID-3777",
+      "uniprot": "Q96GC6",
+      "n_zf": 5,
+      "n_tokens": 196,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.756,pLDDT=0.718)",
+          "failed_shuffled_control(dconf=-0.189,dpLDDT=-0.226)"
+        ],
+        "conf_true": 0.7561,
+        "plddt_true": 0.7182,
+        "conf_shuf": 0.9452,
+        "plddt_shuf": 0.9445,
+        "conf_delta": -0.1891,
+        "plddt_delta": -0.2262,
+        "groove_frac": 0.812
+      },
+      "geom_summary": {
+        "pfm_position": 8.468427,
+        "phi_deg": 118.22409,
+        "r_A": 6.732716,
+        "z_A": 25.056464,
+        "axis_rms_A": 3.0893,
+        "score_bits": 22.2995,
+        "n_paired_bp": 22,
+        "n_prot_dna_atoms_4p5A": 179
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF276_ID-3742",
+      "tf": "ZNF276",
+      "motif_id": "ID-3742",
+      "uniprot": "Q8N554",
+      "n_zf": 5,
+      "n_tokens": 221,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.792,pLDDT=0.776)",
+          "failed_shuffled_control(dconf=-0.086,dpLDDT=-0.104)",
+          "off_motif_docking(grv_frac=0.40)"
+        ],
+        "conf_true": 0.7918,
+        "plddt_true": 0.7764,
+        "conf_shuf": 0.8779,
+        "plddt_shuf": 0.8809,
+        "conf_delta": -0.086,
+        "plddt_delta": -0.1045,
+        "groove_frac": 0.4
+      },
+      "geom_summary": {
+        "pfm_position": 12.881649,
+        "phi_deg": 97.520016,
+        "r_A": 11.184549,
+        "z_A": 38.42403,
+        "axis_rms_A": 3.7824,
+        "score_bits": 33.9614,
+        "n_paired_bp": 31,
+        "n_prot_dna_atoms_4p5A": 111
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF281_ID-3722",
+      "tf": "ZNF281",
+      "motif_id": "ID-3722",
+      "uniprot": "Q9Y2X9",
+      "n_zf": 3,
+      "n_tokens": 128,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.012,dpLDDT=+0.019)"
+        ],
+        "conf_true": 0.9703,
+        "plddt_true": 0.9772,
+        "conf_shuf": 0.9581,
+        "plddt_shuf": 0.958,
+        "conf_delta": 0.0122,
+        "plddt_delta": 0.0192,
+        "groove_frac": 0.917
+      },
+      "geom_summary": {
+        "pfm_position": 6.185575,
+        "phi_deg": 145.915532,
+        "r_A": 2.803001,
+        "z_A": 17.496176,
+        "axis_rms_A": 3.6688,
+        "score_bits": 21.7605,
+        "n_paired_bp": 18,
+        "n_prot_dna_atoms_4p5A": 132
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF282_ID-0746",
+      "tf": "ZNF282",
+      "motif_id": "ID-0746",
+      "uniprot": "Q9UDV7",
+      "n_zf": 5,
+      "n_tokens": 196,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9707,
+        "plddt_true": 0.9719,
+        "conf_shuf": 0.8392,
+        "plddt_shuf": 0.8114,
+        "conf_delta": 0.1316,
+        "plddt_delta": 0.1604,
+        "groove_frac": 0.882
+      },
+      "geom_summary": {
+        "pfm_position": 7.316956,
+        "phi_deg": 94.239966,
+        "r_A": 6.395468,
+        "z_A": 20.738326,
+        "axis_rms_A": 3.5267,
+        "score_bits": 26.9352,
+        "n_paired_bp": 23,
+        "n_prot_dna_atoms_4p5A": 182
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF282_ID-0746_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF282_ID-3896",
+      "tf": "ZNF282",
+      "motif_id": "ID-3896",
+      "uniprot": "Q9UDV7",
+      "n_zf": 5,
+      "n_tokens": 190,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9751,
+        "plddt_true": 0.9787,
+        "conf_shuf": 0.8978,
+        "plddt_shuf": 0.8855,
+        "conf_delta": 0.0773,
+        "plddt_delta": 0.0932,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 6.270444,
+        "phi_deg": 81.059995,
+        "r_A": 5.785642,
+        "z_A": 16.939129,
+        "axis_rms_A": 3.5153,
+        "score_bits": 20.2352,
+        "n_paired_bp": 20,
+        "n_prot_dna_atoms_4p5A": 167
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF282_ID-3896_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF296_ID-3735",
+      "tf": "ZNF296",
+      "motif_id": "ID-3735",
+      "uniprot": "Q8WUU4",
+      "n_zf": 3,
+      "n_tokens": 130,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.002,dpLDDT=+0.001)"
+        ],
+        "conf_true": 0.9603,
+        "plddt_true": 0.9588,
+        "conf_shuf": 0.9586,
+        "plddt_shuf": 0.9583,
+        "conf_delta": 0.0018,
+        "plddt_delta": 0.0005,
+        "groove_frac": 0.727
+      },
+      "geom_summary": {
+        "pfm_position": 5.281598,
+        "phi_deg": 304.567704,
+        "r_A": 8.620365,
+        "z_A": 14.016784,
+        "axis_rms_A": 3.3655,
+        "score_bits": 14.8009,
+        "n_paired_bp": 17,
+        "n_prot_dna_atoms_4p5A": 58
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF306_ID-0046",
+      "tf": "ZNF306",
+      "motif_id": "ID-0046",
+      "uniprot": "Q9BRR0",
+      "n_zf": 7,
+      "n_tokens": 274,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.875,pLDDT=0.852)",
+          "failed_shuffled_control(dconf=+0.021,dpLDDT=+0.024)"
+        ],
+        "conf_true": 0.8746,
+        "plddt_true": 0.8521,
+        "conf_shuf": 0.8537,
+        "plddt_shuf": 0.8283,
+        "conf_delta": 0.0209,
+        "plddt_delta": 0.0238,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 7.531755,
+        "phi_deg": 145.156327,
+        "r_A": 9.599749,
+        "z_A": 21.755735,
+        "axis_rms_A": 3.2209,
+        "score_bits": 24.6628,
+        "n_paired_bp": 20,
+        "n_prot_dna_atoms_4p5A": 210
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF32_ID-3730",
+      "tf": "ZNF32",
+      "motif_id": "ID-3730",
+      "uniprot": "P17041",
+      "n_zf": 6,
+      "n_tokens": 221,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.004,dpLDDT=+0.006)"
+        ],
+        "conf_true": 0.9577,
+        "plddt_true": 0.9572,
+        "conf_shuf": 0.9533,
+        "plddt_shuf": 0.9514,
+        "conf_delta": 0.0045,
+        "plddt_delta": 0.0058,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 6.352188,
+        "phi_deg": 110.146825,
+        "r_A": 5.701222,
+        "z_A": 17.308882,
+        "axis_rms_A": 3.3579,
+        "score_bits": 19.9826,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 171
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF343_ID-3900",
+      "tf": "ZNF343",
+      "motif_id": "ID-3900",
+      "uniprot": "Q6P1L6",
+      "n_zf": 12,
+      "n_tokens": 393,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.869,pLDDT=0.876)"
+        ],
+        "conf_true": 0.8694,
+        "plddt_true": 0.8764,
+        "conf_shuf": 0.7307,
+        "plddt_shuf": 0.7051,
+        "conf_delta": 0.1386,
+        "plddt_delta": 0.1713,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 17.9483,
+        "phi_deg": 99.261693,
+        "r_A": 5.743884,
+        "z_A": 57.258035,
+        "axis_rms_A": 3.0342,
+        "score_bits": 25.9861,
+        "n_paired_bp": 23,
+        "n_prot_dna_atoms_4p5A": 222
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF345_ID-3734",
+      "tf": "ZNF345",
+      "motif_id": "ID-3734",
+      "uniprot": "Q14585",
+      "n_zf": 12,
+      "n_tokens": 409,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.850,pLDDT=0.836)",
+          "failed_shuffled_control(dconf=+0.003,dpLDDT=+0.002)"
+        ],
+        "conf_true": 0.8497,
+        "plddt_true": 0.8359,
+        "conf_shuf": 0.8471,
+        "plddt_shuf": 0.8339,
+        "conf_delta": 0.0026,
+        "plddt_delta": 0.0021,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 10.755561,
+        "phi_deg": 139.894691,
+        "r_A": 3.437961,
+        "z_A": 32.579566,
+        "axis_rms_A": 3.4699,
+        "score_bits": 32.5274,
+        "n_paired_bp": 28,
+        "n_prot_dna_atoms_4p5A": 285
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF384_ID-3731",
+      "tf": "ZNF384",
+      "motif_id": "ID-3731",
+      "uniprot": "Q8TF68",
+      "n_zf": 8,
+      "n_tokens": 302,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.854,pLDDT=0.832)",
+          "failed_shuffled_control(dconf=-0.029,dpLDDT=-0.036)"
+        ],
+        "conf_true": 0.8537,
+        "plddt_true": 0.8315,
+        "conf_shuf": 0.8825,
+        "plddt_shuf": 0.868,
+        "conf_delta": -0.0288,
+        "plddt_delta": -0.0364,
+        "groove_frac": 0.864
+      },
+      "geom_summary": {
+        "pfm_position": 14.164695,
+        "phi_deg": 148.254869,
+        "r_A": 4.128824,
+        "z_A": 43.202802,
+        "axis_rms_A": 3.0289,
+        "score_bits": 18.8877,
+        "n_paired_bp": 28,
+        "n_prot_dna_atoms_4p5A": 222
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF396_ID-3771",
+      "tf": "ZNF396",
+      "motif_id": "ID-3771",
+      "uniprot": "Q96N95",
+      "n_zf": 3,
+      "n_tokens": 126,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.055,dpLDDT=-0.062)"
+        ],
+        "conf_true": 0.915,
+        "plddt_true": 0.9096,
+        "conf_shuf": 0.9697,
+        "plddt_shuf": 0.9712,
+        "conf_delta": -0.0547,
+        "plddt_delta": -0.0616,
+        "groove_frac": 0.545
+      },
+      "geom_summary": {
+        "pfm_position": 10.005571,
+        "phi_deg": 74.69917,
+        "r_A": 6.084866,
+        "z_A": 29.182132,
+        "axis_rms_A": 3.2741,
+        "score_bits": 18.143,
+        "n_paired_bp": 17,
+        "n_prot_dna_atoms_4p5A": 86
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF435_ID-0747",
+      "tf": "ZNF435",
+      "motif_id": "ID-0747",
+      "uniprot": "Q9H4T2",
+      "n_zf": 4,
+      "n_tokens": 169,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9574,
+        "plddt_true": 0.9566,
+        "conf_shuf": 0.7545,
+        "plddt_shuf": 0.7106,
+        "conf_delta": 0.2029,
+        "plddt_delta": 0.246,
+        "groove_frac": 0.833
+      },
+      "geom_summary": {
+        "pfm_position": 9.189206,
+        "phi_deg": 155.018117,
+        "r_A": 1.207072,
+        "z_A": 26.829462,
+        "axis_rms_A": 3.4514,
+        "score_bits": 31.8007,
+        "n_paired_bp": 24,
+        "n_prot_dna_atoms_4p5A": 119
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF435_ID-0747_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF444_ID-3775",
+      "tf": "ZNF444",
+      "motif_id": "ID-3775",
+      "uniprot": "Q8N0Y2",
+      "n_zf": 4,
+      "n_tokens": 180,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.931,
+        "plddt_true": 0.9267,
+        "conf_shuf": 0.7978,
+        "plddt_shuf": 0.7648,
+        "conf_delta": 0.1332,
+        "plddt_delta": 0.1619,
+        "groove_frac": 0.812
+      },
+      "geom_summary": {
+        "pfm_position": 9.564346,
+        "phi_deg": 111.311283,
+        "r_A": 1.127428,
+        "z_A": 28.357315,
+        "axis_rms_A": 3.9171,
+        "score_bits": 27.6397,
+        "n_paired_bp": 22,
+        "n_prot_dna_atoms_4p5A": 161
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF444_ID-3775_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF449_ID-3767",
+      "tf": "ZNF449",
+      "motif_id": "ID-3767",
+      "uniprot": "Q6P9G9",
+      "n_zf": 7,
+      "n_tokens": 239,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9541,
+        "plddt_true": 0.9524,
+        "conf_shuf": 0.8228,
+        "plddt_shuf": 0.7916,
+        "conf_delta": 0.1313,
+        "plddt_delta": 0.1608,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 8.339398,
+        "phi_deg": 122.432345,
+        "r_A": 5.321247,
+        "z_A": 23.934307,
+        "axis_rms_A": 3.5964,
+        "score_bits": 17.4973,
+        "n_paired_bp": 16,
+        "n_prot_dna_atoms_4p5A": 147
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF449_ID-3767_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF449_ID-3768",
+      "tf": "ZNF449",
+      "motif_id": "ID-3768",
+      "uniprot": "Q6P9G9",
+      "n_zf": 7,
+      "n_tokens": 249,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.914,
+        "plddt_true": 0.9229,
+        "conf_shuf": 0.8335,
+        "plddt_shuf": 0.8133,
+        "conf_delta": 0.0805,
+        "plddt_delta": 0.1097,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 8.077662,
+        "phi_deg": 128.920328,
+        "r_A": 3.610733,
+        "z_A": 23.500399,
+        "axis_rms_A": 2.998,
+        "score_bits": 23.529,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 199
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF449_ID-3768_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF454_ID-3888",
+      "tf": "ZNF454",
+      "motif_id": "ID-3888",
+      "uniprot": "Q8N9F8",
+      "n_zf": 12,
+      "n_tokens": 401,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.631,pLDDT=0.624)",
+          "failed_shuffled_control(dconf=-0.115,dpLDDT=-0.095)"
+        ],
+        "conf_true": 0.6313,
+        "plddt_true": 0.6243,
+        "conf_shuf": 0.7458,
+        "plddt_shuf": 0.7194,
+        "conf_delta": -0.1145,
+        "plddt_delta": -0.0952,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 3.016433,
+        "phi_deg": 181.688809,
+        "r_A": 4.365022,
+        "z_A": 6.999628,
+        "axis_rms_A": 3.0828,
+        "score_bits": 24.2118,
+        "n_paired_bp": 20,
+        "n_prot_dna_atoms_4p5A": 247
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF454_ID-3889",
+      "tf": "ZNF454",
+      "motif_id": "ID-3889",
+      "uniprot": "Q8N9F8",
+      "n_zf": 12,
+      "n_tokens": 403,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.677,pLDDT=0.668)",
+          "failed_shuffled_control(dconf=-0.038,dpLDDT=-0.010)"
+        ],
+        "conf_true": 0.6771,
+        "plddt_true": 0.6678,
+        "conf_shuf": 0.7151,
+        "plddt_shuf": 0.6779,
+        "conf_delta": -0.038,
+        "plddt_delta": -0.0101,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 15.17487,
+        "phi_deg": 95.087404,
+        "r_A": 3.584325,
+        "z_A": 47.087088,
+        "axis_rms_A": 3.4726,
+        "score_bits": 25.7406,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 227
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF460_ID-3911",
+      "tf": "ZNF460",
+      "motif_id": "ID-3911",
+      "uniprot": "Q14592",
+      "n_zf": 11,
+      "n_tokens": 362,
+      "category": "c2h2_zf",
+      "status": "oom_12gb_vram",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "oom_12gb_vram"
+        ]
+      }
+    },
+    {
+      "job_id": "ZNF501_ID-3743",
+      "tf": "ZNF501",
+      "motif_id": "ID-3743",
+      "uniprot": "Q96CX3",
+      "n_zf": 9,
+      "n_tokens": 305,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.041,dpLDDT=+0.050)"
+        ],
+        "conf_true": 0.9145,
+        "plddt_true": 0.9092,
+        "conf_shuf": 0.8731,
+        "plddt_shuf": 0.8592,
+        "conf_delta": 0.0413,
+        "plddt_delta": 0.05,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 9.726245,
+        "phi_deg": 71.087996,
+        "r_A": 4.134149,
+        "z_A": 29.533945,
+        "axis_rms_A": 2.9291,
+        "score_bits": 21.881,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 261
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF524_ID-0048",
+      "tf": "ZNF524",
+      "motif_id": "ID-0048",
+      "uniprot": "Q96C55",
+      "n_zf": 4,
+      "n_tokens": 158,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.014,dpLDDT=-0.012)"
+        ],
+        "conf_true": 0.9298,
+        "plddt_true": 0.9275,
+        "conf_shuf": 0.9442,
+        "plddt_shuf": 0.9395,
+        "conf_delta": -0.0144,
+        "plddt_delta": -0.0119,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 6.193977,
+        "phi_deg": 97.365875,
+        "r_A": 5.446879,
+        "z_A": 17.637025,
+        "axis_rms_A": 3.4335,
+        "score_bits": 21.8631,
+        "n_paired_bp": 18,
+        "n_prot_dna_atoms_4p5A": 152
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF524_ID-0049",
+      "tf": "ZNF524",
+      "motif_id": "ID-0049",
+      "uniprot": "Q96C55",
+      "n_zf": 4,
+      "n_tokens": 162,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.000,dpLDDT=+0.004)"
+        ],
+        "conf_true": 0.957,
+        "plddt_true": 0.9596,
+        "conf_shuf": 0.9568,
+        "plddt_shuf": 0.9555,
+        "conf_delta": 0.0002,
+        "plddt_delta": 0.0042,
+        "groove_frac": 0.857
+      },
+      "geom_summary": {
+        "pfm_position": 9.209246,
+        "phi_deg": 158.201805,
+        "r_A": 3.654416,
+        "z_A": 27.361299,
+        "axis_rms_A": 3.3491,
+        "score_bits": 20.8154,
+        "n_paired_bp": 20,
+        "n_prot_dna_atoms_4p5A": 129
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF580_ID-3715",
+      "tf": "ZNF580",
+      "motif_id": "ID-3715",
+      "uniprot": "Q9UK33",
+      "n_zf": 3,
+      "n_tokens": 136,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.857,pLDDT=0.850)",
+          "failed_shuffled_control(dconf=-0.051,dpLDDT=-0.059)",
+          "off_motif_docking(grv_frac=0.44)"
+        ],
+        "conf_true": 0.8571,
+        "plddt_true": 0.8498,
+        "conf_shuf": 0.9076,
+        "plddt_shuf": 0.9087,
+        "conf_delta": -0.0505,
+        "plddt_delta": -0.0589,
+        "groove_frac": 0.444
+      },
+      "geom_summary": {
+        "pfm_position": 6.601373,
+        "phi_deg": 189.553987,
+        "r_A": 8.334405,
+        "z_A": 18.107014,
+        "axis_rms_A": 3.9004,
+        "score_bits": 26.7803,
+        "n_paired_bp": 24,
+        "n_prot_dna_atoms_4p5A": 84
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF580_ID-3716",
+      "tf": "ZNF580",
+      "motif_id": "ID-3716",
+      "uniprot": "Q9UK33",
+      "n_zf": 3,
+      "n_tokens": 138,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.018,dpLDDT=+0.019)",
+          "off_motif_docking(grv_frac=0.42)"
+        ],
+        "conf_true": 0.9187,
+        "plddt_true": 0.9121,
+        "conf_shuf": 0.9009,
+        "plddt_shuf": 0.8934,
+        "conf_delta": 0.0178,
+        "plddt_delta": 0.0187,
+        "groove_frac": 0.421
+      },
+      "geom_summary": {
+        "pfm_position": 4.175364,
+        "phi_deg": 178.984451,
+        "r_A": 3.725056,
+        "z_A": 9.581703,
+        "axis_rms_A": 3.8908,
+        "score_bits": 25.8627,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 105
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF580_ID-3717",
+      "tf": "ZNF580",
+      "motif_id": "ID-3717",
+      "uniprot": "Q9UK33",
+      "n_zf": 3,
+      "n_tokens": 146,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "off_motif_docking(grv_frac=0.35)"
+        ],
+        "conf_true": 0.9132,
+        "plddt_true": 0.9055,
+        "conf_shuf": 0.8093,
+        "plddt_shuf": 0.7959,
+        "conf_delta": 0.1039,
+        "plddt_delta": 0.1096,
+        "groove_frac": 0.348
+      },
+      "geom_summary": {
+        "pfm_position": 17.406574,
+        "phi_deg": 16.079159,
+        "r_A": 4.441453,
+        "z_A": 53.284411,
+        "axis_rms_A": 3.5006,
+        "score_bits": 36.5567,
+        "n_paired_bp": 29,
+        "n_prot_dna_atoms_4p5A": 79
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF660_ID-3748",
+      "tf": "ZNF660",
+      "motif_id": "ID-3748",
+      "uniprot": "Q6AZW8",
+      "n_zf": 10,
+      "n_tokens": 343,
+      "category": "c2h2_zf",
+      "status": "oom_12gb_vram",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "oom_12gb_vram"
+        ]
+      }
+    },
+    {
+      "job_id": "ZNF684_ID-3910",
+      "tf": "ZNF684",
+      "motif_id": "ID-3910",
+      "uniprot": "Q5T5D7",
+      "n_zf": 8,
+      "n_tokens": 280,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9284,
+        "plddt_true": 0.9259,
+        "conf_shuf": 0.8542,
+        "plddt_shuf": 0.8352,
+        "conf_delta": 0.0742,
+        "plddt_delta": 0.0908,
+        "groove_frac": 0.889
+      },
+      "geom_summary": {
+        "pfm_position": 6.492155,
+        "phi_deg": 19.872284,
+        "r_A": 2.414009,
+        "z_A": 18.889785,
+        "axis_rms_A": 3.3045,
+        "score_bits": 28.9052,
+        "n_paired_bp": 24,
+        "n_prot_dna_atoms_4p5A": 194
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF684_ID-3910_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF713_ID-0748",
+      "tf": "ZNF713",
+      "motif_id": "ID-0748",
+      "uniprot": "Q8N859",
+      "n_zf": 5,
+      "n_tokens": 196,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.835,pLDDT=0.804)",
+          "failed_shuffled_control(dconf=-0.002,dpLDDT=-0.011)"
+        ],
+        "conf_true": 0.8346,
+        "plddt_true": 0.8038,
+        "conf_shuf": 0.8367,
+        "plddt_shuf": 0.8147,
+        "conf_delta": -0.0021,
+        "plddt_delta": -0.0108,
+        "groove_frac": 0.824
+      },
+      "geom_summary": {
+        "pfm_position": 12.258457,
+        "phi_deg": 266.201445,
+        "r_A": 3.649845,
+        "z_A": 37.481752,
+        "axis_rms_A": 3.2479,
+        "score_bits": 31.2735,
+        "n_paired_bp": 23,
+        "n_prot_dna_atoms_4p5A": 167
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF713_ID-3894",
+      "tf": "ZNF713",
+      "motif_id": "ID-3894",
+      "uniprot": "Q8N859",
+      "n_zf": 5,
+      "n_tokens": 200,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9504,
+        "plddt_true": 0.9463,
+        "conf_shuf": 0.8622,
+        "plddt_shuf": 0.8393,
+        "conf_delta": 0.0882,
+        "plddt_delta": 0.1071,
+        "groove_frac": 0.895
+      },
+      "geom_summary": {
+        "pfm_position": 8.940915,
+        "phi_deg": 169.54923,
+        "r_A": 3.130873,
+        "z_A": 26.090186,
+        "axis_rms_A": 3.578,
+        "score_bits": 32.342,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 164
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF713_ID-3894_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF713_ID-3895",
+      "tf": "ZNF713",
+      "motif_id": "ID-3895",
+      "uniprot": "Q8N859",
+      "n_zf": 5,
+      "n_tokens": 200,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.904,pLDDT=0.893)",
+          "failed_shuffled_control(dconf=-0.035,dpLDDT=-0.044)"
+        ],
+        "conf_true": 0.9045,
+        "plddt_true": 0.8929,
+        "conf_shuf": 0.9397,
+        "plddt_shuf": 0.9372,
+        "conf_delta": -0.0352,
+        "plddt_delta": -0.0443,
+        "groove_frac": 0.789
+      },
+      "geom_summary": {
+        "pfm_position": 13.210737,
+        "phi_deg": 321.632009,
+        "r_A": 4.429016,
+        "z_A": 40.605703,
+        "axis_rms_A": 3.7081,
+        "score_bits": 31.6133,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 155
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF740_ID-0050",
+      "tf": "ZNF740",
+      "motif_id": "ID-0050",
+      "uniprot": "Q8NDX6",
+      "n_zf": 2,
+      "n_tokens": 95,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.010,dpLDDT=-0.013)"
+        ],
+        "conf_true": 0.962,
+        "plddt_true": 0.9621,
+        "conf_shuf": 0.9724,
+        "plddt_shuf": 0.975,
+        "conf_delta": -0.0104,
+        "plddt_delta": -0.0129,
+        "groove_frac": 0.8
+      },
+      "geom_summary": {
+        "pfm_position": 4.791486,
+        "phi_deg": 153.351603,
+        "r_A": 8.136617,
+        "z_A": 12.962293,
+        "axis_rms_A": 3.766,
+        "score_bits": 16.9263,
+        "n_paired_bp": 16,
+        "n_prot_dna_atoms_4p5A": 81
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF75A_ID-0052",
+      "tf": "ZNF75A",
+      "motif_id": "ID-0052",
+      "uniprot": "Q96N20",
+      "n_zf": 5,
+      "n_tokens": 181,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9466,
+        "plddt_true": 0.9422,
+        "conf_shuf": 0.8458,
+        "plddt_shuf": 0.8285,
+        "conf_delta": 0.1008,
+        "plddt_delta": 0.1137,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 3.771054,
+        "phi_deg": 38.351501,
+        "r_A": 5.359224,
+        "z_A": 9.494818,
+        "axis_rms_A": 3.4971,
+        "score_bits": 21.5278,
+        "n_paired_bp": 18,
+        "n_prot_dna_atoms_4p5A": 123
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF75A_ID-0052_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF771_ID-3737",
+      "tf": "ZNF771",
+      "motif_id": "ID-3737",
+      "uniprot": "Q7L3S4",
+      "n_zf": 8,
+      "n_tokens": 279,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9165,
+        "plddt_true": 0.9151,
+        "conf_shuf": 0.8003,
+        "plddt_shuf": 0.7656,
+        "conf_delta": 0.1161,
+        "plddt_delta": 0.1496,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 4.819469,
+        "phi_deg": 112.036903,
+        "r_A": 4.257453,
+        "z_A": 13.608668,
+        "axis_rms_A": 3.4148,
+        "score_bits": 23.362,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 209
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF771_ID-3737_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF784_ID-3745",
+      "tf": "ZNF784",
+      "motif_id": "ID-3745",
+      "uniprot": "Q8NCA9",
+      "n_zf": 3,
+      "n_tokens": 134,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.025,dpLDDT=+0.032)"
+        ],
+        "conf_true": 0.9135,
+        "plddt_true": 0.9029,
+        "conf_shuf": 0.8883,
+        "plddt_shuf": 0.8711,
+        "conf_delta": 0.0252,
+        "plddt_delta": 0.0318,
+        "groove_frac": 0.545
+      },
+      "geom_summary": {
+        "pfm_position": 4.292863,
+        "phi_deg": 199.213869,
+        "r_A": 11.615849,
+        "z_A": 11.15885,
+        "axis_rms_A": 3.0514,
+        "score_bits": 16.8533,
+        "n_paired_bp": 17,
+        "n_prot_dna_atoms_4p5A": 59
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF787_ID-3746",
+      "tf": "ZNF787",
+      "motif_id": "ID-3746",
+      "uniprot": "Q6DD87",
+      "n_zf": 5,
+      "n_tokens": 202,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.822,pLDDT=0.819)",
+          "failed_shuffled_control(dconf=-0.138,dpLDDT=-0.146)"
+        ],
+        "conf_true": 0.8216,
+        "plddt_true": 0.8192,
+        "conf_shuf": 0.9599,
+        "plddt_shuf": 0.9648,
+        "conf_delta": -0.1383,
+        "plddt_delta": -0.1457,
+        "groove_frac": 0.9
+      },
+      "geom_summary": {
+        "pfm_position": 13.159009,
+        "phi_deg": 344.66571,
+        "r_A": 2.004808,
+        "z_A": 39.527942,
+        "axis_rms_A": 3.7881,
+        "score_bits": 26.0997,
+        "n_paired_bp": 26,
+        "n_prot_dna_atoms_4p5A": 186
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZNF787_ID-3747",
+      "tf": "ZNF787",
+      "motif_id": "ID-3747",
+      "uniprot": "Q6DD87",
+      "n_zf": 5,
+      "n_tokens": 192,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9655,
+        "plddt_true": 0.9689,
+        "conf_shuf": 0.8166,
+        "plddt_shuf": 0.7994,
+        "conf_delta": 0.1489,
+        "plddt_delta": 0.1695,
+        "groove_frac": 1.0
+      },
+      "geom_summary": {
+        "pfm_position": 9.216625,
+        "phi_deg": 133.545397,
+        "r_A": 5.946436,
+        "z_A": 27.16303,
+        "axis_rms_A": 3.4615,
+        "score_bits": 24.0989,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 178
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZNF787_ID-3747_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZNF821_ID-3751",
+      "tf": "ZNF821",
+      "motif_id": "ID-3751",
+      "uniprot": "O75541",
+      "n_zf": 2,
+      "n_tokens": 111,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.803,pLDDT=0.769)",
+          "failed_shuffled_control(dconf=-0.095,dpLDDT=-0.114)",
+          "off_motif_docking(grv_frac=0.20)"
+        ],
+        "conf_true": 0.803,
+        "plddt_true": 0.7691,
+        "conf_shuf": 0.8984,
+        "plddt_shuf": 0.8833,
+        "conf_delta": -0.0955,
+        "plddt_delta": -0.1143,
+        "groove_frac": 0.2
+      },
+      "geom_summary": {
+        "pfm_position": 8.412244,
+        "phi_deg": 346.782046,
+        "r_A": 12.729183,
+        "z_A": 24.472233,
+        "axis_rms_A": 2.8908,
+        "score_bits": 22.2995,
+        "n_paired_bp": 21,
+        "n_prot_dna_atoms_4p5A": 46
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZSCAN1_ID-3756",
+      "tf": "ZSCAN1",
+      "motif_id": "ID-3756",
+      "uniprot": "Q8NBB4",
+      "n_zf": 3,
+      "n_tokens": 170,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.663,pLDDT=0.625)",
+          "failed_shuffled_control(dconf=+0.003,dpLDDT=+0.019)",
+          "off_motif_docking(grv_frac=0.24)"
+        ],
+        "conf_true": 0.6626,
+        "plddt_true": 0.6246,
+        "conf_shuf": 0.6599,
+        "plddt_shuf": 0.606,
+        "conf_delta": 0.0027,
+        "plddt_delta": 0.0186,
+        "groove_frac": 0.235
+      },
+      "geom_summary": {
+        "pfm_position": 7.219618,
+        "phi_deg": 244.250024,
+        "r_A": 16.512008,
+        "z_A": 20.266668,
+        "axis_rms_A": 3.2713,
+        "score_bits": 25.1807,
+        "n_paired_bp": 23,
+        "n_prot_dna_atoms_4p5A": 93
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZSCAN16_ID-3762",
+      "tf": "ZSCAN16",
+      "motif_id": "ID-3762",
+      "uniprot": "Q9H4T2",
+      "n_zf": 4,
+      "n_tokens": 171,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9615,
+        "plddt_true": 0.9645,
+        "conf_shuf": 0.8917,
+        "plddt_shuf": 0.8769,
+        "conf_delta": 0.0698,
+        "plddt_delta": 0.0876,
+        "groove_frac": 0.789
+      },
+      "geom_summary": {
+        "pfm_position": 10.105533,
+        "phi_deg": 354.975859,
+        "r_A": 1.782123,
+        "z_A": 29.21454,
+        "axis_rms_A": 3.7931,
+        "score_bits": 34.9363,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 132
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZSCAN16_ID-3762_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZSCAN23_ID-3761",
+      "tf": "ZSCAN23",
+      "motif_id": "ID-3761",
+      "uniprot": "Q3MJ62",
+      "n_zf": 5,
+      "n_tokens": 200,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9696,
+        "plddt_true": 0.9704,
+        "conf_shuf": 0.9079,
+        "plddt_shuf": 0.8977,
+        "conf_delta": 0.0617,
+        "plddt_delta": 0.0727,
+        "groove_frac": 0.947
+      },
+      "geom_summary": {
+        "pfm_position": 9.934804,
+        "phi_deg": 145.881777,
+        "r_A": 3.6354,
+        "z_A": 28.86256,
+        "axis_rms_A": 4.0297,
+        "score_bits": 32.328,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 184
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZSCAN23_ID-3761_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZSCAN29_ID-3773",
+      "tf": "ZSCAN29",
+      "motif_id": "ID-3773",
+      "uniprot": "Q8IWY8",
+      "n_zf": 6,
+      "n_tokens": 231,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.720,pLDDT=0.707)",
+          "failed_shuffled_control(dconf=-0.044,dpLDDT=-0.018)"
+        ],
+        "conf_true": 0.7205,
+        "plddt_true": 0.7066,
+        "conf_shuf": 0.7642,
+        "plddt_shuf": 0.7249,
+        "conf_delta": -0.0437,
+        "plddt_delta": -0.0183,
+        "groove_frac": 0.75
+      },
+      "geom_summary": {
+        "pfm_position": 5.938109,
+        "phi_deg": 91.713476,
+        "r_A": 7.087869,
+        "z_A": 16.556846,
+        "axis_rms_A": 3.4433,
+        "score_bits": 30.0507,
+        "n_paired_bp": 26,
+        "n_prot_dna_atoms_4p5A": 154
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZSCAN31_ID-3770",
+      "tf": "ZSCAN31",
+      "motif_id": "ID-3770",
+      "uniprot": "Q96LW9",
+      "n_zf": 6,
+      "n_tokens": 228,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.012,dpLDDT=+0.013)"
+        ],
+        "conf_true": 0.9181,
+        "plddt_true": 0.9107,
+        "conf_shuf": 0.9059,
+        "plddt_shuf": 0.8975,
+        "conf_delta": 0.0122,
+        "plddt_delta": 0.0132,
+        "groove_frac": 0.947
+      },
+      "geom_summary": {
+        "pfm_position": 8.416782,
+        "phi_deg": 139.016685,
+        "r_A": 4.255671,
+        "z_A": 24.597308,
+        "axis_rms_A": 3.4182,
+        "score_bits": 31.1388,
+        "n_paired_bp": 25,
+        "n_prot_dna_atoms_4p5A": 212
+      },
+      "pfmc2_file": null
+    },
+    {
+      "job_id": "ZSCAN5A_ID-3759",
+      "tf": "ZSCAN5A",
+      "motif_id": "ID-3759",
+      "uniprot": "Q9BUG6",
+      "n_zf": 5,
+      "n_tokens": 198,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9533,
+        "plddt_true": 0.9571,
+        "conf_shuf": 0.8715,
+        "plddt_shuf": 0.8504,
+        "conf_delta": 0.0819,
+        "plddt_delta": 0.1068,
+        "groove_frac": 0.778
+      },
+      "geom_summary": {
+        "pfm_position": 10.735989,
+        "phi_deg": 195.363885,
+        "r_A": 3.661475,
+        "z_A": 31.755678,
+        "axis_rms_A": 4.1148,
+        "score_bits": 23.9324,
+        "n_paired_bp": 24,
+        "n_prot_dna_atoms_4p5A": 191
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZSCAN5A_ID-3759_boltz2_t4.pfmc2"
+    },
+    {
+      "job_id": "ZSCAN9_ID-3760",
+      "tf": "ZSCAN9",
+      "motif_id": "ID-3760",
+      "uniprot": "O15535",
+      "n_zf": 5,
+      "n_tokens": 202,
+      "category": "c2h2_zf",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9425,
+        "plddt_true": 0.9361,
+        "conf_shuf": 0.877,
+        "plddt_shuf": 0.8639,
+        "conf_delta": 0.0655,
+        "plddt_delta": 0.0723,
+        "groove_frac": 0.8
+      },
+      "geom_summary": {
+        "pfm_position": 10.101677,
+        "phi_deg": 159.795636,
+        "r_A": 0.797213,
+        "z_A": 29.621825,
+        "axis_rms_A": 3.3736,
+        "score_bits": 33.6107,
+        "n_paired_bp": 26,
+        "n_prot_dna_atoms_4p5A": 165
+      },
+      "pfmc2_file": ".tier4_gpu_work/tier4_pfmc2/ZSCAN9_ID-3760_boltz2_t4.pfmc2"
+    }
+  ],
+  "capselex_pou_tbx_dimers": [
+    {
+      "job_id": "POU2F1_EOMES_ID-1026",
+      "tf": "POU2F1_EOMES",
+      "motif_id": "ID-1026",
+      "uniprot": "P14859+O95936",
+      "consensus": "TTATTCAGTGTGA",
+      "n_tokens": 398,
+      "conf_true": {
+        "confidence_score": 0.9183,
+        "complex_plddt": 0.9095,
+        "iptm": 0.9535,
+        "ptm": 0.9548
+      },
+      "geom_true": {
+        "n_paired_bp": 19,
+        "axis_rms_A": 3.091,
+        "dna_bend_deg": 13.4,
+        "prot_prot_clashes_2p5A": 2,
+        "prot_prot_contacts_4p5A": 64,
+        "pou_tbx_com_dist_A": 35.31,
+        "pou_dna_atoms_4p5A": 123,
+        "tbx_dna_atoms_4p5A": 90
+      },
+      "conf_shuf": {
+        "confidence_score": 0.9156,
+        "complex_plddt": 0.9053,
+        "iptm": 0.9567,
+        "ptm": 0.9578
+      },
+      "geom_shuf": {
+        "n_paired_bp": 19,
+        "axis_rms_A": 3.113,
+        "dna_bend_deg": 15.7,
+        "prot_prot_clashes_2p5A": 0,
+        "prot_prot_contacts_4p5A": 4,
+        "pou_tbx_com_dist_A": 35.39,
+        "pou_dna_atoms_4p5A": 132,
+        "tbx_dna_atoms_4p5A": 87
+      },
+      "conf_delta": 0.0027,
+      "plddt_delta": 0.0042,
+      "resolved_clash": false
+    },
+    {
+      "job_id": "POU2F1_TBX21_ID-1036",
+      "tf": "POU2F1_TBX21",
+      "motif_id": "ID-1036",
+      "uniprot": "P14859+Q9UL17",
+      "consensus": "AGTGTTAGAATATTCTAACACC",
+      "n_tokens": 421,
+      "conf_true": {
+        "confidence_score": 0.7862,
+        "complex_plddt": 0.7907,
+        "iptm": 0.7683,
+        "ptm": 0.8521
+      },
+      "geom_true": {
+        "n_paired_bp": 28,
+        "axis_rms_A": 3.917,
+        "dna_bend_deg": 15.7,
+        "prot_prot_clashes_2p5A": 1,
+        "prot_prot_contacts_4p5A": 49,
+        "pou_tbx_com_dist_A": 46.48,
+        "pou_dna_atoms_4p5A": 121,
+        "tbx_dna_atoms_4p5A": 92
+      },
+      "conf_shuf": {
+        "confidence_score": 0.8629,
+        "complex_plddt": 0.8365,
+        "iptm": 0.9682,
+        "ptm": 0.9688
+      },
+      "geom_shuf": {
+        "n_paired_bp": 28,
+        "axis_rms_A": 3.136,
+        "dna_bend_deg": 21.0,
+        "prot_prot_clashes_2p5A": 0,
+        "prot_prot_contacts_4p5A": 17,
+        "pou_tbx_com_dist_A": 34.85,
+        "pou_dna_atoms_4p5A": 137,
+        "tbx_dna_atoms_4p5A": 93
+      },
+      "conf_delta": -0.0767,
+      "plddt_delta": -0.0458,
+      "resolved_clash": false
+    },
+    {
+      "job_id": "POU2F1_TBX21_ID-1037",
+      "tf": "POU2F1_TBX21",
+      "motif_id": "ID-1037",
+      "uniprot": "P14859+Q9UL17",
+      "consensus": "ATATTCAGTGTTA",
+      "n_tokens": 403,
+      "conf_true": {
+        "confidence_score": 0.8837,
+        "complex_plddt": 0.8674,
+        "iptm": 0.9486,
+        "ptm": 0.9501
+      },
+      "geom_true": {
+        "n_paired_bp": 19,
+        "axis_rms_A": 3.204,
+        "dna_bend_deg": 17.7,
+        "prot_prot_clashes_2p5A": 0,
+        "prot_prot_contacts_4p5A": 16,
+        "pou_tbx_com_dist_A": 34.56,
+        "pou_dna_atoms_4p5A": 136,
+        "tbx_dna_atoms_4p5A": 91
+      },
+      "conf_shuf": {
+        "confidence_score": 0.7949,
+        "complex_plddt": 0.7765,
+        "iptm": 0.8685,
+        "ptm": 0.9048
+      },
+      "geom_shuf": {
+        "n_paired_bp": 19,
+        "axis_rms_A": 3.554,
+        "dna_bend_deg": 18.0,
+        "prot_prot_clashes_2p5A": 0,
+        "prot_prot_contacts_4p5A": 11,
+        "pou_tbx_com_dist_A": 40.0,
+        "pou_dna_atoms_4p5A": 118,
+        "tbx_dna_atoms_4p5A": 89
+      },
+      "conf_delta": 0.0888,
+      "plddt_delta": 0.0909,
+      "resolved_clash": true
+    },
+    {
+      "job_id": "POU4F1_TBX21_ID-2367",
+      "tf": "POU4F1_TBX21",
+      "motif_id": "ID-2367",
+      "uniprot": "Q01851+Q9UL17",
+      "consensus": "AAGGTGTGAATTAT",
+      "n_tokens": 400,
+      "conf_true": {
+        "confidence_score": 0.9115,
+        "complex_plddt": 0.9041,
+        "iptm": 0.9414,
+        "ptm": 0.9461
+      },
+      "geom_true": {
+        "n_paired_bp": 20,
+        "axis_rms_A": 3.192,
+        "dna_bend_deg": 13.1,
+        "prot_prot_clashes_2p5A": 0,
+        "prot_prot_contacts_4p5A": 30,
+        "pou_tbx_com_dist_A": 37.0,
+        "pou_dna_atoms_4p5A": 102,
+        "tbx_dna_atoms_4p5A": 84
+      },
+      "conf_shuf": {
+        "confidence_score": 0.8653,
+        "complex_plddt": 0.8476,
+        "iptm": 0.936,
+        "ptm": 0.9385
+      },
+      "geom_shuf": {
+        "n_paired_bp": 20,
+        "axis_rms_A": 2.856,
+        "dna_bend_deg": 10.9,
+        "prot_prot_clashes_2p5A": 1,
+        "prot_prot_contacts_4p5A": 86,
+        "pou_tbx_com_dist_A": 34.04,
+        "pou_dna_atoms_4p5A": 112,
+        "tbx_dna_atoms_4p5A": 94
+      },
+      "conf_delta": 0.0462,
+      "plddt_delta": 0.0565,
+      "resolved_clash": true
+    },
+    {
+      "job_id": "POU2F2_TBX21_ID-2740",
+      "tf": "POU2F2_TBX21",
+      "motif_id": "ID-2740",
+      "uniprot": "P09086+Q9UL17",
+      "consensus": "TAGGTGTGAATATGCAAAT",
+      "n_tokens": 418,
+      "conf_true": {
+        "confidence_score": 0.934,
+        "complex_plddt": 0.9282,
+        "iptm": 0.9571,
+        "ptm": 0.9585
+      },
+      "geom_true": {
+        "n_paired_bp": 25,
+        "axis_rms_A": 3.712,
+        "dna_bend_deg": 8.8,
+        "prot_prot_clashes_2p5A": 0,
+        "prot_prot_contacts_4p5A": 0,
+        "pou_tbx_com_dist_A": 43.14,
+        "pou_dna_atoms_4p5A": 127,
+        "tbx_dna_atoms_4p5A": 74
+      },
+      "conf_shuf": {
+        "confidence_score": 0.7345,
+        "complex_plddt": 0.7258,
+        "iptm": 0.7696,
+        "ptm": 0.8186
+      },
+      "geom_shuf": {
+        "n_paired_bp": 25,
+        "axis_rms_A": 3.125,
+        "dna_bend_deg": 16.1,
+        "prot_prot_clashes_2p5A": 0,
+        "prot_prot_contacts_4p5A": 23,
+        "pou_tbx_com_dist_A": 38.76,
+        "pou_dna_atoms_4p5A": 114,
+        "tbx_dna_atoms_4p5A": 89
+      },
+      "conf_delta": 0.1995,
+      "plddt_delta": 0.2024,
+      "resolved_clash": true
+    }
+  ]
+}

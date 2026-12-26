@@ -1,0 +1,277 @@
+{
+  "motif": {
+    "ID": "KLF17_HT-SELEX_40NTAATTAATTTA_KAM_NMCCACGCWCCCMYY_2_3b0",
+    "old_ID": "KLF17_HT-SELEX_40NTAATTAATTTA_KAM_NMCCACGCWCCCMYY_2_3b0",
+    "motif_ID": "ID-3819",
+    "symbol": "KLF17",
+    "Human_Ensemble_ID": "ENSG00000171872",
+    "clone": "eDBD",
+    "family": "Znf_C2H2 ZF",
+    "Lambert2018_families": "C2H2 ZF",
+    "organism": "Homo_sapiens",
+    "study": "Yin2017",
+    "experiment": "HT-SELEX",
+    "ligand": "40NTAATTAATTTA",
+    "batch": "KAM",
+    "seed": "NMCCACGCWCCCMYY",
+    "multinomial": "2",
+    "cycle": "3b0",
+    "representative": "YES",
+    "short": "NA",
+    "type": "NA",
+    "comment": "NA",
+    "filename": "../../Data/PWMs/pfms_tab/KLF17_HT-SELEX_40NTAATTAATTTA_KAM_NMCCACGCWCCCMYY_2_3b0.pfm",
+    "IC": "16.6425328247047",
+    "length": "15",
+    "consensus": "MMCCACGCACCCMTY",
+    "kld_between_revcomp": "68.302651549346",
+    "Methyl.SELEX.Motif.Category": "NA",
+    "match_number": "300001",
+    "threshold": "6.33948393253",
+    "phyloP_threshold": "1.50928795832952"
+  },
+  "motif_source": "https://raw.githubusercontent.com/MariaOsmala/TFBS/main/",
+  "run_date": "2026-12-26",
+  "pfmc2_format_version": "0.3",
+  "footprint_version": "0.5.0",
+  "evidence_tier": 4,
+  "evidence_method": "boltz2_cofolding",
+  "uniprot_accessions": [
+    "Q5JT82"
+  ],
+  "dbd_info": {
+    "n_zf": 3,
+    "dbd_len": 93,
+    "n_tokens": 138,
+    "consensus": "CACCACGCACCCCTT",
+    "shuf_core": "CCCTCTCACCAGACC",
+    "shuf_max_match": 3
+  },
+  "fit_stats": {
+    "motif_fit": {
+      "score_bits": 23.2965,
+      "score_gap_bits": null,
+      "empirical_p": null,
+      "motif_start": 4,
+      "overlap_bp": 15,
+      "min_heavy_dist_A": 1.703
+    },
+    "struct_fit": {
+      "resolution_A": null,
+      "n_paired_bp": 21,
+      "axis_rms_A": 3.8129,
+      "mean_rise_A": 3.2857,
+      "symmetry_flag": 0,
+      "total_modes": 1,
+      "symmetry_group_size": 1
+    }
+  },
+  "footprint": {
+    "envelope": {
+      "dna_pos_min": 0.91,
+      "dna_pos_max": 12.91,
+      "body_pos_min": 1.93,
+      "body_pos_max": 13.46,
+      "phi_start": 93.94,
+      "phi_span": 327.93,
+      "r_min_A": 0.45,
+      "r_max_A": 25.96
+    },
+    "envelope_raw": {
+      "body_pos_min_raw": 0.9068599927867523,
+      "body_pos_max_raw": 14.898602574443665,
+      "phi_start_raw": 93.94179900959911,
+      "phi_span_raw": 327.92682847402546,
+      "contact_phi_start": 104.62079500556605,
+      "contact_phi_span": 317.2478324780585,
+      "r_max_raw_A": 32.33325425770264
+    },
+    "col_masks": [
+      4,
+      1,
+      5,
+      13,
+      13,
+      13,
+      15,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8,
+      0,
+      0
+    ],
+    "body_sec6": {
+      "pos_start": 0,
+      "masks": [
+        0,
+        12,
+        6,
+        6,
+        7,
+        7,
+        7,
+        15,
+        15,
+        39,
+        7,
+        35,
+        33,
+        1,
+        32,
+        32
+      ]
+    }
+  },
+  "boltz2_confidence": {
+    "confidence_score": 0.9759414792060852,
+    "ptm": 0.9748706817626953,
+    "iptm": 0.9756333231925964,
+    "ligand_iptm": 0.9762821197509766,
+    "protein_iptm": 0.0,
+    "complex_plddt": 0.976018488407135,
+    "complex_iplddt": 0.9851256012916565,
+    "complex_pde": 0.25511932373046875,
+    "complex_ipde": 0.2566482126712799,
+    "chains_ptm": {
+      "0": 0.9747235774993896,
+      "1": 0.969854474067688,
+      "2": 0.9706218242645264,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "pair_chains_iptm": {
+      "0": {
+        "0": 0.9747235774993896,
+        "1": 0.9738810658454895,
+        "2": 0.9763290882110596,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "1": {
+        "0": 0.9684494733810425,
+        "1": 0.969854474067688,
+        "2": 0.9720850586891174,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "2": {
+        "0": 0.9684253931045532,
+        "1": 0.9709902405738831,
+        "2": 0.9706218242645264,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "3": {
+        "0": 0.994534969329834,
+        "1": 0.9725933074951172,
+        "2": 0.98714280128479,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "4": {
+        "0": 0.9952750205993652,
+        "1": 0.9748554825782776,
+        "2": 0.9902629256248474,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "5": {
+        "0": 0.9951477646827698,
+        "1": 0.9762974381446838,
+        "2": 0.989245593547821,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      }
+    }
+  },
+  "shuffled_control_confidence": {
+    "confidence_score": 0.9014762043952942,
+    "ptm": 0.9500510096549988,
+    "iptm": 0.9474744200706482,
+    "ligand_iptm": 0.9633542895317078,
+    "protein_iptm": 0.0,
+    "complex_plddt": 0.8899766802787781,
+    "complex_iplddt": 0.9098048210144043,
+    "complex_pde": 0.27299964427948,
+    "complex_ipde": 0.31747862696647644,
+    "chains_ptm": {
+      "0": 0.9601805806159973,
+      "1": 0.9654718041419983,
+      "2": 0.9654200673103333,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0
+    },
+    "pair_chains_iptm": {
+      "0": {
+        "0": 0.9601805806159973,
+        "1": 0.9435291290283203,
+        "2": 0.938607931137085,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "1": {
+        "0": 0.9388622641563416,
+        "1": 0.9654718041419983,
+        "2": 0.967121958732605,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "2": {
+        "0": 0.9369844794273376,
+        "1": 0.9662400484085083,
+        "2": 0.9654200673103333,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "3": {
+        "0": 0.9915482997894287,
+        "1": 0.9456708431243896,
+        "2": 0.9685373902320862,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "4": {
+        "0": 0.9911414384841919,
+        "1": 0.9405375719070435,
+        "2": 0.9539922475814819,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      },
+      "5": {
+        "0": 0.9922048449516296,
+        "1": 0.9542450308799744,
+        "2": 0.9737944602966309,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0
+      }
+    }
+  },
+  "tier4_gate": {
+    "passed": true,
+    "reasons": [],
+    "conf_true": 0.9759,
+    "plddt_true": 0.976,
+    "conf_shuf": 0.9015,
+    "plddt_shuf": 0.89,
+    "conf_delta": 0.0745,
+    "plddt_delta": 0.086,
+    "groove_frac": 0.733
+  }
+}

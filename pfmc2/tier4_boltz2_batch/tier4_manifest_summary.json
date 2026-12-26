@@ -4,7 +4,7 @@
   "n_capselex_composite_flagged": 5,
   "median_c2h2_tokens": 195,
   "max_c2h2_tokens": 409,
-  "est_single_gpu_minutes": 22.4,
+  "est_single_gpu_minutes": 23.6,
   "skipped_sample": [
     [
       "HINFP1",

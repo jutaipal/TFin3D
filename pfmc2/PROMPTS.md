@@ -60,4 +60,15 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, we also now have access to GPU, but need to commit progress and ask the CLI project thread to go on. Should we do that?"
 - "OK do the trial, then give me handoff"
 
+2026-12-26 (branch `pfmc2-footprint`, GPU RTX 3060 CLI thread):
+- "does this thread have acces to GPU"
+- > Continue jutaipal/TFin3D on branch pfmc2-footprint (pulled at commit 47b5d49, leaving main untouched).
+  >
+  > First check that no chat is working on this prompt already. Then, if not
+  > Read pfmc2/GPU_HANDOFF.md and pfmc2/lentimpra_pilot/ablation_results.md, verify the 44/44 unit tests pass, then execute the two GPU tracks in order:
+  >
+  > Track A (Tier-4 Boltz-2 GPU batch, ~22 min on 1 GPU): Run pfmc2/batch_tier4_boltz2.py --accelerator gpu on the 88 unmodeled human C2H2 ZF motifs (176 true + shuffled-DNA control YAMLs) + 5 flagged POU + T-box CAP-SELEX dimers with all 4 automated Tier-4 acceptance gates (evaluate_tier4_gates), promote validated passing files into pfmc2/atlas_v03/tier4/, and add missing key erythroid Tier-1 monomers (GATA1, TAL1).
+  > Track B (Full-scale Agarwal 2025 HepG2 & K562 lentiMPRA on GPU): Download HepG2_averaged.tsv & K562_averaged.tsv locally (strict rev == 0, strip 15-bp adaptors to 200 bp, chromosome-disjoint folds 1..8 / 9 / 10, do not commit raw TSVs). Scale benchmark_lentimpra.py / benchmark_lentimpra_ablation.py to CUDA with the full atlas_v03/ panel (K = 135+ / 200+ TFs) across N = 500 -> 2,000 -> 5,000 -> 20,000 -> full ~98k/157k, comparing pwm_additive_anchored, pwm_boltz_shuffled_3d_anchored, pwm_boltz_v03_anchored, pwm_boltz_v03_paircoop_anchored (pair_coop_rank ∈ {4, 8}), a hybrid PFMC2 Boltzmann + ResCNN/LegNet architecture, and full de novo HumanLegNet, including close-spaced (<= 12 bp) vs widely-spaced enhancer stratification and GAME Native vs Local HTTP equivalence. Commit code, exact seeds, raw JSON results, negative findings, and updated pfmc2/PROMPTS.md incrementally to pfmc2-footprint.
+
+
 
