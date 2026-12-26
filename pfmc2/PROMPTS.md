@@ -65,3 +65,6 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "did we finish the work on the 8 row admc3 or is that still ongoing in some thread? can you see all my conversations?"
 - "OK, lets go on. do we need GPU?"
 - "I think we should have GPU, but please go on"
+- "OK did we make progress, summarise in 2-3 sentences, then push."
+- "do you think more training data would help, or the recent masked diffusion and diffusion models, can we learn something from their approaches"
+- "OK, but I need to get back to work and get our full dataset & farm for this. lets do prototyping for now"

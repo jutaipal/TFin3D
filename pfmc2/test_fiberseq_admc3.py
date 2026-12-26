@@ -884,6 +884,90 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
             self.assertEqual(arrs["rows8"].shape[0], 8)
             self.assertEqual(arrs["dinuc_rows"].shape[0], 16)
 
+    def test_masked_fiber_diffusion_exact_rc_zero_leakage_t1_parity_and_sampler(self):
+        from fiberseq_masked_diffusion import (
+            MaskedFiberDiffusion3D,
+            compute_m6a_autocorrelation,
+            masked_diffusion_bce_loss,
+            sample_masked_fiber_obs,
+        )
+
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        x8, mask4 = _random_x8(2, 256, seed=103, dtype=torch.float64)
+        # Binarize m6A labels as on single-molecule fibers
+        x8[:, 4:6, :] = (x8[:, 4:6, :] > 0.2).to(dtype=torch.float64) * mask4[:, 0:2, :]
+        x8_rc = rc_x8_tensor(x8)
+        mask4_rc = rc_mod4_tensor(mask4)
+        xs, y4, x5 = split_x8_tensor(x8)
+        xs_rc, y4_rc, x5_rc = split_x8_tensor(x8_rc)
+
+        base_m = FiberSeq3DModel(
+            W_pwm, fps, input_mode="5base", use_dinuc=True, use_signed_tf_open=True,
+            use_nucleosome=True, nucleosome_mode="crystal_3d", learn_linker_edge=True,
+            init_alpha_nuc=0.5, seed=11, dtype=torch.float64,
+        )
+        md = MaskedFiberDiffusion3D(base_m, use_nuc_phasing=True, use_tf_evidence=True, dtype=torch.float64)
+        with torch.no_grad():
+            rng = np.random.default_rng(109)
+            md.W_ev_tf_fwd.copy_(torch.tensor(rng.normal(0, 0.2, md.W_ev_tf_fwd.shape), dtype=torch.float64))
+            base_m.coocc.nucleosome.raw_edge_gain.fill_(-1.2)
+
+        gen = torch.Generator()
+        gen.manual_seed(17)
+        obs_m, tgt_m, t_vec = sample_masked_fiber_obs(y4, mask4, t_fixed=0.5, generator=gen)
+        self.assertEqual(float((obs_m * tgt_m).abs().max()), 0.0)
+        self.assertEqual(float(((obs_m + tgt_m) - mask4[:, 0:2, :]).abs().max()), 0.0)
+
+        # 1. Exact 8-row RC equivariance WITH partial m6A evidence + nucleosome phasing + TF evidence!
+        obs_m_rc = obs_m.flip(1).flip(2)
+        with torch.no_grad():
+            lg_fwd, _ = md(xs, x_5mc=x5, y_m6a_obs=y4, obs_mask=obs_m)
+            lg_rc, _ = md(xs_rc, x_5mc=x5_rc, y_m6a_obs=y4_rc, obs_mask=obs_m_rc)
+        self.assertLess(float((rc_mod4_tensor(lg_fwd) - lg_rc).abs().max()), 1e-11)
+
+        # 2. Strict zero-leakage: flipping ALL masked target labels cannot change output logits by even 1e-15!
+        y4_flipped = y4.clone()
+        y4_flipped[:, 0:2, :] = torch.where(tgt_m > 0.5, 1.0 - y4[:, 0:2, :], y4[:, 0:2, :])
+        with torch.no_grad():
+            lg_flip, _ = md(xs, x_5mc=x5, y_m6a_obs=y4_flipped, obs_mask=obs_m)
+        self.assertEqual(float((lg_fwd - lg_flip).abs().max()), 0.0)
+
+        # 3. Exact t=1.0 parity: all-zero obs_mask matches obs_mask=None identically; and without phasing matches base_m!
+        zero_obs = torch.zeros_like(obs_m)
+        with torch.no_grad():
+            lg_none, _ = md(xs, x_5mc=x5, y_m6a_obs=None, obs_mask=None)
+            lg_zobs, _ = md(xs, x_5mc=x5, y_m6a_obs=y4, obs_mask=zero_obs)
+        self.assertEqual(float((lg_none - lg_zobs).abs().max()), 0.0)
+        md_noph = MaskedFiberDiffusion3D(base_m, use_nuc_phasing=False, use_tf_evidence=True, dtype=torch.float64)
+        with torch.no_grad():
+            lg_base, _ = base_m(xs, x_5mc=x5)
+            lg_noph, _ = md_noph(xs, x_5mc=x5, y_m6a_obs=y4, obs_mask=zero_obs)
+        self.assertLess(float((lg_base - lg_noph).abs().max()), 1e-12)
+
+        # 4. Finite non-zero gradients on evidence, phasing, and TF-evidence parameters
+        lg_tr, _ = md(xs, x_5mc=x5, y_m6a_obs=y4, obs_mask=obs_m)
+        loss = masked_diffusion_bce_loss(lg_tr, y4, tgt_m, t_vec, mdlm_reweight=True)
+        loss.backward()
+        for p_name, p_val in [
+            ("w_ev_open", md.w_ev_open),
+            ("w_ev_closed", md.w_ev_closed),
+            ("w_phasing", md.w_phasing),
+            ("W_ev_tf_fwd", md.W_ev_tf_fwd),
+        ]:
+            self.assertIsNotNone(p_val.grad, f"Missing grad for {p_name}")
+            self.assertTrue(torch.all(torch.isfinite(p_val.grad)), f"Non-finite grad for {p_name}")
+            self.assertGreater(float(p_val.grad.abs().max()), 1e-8, f"Zero grad for {p_name}")
+
+        # 5. Iterative sampler produces valid binary {0,1} tracks strictly on valid A/T sites + valid autocorr
+        y_samp, cov_samp = md.sample_fibers(xs, x_5mc=x5, n_steps=4, seed=23)
+        self.assertEqual(y_samp.shape, (2, 2, 256))
+        self.assertEqual(cov_samp.shape, (2, 256))
+        self.assertTrue(torch.all((y_samp == 0.0) | (y_samp == 1.0)))
+        self.assertEqual(float((y_samp * (1.0 - mask4[:, 0:2, :])).abs().max()), 0.0)
+        ac = compute_m6a_autocorrelation(y_samp.numpy(), mask4[:, 0:2, :].numpy(), max_lag=50)
+        self.assertEqual(ac.shape, (50,))
+        self.assertTrue(np.all(np.isfinite(ac)))
+
 
 if __name__ == "__main__":
     unittest.main()
