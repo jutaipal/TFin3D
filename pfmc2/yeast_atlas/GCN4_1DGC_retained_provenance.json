@@ -48,17 +48,17 @@
     "dssp": "2.0.4"
   },
   "duplexes_inspected": 1,
-  "best_unmapped_score_bits": -12.147973895899808,
+  "best_unmapped_score_bits": -11.910488282893809,
   "min_score": 0.0,
   "shuffled_pfm_control": false,
   "shuffle_pfm_seed": null,
   "failure_reasons": [
-    "mapping:best_score_-12.148_below_0.0"
+    "mapping:best_score_-11.910_below_0.0"
   ],
   "chemical_modifications_seen": [],
   "fit_stats": {
     "motif_fit": {
-      "score_bits": -12.147973895899808,
+      "score_bits": -11.910488282893809,
       "score_gap_bits": null,
       "empirical_p": null,
       "motif_start": null,
