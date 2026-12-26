@@ -276,6 +276,16 @@ Tested Boltz-2 (`boltz 2.2.1`, CPU) on 3 compact cases (+1 shuffled-DNA negative
   - *Benchmarks & exploratory pilots:* `benchmark_*.py` and `pilot_*.py`.
 - **Key human Tier-1 monomer expansion (`atlas_v03/`):** Added **`63`** validated (`0` errors) Tier-1 experimental `.pfmc2` v0.3 files across **`15` additional human TFs** skipped by Osmala's `representative = YES` filter (`ARNT, ATF2, CEBPB, ETS2, ETV1, ETV4, FLI1, HNF1A, JUN, KLF4, NR3C1, POU5F1, RXRA, VDR, YY1`), expanding `atlas_v03/` to **`468` validated `.pfmc2` files across `135` unique human TFs**.
 
+### Real human enhancer quantitative expression benchmark (`benchmark_lentimpra.py`, Agarwal et al. Nature 2025)
+
+- **Protocol (`HepG2` & `K562`):** `rev == 0` unique genomic loci (`122,926` HepG2, `196,664` K562), constant 15-bp vector adaptors stripped (`200 bp` CREs), strict chromosome-disjoint folds (`Train ⊆ folds 1..8`, `Val = fold 9` `N = 2,000`, `Test = fold 10` `N = 4,000`), `K = 36` human `.pfmc2` v0.3 TFs, `N_train ∈ {500, 2000, 5000}` across `3` seeds (`11, 22, 33`).
+- **Results (`fold 10` unseen-chromosome Pearson `r`, mean ± std across 3 seeds):**
+  - **HepG2 (`N = 500 / 2,000 / 5,000`):** `pwm_boltz_v03_anchored` (`3,359` params) reaches **`0.4735 / 0.5432 / 0.5927`** (`R² = +0.209 / +0.289 / +0.347`, Top-5% RMSE `1.387` at `N = 5,000`) vs `pwm_boltz_v03_frozen` (`119` params: `0.4709 / 0.5180 / 0.5385`), `pwm_boltz_shuffled_3d` (`0.4694 / 0.5106 / 0.5348`), `pwm_additive` (`0.4577 / 0.5146 / 0.5324`), `pwm_unconstrained_cnn` (`41,929` params: `0.3160 / 0.4424 / 0.5186`), and `denovo_res_cnn` (`62,833` params: `0.2983 / 0.4212 / 0.5200`, `R² = +0.254`).
+  - **K562 (`N = 500 / 2,000 / 5,000`):** `pwm_boltz_v03_anchored` (`3,359` params) reaches **`0.4616 / 0.5267 / 0.6071`** (`R² = +0.196 / +0.273 / +0.359`) vs `pwm_boltz_v03_frozen` (`0.4549 / 0.4860 / 0.5004`), `pwm_boltz_shuffled_3d` (`0.4520 / 0.4837 / 0.4965`), `pwm_additive` (`0.4484 / 0.4806 / 0.4915`), `pwm_unconstrained_cnn` (`0.3800 / 0.4249 / 0.4961`), and `denovo_res_cnn` (`0.3159 / 0.4681 / 0.5834`, `R² = +0.309`, lower K562 Top-5% RMSE `0.738` vs `0.806` since `GATA1` is absent from the `K = 36` panel).
+- **Honest dissection:** `pwm_boltz_v03_frozen` beats both `pwm_additive` and `pwm_boltz_shuffled_3d` on all `6/6` `(cell, N)` means (`+0.002` to `+0.007` over shuffled 3D, with generic Boltzmann competition explaining roughly half of `frozen − additive`), steric clash barriers stay strictly positive across all runs, canonical lineage TFs (`HNF1A, ARNT, ELK1, ETS1` in HepG2; `FLI1, SPI1, ETS1, KLF4` in K562) are recovered automatically, while unconstrained global synergy scalars (`w_syn_bb`, `w_opp_boost`) shrink near zero/negative at `N = 5,000`, motivating pair-conditioned cooperativity and a `pwm_additive_anchored` follow-up ablation.
+- **GAME-style Native vs Local HTTP equivalence (`400` real 200-bp HepG2 CREs, `batch_size = 64`):** **`max |Native - HTTP| = 0.00e+00`** (`Native 159.9 ms = 2,501 seqs/s` vs `Local HTTP 987.6 ms = 405 seqs/s`, `6.18×`). See [lentimpra_pilot/results.md](lentimpra_pilot/results.md).
+
+
 
 
 
