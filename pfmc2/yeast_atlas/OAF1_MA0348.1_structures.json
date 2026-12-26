@@ -1,0 +1,85 @@
+{
+  "tf": "OAF1",
+  "motif_id": "MA0348.1",
+  "motif_width": 9,
+  "uniprot_accessions": [
+    "P39720",
+    "P54790"
+  ],
+  "generator_version": "0.5.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 20,
+  "structures_retained": 2,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "5V8F_11",
+      "pdb": "5V8F",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_organism",
+      "resolution": [
+        3.9
+      ],
+      "coordinate_source": "rcsb_assembly1_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": false,
+      "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 5V8F; found 0",
+      "annotation_source": "PDB_fallback",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -7.029140804905259,
+      "failure_reasons": [
+        "dnaprodb:ValueError: Expected one DNAproDB record for 5V8F; found 0",
+        "pdb_fallback:best_score_-7.029_below_0.0"
+      ],
+      "written_files": [
+        "/home/antigravity/jutaipal/TFin3D/pfmc2/yeast_atlas/OAF1_5V8F_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "5ZR1_3",
+      "pdb": "5ZR1",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_organism",
+      "resolution": [
+        3.0
+      ],
+      "coordinate_source": "rcsb_asu_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": true,
+      "dnaprodb_status": "available",
+      "annotation_source": "DNAproDB",
+      "duplexes_inspected": 1,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": -2.057214921943607,
+      "failure_reasons": [
+        "mapping:best_score_-2.057_below_0.0"
+      ],
+      "written_files": [
+        "/home/antigravity/jutaipal/TFin3D/pfmc2/yeast_atlas/OAF1_5ZR1_retained.pfmc2"
+      ],
+      "modes": []
+    }
+  ]
+}

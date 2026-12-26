@@ -129,12 +129,16 @@ def choose_motif(tf, cache, motif_id):
     return r, p
 
 
-def resolve_human_uniprot(tf, cache):
-    """Resolve human gene symbol to reviewed human UniProt primary accessions."""
-    path = cache / f"uniprot_{tf}.json"
+def resolve_human_uniprot(tf, cache, taxon_ids=(9606,)):
+    """Resolve gene symbol to reviewed UniProt primary accessions for target taxonomy ID(s)."""
+    tax_tag = "_".join(str(t) for t in taxon_ids)
+    path = cache / f"uniprot_{tf}_{tax_tag}.json"
+    tax_expr = " OR ".join(f"organism_id:{t}" for t in taxon_ids)
+    if len(taxon_ids) > 1:
+        tax_expr = f"({tax_expr})"
     url = UNIPROT + "?" + urlencode(
         {
-            "query": f"gene_exact:{tf} AND organism_id:9606 AND reviewed:true",
+            "query": f"gene_exact:{tf} AND {tax_expr} AND reviewed:true",
             "format": "json",
             "fields": "accession,gene_names,organism_id",
             "size": 10,
@@ -164,8 +168,8 @@ def _rcsb_query_entities(q, path):
     return [r["identifier"] for r in json.loads(text).get("result_set", [])]
 
 
-def search_human_entities(tf, uniprot_accs, cache):
-    """Search RCSB for exact-human TF-DNA polymer entities via UniProt and gene symbol."""
+def search_human_entities(tf, uniprot_accs, cache, organism_name="Homo sapiens"):
+    """Search RCSB for target-organism TF-DNA polymer entities via UniProt and gene symbol."""
     found = []
     seen = set()
     dna_node = {
@@ -212,6 +216,7 @@ def search_human_entities(tf, uniprot_accs, cache):
                 seen.add(eid)
                 found.append(eid)
 
+    org_tag = organism_name.replace(" ", "_")
     q_gene = {
         "query": {
             "type": "group",
@@ -222,8 +227,8 @@ def search_human_entities(tf, uniprot_accs, cache):
                     "service": "text",
                     "parameters": {
                         "attribute": "rcsb_entity_source_organism.ncbi_scientific_name",
-                        "operator": "exact_match",
-                        "value": "Homo sapiens",
+                        "operator": "contains_phrase",
+                        "value": organism_name,
                     },
                 },
                 {
@@ -241,19 +246,20 @@ def search_human_entities(tf, uniprot_accs, cache):
         "return_type": "polymer_entity",
         "request_options": {"paginate": {"start": 0, "rows": 100}},
     }
-    for eid in _rcsb_query_entities(q_gene, cache / f"search_gene_{tf}.json"):
+    for eid in _rcsb_query_entities(q_gene, cache / f"search_gene_{tf}_{org_tag}.json"):
         if eid not in seen:
             seen.add(eid)
             found.append(eid)
     return found
 
 
-def verify_human_entity(entity_json, tf, uniprot_accs):
-    """Verify exact human TF identity (taxonomy 9606 + UniProt or exact gene name)."""
+def verify_human_entity(entity_json, tf, uniprot_accs, taxon_ids=(9606,)):
+    """Verify exact target-organism TF identity (taxonomy ID + UniProt or exact gene name)."""
+    tax_set = set(taxon_ids)
     orgs = entity_json.get("rcsb_entity_source_organism") or []
-    human_orgs = [o for o in orgs if o.get("ncbi_taxonomy_id") == 9606]
-    if not human_orgs:
-        return False, "non_human_organism"
+    matching_orgs = [o for o in orgs if o.get("ncbi_taxonomy_id") in tax_set]
+    if not matching_orgs:
+        return False, "non_target_organism"
     refs = (
         entity_json.get("rcsb_polymer_entity_container_identifiers", {}).get(
             "reference_sequence_identifiers"
@@ -266,8 +272,8 @@ def verify_human_entity(entity_json, tf, uniprot_accs):
         if r.get("database_name") == "UniProt" and r.get("database_accession")
     }
     if uniprot_accs and (ent_uniprots & set(uniprot_accs)):
-        return True, "uniprot_exact_human"
-    for o in human_orgs:
+        return True, "uniprot_exact_organism"
+    for o in matching_orgs:
         if any((g.get("value") or "").upper() == tf for g in o.get("rcsb_gene_name") or []):
             return True, "gene_symbol_exact_human"
     return False, "human_but_unverified_identity"
@@ -853,7 +859,8 @@ def _process_structure(
     pdb, entity = eid.split("_")
     width = matrix.shape[1]
     e_json = get_json(RCSB + f"polymer_entity/{pdb}/{entity}", cache / f"{eid}.json")
-    verified, identity_method = verify_human_entity(e_json, tf, uniprot_accs)
+    taxon_ids = tuple(int(x) for x in str(getattr(args, "taxon_id", "9606")).split(",") if x.strip())
+    verified, identity_method = verify_human_entity(e_json, tf, uniprot_accs, taxon_ids=taxon_ids)
     if not verified:
         return dict(
             entity_id=eid,
@@ -1807,14 +1814,29 @@ def run(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    motif, pfm_path = choose_motif(tf, cache, a.motif_id)
+    if getattr(a, "pfm_file", None):
+        pfm_path = Path(a.pfm_file)
+        mid = a.motif_id or pfm_path.stem
+        motif = {
+            "motif_ID": mid,
+            "ID": mid,
+            "symbol": tf,
+            "organism": getattr(a, "organism_name", "Homo sapiens").replace(" ", "_"),
+            "experiment": "local_pfm",
+            "study": "local",
+            "filename": pfm_path.name,
+        }
+    else:
+        motif, pfm_path = choose_motif(tf, cache, a.motif_id)
     matrix = read_pfm(pfm_path)
     if a.shuffle_pfm_seed is not None:
         matrix = shuffle_pfm_columns(matrix, seed=a.shuffle_pfm_seed)
     pwm = pwm_from_pfm(matrix)
 
-    uniprot_accs = resolve_human_uniprot(tf, cache)
-    candidates = search_human_entities(tf, uniprot_accs, cache)
+    taxon_ids = tuple(int(x) for x in str(getattr(a, "taxon_id", "9606")).split(",") if x.strip())
+    organism_name = getattr(a, "organism_name", "Homo sapiens")
+    uniprot_accs = resolve_human_uniprot(tf, cache, taxon_ids=taxon_ids)
+    candidates = search_human_entities(tf, uniprot_accs, cache, organism_name=organism_name)
     if a.pdb:
         candidates = [x for x in candidates if x.split("_")[0] == a.pdb.upper()]
         if not candidates:
@@ -1902,6 +1924,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("tf")
     p.add_argument("--motif-id")
+    p.add_argument("--pfm-file", default=None, help="Local 4xW tab-separated PFM file (bypasses human SELEX catalogue)")
+    p.add_argument("--taxon-id", default="9606", help="Comma-separated NCBI taxonomy ID(s) (e.g. '559292,4932' for S. cerevisiae)")
+    p.add_argument("--organism-name", default="Homo sapiens", help="Scientific organism name for RCSB search")
     p.add_argument("--pdb")
     p.add_argument("--cache", default=".pfmc2_cache")
     p.add_argument("--out", default="results")

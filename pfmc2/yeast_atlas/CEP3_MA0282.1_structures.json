@@ -1,0 +1,123 @@
+{
+  "tf": "CEP3",
+  "motif_id": "MA0282.1",
+  "motif_width": 8,
+  "uniprot_accessions": [
+    "P40969"
+  ],
+  "generator_version": "0.5.0",
+  "shuffled_pfm_control": false,
+  "shuffle_pfm_seed": null,
+  "min_score": 0.0,
+  "min_overlap": 6,
+  "min_info_fraction": 0.7,
+  "orientation_gap_bits": 0.5,
+  "candidate_entities_total": 4,
+  "structures_retained": 2,
+  "skipped_non_human_count": 0,
+  "retrieval_status": "retrieved",
+  "structures": [
+    {
+      "entity_id": "10EH_2",
+      "pdb": "10EH",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_organism",
+      "resolution": [
+        3.5
+      ],
+      "coordinate_source": "rcsb_assembly1_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": false,
+      "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 10EH; found 0",
+      "annotation_source": "PDB_fallback",
+      "duplexes_inspected": 0,
+      "mapped": false,
+      "n_modes": 0,
+      "n_distinct_orientations": 0,
+      "orientation_ambiguity": "unmapped",
+      "any_partial": false,
+      "any_geometry_ok": false,
+      "any_annotated": false,
+      "any_calibrated_sig": false,
+      "best_score_bits": null,
+      "failure_reasons": [
+        "dnaprodb:ValueError: Expected one DNAproDB record for 10EH; found 0",
+        "pdb_fallback:no_duplex_detected"
+      ],
+      "written_files": [
+        "/home/antigravity/jutaipal/TFin3D/pfmc2/yeast_atlas/CEP3_10EH_retained.pfmc2"
+      ],
+      "modes": []
+    },
+    {
+      "entity_id": "6GYS_2",
+      "pdb": "6GYS",
+      "retrieved": true,
+      "identity_status": "uniprot_exact_organism",
+      "resolution": [
+        4.4
+      ],
+      "coordinate_source": "rcsb_assembly1_cif",
+      "symmetry_remapped": false,
+      "dnaprodb_available": false,
+      "dnaprodb_status": "unavailable: ValueError: Expected one DNAproDB record for 6GYS; found 0",
+      "annotation_source": "PDB_fallback",
+      "duplexes_inspected": 1,
+      "mapped": true,
+      "n_modes": 1,
+      "n_distinct_orientations": 1,
+      "orientation_ambiguity": "unique",
+      "any_partial": false,
+      "any_geometry_ok": true,
+      "any_annotated": false,
+      "any_calibrated_sig": true,
+      "best_score_bits": 12.857025637550102,
+      "failure_reasons": [
+        "dnaprodb:ValueError: Expected one DNAproDB record for 6GYS; found 0"
+      ],
+      "written_files": [
+        "/home/antigravity/jutaipal/TFin3D/pfmc2/yeast_atlas/CEP3_6GYS.pfmc2"
+      ],
+      "modes": [
+        {
+          "pfmc2_file": "CEP3_6GYS.pfmc2",
+          "mode_index": 1,
+          "protein_chain": "C",
+          "motif_chain": "G",
+          "partner_chain": "F",
+          "offset": 23,
+          "is_partial": false,
+          "overlap_bp": 8,
+          "information_fraction": 1.0,
+          "matched": "TTCGGAAA",
+          "matched_padded": "TTCGGAAA",
+          "score_bits": 12.857025637550102,
+          "score_gap_bits": 7.6510516915501015,
+          "empirical_p": 0.009900990099009901,
+          "score_z": 3.8982949287765227,
+          "min_heavy_dist_A": 2.669315506999354,
+          "geometry_status": "ok",
+          "geometry_error": null,
+          "pfm_position": 17.250820332923624,
+          "phi": 227.95015346315557,
+          "r": 27.93252333596836,
+          "z": 54.10221734633125,
+          "anchor_offset_bp": 0,
+          "n_paired_bp": 52,
+          "axis_rms_A": 9.439345623250647,
+          "mean_rise_A": 3.165396189257452,
+          "resolution_A": 4.4,
+          "annotation_source": "PDB_fallback",
+          "annotation_status": "pdb_fallback_no_contacts",
+          "known_base_cells": 0,
+          "possible_base_cells": 32,
+          "direct_base_hbonds": 0,
+          "symmetry_group_id": 1,
+          "symmetry_group_size": 1,
+          "is_symmetry_representative": true,
+          "multimer_chain_count": 2
+        }
+      ]
+    }
+  ]
+}
