@@ -54,3 +54,7 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "lets do more sanity checks"
 - "can we fix the problems revealed by the sanity checks?"
 
+2026-12-26 (branch `pfmc2-footprint`):
+- "please suggest where to go next? should we consolidate, optimise what is there to C etc, or go on to cover more ground?"
+- "OK, go along with these steps, again like intel CPU, branch predicting and reporting later, rather than asking early"
+

@@ -595,15 +595,27 @@ def score_pair_cooccupancy(fp_a, g_start_a, strand_a, fp_b, g_start_b, strand_b,
     )
 
 
+def format_body_sec6_row(body_sec6):
+    """Format `body_sec6` dict (`pos_start`, `masks`) as a compact numbers-only Row 26 TSV line.
+
+    Format: `<pos_start>\\t<m_0>\\t<m_1>\\t...` where `pos_start` is the 1-based motif integer
+    coordinate of the first mask (may be negative/zero for 5' overhangs) and each `m_i` is a
+    6-bit local-bp-frame outer-body sector mask `0..63`.
+    """
+    if not body_sec6 or not body_sec6.get("masks"):
+        return "ND"
+    return "\t".join([str(int(body_sec6["pos_start"]))] + [str(int(m)) for m in body_sec6["masks"]])
+
+
 def read_pfmc2_footprint(path):
-    """Parse a 25-row PFMC2 v0.3 file (and optional sibling provenance `body_sec6`) for score_pair_cooccupancy."""
+    """Parse a 25-row PFMC2 v0.3 (or 26-row self-contained with Row 26 `body_sec6`) file for score_pair_cooccupancy."""
     import json
     from pathlib import Path
 
     p = Path(path)
     lines = p.read_text().splitlines()
     if len(lines) < 25:
-        raise ValueError(f"{path}: expected 25 rows (PFMC2 v0.3), got {len(lines)}")
+        raise ValueError(f"{path}: expected >=25 rows (PFMC2 v0.3+), got {len(lines)}")
     width = len(lines[0].split("\t"))
     r24 = lines[23].split("\t")
     if len(r24) != 8:
@@ -619,15 +631,20 @@ def read_pfmc2_footprint(path):
     masks = ["ND" if tok == "ND" else int(tok) for tok in r25]
     r21 = lines[20].split("\t")
     body_sec6 = None
-    prov_path = p.with_name(p.stem + "_provenance.json")
-    if prov_path.exists():
-        try:
-            prov = json.loads(prov_path.read_text())
-            fp_meta = prov.get("footprint")
-            if isinstance(fp_meta, dict) and isinstance(fp_meta.get("body_sec6"), dict):
-                body_sec6 = fp_meta["body_sec6"]
-        except Exception:
-            body_sec6 = None
+    if len(lines) >= 26 and lines[25].strip() and lines[25].strip() != "ND":
+        r26 = lines[25].split("\t")
+        if len(r26) >= 2:
+            body_sec6 = dict(pos_start=int(r26[0]), masks=[int(x) for x in r26[1:]])
+    if body_sec6 is None:
+        prov_path = p.with_name(p.stem + "_provenance.json")
+        if prov_path.exists():
+            try:
+                prov = json.loads(prov_path.read_text())
+                fp_meta = prov.get("footprint")
+                if isinstance(fp_meta, dict) and isinstance(fp_meta.get("body_sec6"), dict):
+                    body_sec6 = fp_meta["body_sec6"]
+            except Exception:
+                body_sec6 = None
     return dict(
         width=width,
         version=r21[0],

@@ -268,5 +268,14 @@ Tested Boltz-2 (`boltz 2.2.1`, CPU) on 3 compact cases (+1 shuffled-DNA negative
   - Added full-span per-bp 6-sector local-frame body masks (`body_sec6`, auto-loaded from sibling `*_provenance.json` with zero 25-row `.pfmc2` v0.3 schema breakage) to eliminate single-wedge azimuthal smearing on bipartite/helix-wrapping DBDs (`POU2F1` `267.6°`, `EGR1` `274.0°`), rescuing `2/2` (`ID-1025 POU2F1+ELK1`, `ID-1363 POU2F1+DLX2`) false clashes (`39/39 = 100.0%` non-contacting CAP-SELEX pass rate, `0` false clashes).
   - Guarded `groove_clash_bp >= 3` in `mode="balanced"` with `(phi_ov >= 10° or backbone_clash_bp >= 1)` and exposed `delta_phi_deg`, `opposite_strand_bb_bp`, `is_opposite_side`, and `body_sec6_overlap_cells`: both independent `ERG_5YBD` (`Δφ = 166.8°`) and monomer `ELK1_1DUX` (`Δφ = 151.9°`) now pass the Morgunova `31CY` opposite-side geometry (`is_opposite_side = True`, `opposite_strand_bb_bp = 4`, `phi_ov = 0.0°`), while the `58`-pair crystal dimer benchmark improves to **`F1 = 85.0%`** (`Spec = 83.5%`, `NativeDimersOK = 65.5%` = `38/58`, `Sens = 85.7%`, zero regression on `6/7` classic heterodimers).
 
+### Consolidation: Self-contained Row 26, `scan_cooccupancy.py` CLI, & Tier-1 monomer expansion (26 December 2026)
+
+- **Module map:**
+  - *Core library & CLI:* `generate_pfmc2.py`, `footprint.py` (supports optional self-contained Row 26 `body_sec6` via `format_body_sec6_row` / `read_pfmc2_footprint` while remaining backward-compatible with 25-row v0.3), `diff_footprint.py`, `torch_footprint.py`, `game_adapter.py`, `scan_cooccupancy.py` (`pair` spacing/orientation scanner & `seq` FASTA/DNA PWM + 3D co-occupancy scanner).
+  - *Atlas pipelines:* `batch_pfmc2.py`, `tier2_orthologs.py`, `tier3_paralogs.py`, `build_v03_atlas.py`, `batch_tier4_boltz2.py`.
+  - *Benchmarks & exploratory pilots:* `benchmark_*.py` and `pilot_*.py`.
+- **Key human Tier-1 monomer expansion (`atlas_v03/`):** Added **`63`** validated (`0` errors) Tier-1 experimental `.pfmc2` v0.3 files across **`15` additional human TFs** skipped by Osmala's `representative = YES` filter (`ARNT, ATF2, CEBPB, ETS2, ETV1, ETV4, FLI1, HNF1A, JUN, KLF4, NR3C1, POU5F1, RXRA, VDR, YY1`), expanding `atlas_v03/` to **`468` validated `.pfmc2` files across `135` unique human TFs**.
+
+
 
 

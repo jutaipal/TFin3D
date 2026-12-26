@@ -745,6 +745,52 @@ class FootprintTests(unittest.TestCase):
         b6 = compute_body_sec6_from_cylindrical([1.0] * 5 + [2.0] * 5, [0.0] * 5 + [360.0 / 10.5] * 5)
         self.assertEqual(b6, dict(pos_start=1, masks=[1, 1]))
 
+    def test_row26_body_sec6_and_cli_scanner(self):
+        import io
+        import json
+        import tempfile
+        from contextlib import redirect_stdout
+        from pathlib import Path
+        from footprint import format_body_sec6_row
+        import scan_cooccupancy
+
+        # 1. Self-contained 26-row PFMC2 roundtrip (no sibling provenance JSON needed!)
+        src = Path(__file__).parent / "atlas_v03" / "tier1" / "ERG_ID-3288" / "ERG_5YBD.pfmc2"
+        if not src.exists():
+            self.skipTest("atlas_v03 ERG_5YBD.pfmc2 not present")
+        orig = read_pfmc2_footprint(src)
+        self.assertIsNotNone(orig["body_sec6"])
+        with tempfile.TemporaryDirectory() as td:
+            p26 = Path(td) / "erg_v04.pfmc2"
+            lines = src.read_text().splitlines()[:25]
+            lines.append(format_body_sec6_row(orig["body_sec6"]))
+            p26.write_text("\n".join(lines) + "\n")
+            parsed26 = read_pfmc2_footprint(p26)
+            self.assertEqual(parsed26["body_sec6"], orig["body_sec6"])
+
+        # 2. CLI pair & seq modes (JSON output) on Morgunova 31CY duplex
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            scan_cooccupancy.main(["pair", str(src), str(src), "--max-shift", "4", "--json"])
+        out_pair = json.loads(buf.getvalue())
+        native_rows = [r for r in out_pair["placements"] if r["orient"] == "+-" and r["dg_ctr"] == 0]
+        self.assertEqual(len(native_rows), 1)
+        self.assertFalse(native_rows[0]["is_clash"])
+        self.assertTrue(native_rows[0]["is_opposite_side"])
+        self.assertEqual(native_rows[0]["opposite_strand_bb_bp"], 4)
+
+        buf2 = io.StringIO()
+        with redirect_stdout(buf2):
+            scan_cooccupancy.main([
+                "seq", "--dna", "AAACCGGAAATCCTGTC", "--tfs", str(src),
+                "--p-thresh", "5e-3", "--min-rel-score", "0.5", "--json",
+            ])
+        out_seq = json.loads(buf2.getvalue())
+        self.assertEqual(len(out_seq), 1)
+        self.assertEqual(len(out_seq[0]["hits"]), 2)
+        self.assertEqual(len(out_seq[0]["interactions"]), 1)
+        self.assertTrue(out_seq[0]["interactions"][0]["is_opposite_side"])
+
 
 if __name__ == "__main__":
     unittest.main()
