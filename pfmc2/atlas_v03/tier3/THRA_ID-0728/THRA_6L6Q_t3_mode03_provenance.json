@@ -89,18 +89,18 @@
       "dna_pos_max": 10.185802981382919,
       "body_pos_min": -1.4327752427252574,
       "body_pos_max": 8.851098490980613,
-      "phi_start": 151.59674237541407,
-      "phi_span": 109.11177389632937,
+      "phi_start": 151.596742375414,
+      "phi_span": 109.1117738963294,
       "r_min_A": 6.616311242158867,
       "r_max_A": 26.966164907443428
     },
     "envelope_raw": {
       "body_pos_min_raw": -2.2657232707587633,
       "body_pos_max_raw": 10.185802981382919,
-      "phi_start_raw": 123.98541303315082,
-      "phi_span_raw": 147.54212080487054,
-      "contact_phi_start": 123.98541303315082,
-      "contact_phi_span": 134.62366392886935,
+      "phi_start_raw": 123.98541303315079,
+      "phi_span_raw": 147.5421208048706,
+      "contact_phi_start": 123.98541303315079,
+      "contact_phi_span": 134.6236639288694,
       "r_max_raw_A": 29.288579174460285
     },
     "col_masks": [
@@ -123,6 +123,26 @@
       0,
       "ND"
     ],
+    "body_sec6": {
+      "pos_start": -3,
+      "masks": [
+        0,
+        32,
+        48,
+        48,
+        24,
+        28,
+        12,
+        14,
+        7,
+        35,
+        35,
+        32,
+        16,
+        16,
+        0
+      ]
+    },
     "n_prot_atoms": 654,
     "n_body_atoms": 650,
     "n_contact_atoms": 144,

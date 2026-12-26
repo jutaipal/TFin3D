@@ -166,7 +166,7 @@
       "phi_start_raw": 90.03244165103652,
       "phi_span_raw": 122.38505911029105,
       "contact_phi_start": 91.18824007321976,
-      "contact_phi_span": 115.01616543507785,
+      "contact_phi_span": 115.01616543507788,
       "r_max_raw_A": 30.11122023134413
     },
     "col_masks": [
@@ -183,6 +183,21 @@
       0,
       0
     ],
+    "body_sec6": {
+      "pos_start": -1,
+      "masks": [
+        16,
+        24,
+        12,
+        14,
+        6,
+        3,
+        3,
+        35,
+        32,
+        0
+      ]
+    },
     "n_prot_atoms": 548,
     "n_body_atoms": 548,
     "n_contact_atoms": 96,

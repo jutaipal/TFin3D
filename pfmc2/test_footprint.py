@@ -675,6 +675,76 @@ class FootprintTests(unittest.TestCase):
         kp_filt, _ = charge_kernels_from_atomic_model(mock_inner_only, mock_fp, half_window=hw, r_min_A=12.0)
         self.assertAlmostEqual(float(np.linalg.norm(kp_filt)), 0.0, places=6)
 
+    def test_opposite_side_guard_and_bipartite_body_sec6_rc(self):
+        from footprint import _flip_body_sec6_mask, compute_body_sec6_from_cylindrical
+
+        # 1. Opposite-side ETS@31CY-like case: groove_clash_bp=4, bb_clash=0, opp_strand_bb=4, phi_ov=0°
+        #    Must be allowed in BOTH balanced and strict, with is_opposite_side=True.
+        fp_ets = dict(
+            width=10,
+            envelope=dict(
+                dna_pos_min=1.0, dna_pos_max=8.5, body_pos_min=1.0, body_pos_max=8.8,
+                phi_start=135.0, phi_span=145.0, r_min_A=1.0, r_max_A=26.0,
+            ),
+            col_masks=[4, 4, 5, 5, 1, 9, 9, 9, 9, 0],
+        )
+        r_bal = score_pair_cooccupancy(fp_ets, 3, "+", fp_ets, 7, "-", mode="balanced")
+        r_str = score_pair_cooccupancy(fp_ets, 3, "+", fp_ets, 7, "-", mode="strict")
+        self.assertFalse(r_bal["is_clash"])
+        self.assertFalse(r_str["is_clash"])
+        self.assertTrue(r_bal["is_opposite_side"])
+        self.assertGreater(r_bal["delta_phi_deg"], 140.0)
+        self.assertEqual(r_bal["opposite_strand_bb_bp"], 4)
+        self.assertEqual(r_bal["backbone_clash_bp"], 0)
+
+        # Adding a same-strand backbone clash at a shared groove column triggers groove_clash in balanced
+        fp_same_bb = dict(fp_ets, col_masks=[4, 4, 5, 5, 1, 13, 9, 9, 9, 0])
+        r_cl = score_pair_cooccupancy(fp_same_bb, 3, "+", fp_same_bb, 7, "-", mode="balanced")
+        self.assertTrue(r_cl["is_clash"])
+
+        # 2. Bipartite wide-wrapping DBD (phi_span=260° like POU2F1) with two distinct lobes in body_sec6:
+        #    Lobe 1 at cols 1..3 in sector 0 (bit 1), Lobe 2 at cols 7..9 in sector 3 (bit 8).
+        fp_pou = dict(
+            width=10,
+            envelope=dict(
+                dna_pos_min=1.0, dna_pos_max=9.5, body_pos_min=1.0, body_pos_max=9.5,
+                phi_start=20.0, phi_span=260.0, r_min_A=2.0, r_max_A=26.0,
+            ),
+            col_masks=[5, 5, 5, 0, 0, 0, 9, 9, 9, 0],
+            body_sec6=dict(pos_start=1, masks=[1, 1, 1, 0, 0, 0, 8, 8, 8, 0]),
+        )
+        # Partner sitting opposite Lobe 1 (cols 1..3, sector 3 = bit 8 -> 0 overlapping cells!)
+        fp_partner_opp = dict(
+            width=6,
+            envelope=dict(
+                dna_pos_min=1.0, dna_pos_max=5.0, body_pos_min=1.0, body_pos_max=5.0,
+                phi_start=170.0, phi_span=110.0, r_min_A=2.0, r_max_A=24.0,
+            ),
+            col_masks=[9, 9, 9, 0, 0, 0],
+            body_sec6=dict(pos_start=1, masks=[8, 8, 8, 0, 0, 0]),
+        )
+        # Partner colliding with Lobe 1 (cols 1..3, sector 0 = bit 1 -> 3 overlapping cells!)
+        fp_partner_hit = dict(fp_partner_opp, body_sec6=dict(pos_start=1, masks=[1, 1, 1, 0, 0, 0]))
+
+        r_ok = score_pair_cooccupancy(fp_pou, 10, "+", fp_partner_opp, 10, "+", mode="balanced")
+        r_hit = score_pair_cooccupancy(fp_pou, 10, "+", fp_partner_hit, 10, "+", mode="balanced")
+        self.assertFalse(r_ok["is_clash"])
+        self.assertEqual(r_ok["body_sec6_overlap_cells"], 0)
+        self.assertTrue(r_hit["is_clash"])
+        self.assertEqual(r_hit["body_sec6_overlap_cells"], 3)
+
+        # 3. Exact RC invariance of body_sec6 and score_pair_cooccupancy (including opposite-side & sec6 fields)
+        r_rc = score_pair_cooccupancy(fp_pou, 90, "-", fp_partner_opp, 94, "-", mode="balanced")
+        self.assertEqual(r_ok["status"], r_rc["status"])
+        self.assertEqual(r_ok["body_sec6_overlap_cells"], r_rc["body_sec6_overlap_cells"])
+        self.assertEqual(r_ok["opposite_strand_bb_bp"], r_rc["opposite_strand_bb_bp"])
+        # _flip_body_sec6_mask is an exact involution
+        for m in range(64):
+            self.assertEqual(_flip_body_sec6_mask(_flip_body_sec6_mask(m)), m)
+        # compute_body_sec6_from_cylindrical matches helical twist unwinding
+        b6 = compute_body_sec6_from_cylindrical([1.0] * 5 + [2.0] * 5, [0.0] * 5 + [360.0 / 10.5] * 5)
+        self.assertEqual(b6, dict(pos_start=1, masks=[1, 1]))
+
 
 if __name__ == "__main__":
     unittest.main()

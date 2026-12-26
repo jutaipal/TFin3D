@@ -157,17 +157,17 @@
       "body_pos_min": 0.6162996274037882,
       "body_pos_max": 10.368583904812564,
       "phi_start": 6.264008142903464,
-      "phi_span": 135.93185609158905,
+      "phi_span": 135.93185609158903,
       "r_min_A": 5.010752494207122,
       "r_max_A": 29.090813987129383
     },
     "envelope_raw": {
       "body_pos_min_raw": -1.1164083353744938,
       "body_pos_max_raw": 12.190805782849711,
-      "phi_start_raw": 305.84062236600414,
-      "phi_span_raw": 204.31933690938848,
-      "contact_phi_start": 305.84062236600414,
-      "contact_phi_span": 202.91624012775287,
+      "phi_start_raw": 305.8406223660042,
+      "phi_span_raw": 204.31933690938843,
+      "contact_phi_start": 305.8406223660042,
+      "contact_phi_span": 202.91624012775281,
       "r_max_raw_A": 40.08345027497434
     },
     "col_masks": [
@@ -184,6 +184,26 @@
       0,
       0
     ],
+    "body_sec6": {
+      "pos_start": -2,
+      "masks": [
+        0,
+        4,
+        4,
+        6,
+        3,
+        51,
+        49,
+        49,
+        49,
+        48,
+        24,
+        28,
+        14,
+        4,
+        0
+      ]
+    },
     "n_prot_atoms": 743,
     "n_body_atoms": 604,
     "n_contact_atoms": 77,

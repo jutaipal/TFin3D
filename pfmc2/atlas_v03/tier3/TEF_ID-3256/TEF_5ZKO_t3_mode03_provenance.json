@@ -117,6 +117,21 @@
       "ND",
       "ND"
     ],
+    "body_sec6": {
+      "pos_start": 0,
+      "masks": [
+        0,
+        4,
+        6,
+        6,
+        15,
+        7,
+        7,
+        3,
+        1,
+        0
+      ]
+    },
     "n_prot_atoms": 353,
     "n_body_atoms": 216,
     "n_contact_atoms": 54,

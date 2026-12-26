@@ -124,6 +124,22 @@
       9,
       9
     ],
+    "body_sec6": {
+      "pos_start": 12,
+      "masks": [
+        0,
+        56,
+        60,
+        30,
+        14,
+        6,
+        7,
+        3,
+        33,
+        32,
+        0
+      ]
+    },
     "n_prot_atoms": 598,
     "n_body_atoms": 594,
     "n_contact_atoms": 98,

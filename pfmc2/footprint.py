@@ -339,15 +339,63 @@ def compute_structural_footprint(
                     mask |= bit
         col_masks.append(mask)
 
+    body_sec6 = compute_body_sec6_from_cylindrical(pos_body, phi_body)
+
     return dict(
         envelope=envelope,
         envelope_raw=envelope_raw,
         col_masks=col_masks,
+        body_sec6=body_sec6,
         n_prot_atoms=len(prot_xyz),
         n_body_atoms=n_body,
         n_contact_atoms=n_contact,
         body_dna_cutoff_A=body_dna_cutoff_A,
     )
+
+
+_RC_PERM_6 = (3, 2, 1, 0, 5, 4)
+
+
+def compute_body_sec6_from_cylindrical(pos_bp, phi_deg, *, z_half_bp=0.75, min_atoms=4):
+    """Build per-bp 6-sector local-frame body masks (`0..63`) covering the full axial span (including overhangs).
+
+    At each integer motif coordinate `k` from `floor(min(pos_bp))` to `ceil(max(pos_bp))`, each atom's
+    global PFM base-1 azimuth is unwound into base-pair `k`'s local helical frame (`phi - (k-1)*B_TWIST`)
+    and binned into the six 60-degree sectors centered at `0, 60, 120, 180, 240, 300 deg`.
+    Solves single-box azimuthal smearing on bipartite (e.g. POU) and helix-wrapping (e.g. C2H2 ZF) DBDs.
+    """
+    pos_arr = np.asarray(pos_bp, dtype=float)
+    phi_arr = np.asarray(phi_deg, dtype=float)
+    if len(pos_arr) == 0:
+        return dict(pos_start=1, masks=[])
+    k_lo = int(math.floor(float(np.min(pos_arr))))
+    k_hi = int(math.ceil(float(np.max(pos_arr))))
+    masks = []
+    for k in range(k_lo, k_hi + 1):
+        in_z = np.abs(pos_arr - float(k)) <= float(z_half_bp)
+        if not np.any(in_z):
+            masks.append(0)
+            continue
+        phi_loc = (phi_arr[in_z] - (float(k) - 1.0) * float(B_TWIST)) % 360.0
+        sec_idx = (np.floor((phi_loc + 30.0) / 60.0).astype(int)) % 6
+        m = 0
+        for s in range(6):
+            if int(np.sum(sec_idx == s)) >= int(min_atoms):
+                m |= (1 << s)
+        masks.append(m)
+    return dict(pos_start=k_lo, masks=masks)
+
+
+def _flip_body_sec6_mask(mask):
+    """Exact RC permutation of 6-sector local-bp-frame body mask (`[3, 2, 1, 0, 5, 4]`)."""
+    if mask == "ND" or mask is None:
+        return "ND"
+    m = int(mask)
+    out = 0
+    for s_new, s_old in enumerate(_RC_PERM_6):
+        if m & (1 << s_old):
+            out |= (1 << s_new)
+    return out
 
 
 def _to_genome_arc(start_deg, span_deg, g0, width, strand):
@@ -403,40 +451,52 @@ def score_pair_cooccupancy(fp_a, g_start_a, strand_a, fp_b, g_start_b, strand_b,
 
     Parameters
     ----------
-    fp_a, fp_b : dicts with keys `width`, `envelope` (Row 24), `col_masks` (Row 25)
+    fp_a, fp_b : dicts with keys `width`, `envelope` (Row 24), `col_masks` (Row 25), and optional `body_sec6`
     g_start_a, g_start_b : int/float 1-based genomic start coordinate of motif A / B window on '+' strand
     strand_a, strand_b : '+' or '-'
-    mode : 'balanced' (F1=83.6%, Sens=86.4%, Spec=79.0%) or 'strict' (Spec=89.7%, NativeDimersOK=72.4%)
+    mode : 'balanced' or 'strict'
 
     Returns
     -------
-    dict with detailed groove/backbone/contact/body overlap metrics and a discrete classification:
+    dict with groove/backbone/contact/body/opposite-side overlap metrics and discrete classification:
       'groove_clash' | 'contact_clash' | 'body_clash' | 'opposite_groove_cooccupancy' | 'compatible'
     """
     def project_fp(fp, g0, strand):
         w = int(fp["width"])
         env = fp["envelope"]
         masks = fp["col_masks"]
+        bsec = fp.get("body_sec6")
         if strand == "+":
             g_map = {int(round(g0)) + i: masks[i] for i in range(w)}
             dna_iv = (g0 + env["dna_pos_min"] - 1.0, g0 + env["dna_pos_max"] - 1.0) if env["dna_pos_min"] is not None else None
             body_iv = (g0 + env["body_pos_min"] - 1.0, g0 + env["body_pos_max"] - 1.0) if env["body_pos_min"] is not None else None
+            if bsec is not None and bsec.get("masks"):
+                k0 = int(bsec["pos_start"])
+                b_map = {int(round(g0)) + (k0 + i - 1): int(m) for i, m in enumerate(bsec["masks"]) if m}
+            else:
+                b_map = None
         else:
             # Motif col k (1..W) maps to g0 + W - k
             g_map = {int(round(g0)) + (w - 1 - i): _flip_col_mask(masks[i]) for i in range(w)}
             dna_iv = (g0 + w - env["dna_pos_max"], g0 + w - env["dna_pos_min"]) if env["dna_pos_min"] is not None else None
             body_iv = (g0 + w - env["body_pos_max"], g0 + w - env["body_pos_min"]) if env["body_pos_min"] is not None else None
+            if bsec is not None and bsec.get("masks"):
+                k0 = int(bsec["pos_start"])
+                b_map = {int(round(g0)) + (w - (k0 + i)): _flip_body_sec6_mask(m) for i, m in enumerate(bsec["masks"]) if m}
+            else:
+                b_map = None
         arc = _to_genome_arc(env["phi_start"], env["phi_span"], g0, w, strand)
         r_iv = (env["r_min_A"], env["r_max_A"]) if env["r_min_A"] is not None else None
-        return g_map, dna_iv, body_iv, arc, r_iv
+        return g_map, b_map, dna_iv, body_iv, arc, r_iv
 
-    ga_map, dna_a, body_a, arc_a, r_a = project_fp(fp_a, float(g_start_a), strand_a)
-    gb_map, dna_b, body_b, arc_b, r_b = project_fp(fp_b, float(g_start_b), strand_b)
+    ga_map, ba_map, dna_a, body_a, arc_a, r_a = project_fp(fp_a, float(g_start_a), strand_a)
+    gb_map, bb_map, dna_b, body_b, arc_b, r_b = project_fp(fp_b, float(g_start_b), strand_b)
 
     shared_g = sorted(set(ga_map).intersection(gb_map))
     groove_clash_bp = 0
     backbone_clash_bp = 0
     opp_groove_bp = 0
+    opp_strand_bb_bp = 0
     for g in shared_g:
         ma, mb = ga_map[g], gb_map[g]
         if ma == "ND" or mb == "ND":
@@ -448,6 +508,13 @@ def score_pair_cooccupancy(fp_a, g_start_a, strand_a, fp_b, g_start_b, strand_b,
             backbone_clash_bp += 1
         if ((ma & 1) and (mb & 2)) or ((ma & 2) and (mb & 1)):
             opp_groove_bp += 1
+        # Pure asymmetric opposite-strand phosphate clamping (+4 only vs +8 only, matching 3WU1 & 31CY)
+        if ((ma & 12) == 4 and (mb & 12) == 8) or ((ma & 12) == 8 and (mb & 12) == 4):
+            opp_strand_bb_bp += 1
+
+    sec6_overlap_cells = None
+    if ba_map is not None and bb_map is not None:
+        sec6_overlap_cells = sum(bin(ba_map[g] & bb_map[g]).count("1") for g in set(ba_map).intersection(bb_map))
 
     def iv_ov(iv1, iv2):
         if iv1 is None or iv2 is None:
@@ -459,48 +526,82 @@ def score_pair_cooccupancy(fp_a, g_start_a, strand_a, fp_b, g_start_b, strand_b,
     phi_ov = _arc_overlap_deg(arc_a[0], arc_a[1], arc_b[0], arc_b[1])
     r_ov = iv_ov(r_a, r_b)
 
+    if None not in (arc_a[0], arc_a[1], arc_b[0], arc_b[1]):
+        c1 = (arc_a[0] + 0.5 * arc_a[1]) % 360.0
+        c2 = (arc_b[0] + 0.5 * arc_b[1]) % 360.0
+        delta_phi_deg = float(abs(((c2 - c1 + 180.0) % 360.0) - 180.0))
+    else:
+        delta_phi_deg = None
+
+    # Wide-wrapping / bipartite DBD guard (e.g. POU2F1 268°, EGR1 274°): when full-span per-bp 6-sector
+    # body occupancy shows zero overlapping 60° cells across the entire duplex (including overhangs),
+    # veto false single-wedge box-smear clashes.
+    wide_wrap = (
+        sec6_overlap_cells is not None
+        and arc_a[1] is not None
+        and arc_b[1] is not None
+        and (arc_a[1] > 200.0 or arc_b[1] > 200.0)
+    )
+    sec6_clear = wide_wrap and (sec6_overlap_cells == 0)
+
     if mode == "strict":
-        if groove_clash_bp >= 2 and phi_ov >= 15.0:
+        if groove_clash_bp >= 2 and phi_ov >= 15.0 and not sec6_clear:
             status = "groove_clash"
-        elif dna_ov >= 1.5 and phi_ov >= 20.0:
+        elif dna_ov >= 1.5 and phi_ov >= 20.0 and not sec6_clear:
             status = "contact_clash"
-        elif body_ov >= 2.0 and phi_ov >= 25.0 and r_ov >= 4.0:
+        elif body_ov >= 2.0 and phi_ov >= 25.0 and r_ov >= 4.0 and not sec6_clear:
             status = "body_clash"
         elif opp_groove_bp >= 1:
             status = "opposite_groove_cooccupancy"
         else:
             status = "compatible"
     else:
-        # Calibrated 'balanced' default (benchmark F1=83.6%, Sens=86.4%, Spec=79.0%)
-        if groove_clash_bp >= 3 or (groove_clash_bp >= 1 and phi_ov >= 15.0):
+        # Calibrated 'balanced' default; requires phi_ov >= 10° or same-strand backbone clash even for
+        # groove_clash_bp >= 3 so exact opposite-side binders (phi_ov = 0°, bb_cl = 0, e.g. ETS at 31CY) pass.
+        if ((groove_clash_bp >= 3 and (phi_ov >= 10.0 or backbone_clash_bp >= 1)) or (groove_clash_bp >= 1 and phi_ov >= 15.0)) and not sec6_clear:
             status = "groove_clash"
-        elif dna_ov >= 1.5 and phi_ov >= 15.0:
+        elif dna_ov >= 1.5 and phi_ov >= 15.0 and not sec6_clear:
             status = "contact_clash"
-        elif body_ov >= 2.0 and phi_ov >= 25.0 and r_ov >= 4.0:
+        elif body_ov >= 2.0 and phi_ov >= 25.0 and r_ov >= 4.0 and not sec6_clear:
             status = "body_clash"
         elif opp_groove_bp >= 1:
             status = "opposite_groove_cooccupancy"
         else:
             status = "compatible"
 
+    is_clash = status in ("groove_clash", "contact_clash", "body_clash")
+    is_opposite_side = (
+        (not is_clash)
+        and delta_phi_deg is not None
+        and delta_phi_deg >= 90.0
+        and (phi_ov < 25.0 or sec6_clear)
+        and (dna_ov > 0.0 or body_ov >= 1.0 or opp_strand_bb_bp >= 1)
+    )
+
     return dict(
         status=status,
-        is_clash=status in ("groove_clash", "contact_clash", "body_clash"),
+        is_clash=is_clash,
+        is_opposite_side=is_opposite_side,
         groove_clash_bp=groove_clash_bp,
         backbone_clash_bp=backbone_clash_bp,
         opposite_groove_bp=opp_groove_bp,
+        opposite_strand_bb_bp=opp_strand_bb_bp,
         dna_overlap_bp=round(dna_ov, 3),
         body_overlap_bp=round(body_ov, 3),
         phi_overlap_deg=round(phi_ov, 2),
+        delta_phi_deg=round(delta_phi_deg, 2) if delta_phi_deg is not None else None,
         r_overlap_A=round(r_ov, 2),
+        body_sec6_overlap_cells=sec6_overlap_cells,
     )
 
 
 def read_pfmc2_footprint(path):
-    """Parse a 25-row PFMC2 v0.3 file into a footprint dict ready for score_pair_cooccupancy."""
+    """Parse a 25-row PFMC2 v0.3 file (and optional sibling provenance `body_sec6`) for score_pair_cooccupancy."""
+    import json
     from pathlib import Path
 
-    lines = Path(path).read_text().splitlines()
+    p = Path(path)
+    lines = p.read_text().splitlines()
     if len(lines) < 25:
         raise ValueError(f"{path}: expected 25 rows (PFMC2 v0.3), got {len(lines)}")
     width = len(lines[0].split("\t"))
@@ -517,6 +618,16 @@ def read_pfmc2_footprint(path):
         raise ValueError(f"{path}: Row 25 width {len(r25)} != motif width {width}")
     masks = ["ND" if tok == "ND" else int(tok) for tok in r25]
     r21 = lines[20].split("\t")
+    body_sec6 = None
+    prov_path = p.with_name(p.stem + "_provenance.json")
+    if prov_path.exists():
+        try:
+            prov = json.loads(prov_path.read_text())
+            fp_meta = prov.get("footprint")
+            if isinstance(fp_meta, dict) and isinstance(fp_meta.get("body_sec6"), dict):
+                body_sec6 = fp_meta["body_sec6"]
+        except Exception:
+            body_sec6 = None
     return dict(
         width=width,
         version=r21[0],
@@ -524,4 +635,5 @@ def read_pfmc2_footprint(path):
         com_scope_flag=int(r21[8]) if r21[8] != "ND" else None,
         envelope=env,
         col_masks=masks,
+        body_sec6=body_sec6,
     )
