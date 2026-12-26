@@ -1,5 +1,6 @@
 """Unit tests for .pfmc3 / .admc3 numbers-only motif formats and 4-base / 5-base Fiber-seq 3D layers."""
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -656,6 +657,142 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
             self.assertEqual(batches[0][0].dtype, torch.uint8)
             self.assertEqual(unpack_fseq_u8_to_x8(batches[0][0], batches[0][1]).shape[1:], (8, L))
 
+    def test_fmol_mmap_uint8_rc_dyad_override_and_dataloader(self):
+        import struct
+        from fiberseq_mmap import (
+            FMOL_MAGIC,
+            FSEQ_HEADER_BYTES,
+            FmolMmapFile,
+            build_fmol_mmap_dataloader,
+            fmol_record_dtype,
+            rc_fmol_u8,
+            unpack_fseq_u8_to_x8,
+        )
+        from train_fiberseq_single_mol import dyad_override_from_flags
+
+        rng = np.random.default_rng(123)
+        B, L = 6, 128
+        s_u8 = torch.from_numpy(rng.integers(0, 4, size=(B, L), dtype=np.uint8))
+        m_u8 = torch.from_numpy(rng.integers(0, 2, size=(B, L), dtype=np.uint8) * 255)
+        f_u8 = torch.from_numpy(rng.integers(0, 8, size=(B, L), dtype=np.uint8))
+
+        sr, mr, fr = rc_fmol_u8(s_u8, m_u8, f_u8)
+        x8_rc = rc_x8_tensor(unpack_fseq_u8_to_x8(s_u8, m_u8, dtype=torch.float64))
+        self.assertLess(float((unpack_fseq_u8_to_x8(sr, mr, dtype=torch.float64) - x8_rc).abs().max()), 1e-12)
+        self.assertTrue(torch.equal(fr, f_u8.flip(-1)))
+
+        ov = dyad_override_from_flags(f_u8)
+        self.assertEqual(ov.shape, (B, 1, L))
+        is_dyad = ((f_u8 & 2) != 0)
+        self.assertTrue(torch.all(ov[:, 0, :][is_dyad] > 7.5))
+        self.assertTrue(torch.all(ov[:, 0, :][~is_dyad] < -7.5))
+
+        dt = fmol_record_dtype(L)
+        with tempfile.TemporaryDirectory() as td:
+            fdir = Path(td)
+            for k in range(2):
+                rec = np.zeros(12, dtype=dt)
+                rec["coord"] = np.arange(12, dtype=np.int64) * 2000 + k * 100_000
+                rec["m6a_rate"] = 0.15
+                rec["n_m6a"] = 10
+                rec["n_dyads"] = 1
+                rec["mapq"] = 60
+                rec["hp"] = 1
+                rec["seq"] = rng.integers(0, 4, size=(12, L), dtype=np.uint8)
+                rec["mod"] = rng.integers(0, 2, size=(12, L), dtype=np.uint8) * 255
+                rec["nuc_flags"] = rng.integers(0, 8, size=(12, L), dtype=np.uint8)
+                fp = fdir / f"chr{k + 1}.fmol"
+                hdr = bytearray(FSEQ_HEADER_BYTES)
+                hdr[:8] = FMOL_MAGIC
+                struct.pack_into("<IIIIQ", hdr, 8, 1, L, dt.itemsize, 0, len(rec))
+                with open(fp, "wb") as fh:
+                    fh.write(hdr)
+                    rec.tofile(fh)
+
+            mm = FmolMmapFile(fdir / "chr1.fmol")
+            self.assertEqual(len(mm), 12)
+            ds, loader = build_fmol_mmap_dataloader(fdir, batch_size=8, num_workers=2, rc_augment=True)
+            ds.set_epoch(1)
+            batches = list(loader)
+            self.assertGreaterEqual(sum(len(b[0]) for b in batches), 20)
+            self.assertEqual(batches[0][2].dtype, torch.uint8)
+
+    def test_wgs_1000x_runner_plan_multichrom_fseq_and_slurm(self):
+        import struct
+        from fiberseq_mmap import FSEQ_HEADER_BYTES, FSEQ_MAGIC, fseq_record_dtype
+        from run_wgs_1000x_fiberseq import build_region_plan, generate_slurm_scripts
+        from train_fiberseq_allelic import _slice_fseq_mmaps, compute_uniform_pwm_stats, load_split_from_fseq
+
+        # 1. Full 22-autosome hg38 & non-chr Ensembl naming
+        hg38 = {f"chr{i}": (100_000_000, 1000) for i in range(1, 23)}
+        tasks = build_region_plan(hg38)
+        self.assertEqual(len(tasks), 22)
+        self.assertEqual(sum(t.split == "tr" for t in tasks), 18)
+        self.assertEqual(sum(t.split == "va" for t in tasks), 2)
+        self.assertEqual(sum(t.split == "te" for t in tasks), 2)
+
+        ens = {str(i): (100_000_000, 1000) for i in range(1, 23)}
+        tasks_ens = build_region_plan(ens)
+        self.assertEqual(len(tasks_ens), 22)
+        self.assertEqual([t.chrom for t in tasks_ens if t.split == "te"], ["21", "22"])
+
+        # 2. Single-chromosome coordinate-split fallback (strictly non-overlapping)
+        single = {"chr20": (64_000_000, 1000)}
+        t_one = build_region_plan(single)
+        self.assertEqual([t.split for t in t_one], ["tr", "va", "te"])
+        self.assertLess(t_one[0].end, t_one[1].start)
+        self.assertLess(t_one[1].end, t_one[2].start)
+
+        # 3. Multi-chromosome .fseq directory loader & SLURM script generation
+        with tempfile.TemporaryDirectory() as td:
+            wd = Path(td)
+            sl = generate_slurm_scripts(
+                wd, tasks, [wd / "a.bam", wd / "b.bam"],
+                python_exe="/usr/bin/python3", mode="both", vcf=None,
+                extract_cpus=64, bgzf_threads=1, gpus=4, train_cpus=20, io_workers=4,
+                epochs=12, epoch_pairs=65536, batch_size=64, lr=0.006,
+                arms=["ac_signed_5base_3d_pfmc3"],
+                partition_cpu="cpu", partition_gpu="gpu", slurm_account=None,
+            )
+            self.assertEqual(sl["n_array_tasks"], 22)
+            ext_txt = Path(sl["extract_sbatch"]).read_text()
+            trn_txt = Path(sl["train_sbatch"]).read_text()
+            self.assertIn("#SBATCH --array=0-21", ext_txt)
+            self.assertIn("--nproc_per_node=4", trn_txt)
+            self.assertTrue(os.access(sl["submit_sh"], os.X_OK))
+
+            # Multi-file load_split_from_fseq
+            L = 64
+            dt = fseq_record_dtype(L)
+            sp_dir = wd / "va"
+            sp_dir.mkdir()
+            for ci, cname in enumerate(("chr19", "chr20")):
+                rec = np.zeros(7 + ci * 3, dtype=dt)
+                rec["acc100_hp1"] = 0.2
+                rec["acc100_hp2"] = 0.3 + 0.05 * ci
+                rec["cov_hp1"] = 40.0
+                rec["cov_hp2"] = 40.0
+                rec["seq1"] = ci % 4
+                rec["seq2"] = (ci + 1) % 4
+                hdr = bytearray(FSEQ_HEADER_BYTES)
+                hdr[:8] = FSEQ_MAGIC
+                struct.pack_into("<IIIIQ", hdr, 8, 1, L, 32, dt.itemsize, len(rec))
+                with open(sp_dir / f"{cname}.fseq", "wb") as fh:
+                    fh.write(hdr)
+                    rec.tofile(fh)
+            sp = load_split_from_fseq(sp_dir)
+            self.assertEqual(len(sp["delta_acc"]), 17)
+            s1, m1, s2, m2 = _slice_fseq_mmaps(sp["fseq_mmaps"], sp["fseq_cum"], 5, 11)
+            self.assertEqual(s1.shape, (6, L))
+            self.assertTrue(np.all(s1[:2] == 0) and np.all(s1[2:] == 1))
+
+        # 4. Analytical uniform PWM stats finite and positive
+        W_pwm, _ = _load_tfs("FOXK1", "CTCF")
+        pm, ps = compute_uniform_pwm_stats(W_pwm)
+        self.assertEqual(pm.shape, (2,))
+        self.assertTrue(torch.all(ps > 0.1))
+
 
 if __name__ == "__main__":
     unittest.main()
+

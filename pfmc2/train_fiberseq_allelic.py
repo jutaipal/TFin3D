@@ -175,14 +175,44 @@ def load_split_from_shard_dir(split_dir: Path) -> dict:
 
 
 def load_split_from_fseq(fseq_path: Path) -> dict:
-    """Zero-copy mmap wrapper for `.fseq` val/test evaluation (keeps packed uint8 until batch unpack)."""
-    mm = FseqMmapFile(fseq_path)
+    """Zero-copy mmap wrapper for a single `.fseq` file OR a directory of per-chromosome `.fseq` files."""
+    p = Path(fseq_path)
+    paths = sorted(p.glob("*.fseq")) if p.is_dir() else [p]
+    if not paths:
+        raise FileNotFoundError(f"No .fseq files found in {fseq_path}")
+    mmaps = [FseqMmapFile(x) for x in paths]
+    mmaps = [m for m in mmaps if len(m) > 0]
+    if not mmaps:
+        return {
+            "fseq_mmaps": [],
+            "fseq_cum": np.array([0], dtype=np.int64),
+            "delta_acc": np.zeros(0, dtype=np.float32),
+            "delta_5mc": np.zeros(0, dtype=np.float32),
+            "w_snp": torch.zeros(0, dtype=torch.float32),
+        }
+    cum = np.cumsum([0] + [len(m) for m in mmaps], dtype=np.int64)
+    delta_acc = np.concatenate([m.delta_acc100 for m in mmaps], axis=0).astype(np.float32)
+    delta_5mc = np.concatenate([m.delta_5mc100 for m in mmaps], axis=0).astype(np.float32)
+    w_snp = torch.from_numpy(np.concatenate([m.snp_weights() for m in mmaps], axis=0).astype(np.float32))
     return {
-        "fseq_mmap": mm,
-        "delta_acc": mm.delta_acc100,
-        "delta_5mc": mm.delta_5mc100.astype(np.float32),
-        "w_snp": torch.from_numpy(mm.snp_weights().astype(np.float32)),
+        "fseq_mmap": mmaps[0] if len(mmaps) == 1 else None,
+        "fseq_mmaps": mmaps,
+        "fseq_cum": cum,
+        "delta_acc": delta_acc,
+        "delta_5mc": delta_5mc,
+        "w_snp": w_snp,
     }
+
+
+def compute_uniform_pwm_stats(W_pwm: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Analytical uniform-background (A=C=G=T=0.25) mean and std for `[2K, 4, k_len]` RC-paired PWMs -> `(K,)`."""
+    K = W_pwm.shape[0] // 2
+    w = W_pwm[:K].to(dtype=torch.float64)
+    pos_mean = w.mean(dim=1)  # [K, k_len]
+    pos_var = ((w - pos_mean[:, None, :]) ** 2).mean(dim=1)
+    mean = pos_mean.sum(dim=1).to(dtype=torch.float32)
+    std = pos_var.sum(dim=1).clamp_min(1e-6).sqrt().to(dtype=torch.float32)
+    return mean, std
 
 
 def load_locus_anchor(d_pre, *, win_len: int = 256) -> dict[str, torch.Tensor]:
@@ -197,6 +227,26 @@ def load_locus_anchor(d_pre, *, win_len: int = 256) -> dict[str, torch.Tensor]:
         "f": torch.from_numpy(d_pre["tr_f"][:, :, sl].astype(np.float32)),
         "f5": torch.from_numpy(d_pre["tr_f5"][:, :, sl].astype(np.float32)),
     }
+
+
+def _slice_fseq_mmaps(mmaps: list[FseqMmapFile], cum: np.ndarray, s0: int, s1: int):
+    idx = np.arange(s0, s1, dtype=np.int64)
+    f_ids = np.searchsorted(cum[1:], idx, side="right")
+    loc_ids = idx - cum[f_ids]
+    L = mmaps[0].win_len
+    n = len(idx)
+    s1_a = np.empty((n, L), dtype=np.uint8)
+    m1_a = np.empty((n, L), dtype=np.uint8)
+    s2_a = np.empty((n, L), dtype=np.uint8)
+    m2_a = np.empty((n, L), dtype=np.uint8)
+    for fi in np.unique(f_ids):
+        sel = f_ids == fi
+        rec = mmaps[int(fi)].mmap[loc_ids[sel]]
+        s1_a[sel] = rec["seq1"]
+        m1_a[sel] = rec["mod1"]
+        s2_a[sel] = rec["seq2"]
+        m2_a[sel] = rec["mod2"]
+    return s1_a, m1_a, s2_a, m2_a
 
 
 @torch.no_grad()
@@ -214,6 +264,8 @@ def evaluate_allelic_split(
     model.eval()
     N = len(split_data["delta_acc"])
     mm = split_data.get("fseq_mmap")
+    mmaps = split_data.get("fseq_mmaps")
+    cum = split_data.get("fseq_cum")
     preds = []
     for s0 in range(0, N, batch_size):
         s1 = min(s0 + batch_size, N)
@@ -225,6 +277,16 @@ def evaluate_allelic_split(
             m2_u8 = torch.from_numpy(np.array(rec["mod2"], copy=True)).to(device, non_blocking=True)
             x1 = unpack_fseq_u8_to_x8(s1_u8, m1_u8)
             x2 = unpack_fseq_u8_to_x8(s2_u8, m2_u8)
+        elif mmaps:
+            s1_a, m1_a, s2_a, m2_a = _slice_fseq_mmaps(mmaps, cum, s0, s1)
+            x1 = unpack_fseq_u8_to_x8(
+                torch.from_numpy(s1_a).to(device, non_blocking=True),
+                torch.from_numpy(m1_a).to(device, non_blocking=True),
+            )
+            x2 = unpack_fseq_u8_to_x8(
+                torch.from_numpy(s2_a).to(device, non_blocking=True),
+                torch.from_numpy(m2_a).to(device, non_blocking=True),
+            )
         else:
             x1 = split_data["x8_1"][s0:s1].to(device=device, dtype=torch.float32, non_blocking=True)
             x2 = split_data["x8_2"][s0:s1].to(device=device, dtype=torch.float32, non_blocking=True)
@@ -442,15 +504,33 @@ def run_one_arm(
     elif use_nuc and base_model.coocc.nucleosome is not None:
         with torch.no_grad():
             base_model.coocc.nucleosome.w_gc.fill_(0.0)
-            x0 = locus_anchor["x8"][:64].to(device=device, dtype=torch.float32)
-            xs0, _, x50 = split_x8_tensor(x0)
-            base_model.calibrate_nucleosome(
-                xs0,
-                x_5mc=x50 if input_mode == "5base" else None,
-                a_seq_precomp=locus_anchor["a"][:64].to(device),
-                nuc_seq_feats=_split_nuc_f(locus_anchor["f"][:64].to(device)),
-                f_5mc=locus_anchor["f5"][:64].to(device) if input_mode == "5base" else None,
-            )
+            if locus_anchor is not None:
+                x0 = locus_anchor["x8"][:64].to(device=device, dtype=torch.float32)
+                xs0, _, x50 = split_x8_tensor(x0)
+                base_model.calibrate_nucleosome(
+                    xs0,
+                    x_5mc=x50 if input_mode == "5base" else None,
+                    a_seq_precomp=locus_anchor["a"][:64].to(device),
+                    nuc_seq_feats=_split_nuc_f(locus_anchor["f"][:64].to(device)),
+                    f_5mc=locus_anchor["f5"][:64].to(device) if input_mode == "5base" else None,
+                )
+            elif len(packed["va"]["delta_acc"]) > 0:
+                mm_v = packed["va"].get("fseq_mmap")
+                mmaps_v = packed["va"].get("fseq_mmaps")
+                n0 = min(64, len(packed["va"]["delta_acc"]))
+                if mm_v is not None:
+                    rec = mm_v.mmap[:n0]
+                    x0 = unpack_fseq_u8_to_x8(
+                        torch.from_numpy(np.array(rec["seq1"], copy=True)).to(device),
+                        torch.from_numpy(np.array(rec["mod1"], copy=True)).to(device),
+                    )
+                elif mmaps_v:
+                    s1_a, m1_a, _, _ = _slice_fseq_mmaps(mmaps_v, packed["va"]["fseq_cum"], 0, n0)
+                    x0 = unpack_fseq_u8_to_x8(torch.from_numpy(s1_a).to(device), torch.from_numpy(m1_a).to(device))
+                else:
+                    x0 = packed["va"]["x8_1"][:n0].to(device=device, dtype=torch.float32)
+                xs0, _, x50 = split_x8_tensor(x0)
+                base_model.calibrate_nucleosome(xs0, x_5mc=x50 if input_mode == "5base" else None)
 
     model = DDP(base_model, device_ids=[device.index] if device.type == "cuda" else None) if ddp_world > 1 else base_model
     train_seqs_per_s = 0.0
@@ -458,7 +538,7 @@ def run_one_arm(
     va_final = None
 
     if mode != "zero_shot":
-        l_anc = float(lambda_anchor)
+        l_anc = float(lambda_anchor) if locus_anchor is not None else 0.0
         l_loc_p = float(lambda_locus_pair)
         l_all = float(lambda_allelic) if mode == "allelic_contrast" else 0.0
         l_bd = float(lambda_base_diff) if mode == "allelic_contrast" else 0.0
@@ -515,7 +595,7 @@ def run_one_arm(
                 seed=seed,
             )
 
-        N_anc = len(locus_anchor["x8"])
+        N_anc = len(locus_anchor["x8"]) if locus_anchor is not None else 0
         best_score = -1e9
         best_state = {k: v.detach().cpu().clone() for k, v in base_model.state_dict().items()}
         tot_train_seqs = 0
@@ -575,16 +655,6 @@ def run_one_arm(
                 m1 = _build_mask4(x1)
                 m2 = _build_mask4(x2)
 
-                a_idx = torch.from_numpy(rng.integers(0, N_anc, size=anchor_batch_size))
-                ax8 = locus_anchor["x8"][a_idx].to(device, non_blocking=True)
-                amask = locus_anchor["mask"][a_idx].to(device, non_blocking=True)
-                aa = locus_anchor["a"][a_idx].to(device, non_blocking=True)
-                af = locus_anchor["f"][a_idx].to(device, non_blocking=True)
-                af5 = locus_anchor["f5"][a_idx].to(device, non_blocking=True)
-                axs, ay, ax5 = split_x8_tensor(ax8)
-                a_flip = torch.nonzero(torch.from_numpy(rng.random(anchor_batch_size) < 0.5).to(device), as_tuple=False).squeeze(-1)
-                axs, ay, amask, ax5, aa, af, af5 = _rc_pair_batch(axs, ay, amask, ax5, aa, af, af5, K, a_flip)
-
                 opt.zero_grad(set_to_none=True)
                 with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
                     l1, l2 = base_model.forward_allelic_pair(
@@ -608,28 +678,42 @@ def run_one_arm(
                         snp_weights=w_snp,
                     )
 
-                    lg_anc, _ = model(
-                        axs,
-                        x_5mc=ax5 if input_mode == "5base" else None,
-                        a_seq_precomp=aa,
-                        nuc_seq_feats=_split_nuc_f(af),
-                        f_5mc=af5 if input_mode == "5base" else None,
-                    )
-                    loss_anc, _ = fiberseq_masked_bce_loss(
-                        lg_anc.float(), ay, amask, input_mode=input_mode,
-                    )
-                    loss = loss_pair + l_anc * loss_anc
+                    if locus_anchor is not None and l_anc > 0.0 and N_anc > 0:
+                        a_idx = torch.from_numpy(rng.integers(0, N_anc, size=anchor_batch_size))
+                        ax8 = locus_anchor["x8"][a_idx].to(device, non_blocking=True)
+                        amask = locus_anchor["mask"][a_idx].to(device, non_blocking=True)
+                        aa = locus_anchor["a"][a_idx].to(device, non_blocking=True)
+                        af = locus_anchor["f"][a_idx].to(device, non_blocking=True)
+                        af5 = locus_anchor["f5"][a_idx].to(device, non_blocking=True)
+                        axs, ay, ax5 = split_x8_tensor(ax8)
+                        a_flip = torch.nonzero(torch.from_numpy(rng.random(anchor_batch_size) < 0.5).to(device), as_tuple=False).squeeze(-1)
+                        axs, ay, amask, ax5, aa, af, af5 = _rc_pair_batch(axs, ay, amask, ax5, aa, af, af5, K, a_flip)
+                        lg_anc, _ = model(
+                            axs,
+                            x_5mc=ax5 if input_mode == "5base" else None,
+                            a_seq_precomp=aa,
+                            nuc_seq_feats=_split_nuc_f(af),
+                            f_5mc=af5 if input_mode == "5base" else None,
+                        )
+                        loss_anc, _ = fiberseq_masked_bce_loss(
+                            lg_anc.float(), ay, amask, input_mode=input_mode,
+                        )
+                        loss = loss_pair + l_anc * loss_anc
+                        ep_stats["loss_anchor"] += float(loss_anc.detach())
+                        anc_n = anchor_batch_size
+                    else:
+                        loss = loss_pair
+                        anc_n = 0
 
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(base_model.parameters(), 2.0)
                 opt.step()
 
                 ep_stats["loss_total"] += float(loss.detach())
-                ep_stats["loss_anchor"] += float(loss_anc.detach())
                 ep_stats["loss_allelic"] += st["loss_allelic"]
                 ep_stats["loss_corr"] += st["loss_corr"]
                 n_b += 1
-                tot_train_seqs += (2 * len(x1) + anchor_batch_size) * ddp_world
+                tot_train_seqs += (2 * len(x1) + anc_n) * ddp_world
 
             sched.step()
             for k_s in ep_stats:
@@ -663,7 +747,10 @@ def run_one_arm(
         base_model, packed["te"], input_mode=input_mode, win_start=win_start, win_end=win_end,
         device=device, use_amp=use_amp, batch_size=32,
     )
-    te_locus = evaluate_locus_test(base_model, d_pre, input_mode=input_mode, device=device, use_amp=use_amp)
+    te_locus = (
+        evaluate_locus_test(base_model, d_pre, input_mode=input_mode, device=device, use_amp=use_amp)
+        if d_pre is not None else {}
+    )
 
     res = {
         "run_name": run_name,
@@ -686,12 +773,15 @@ def run_one_arm(
         torch.save({k: v.detach().cpu() for k, v in base_model.state_dict().items()}, out_dir / f"state_{run_name}.pt")
     np.save(out_dir / f"test_dp_{run_name}.npy", te_dp.astype(np.float32))
     (out_dir / f"res_{run_name}.json").write_text(json.dumps(res, indent=2) + "\n")
+    loc_str = (
+        f" | TE_LOCUS bp_r={te_locus['m6a_bp_r']:.4f} acc50_r={te_locus['m6a_acc50_r']:.4f} nuc_r={te_locus['nuc_cov_r']}"
+        if te_locus else ""
+    )
     print(
         f"[{run_name}] {res['elapsed_s']:.1f}s ({res['train_seqs_per_s']:.0f} seq/s) | "
         f"TE_VEP all_r={te_allelic['all_r']:.4f} rho={te_allelic['all_rho']:.4f} "
         f"strong_r={te_allelic['strong_r']} sign={te_allelic['strong_sign_acc']} "
-        f"gen_r={te_allelic['genetic_low5mc_r']} std_rat={te_allelic['effect_std_ratio']:.3f} | "
-        f"TE_LOCUS bp_r={te_locus['m6a_bp_r']:.4f} acc50_r={te_locus['m6a_acc50_r']:.4f} nuc_r={te_locus['nuc_cov_r']}",
+        f"gen_r={te_allelic['genetic_low5mc_r']} std_rat={te_allelic['effect_std_ratio']:.3f}{loc_str}",
         flush=True,
     )
     return res, te_dp
@@ -751,7 +841,10 @@ def main() -> None:
             flush=True,
         )
 
-    d_pre = np.load(args.precomp_locus, allow_pickle=True)
+    d_pre = (
+        np.load(args.precomp_locus, allow_pickle=True)
+        if (args.precomp_locus is not None and args.precomp_locus.exists()) else None
+    )
     shard_tr_dir = None
     fseq_tr_path = None
     if args.fseq_dir is not None:
@@ -760,10 +853,12 @@ def main() -> None:
         win_len = int(allelic_stats.get("win_len", 256))
         contrast_len = int(allelic_stats.get("contrast_len", 100))
         tr_cand = args.fseq_dir / "tr.fseq"
+        va_cand = args.fseq_dir / "va.fseq"
+        te_cand = args.fseq_dir / "te.fseq"
         fseq_tr_path = tr_cand if tr_cand.exists() else (args.fseq_dir / "tr")
         packed = {
-            "va": load_split_from_fseq(args.fseq_dir / "va.fseq"),
-            "te": load_split_from_fseq(args.fseq_dir / "te.fseq"),
+            "va": load_split_from_fseq(va_cand if va_cand.exists() else (args.fseq_dir / "va")),
+            "te": load_split_from_fseq(te_cand if te_cand.exists() else (args.fseq_dir / "te")),
         }
     elif args.shard_dir is not None:
         manifest_path = args.shard_dir / "manifest.json"
@@ -784,9 +879,13 @@ def main() -> None:
 
     tfs, pfms, fps = load_all_unique_tfs_panel(args.atlas)
     W_pwm = build_pwm_kernels(pfms, k_len=21)
-    pwm_means = torch.from_numpy(d_pre["pwm_means"])
-    pwm_stds = torch.from_numpy(d_pre["pwm_stds"])
-    locus_anchor = load_locus_anchor(d_pre, win_len=win_len)
+    if d_pre is not None:
+        pwm_means = torch.from_numpy(d_pre["pwm_means"])
+        pwm_stds = torch.from_numpy(d_pre["pwm_stds"])
+        locus_anchor = load_locus_anchor(d_pre, win_len=win_len)
+    else:
+        pwm_means, pwm_stds = compute_uniform_pwm_stats(W_pwm)
+        locus_anchor = None
 
     selected = SUITE_ARMS if not args.arms else [a for a in SUITE_ARMS if a[0] in set(args.arms)]
     results = {}
@@ -802,12 +901,15 @@ def main() -> None:
                 results[run_name] = res
                 preds[run_name] = dp
                 te_a = res["test_allelic"]
-                te_l = res["test_locus"]
+                te_l = res.get("test_locus") or {}
+                loc_str = (
+                    f" | TE_LOCUS bp_r={te_l['m6a_bp_r']:.4f} acc50_r={te_l['m6a_acc50_r']:.4f} nuc_r={te_l['nuc_cov_r']}"
+                    if te_l else ""
+                )
                 print(
                     f"[{run_name}] CACHED | TE_VEP all_r={te_a['all_r']:.4f} rho={te_a['all_rho']:.4f} "
                     f"strong_r={te_a['strong_r']} sign={te_a['strong_sign_acc']} "
-                    f"gen_r={te_a['genetic_low5mc_r']} std_rat={te_a['effect_std_ratio']:.3f} | "
-                    f"TE_LOCUS bp_r={te_l['m6a_bp_r']:.4f} acc50_r={te_l['m6a_acc50_r']:.4f} nuc_r={te_l['nuc_cov_r']}",
+                    f"gen_r={te_a['genetic_low5mc_r']} std_rat={te_a['effect_std_ratio']:.3f}{loc_str}",
                     flush=True,
                 )
             continue
@@ -883,7 +985,7 @@ def main() -> None:
         args.out_json.parent.mkdir(parents=True, exist_ok=True)
         args.out_json.write_text(json.dumps(summary, indent=2) + "\n")
         print(f"\nWrote allelic-contrast suite summary to {args.out_json} in {summary['hardware']['suite_wall_s']:.1f}s", flush=True)
-        print("\nKEY PAIRED BOOTSTRAP (ALL 6,039 HELD-OUT SNPs):", flush=True)
+        print(f"\nKEY PAIRED BOOTSTRAP (ALL {len(y_te):,} HELD-OUT SNPs):", flush=True)
         for k, v in boot_all.items():
             print(f"  {k}: {v['r_base']:.4f} -> {v['r_new']:.4f} (delta={v['delta_r']:+.4f}, z={v['z']:+.2f})", flush=True)
         print("\nKEY PAIRED BOOTSTRAP (GENETIC |d5mC|<0.05, N=%d):" % int(gen_te.sum()), flush=True)

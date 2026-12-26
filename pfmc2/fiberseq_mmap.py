@@ -105,6 +105,29 @@ def load_hts_extractor_lib(*, compile_if_missing: bool = True) -> ctypes.CDLL:
         ctypes.POINTER(_ExtractSummaryC), # out_summary
     ]
     lib.extract_region_to_fseq_c.restype = ctypes.c_int
+
+    lib.extract_single_molecules_to_fmol_c.argtypes = [
+        ctypes.POINTER(ctypes.c_char_p),  # bam_paths
+        ctypes.c_int32,                   # n_bams
+        ctypes.c_char_p,                  # chrom
+        ctypes.c_int64,                   # reg_start
+        ctypes.c_int64,                   # reg_end
+        ctypes.c_int64,                   # chunk_bp
+        ctypes.c_int32,                   # n_threads
+        ctypes.c_int32,                   # bgzf_threads
+        ctypes.c_int32,                   # win_len
+        ctypes.c_int32,                   # stride_bp
+        ctypes.c_int32,                   # max_per_locus
+        ctypes.c_int32,                   # min_m6a
+        ctypes.c_int32,                   # min_dyads
+        ctypes.c_int32,                   # m6a_ml_thresh
+        ctypes.c_int32,                   # min_mapq
+        ctypes.c_int32,                   # require_phased
+        ctypes.c_int32,                   # max_mols_tile
+        ctypes.c_char_p,                  # out_fmol_path
+        ctypes.POINTER(_ExtractSummaryC), # out_summary
+    ]
+    lib.extract_single_molecules_to_fmol_c.restype = ctypes.c_int
     _HTS_LIB = lib
     return lib
 
@@ -445,19 +468,284 @@ def build_fseq_mmap_dataloader(
     return ds, loader
 
 
+FMOL_MAGIC = b"FMOL0001"
+
+
+def extract_single_molecules_hts_fmol(
+    bam_paths: list[Path] | Path,
+    chrom: str,
+    reg_start: int,
+    reg_end: int,
+    out_fmol: Path,
+    *,
+    threads: int = 4,
+    bgzf_threads: int = 1,
+    chunk_bp: int = 2_000_000,
+    win_len: int = 512,
+    stride_bp: int = 2000,
+    max_per_locus: int = 2,
+    min_m6a: int = 3,
+    min_dyads: int = 1,
+    m6a_ml_thresh: int = 200,
+    min_mapq: int = 20,
+    require_phased: bool = False,
+    max_mols_tile: int = 0,
+) -> dict:
+    """Pure-C99 multi-threaded single-molecule fiber extraction -> flat mmap `.fmol`."""
+    t0 = time.perf_counter()
+    lib = load_hts_extractor_lib(compile_if_missing=True)
+    bam_list = [Path(bam_paths)] if isinstance(bam_paths, (str, Path)) else [Path(p) for p in bam_paths]
+    c_bams = (ctypes.c_char_p * len(bam_list))(*[str(p).encode("utf-8") for p in bam_list])
+    out_fmol = Path(out_fmol)
+    out_fmol.parent.mkdir(parents=True, exist_ok=True)
+
+    summary = _ExtractSummaryC()
+    rc = lib.extract_single_molecules_to_fmol_c(
+        c_bams,
+        len(bam_list),
+        chrom.encode("utf-8"),
+        int(reg_start),
+        int(reg_end),
+        int(chunk_bp),
+        int(threads),
+        int(bgzf_threads),
+        int(win_len),
+        int(stride_bp),
+        int(max_per_locus),
+        int(min_m6a),
+        int(min_dyads),
+        int(m6a_ml_thresh),
+        int(min_mapq),
+        1 if require_phased else 0,
+        int(max_mols_tile),
+        str(out_fmol).encode("utf-8"),
+        ctypes.byref(summary),
+    )
+    if rc != 0:
+        raise RuntimeError(f"extract_single_molecules_to_fmol_c failed with status {rc}")
+
+    wall_s = time.perf_counter() - t0
+    span_mb = (reg_end - reg_start) / 1e6
+    sz_mb = out_fmol.stat().st_size / (1024 * 1024)
+    return {
+        "region": f"{chrom}:{reg_start}-{reg_end}",
+        "backend": "htslib_c_pthreads_fmol",
+        "n_bams": len(bam_list),
+        "span_mb": round(span_mb, 2),
+        "threads": int(threads),
+        "n_tiles": int(summary.n_tiles),
+        "wall_s": round(wall_s, 3),
+        "mb_per_s": round(span_mb / max(wall_s, 1e-6), 3),
+        "reads_scanned": int(summary.reads_scanned),
+        "reads_used": int(summary.reads_used),
+        "n_molecules": int(summary.n_snps),
+        "mols_per_s": round(summary.n_snps / max(wall_s, 1e-6), 1),
+        "fmol_mb": round(sz_mb, 3),
+        "bytes_per_mol": int(32 + 3 * win_len),
+        "out_fmol": str(out_fmol),
+    }
+
+
+def fmol_record_dtype(win_len: int) -> np.dtype:
+    """Exact NumPy structured dtype matching `FmolRecMeta + seq/mod/nuc_flags`."""
+    return np.dtype(
+        [
+            ("coord", "<i8"),
+            ("m6a_rate", "<f4"),
+            ("n_m6a", "<u2"),
+            ("n_dyads", "<u2"),
+            ("mapq", "<u2"),
+            ("hp", "u1"),
+            ("is_rev", "u1"),
+            ("reserved", "u1", (12,)),
+            ("seq", "u1", (win_len,)),
+            ("mod", "u1", (win_len,)),
+            ("nuc_flags", "u1", (win_len,)),
+        ],
+        align=False,
+    )
+
+
+class FmolMmapFile:
+    """Zero-copy memory-mapped reader for a flat `.fmol` single-molecule chromatin fiber file."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = Path(path)
+        with open(self.path, "rb") as fh:
+            raw_hdr = fh.read(FSEQ_HEADER_BYTES)
+        if len(raw_hdr) < FSEQ_HEADER_BYTES or raw_hdr[:8] != FMOL_MAGIC:
+            raise ValueError(f"Invalid .fmol header in {self.path}")
+        self.version, self.win_len, self.record_bytes, self.flags, self.n_records = struct.unpack(
+            "<IIIIQ", raw_hdr[8:32]
+        )
+        self.dtype = fmol_record_dtype(self.win_len)
+        assert self.dtype.itemsize == self.record_bytes
+        if self.n_records > 0:
+            self.mmap = np.memmap(
+                self.path, dtype=self.dtype, mode="r", offset=FSEQ_HEADER_BYTES, shape=(self.n_records,)
+            )
+        else:
+            self.mmap = np.empty((0,), dtype=self.dtype)
+
+    def __len__(self) -> int:
+        return int(self.n_records)
+
+
+def rc_fmol_u8(
+    seq_u8: torch.Tensor, mod_u8: torch.Tensor, nfg_u8: torch.Tensor
+) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Exact RC on packed single-molecule uint8 tensors `(seq, mod, nuc_flags)`."""
+    return (3 - seq_u8).flip(-1), mod_u8.flip(-1), nfg_u8.flip(-1)
+
+
+class FmolMmapStreamDataset(IterableDataset):
+    """Zero-copy mmap producer dataset yielding packed single-molecule `(seq, mod, nuc_flags)` uint8 batches."""
+
+    def __init__(
+        self,
+        fmol_paths: list[Path] | Path,
+        *,
+        batch_size: int = 32,
+        rc_augment: bool = True,
+        shuffle: bool = True,
+        max_mols_epoch: int = 0,
+        ddp_rank: int = 0,
+        ddp_world: int = 1,
+        seed: int = 17,
+    ) -> None:
+        super().__init__()
+        if isinstance(fmol_paths, (str, Path)):
+            p = Path(fmol_paths)
+            self.paths = sorted(p.glob("*.fmol")) if p.is_dir() else [p]
+        else:
+            self.paths = [Path(x) for x in fmol_paths]
+        if not self.paths:
+            raise FileNotFoundError(f"No .fmol files found in {fmol_paths}")
+        self.batch_size = int(batch_size)
+        self.rc_augment = bool(rc_augment)
+        self.shuffle = bool(shuffle)
+        self.max_mols_epoch = int(max_mols_epoch)
+        self.ddp_rank = int(ddp_rank)
+        self.ddp_world = max(int(ddp_world), 1)
+        self.seed = int(seed)
+        self._epoch = 0
+
+    def set_epoch(self, epoch: int) -> None:
+        self._epoch = int(epoch)
+
+    def __iter__(self):
+        wi = get_worker_info()
+        w_id = wi.id if wi is not None else 0
+        n_w = wi.num_workers if wi is not None else 1
+        global_worker = self.ddp_rank * n_w + w_id
+        total_workers = self.ddp_world * n_w
+        rng = np.random.default_rng(self.seed + 10007 * self._epoch + 97 * global_worker)
+
+        mmaps = [FmolMmapFile(p) for p in self.paths]
+        lengths = [len(m) for m in mmaps]
+        cum = np.cumsum([0] + lengths)
+        total_n = int(cum[-1])
+        if total_n == 0:
+            return
+
+        if self.shuffle:
+            ep_rng = np.random.default_rng(self.seed + 10007 * self._epoch)
+            all_idx = ep_rng.permutation(total_n)
+        else:
+            all_idx = np.arange(total_n, dtype=np.int64)
+        if self.max_mols_epoch > 0 and self.max_mols_epoch < total_n:
+            all_idx = all_idx[: self.max_mols_epoch]
+        my_idx = all_idx[global_worker::total_workers]
+
+        single = len(mmaps) == 1
+        mm0 = mmaps[0] if single else None
+
+        for s0 in range(0, len(my_idx), self.batch_size):
+            idx = my_idx[s0 : s0 + self.batch_size]
+            if self.shuffle and len(idx) < 4:
+                continue
+            if single and mm0 is not None:
+                rec = mm0.mmap[idx]
+                s_t = torch.from_numpy(np.array(rec["seq"], copy=True))
+                m_t = torch.from_numpy(np.array(rec["mod"], copy=True))
+                f_t = torch.from_numpy(np.array(rec["nuc_flags"], copy=True))
+            else:
+                f_ids = np.searchsorted(cum[1:], idx, side="right")
+                loc_ids = idx - cum[f_ids]
+                L = mmaps[0].win_len
+                s_a = np.empty((len(idx), L), dtype=np.uint8)
+                m_a = np.empty((len(idx), L), dtype=np.uint8)
+                f_a = np.empty((len(idx), L), dtype=np.uint8)
+                for fi in np.unique(f_ids):
+                    sel = f_ids == fi
+                    rec = mmaps[int(fi)].mmap[loc_ids[sel]]
+                    s_a[sel] = rec["seq"]
+                    m_a[sel] = rec["mod"]
+                    f_a[sel] = rec["nuc_flags"]
+                s_t, m_t, f_t = torch.from_numpy(s_a), torch.from_numpy(m_a), torch.from_numpy(f_a)
+
+            if self.rc_augment:
+                flip_mask = torch.from_numpy(rng.random(len(idx)) < 0.5)
+                if bool(flip_mask.any()):
+                    sr, mr, fr = rc_fmol_u8(s_t, m_t, f_t)
+                    fm = flip_mask[:, None]
+                    s_t = torch.where(fm, sr, s_t)
+                    m_t = torch.where(fm, mr, m_t)
+                    f_t = torch.where(fm, fr, f_t)
+            yield s_t, m_t, f_t
+
+
+def build_fmol_mmap_dataloader(
+    fmol_paths: list[Path] | Path,
+    *,
+    batch_size: int = 32,
+    num_workers: int = 2,
+    prefetch_factor: int = 4,
+    pin_memory: bool = False,
+    rc_augment: bool = True,
+    shuffle: bool = True,
+    max_mols_epoch: int = 0,
+    ddp_rank: int = 0,
+    ddp_world: int = 1,
+    seed: int = 17,
+) -> tuple[FmolMmapStreamDataset, DataLoader]:
+    """Create a zero-copy mmap producer-consumer DataLoader over `.fmol` single-molecule fibers."""
+    ds = FmolMmapStreamDataset(
+        fmol_paths,
+        batch_size=batch_size,
+        rc_augment=rc_augment,
+        shuffle=shuffle,
+        max_mols_epoch=max_mols_epoch,
+        ddp_rank=ddp_rank,
+        ddp_world=ddp_world,
+        seed=seed,
+    )
+    kw = {}
+    if num_workers > 0:
+        kw["prefetch_factor"] = prefetch_factor
+        kw["persistent_workers"] = False
+        kw["multiprocessing_context"] = "spawn"
+    loader = DataLoader(ds, batch_size=None, num_workers=num_workers, pin_memory=pin_memory, **kw)
+    return ds, loader
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--mode", choices=("allelic", "single-mol", "both"), default="allelic")
     ap.add_argument("--bam", type=Path, nargs="+", default=[DEFAULT_BAM], help="One or more phased BAM files.")
     ap.add_argument("--bam-list", type=Path, default=None, help="Optional newline-delimited list of BAM paths (1000x multi-flowcell).")
     ap.add_argument("--chrom", default="chr20")
     ap.add_argument("--start", type=int, default=None, help="Single-region 0-based start (omit for default chr20 tr/va/te splits).")
     ap.add_argument("--end", type=int, default=None, help="Single-region 0-based end.")
     ap.add_argument("--out-dir", type=Path, default=Path("/tmp/tfin3d_fiberseq/chr20_fseq"))
-    ap.add_argument("--out-file", type=Path, default=None, help="Output .fseq path when --start/--end are specified.")
+    ap.add_argument("--out-file", type=Path, default=None, help="Output .fseq/.fmol path when --start/--end are specified.")
     ap.add_argument("--threads", type=int, default=min(os.cpu_count() or 4, 64))
     ap.add_argument("--bgzf-threads", type=int, default=1)
     ap.add_argument("--chunk-mb", type=float, default=2.0)
     ap.add_argument("--win-len", type=int, default=256)
+    ap.add_argument("--sm-win-len", type=int, default=512)
+    ap.add_argument("--sm-stride-bp", type=int, default=2000)
+    ap.add_argument("--sm-max-per-locus", type=int, default=2)
     ap.add_argument("--contrast-len", type=int, default=100)
     ap.add_argument("--min-hp-cov", type=int, default=5)
     ap.add_argument("--min-acc", type=float, default=0.06)
@@ -472,32 +760,50 @@ def main() -> None:
     chunk_bp = int(round(args.chunk_mb * 1_000_000))
 
     if args.start is not None and args.end is not None:
-        out_p = args.out_file or (args.out_dir / f"{args.chrom}_{args.start}_{args.end}.fseq")
-        st = extract_region_hts_fseq(
-            bams, args.chrom, args.start, args.end, out_p,
-            threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
-            win_len=args.win_len, contrast_len=args.contrast_len,
-            min_hp_cov=args.min_hp_cov, min_acc=args.min_acc, candidate_sites=cand,
-        )
-        print(json.dumps(st, indent=2), flush=True)
+        if args.mode in ("allelic", "both"):
+            out_p = args.out_file if (args.out_file and args.mode == "allelic") else (args.out_dir / f"{args.chrom}_{args.start}_{args.end}.fseq")
+            st = extract_region_hts_fseq(
+                bams, args.chrom, args.start, args.end, out_p,
+                threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                win_len=args.win_len, contrast_len=args.contrast_len,
+                min_hp_cov=args.min_hp_cov, min_acc=args.min_acc, candidate_sites=cand,
+            )
+            print(json.dumps(st, indent=2), flush=True)
+        if args.mode in ("single-mol", "both"):
+            out_m = args.out_file if (args.out_file and args.mode == "single-mol") else (args.out_dir / f"{args.chrom}_{args.start}_{args.end}.fmol")
+            st_m = extract_single_molecules_hts_fmol(
+                bams, args.chrom, args.start, args.end, out_m,
+                threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                win_len=args.sm_win_len, stride_bp=args.sm_stride_bp, max_per_locus=args.sm_max_per_locus,
+            )
+            print(json.dumps(st_m, indent=2), flush=True)
         return
 
     splits = {"tr": (1_000_000, 41_000_000), "va": (42_000_000, 48_000_000), "te": (49_000_000, 63_000_000)}
-    all_st = {"win_len": args.win_len, "contrast_len": args.contrast_len}
+    all_st = {"win_len": args.win_len, "sm_win_len": args.sm_win_len, "contrast_len": args.contrast_len}
     t0 = time.perf_counter()
     for name, (s0, s1) in splits.items():
-        st = extract_region_hts_fseq(
-            bams, args.chrom, s0, s1, args.out_dir / f"{name}.fseq",
-            threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
-            win_len=args.win_len, contrast_len=args.contrast_len,
-            min_hp_cov=args.min_hp_cov, min_acc=args.min_acc, candidate_sites=cand,
-        )
-        all_st[name] = st
-        print(f"FSEQ {name}: {json.dumps(st)}", flush=True)
+        if args.mode in ("allelic", "both"):
+            st = extract_region_hts_fseq(
+                bams, args.chrom, s0, s1, args.out_dir / f"{name}.fseq",
+                threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                win_len=args.win_len, contrast_len=args.contrast_len,
+                min_hp_cov=args.min_hp_cov, min_acc=args.min_acc, candidate_sites=cand,
+            )
+            all_st[name] = st
+            print(f"FSEQ {name}: {json.dumps(st)}", flush=True)
+        if args.mode in ("single-mol", "both"):
+            st_m = extract_single_molecules_hts_fmol(
+                bams, args.chrom, s0, s1, args.out_dir / f"{name}.fmol",
+                threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                win_len=args.sm_win_len, stride_bp=args.sm_stride_bp, max_per_locus=args.sm_max_per_locus,
+            )
+            all_st[f"sm_{name}"] = st_m
+            print(f"FMOL {name}: {json.dumps(st_m)}", flush=True)
     all_st["total_wall_s"] = round(time.perf_counter() - t0, 3)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / "manifest.json").write_text(json.dumps(all_st, indent=2) + "\n")
-    print(f"Wrote flat mmap .fseq splits to {args.out_dir} in {all_st['total_wall_s']:.2f}s", flush=True)
+    print(f"Wrote flat mmap splits to {args.out_dir} in {all_st['total_wall_s']:.2f}s", flush=True)
 
 
 if __name__ == "__main__":

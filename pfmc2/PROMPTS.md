@@ -56,4 +56,6 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "do both. do we have producer consumer infra already set up, the speed is mainly limited by file loading if we do the C right, if not, CUDA or assembly. but for strings, CUDA is no good I think. correct me if I am wrong"
 - "does the code now run fast? 2-3 sentences max"
 - "OK, can we optimise still, I mean I have 1000X genomes, they load slowly if not massively parallel"
-
+- "OK, are we making progress? what next? 3-5 sentences"
+- "What to do next?"
+- "do 2, and 3 then. I need to go to sleep, so run longer please, predict the branches if needed, I will comment tomorrow"
