@@ -1,0 +1,146 @@
+"""Unit tests for selex_to_admc2.py (FASTQ prep, existing-c2 B-DNA frame transfer, AF3 CIF ingestion, .admc2 output)."""
+from __future__ import annotations
+
+import gzip
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+PFMC2_DIR = Path(__file__).resolve().parent
+if str(PFMC2_DIR) not in sys.path:
+    sys.path.insert(0, str(PFMC2_DIR))
+
+from dna_motif_vector import B_TWIST  # noqa: E402
+from selex_to_admc2 import (  # noqa: E402
+    prepare_sequence_file,
+    transfer_from_existing_c2,
+)
+from steric_kernel import parse_pfmc2_file  # noqa: E402
+
+
+class TestSelexToAdmc2(unittest.TestCase):
+    def test_prepare_sequence_file_fastq_gz(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            fq = tmp / 'reads.fastq.gz'
+            with gzip.open(fq, 'wt') as f:
+                f.write('@r1\nACGTACGTACGT\n+\nIIIIIIIIIIII\n')
+                f.write('@r2\nTTTTGGGGCCCC\n+\nIIIIIIIIIIII\n')
+                f.write('@r3\nAAAACCCCGGGG\n+\nIIIIIIIIIIII\n')
+            out = prepare_sequence_file(fq, tmp, 'sig', max_reads=2)
+            lines = out.read_text().splitlines()
+            self.assertEqual(lines, ['ACGTACGTACGT', 'TTTTGGGGCCCC'])
+
+    def test_transfer_from_existing_c2_shift_and_rc_exactness(self):
+        spi1_ref = PFMC2_DIR / 'catalogue_v4' / 'run' / 'SPI1_ID-0123' / 'SPI1_8E3K.pfmc2'
+        if not spi1_ref.exists():
+            self.skipTest('catalogue_v4 SPI1_8E3K.pfmc2 not present')
+        ref = parse_pfmc2_file(spi1_ref)
+
+        # 1. Exact identity query -> shift=0, rc=0, exact same Row 17
+        res_id = transfer_from_existing_c2('SPI1', ref.counts)
+        self.assertIsNotNone(res_id)
+        self.assertAlmostEqual(res_id['alignment']['corr'], 1.0, places=3)
+
+        # 2. Shifted sub-window (drop 2 bases on 5' end -> shift = +2, rc = 0)
+        sub_fwd = ref.counts[:, 2:]
+        res_sh = transfer_from_existing_c2('SPI1', sub_fwd)
+        self.assertIsNotNone(res_sh)
+        # Check exact delta relative to identity transfer on the same chosen ref file
+        ref_chosen = parse_pfmc2_file(res_sh['source_file'])
+        expected_pos = ref_chosen.pfm_position - res_sh['alignment']['shift']
+        expected_phi = (ref_chosen.phi_deg - res_sh['alignment']['shift'] * B_TWIST) % 360.0
+        self.assertAlmostEqual(res_sh['geom']['pfm_position'], expected_pos, places=4)
+        self.assertAlmostEqual(res_sh['geom']['phi'], expected_phi, places=2)
+
+        # 3. Reverse-complemented query -> rc = 1, exact B-DNA C2 dyad transform!
+        rc_counts = ref.counts[::-1, ::-1]
+        res_rc = transfer_from_existing_c2('SPI1', rc_counts)
+        self.assertIsNotNone(res_rc)
+        self.assertEqual(res_rc['alignment']['rc'], 1)
+        ref_rc_chosen = parse_pfmc2_file(res_rc['source_file'])
+        W_q = rc_counts.shape[1]
+        sh = res_rc['alignment']['shift']
+        exp_pos_rc = sh + W_q - ref_rc_chosen.pfm_position + 1.0
+        exp_phi_rc = ((sh + W_q - 1.0) * B_TWIST - ref_rc_chosen.phi_deg + 180.0) % 360.0
+        self.assertAlmostEqual(res_rc['geom']['pfm_position'], exp_pos_rc, places=4)
+        self.assertAlmostEqual(res_rc['geom']['phi'], exp_phi_rc, places=2)
+
+    def test_pilot_admc2_outputs_parse_cleanly(self):
+        pilot_dir = PFMC2_DIR / 'selex_admc2_pilot'
+        files = sorted(pilot_dir.glob('*.admc2')) if pilot_dir.exists() else []
+        if not files:
+            self.skipTest('No selex_admc2_pilot outputs yet')
+        for fp in files:
+            lines = [ln for ln in fp.read_text().splitlines() if ln.strip()]
+            self.assertEqual(len(lines), 44, f'{fp.name}: expected 44 rows')
+            rec = parse_pfmc2_file(fp)
+            self.assertEqual(rec.format_version, '0.4')
+            self.assertIsNotNone(rec.dinuc)
+            self.assertEqual(rec.dinuc.n_steps, rec.width - 1)
+
+    def test_probound_suffstat_and_fastread_energy_refinement(self):
+        from selex_to_admc2 import refine_selex_energy_fastread, refine_selex_energy_suffstat
+
+        rng = np.random.default_rng(7)
+        true_eps = np.array([
+            [ 0.0, -1.8, -2.2,  0.0,  0.0, -1.5],
+            [-1.4, -2.0, -2.5, -2.1, -2.3, -1.7],
+            [-1.6,  0.0,  0.0, -1.7, -1.9,  0.0],
+            [-1.2, -1.6, -2.1, -2.0, -2.2, -1.4],
+        ], dtype=np.float64)  # consensus A G G A A G
+        ns = 0.01
+        rhos = [(1, 1.0), (2, 1.7), (3, 2.3)]
+        counts_by_r = []
+        for r, rho in rhos:
+            z = ns + np.exp(true_eps)
+            q = (z ** rho)
+            q /= q.sum(axis=0, keepdims=True)
+            counts_by_r.append((r, q * 2000.0))
+        res_ss = refine_selex_energy_suffstat(counts_by_r, n_iters=120)
+        tc = true_eps - true_eps.mean(axis=0, keepdims=True)
+        ec = res_ss['eps_mono'] - res_ss['eps_mono'].mean(axis=0, keepdims=True)
+        r_ss = float(np.dot(tc.ravel(), ec.ravel()) / (np.linalg.norm(tc) * np.linalg.norm(ec) + 1e-12))
+        self.assertGreater(r_ss, 0.99)
+        self.assertGreater(res_ss['rho'][-1], res_ss['rho'][0])
+
+        # FastRead L-BFGS test on planted synthetic 3-round reads (C0, C1, C2) with duplicate reads & sparse dinuc
+        c0 = rng.integers(0, 4, size=(800, 14), dtype=np.uint8)
+        c1 = rng.integers(0, 4, size=(800, 14), dtype=np.uint8)
+        c2 = rng.integers(0, 4, size=(800, 14), dtype=np.uint8)
+        cons = np.argmax(true_eps, axis=0)
+        for arr_r, frac in ((c1, 450), (c2, 700)):
+            for i in range(frac):
+                p = int(rng.integers(0, 9))
+                site = cons.copy()
+                if i % 3 == 0:
+                    site[int(rng.integers(0, 6))] = int(rng.integers(0, 4))
+                arr_r[i, p:p + 6] = site
+        # Inject exact duplicate reads to exercise ProBound count-table deduplication
+        c2[700:750] = c2[0:50]
+        init_c = np.exp(true_eps * 0.5) * 200.0
+        res_fr = refine_selex_energy_fastread(
+            [(0, c0), (1, c1), (2, c2)],
+            init_c,
+            active_dinuc_steps=[0, 4],
+            n_iters=18,
+            max_reads_per_round=800,
+        )
+        self.assertEqual(res_fr['pfm_probs'].shape, (4, 6))
+        self.assertLess(res_fr['n_unique_reads'], res_fr['n_reads_used'])
+        self.assertEqual(res_fr['rho'][0], 0.0)
+        self.assertEqual(res_fr['rho'][-1], 1.0)
+        self.assertGreater(res_fr['rho'][1], 0.0)
+        self.assertLess(res_fr['rho'][1], 1.0)
+        self.assertIsNotNone(res_fr['eps_dinuc'])
+        # Inactive steps (1, 2, 3) must remain strictly zero
+        np.testing.assert_allclose(res_fr['eps_dinuc'][:, [1, 2, 3]], 0.0, atol=1e-12)
+        np.testing.assert_allclose(res_fr['pfm_probs'].sum(axis=0), 1.0, atol=1e-6)
+        self.assertEqual(''.join('ACGT'[i] for i in np.argmax(res_fr['pfm_probs'], axis=0)), 'AGGAAG')
+
+
+if __name__ == '__main__':
+    unittest.main()
