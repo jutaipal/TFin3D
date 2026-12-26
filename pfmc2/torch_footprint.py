@@ -29,12 +29,81 @@ from diff_footprint import (
     SECTOR_ANGLES_DEG,
     params_from_pfmc2_footprint,
 )
-from dna_motif_vector import B_TWIST
+from dna_motif_vector import B_RISE, B_TWIST
 from footprint import read_pfmc2_footprint
+
+RC_PERM_6 = np.array([3, 2, 1, 0, 5, 4], dtype=int)
+
+
+def charge_kernels_from_atomic_model(
+    tf_atomic_model,
+    fp,
+    *,
+    half_window=10,
+    sigma_z=1.5,
+    kappa_phi=4.0,
+    r_min_A=12.0,
+):
+    """Build exact 3D-rotated 6-sector non-negative `(Q_pos, Q_neg)` electrostatic kernels `[6, 2*hw+1]`.
+
+    Restricts by default to the outer protein–protein electrostatic shell (`r >= 12.0 Å` from the
+    DNA helical axis, with `kappa_phi = 4.0` matched to 60° helical sectors) to exclude the universal
+    inner DNA-binding basic patch (Arg/Lys on phosphates) that otherwise confounds steric spacing.
+    Separating positive (`Arg/Lys/His`) and negative (`Asp/Glu`) surface charge densities prevents
+    net-charge cancellation and lets like-charge repulsion (`Q_pos·Q_pos`, `Q_neg·Q_neg`) enter the
+    Boltzmann denominator as strictly non-negative partition competition.
+    """
+    k_len = 2 * int(half_window) + 1
+    deltas = np.arange(-int(half_window), int(half_window) + 1, dtype=np.float64)
+    sec_rad = np.deg2rad(np.asarray(SECTOR_ANGLES_DEG, dtype=np.float64))
+    w = int(fp["width"])
+    c_mid = 0.5 * (w + 1.0)
+    twist_bins = np.deg2rad((c_mid + deltas - 1.0) * float(B_TWIST))
+
+    coords = np.asarray(tf_atomic_model["coords_local"], dtype=np.float64)
+    q = np.asarray(tf_atomic_model["charge"], dtype=np.float64)
+    q_pos = np.zeros((N_SECTOR_CH, k_len), dtype=np.float64)
+    q_neg = np.zeros((N_SECTOR_CH, k_len), dtype=np.float64)
+
+    r_cyl = np.sqrt(coords[:, 0] ** 2 + coords[:, 1] ** 2) if len(coords) else np.zeros(0)
+    charged = np.abs(q) > 1e-6
+    keep = charged & (r_cyl >= float(r_min_A))
+    if not np.any(keep) and float(r_min_A) > 0.0:
+        keep = charged
+
+    for i in np.nonzero(keep)[0]:
+        x, y, z = float(coords[i, 0]), float(coords[i, 1]), float(coords[i, 2])
+        d_bp = (1.0 + z / float(B_RISE)) - c_mid
+        # Exact 3D-consistent angle in each axial bin delta's local bp frame
+        phi_loc_bins = math.atan2(y, x) - twist_bins
+        ang_w = np.exp(float(kappa_phi) * (np.cos(sec_rad[:, None] - phi_loc_bins[None, :]) - 1.0))
+        ang_w /= np.maximum(ang_w.sum(axis=0, keepdims=True), 1e-12)
+        ax_w = np.exp(-0.5 * ((deltas - d_bp) / float(sigma_z)) ** 2)
+        if q[i] > 0.0:
+            q_pos += float(q[i]) * ang_w * ax_w[None, :]
+        else:
+            q_neg += float(-q[i]) * ang_w * ax_w[None, :]
+
+    n_p = float(np.linalg.norm(q_pos))
+    n_n = float(np.linalg.norm(q_neg))
+    if n_p > 1e-8:
+        q_pos = q_pos / n_p
+    if n_n > 1e-8:
+        q_neg = q_neg / n_n
+    return q_pos, q_neg
 
 
 class BoltzmannFootprintCooccupancyNet(nn.Module):
-    """End-to-end differentiable PyTorch Boltzmann 3D footprint co-occupancy module."""
+    """End-to-end differentiable PyTorch Boltzmann 3D footprint co-occupancy module.
+
+    Optional physical extensions (disabled by default for exact `< 1e-12` parity with `diff_footprint.py`):
+      - `use_opp_bb_clamping=True`: adds exact RC-equivariant asymmetric opposite-strand phosphate
+        clamping (`ReLU(FWD_BB - REV_BB) <-> ReLU(REV_BB - FWD_BB)` from `.pfmc2` v0.3 Row 25,
+        mirroring `3WU1` & `31CY` DNA-mediated clamping while staying zero on both-strand clashes).
+      - `init_charge_kernels=(Q_pos, Q_neg)`: adds 6-sector non-negative outer-shell `Q_pos`/`Q_neg`
+        like-charge Boltzmann partition repulsion (`raw_q_rep`, fused into the `Z_comp` conv pass),
+        with optional `use_q_attr=True` for opposite-charge readout (`w_q_attr`).
+    """
 
     def __init__(
         self,
@@ -44,6 +113,9 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
         tau_z=0.5,
         tau_phi=0.15,
         init_footprints=None,
+        use_opp_bb_clamping=False,
+        init_charge_kernels=None,
+        use_q_attr=False,
         seed=0,
         dtype=torch.float32,
     ):
@@ -53,6 +125,9 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
         self.k_len = 2 * self.half_window + 1
         self.tau_z = float(tau_z)
         self.tau_phi = float(tau_phi)
+        self.use_opp_bb_clamping = bool(use_opp_bb_clamping)
+        self.use_electrostatics = init_charge_kernels is not None
+        self.use_q_attr = bool(use_q_attr) and self.use_electrostatics
 
         rng = np.random.default_rng(seed)
         if init_footprints is not None:
@@ -98,6 +173,7 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
         self.register_buffer("sec_cos", torch.cos(sec_rad))
         self.register_buffer("sec_sin", torch.sin(sec_rad))
         self.register_buffer("rc_perm", torch.tensor(RC_PERM_10, dtype=torch.long))
+        self.register_buffer("rc_perm_6", torch.tensor(RC_PERM_6, dtype=torch.long))
 
         # Interaction & readout parameters (RC-symmetric)
         self.raw_clash = nn.Parameter(torch.tensor([0.8, 0.8, 0.0, 0.8], dtype=dtype))
@@ -108,6 +184,26 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
         self.aff_bias = nn.Parameter(torch.zeros(K, dtype=dtype))
         self.readout_w = nn.Parameter(torch.ones(K, dtype=dtype))
         self.readout_b = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+
+        # Optional asymmetric opposite-strand phosphate clamping parameters (FWD_BB_only <-> REV_BB_only)
+        if self.use_opp_bb_clamping:
+            self.w_bb_boost = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+            self.w_syn_bb = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+            self.raw_bb_gain = nn.Parameter(torch.tensor(1.0, dtype=dtype))
+
+        # Optional 6-sector non-negative outer-shell surface electrostatic repulsion (Q_pos, Q_neg)
+        if self.use_electrostatics:
+            q_pos_np, q_neg_np = init_charge_kernels
+            q_pos_np = np.asarray(q_pos_np, dtype=np.float64)
+            q_neg_np = np.asarray(q_neg_np, dtype=np.float64)
+            assert q_pos_np.shape == (K, N_SECTOR_CH, self.k_len)
+            assert q_neg_np.shape == (K, N_SECTOR_CH, self.k_len)
+            self.register_buffer("q_pos_plus", torch.tensor(np.maximum(0.0, q_pos_np), dtype=dtype))
+            self.register_buffer("q_neg_plus", torch.tensor(np.maximum(0.0, q_neg_np), dtype=dtype))
+            # Positive like-charge repulsion weights [lam_q_pos, lam_q_neg] in Boltzmann Z_comp
+            self.raw_q_rep = nn.Parameter(torch.tensor([-0.5, -0.5], dtype=dtype))
+            if self.use_q_attr:
+                self.w_q_attr = nn.Parameter(torch.tensor(0.0, dtype=dtype))
 
     @classmethod
     def from_pfmc2_files(cls, paths, **kwargs):
@@ -196,6 +292,12 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
             lam4[3], lam4[3], lam4[3], lam4[3], lam4[3], lam4[3],
         ])
 
+    def _render_charge_kernels(self):
+        """Return exact RC-equivariant `(Q_pos_full, Q_neg_full)` of shape `[2*K, 6, L_K]`."""
+        qp_m = torch.flip(self.q_pos_plus[:, self.rc_perm_6, :], dims=[2])
+        qn_m = torch.flip(self.q_neg_plus[:, self.rc_perm_6, :], dims=[2])
+        return torch.cat([self.q_pos_plus, qp_m], dim=0), torch.cat([self.q_neg_plus, qn_m], dim=0)
+
     def forward(self, a_raw):
         """Forward pass: a_raw [B, 2*K, L] -> (y_hat [B], p [B, 2*K, L])."""
         K = self.K
@@ -214,31 +316,65 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
             Fp[:, N_GROOVE_CH:, :] / n_body[:, None, None],
         ], dim=1)
 
-        # Contrast-sharpened opposite-groove partner field E_opp (Major 0 <-> Minor 1) with exact self-exclusion
+        # Contrast-sharpened opposite-groove (Major 0 <-> Minor 1) + optional opposite-strand BB (2 <-> 3)
         F01_sq = Fp[:, :2, :] ** 2
         n_opp = torch.sqrt((F01_sq ** 2).sum(dim=(1, 2)) + 1e-2)
         Ft_opp = F01_sq / n_opp[:, None, None]  # [2K, 2, L_K]
 
-        # Note: conv_transpose1d(x, W, padding=hw) computes O[b,c,g] = sum_{u,j} x[b,u,g-(j-hw)] * W[u,c,j],
-        # which is IDENTICAL to _splat_forward(x, W)! And conv1d(O, W, padding=hw) is IDENTICAL to _correlate_forward(O, W)!
-        O_p0 = F.conv_transpose1d(p0, Ft_opp, padding=hw)  # [B, 2, L]
-        O_p0_swap = O_p0[:, [1, 0], :]
-        S_opp_self = 2.0 * (Ft_opp[:, 0, :] * Ft_opp[:, 1, :]).sum(dim=1)  # [2K]
-        E_opp = torch.clamp(F.conv1d(O_p0_swap, Ft_opp, padding=hw) - p0 * S_opp_self[None, :, None], min=0.0)
-        boost = torch.exp(torch.clamp(self.w_opp_boost * torch.tanh(E_opp), -8.0, 8.0))
+        if self.use_opp_bb_clamping:
+            # Pure asymmetric strand clamping: ReLU(FWD_BB - REV_BB) vs ReLU(REV_BB - FWD_BB).
+            # Exact RC-equivariant, identically zero on head-on both-strand clashes, and zero self-overlap.
+            f_fwd_only = F.relu(Fp[:, 2, :] - Fp[:, 3, :])
+            f_rev_only = F.relu(Fp[:, 3, :] - Fp[:, 2, :])
+            F23_asym = torch.stack([f_fwd_only, f_rev_only], dim=1)  # [2K, 2, L_K]
+            n_bb = torch.sqrt((F23_asym ** 2).sum(dim=(1, 2)) + 1e-2)
+            Ft_bb = F23_asym / n_bb[:, None, None]  # [2K, 2, L_K]
+            Ft_pair = torch.cat([Ft_opp, Ft_bb], dim=1)  # [2K, 4, L_K]
+            O_pair0 = F.conv_transpose1d(p0, Ft_pair, padding=hw)  # [B, 4, L]
+            O_pair0_swap = O_pair0[:, [1, 0, 3, 2], :]
+            S_opp_self = 2.0 * (Ft_opp[:, 0, :] * Ft_opp[:, 1, :]).sum(dim=1)  # [2K]
+            E_opp = torch.clamp(F.conv1d(O_pair0_swap[:, :2, :], Ft_opp, padding=hw) - p0 * S_opp_self[None, :, None], min=0.0)
+            E_opp_bb = torch.clamp(F.conv1d(O_pair0_swap[:, 2:, :], Ft_bb, padding=hw), min=0.0)
+            boost_arg = self.w_opp_boost * torch.tanh(E_opp) + self.w_bb_boost * torch.tanh(E_opp_bb)
+        else:
+            O_p0 = F.conv_transpose1d(p0, Ft_opp, padding=hw)  # [B, 2, L]
+            O_p0_swap = O_p0[:, [1, 0], :]
+            S_opp_self = 2.0 * (Ft_opp[:, 0, :] * Ft_opp[:, 1, :]).sum(dim=1)  # [2K]
+            E_opp = torch.clamp(F.conv1d(O_p0_swap, Ft_opp, padding=hw) - p0 * S_opp_self[None, :, None], min=0.0)
+            boost_arg = self.w_opp_boost * torch.tanh(E_opp)
+
+        boost = torch.exp(torch.clamp(boost_arg, -8.0, 8.0))
         z_eff = z * boost
 
-        # 1-step Boltzmann divisive partition competition with exact self-exclusion
+        # 1-step Boltzmann divisive partition competition (fused steric + optional Q_pos/Q_neg like-charge repulsion)
         # Clamp Z_comp >= 0 to prevent float32 cancellation when z ~ exp(10) at strong consensus DNA hits
         lam_c = self._expand_lam()
-        lam_Ft = lam_c[None, :, None] * F_tilde
-        S_self = (F_tilde * lam_Ft).sum(dim=(1, 2))  # [2K]
-        Oz = F.conv_transpose1d(z, F_tilde, padding=hw)  # [B, 10, L]
-        Z_comp = torch.clamp(F.conv1d(lam_c[None, :, None] * Oz, F_tilde, padding=hw) - z * S_self[None, :, None], min=0.0)
+        if self.use_electrostatics:
+            Q_pos, Q_neg = self._render_charge_kernels()  # [2K, 6, L_K] each
+            lam_q = F.softplus(self.raw_q_rep)
+            F_comp = torch.cat([F_tilde, Q_pos, Q_neg], dim=1)  # [2K, 22, L_K]
+            lam_comp = torch.cat([lam_c, lam_q[0].expand(N_SECTOR_CH), lam_q[1].expand(N_SECTOR_CH)])  # [22]
+        else:
+            F_comp = F_tilde  # [2K, 10, L_K]
+            lam_comp = lam_c  # [10]
+
+        S_self = (F_comp * (lam_comp[None, :, None] * F_comp)).sum(dim=(1, 2))  # [2K]
+        Oz = F.conv_transpose1d(z, F_comp, padding=hw)  # [B, 10 or 22, L]
+        Z_comp = torch.clamp(F.conv1d(lam_comp[None, :, None] * Oz, F_comp, padding=hw) - z * S_self[None, :, None], min=0.0)
+
         p = z_eff / (1.0 + z_eff + Z_comp)
 
+        # Fused readout splat across opposite-groove (+ optional asymmetric BB + optional Q_pos/Q_neg attraction)
+        read_chunks = [Ft_opp]
+        if self.use_opp_bb_clamping:
+            read_chunks.append(Ft_bb)
+        if self.use_q_attr:
+            read_chunks.extend([Q_pos, Q_neg])
+        W_read = read_chunks[0] if len(read_chunks) == 1 else torch.cat(read_chunks, dim=1)
+        O_read = F.conv_transpose1d(p, W_read, padding=hw)  # [B, C_read, L]
+
         # Width-invariant saturating opposite-groove transcriptional synergy readout
-        O_p01 = F.conv_transpose1d(p, Ft_opp, padding=hw)  # [B, 2, L]
+        O_p01 = O_read[:, :2, :]
         F01_self = (Ft_opp[:, 0, :] * Ft_opp[:, 1, :]).sum(dim=1)  # [2K]
         syn_raw = torch.clamp(
             (O_p01[:, 0, :] * O_p01[:, 1, :]).sum(dim=1) - ((p * p) * F01_self[None, :, None]).sum(dim=(1, 2)),
@@ -249,4 +385,22 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
 
         p_sum_tf = p[:, :K, :].sum(dim=2) + p[:, K:, :].sum(dim=2)  # [B, K]
         y_hat = p_sum_tf @ self.readout_w + self.readout_b + self.w_syn_opp * syn_sat
+
+        off = 2
+        if self.use_opp_bb_clamping:
+            O_p23 = O_read[:, off : off + 2, :]
+            off += 2
+            syn_bb_raw = torch.clamp((O_p23[:, 0, :] * O_p23[:, 1, :]).sum(dim=1), min=0.0)
+            y_hat = y_hat + self.w_syn_bb * torch.tanh(F.softplus(self.raw_bb_gain) * syn_bb_raw)
+
+        if self.use_q_attr:
+            Op_qp = O_read[:, off : off + N_SECTOR_CH, :]
+            Op_qn = O_read[:, off + N_SECTOR_CH : off + 2 * N_SECTOR_CH, :]
+            Qpn_self = (Q_pos * Q_neg).sum(dim=(1, 2))  # [2K]
+            q_attr_raw = torch.clamp(
+                (Op_qp * Op_qn).sum(dim=(1, 2)) - ((p * p) * Qpn_self[None, :, None]).sum(dim=(1, 2)),
+                min=0.0,
+            )
+            y_hat = y_hat + self.w_q_attr * torch.tanh(q_attr_raw)
+
         return y_hat, p

@@ -603,8 +603,81 @@ class FootprintTests(unittest.TestCase):
         self.assertAlmostEqual(sc_fwd["s_groove_dot"], sc_rc["s_groove_dot"], places=4)
         self.assertAlmostEqual(sc_fwd["s_dpp_dot"], sc_rc["s_dpp_dot"], places=4)
 
+    def test_pytorch_boltzmann_opp_bb_and_electrostatics_rc(self):
+        try:
+            import torch
+            from torch_footprint import BoltzmannFootprintCooccupancyNet, charge_kernels_from_atomic_model
+        except ImportError:
+            self.skipTest("PyTorch not installed")
+
+        rng = np.random.default_rng(19)
+        B, K, L, hw = 2, 2, 24, 5
+        k_len = 2 * hw + 1
+        qp = rng.uniform(0.0, 0.5, size=(K, 6, k_len))
+        qn = rng.uniform(0.0, 0.5, size=(K, 6, k_len))
+
+        m = BoltzmannFootprintCooccupancyNet(
+            K, half_window=hw, use_opp_bb_clamping=True, init_charge_kernels=(qp, qn),
+            use_q_attr=True, seed=5, dtype=torch.float64,
+        )
+        with torch.no_grad():
+            m.w_bb_boost.fill_(0.8)
+            m.w_syn_bb.fill_(0.9)
+            m.raw_q_rep.copy_(torch.tensor([1.2, 0.9], dtype=torch.float64))
+            m.w_q_attr.fill_(0.4)
+
+        a = torch.tensor(rng.normal(-1.0, 2.0, size=(B, 2 * K, L)), dtype=torch.float64)
+        yh, p = m(a)
+        a_rc = torch.cat([torch.flip(a[:, K:, :], [2]), torch.flip(a[:, :K, :], [2])], dim=1)
+        yh_rc, p_rc = m(a_rc)
+        p_exp = torch.cat([torch.flip(p[:, K:, :], [2]), torch.flip(p[:, :K, :], [2])], dim=1)
+
+        # 1. Exact RC equivariance to < 1e-12 in float64 with both new mechanisms active!
+        np.testing.assert_allclose(yh.detach().numpy(), yh_rc.detach().numpy(), atol=1e-12)
+        np.testing.assert_allclose(p_rc.detach().numpy(), p_exp.detach().numpy(), atol=1e-12)
+
+        # 2. Verify autograd flows into every new parameter
+        loss = (yh ** 2).mean()
+        loss.backward()
+        for pname in ("w_bb_boost", "w_syn_bb", "raw_bb_gain", "raw_q_rep", "w_q_attr"):
+            g = getattr(m, pname).grad
+            self.assertIsNotNone(g, f"Missing gradient on {pname}")
+            self.assertTrue(torch.all(torch.isfinite(g)), f"Non-finite gradient on {pname}")
+
+        # 3. Default use_q_attr=False omits w_q_attr and like-charge repulsion lowers occupancy when raw_q_rep increases
+        m_low = BoltzmannFootprintCooccupancyNet(K, half_window=hw, init_charge_kernels=(qp, qn), seed=5, dtype=torch.float64)
+        self.assertFalse(hasattr(m_low, "w_q_attr"))
+        m_hi = BoltzmannFootprintCooccupancyNet(K, half_window=hw, init_charge_kernels=(qp, qn), seed=5, dtype=torch.float64)
+        with torch.no_grad():
+            m_low.raw_q_rep.fill_(-10.0)
+            m_hi.raw_q_rep.fill_(3.0)
+        a_pair = torch.full((1, 2 * K, L), -12.0, dtype=torch.float64)
+        a_pair[0, 0, 12] = 3.0
+        a_pair[0, 1, 13] = 3.0
+        _, p_low = m_low(a_pair)
+        _, p_hi = m_hi(a_pair)
+        self.assertLess(float(p_hi.sum().detach()), float(p_low.sum().detach()))
+
+        # 4. charge_kernels_from_atomic_model filters inner basic patch (r < 12 A) and outputs unit-norm [6, k_len]
+        mock_atom = dict(
+            coords_local=np.array([[8.0, 0.0, 6.8], [14.0, 2.0, 6.8], [-13.0, 6.0, 10.2]]),
+            charge=np.array([1.0, 1.0, -1.0]),
+        )
+        mock_fp = dict(width=8)
+        kp_arr, kn_arr = charge_kernels_from_atomic_model(mock_atom, mock_fp, half_window=hw)
+        self.assertEqual(kp_arr.shape, (6, k_len))
+        self.assertEqual(kn_arr.shape, (6, k_len))
+        self.assertGreaterEqual(float(kp_arr.min()), 0.0)
+        self.assertAlmostEqual(float(np.linalg.norm(kp_arr)), 1.0, places=6)
+        self.assertAlmostEqual(float(np.linalg.norm(kn_arr)), 1.0, places=6)
+        # Inner-only positive atom at r=8 A must differ from r_min_A=0 inclusion
+        mock_inner_only = dict(coords_local=np.array([[8.0, 0.0, 6.8], [-13.0, 6.0, 10.2]]), charge=np.array([1.0, -1.0]))
+        kp_filt, _ = charge_kernels_from_atomic_model(mock_inner_only, mock_fp, half_window=hw, r_min_A=12.0)
+        self.assertAlmostEqual(float(np.linalg.norm(kp_filt)), 0.0, places=6)
+
 
 if __name__ == "__main__":
     unittest.main()
+
 
 
