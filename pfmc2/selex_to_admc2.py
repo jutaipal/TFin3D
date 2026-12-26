@@ -172,6 +172,57 @@ def _pad_or_trim_dinuc_to_pwm(
     return block, diag
 
 
+def select_canonical_selex_motif(
+    motifs: list[dict],
+    motif_index: int = 0,
+    max_canonical_width: int = 16,
+    homopolymer_frac: float = 0.72,
+) -> dict:
+    """Select a clean, non-homopolymer canonical SELEX motif purely from in vitro autoseed output.
+
+    Guards against two real-world HT-SELEX failure modes identified on ENA PRJEB3289:
+      1. Poly-G / homopolymer artifacts (e.g. failed libraries with `GGGGGGGGGG`).
+      2. Full-read-length (`W >= 19` on 20N oligos) tandem-dimer or adapter-flank seeds with
+         `fold = inf` (zero background counts) when a strongly enriched canonical core motif
+         (`8 <= W <= max_canonical_width`, finite `fold >= 15`) is also present.
+    """
+    if not motifs:
+        raise RuntimeError('motifscan autoseed found no enriched motifs')
+
+    def _is_homopolymer(counts_arr: np.ndarray) -> bool:
+        cons = ''.join(BASES[i] for i in np.argmax(counts_arr, axis=0))
+        return max(cons.count(b) for b in BASES) / max(len(cons), 1) > homopolymer_frac
+
+    clean = []
+    for m in motifs:
+        if (m.get('best_match') or {}).get('contamination', {}).get('warning', False):
+            continue
+        arr = np.asarray(m['counts'], dtype=np.float64)
+        if _is_homopolymer(arr):
+            continue
+        clean.append(m)
+    pool = clean if clean else motifs
+
+    if motif_index > 0:
+        return pool[min(motif_index, len(pool) - 1)]
+
+    top = pool[0]
+    top_w = np.asarray(top['counts'], dtype=np.float64).shape[1]
+    top_fold = float(top.get('fold', 0.0) or 0.0)
+    if top_w > max_canonical_width:
+        cores = [
+            m for m in pool
+            if 8 <= np.asarray(m['counts'], dtype=np.float64).shape[1] <= max_canonical_width
+            and math.isfinite(float(m.get('fold', 0.0) or 0.0))
+            and float(m.get('fold', 0.0) or 0.0) >= 15.0
+        ]
+        if cores:
+            c0_fold = float(cores[0].get('fold', 0.0) or 0.0)
+            if (not math.isfinite(top_fold)) or (c0_fold >= 0.05 * top_fold):
+                return cores[0]
+    return top
+
+
 def learn_motif_with_motifscan(
     signal_path: Path,
     background_path: Path | None = None,
@@ -207,10 +258,7 @@ def learn_motif_with_motifscan(
         if not motifs:
             raise RuntimeError(f'motifscan autoseed found no enriched motifs in {signal_path}')
 
-        # Filter out flagged primer/Widom601 contamination motifs if clean alternatives exist
-        clean = [m for m in motifs if not (m.get('best_match') or {}).get('contamination', {}).get('warning', False)]
-        pool = clean if clean else motifs
-        chosen = pool[min(motif_index, len(pool) - 1)]
+        chosen = select_canonical_selex_motif(motifs, motif_index=motif_index)
 
         counts = np.asarray(chosen['counts'], dtype=np.float64)  # (4, W)
         W = counts.shape[1]

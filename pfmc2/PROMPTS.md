@@ -49,3 +49,9 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "what about probound? is that relevant, can we use aspects of that design?"
 - "OK, carefully cite probound, look into which aspects we could adopt from that to improve current model. Test before incorporating, consider also execution speed, as our autoseed pipeline has always focused on lightning-fast output"
 - "OK, go on. But carefully cite Probound, I believe it is principled work"
+
+2026-12-26 (branch `pfmc2-steric-envelope`, canonical SELEX motif guard from ADASTRA VEP audit):
+- "are we improving the variant effect predictions?"
+- "do both please"
+- "OK, can we do more? or should we consolidate what is achieved"
+- "OK, do B then A, and then lets fix the GPU issue"

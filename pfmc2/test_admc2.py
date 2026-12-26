@@ -258,6 +258,27 @@ class TestAdmc2(unittest.TestCase):
         for j in (0, 1, 3):
             self.assertEqual(blk_pb.mi_bits[j], 0.0)
 
+    def test_select_canonical_selex_motif_guards(self):
+        from selex_to_admc2 import select_canonical_selex_motif
+
+        def _mk(cons: str, fold: float, contam: bool = False) -> dict:
+            c = np.full((4, len(cons)), 1.0)
+            for j, ch in enumerate(cons):
+                c['ACGT'.index(ch), j] = 100.0
+            return dict(counts=c, fold=fold, best_match=dict(contamination=dict(warning=contam)))
+
+        # 1. Rejects poly-G homopolymer artifact in favor of real ETS motif
+        chosen = select_canonical_selex_motif([_mk('GGGGGGGGGG', 5.7), _mk('TTCCGGAA', 42.0)])
+        self.assertEqual(chosen['counts'].shape[1], 8)
+
+        # 2. Avoids W=19 fold=inf adapter-extended seed in favor of W=13 canonical SPI1 core
+        chosen2 = select_canonical_selex_motif([_mk('AAAAAGAGGAAGTAAGGTC', float('inf')), _mk('AAAAAGCGGAAGT', 2671.9)])
+        self.assertEqual(chosen2['counts'].shape[1], 13)
+
+        # 3. Retains genuine wide dimeric box (SRF W=18, fold=6054) when only weak/artifact short motifs exist
+        chosen3 = select_canonical_selex_motif([_mk('ATGCCCATATATGGTCAT', 6054.6), _mk('CACCGAACAC', 4.5)])
+        self.assertEqual(chosen3['counts'].shape[1], 18)
+
 
 if __name__ == '__main__':
     unittest.main()
