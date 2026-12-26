@@ -32,6 +32,7 @@ from fiberseq_layer import (
     FiberSeq3DModel,
     fiberseq_allelic_contrast_loss,
     fiberseq_masked_bce_loss,
+    maybe_compile_model,
     pred_m6a_window_acc,
     rc_x8_tensor,
     split_x8_tensor,
@@ -71,6 +72,7 @@ SUITE_ARMS = (
     ("ac_signed_4base_3d_pfmc3", "121tf_4base_3d_pfmc3", "allelic_contrast", True, True, False),
     ("ac_signed_pwmd_4base_3d", "121tf_4base_3d_pfmc3", "allelic_contrast", True, True, True),
     ("ac_signed_5base_3d_pfmc3", "121tf_5base_3d_pfmc3", "allelic_contrast", True, True, False),
+    ("ac_signed_5base_3d_admc3", "121tf_5base_3d_admc3", "allelic_contrast", True, True, False),
     ("ac_signed_pwmd_5base_3d_admc3", "121tf_5base_3d_admc3", "allelic_contrast", True, True, True),
 )
 
@@ -465,6 +467,8 @@ def run_one_arm(
     ddp_rank: int = 0,
     ddp_world: int = 1,
     init_checkpoint: Path | None = None,
+    reset_tf_open: bool = False,
+    learn_linker_edge: bool = False,
     use_compile: bool = False,
 ) -> tuple[dict, np.ndarray]:
     t0 = time.perf_counter()
@@ -490,6 +494,7 @@ def run_one_arm(
         nucleosome_mode=nuc_mode,
         decouple_active_eviction=True,
         enforce_nuc_blocking=True,
+        learn_linker_edge=learn_linker_edge,
         init_alpha_nuc=0.05,
         train_footprints=False,
         n_steps=n_steps,
@@ -500,8 +505,14 @@ def run_one_arm(
     ckpt_path = init_checkpoint if (init_checkpoint is not None and init_checkpoint.exists()) else (arm_dir / f"state_{base_arch_arm}.pt")
     if (init_checkpoint is not None and init_checkpoint.exists()) or (warm_start and ckpt_path.exists()):
         sd = torch.load(ckpt_path, map_location=device, weights_only=True)
-        # strict=False seamlessly preserves zero-initialized w_tf_open / W_pwm_delta_fwd!
+        # strict=False seamlessly preserves zero-initialized w_tf_open / W_pwm_delta_fwd / linker edge!
         base_model.load_state_dict(sd, strict=False)
+        if reset_tf_open:
+            with torch.no_grad():
+                if base_model.head.w_tf_open_m6a is not None:
+                    base_model.head.w_tf_open_m6a.zero_()
+                if base_model.head.w_tf_open_m5c is not None:
+                    base_model.head.w_tf_open_m5c.zero_()
         init_state = {k: v.detach().cpu().clone() for k, v in base_model.state_dict().items()}
     elif use_nuc and base_model.coocc.nucleosome is not None:
         with torch.no_grad():
@@ -534,7 +545,8 @@ def run_one_arm(
                 xs0, _, x50 = split_x8_tensor(x0)
                 base_model.calibrate_nucleosome(xs0, x_5mc=x50 if input_mode == "5base" else None)
 
-    exec_model = torch.compile(base_model) if use_compile else base_model
+    exec_model = maybe_compile_model(base_model, device, use_compile)
+    is_compiled = exec_model is not base_model
     model = DDP(exec_model, device_ids=[device.index] if device.type == "cuda" else None) if ddp_world > 1 else exec_model
     train_seqs_per_s = 0.0
     history = []
@@ -664,7 +676,7 @@ def run_one_arm(
                         xs1, xs2,
                         x_5mc_1=x51 if input_mode == "5base" else None,
                         x_5mc_2=x52 if input_mode == "5base" else None,
-                    ) if (ddp_world == 1 and not use_compile) else model(
+                    ) if (ddp_world == 1 and not is_compiled) else model(
                         torch.cat([xs1, xs2], dim=0),
                         x_5mc=torch.cat([x51, x52], dim=0) if input_mode == "5base" else None,
                     )[0].chunk(2, dim=0)
@@ -755,11 +767,24 @@ def run_one_arm(
         if d_pre is not None else {}
     )
 
+    nuc_params = {}
+    if use_nuc and base_model.coocc.nucleosome is not None:
+        nuc = base_model.coocc.nucleosome
+        nuc_params = {
+            "alpha_nuc": round(float(nuc.alpha_nuc().detach()), 4),
+            "w_arm_mask": round(float(nuc.w_arm_mask().detach()), 4),
+            "w_gyre": None if nuc.w_gyre() is None else round(float(nuc.w_gyre().detach()), 4),
+            "edge_gain": None if nuc.linker_edge_gain() is None else round(float(nuc.linker_edge_gain().detach()), 4),
+            "edge_pos_bp": None if nuc.linker_edge_pos() is None else round(float(nuc.linker_edge_pos().detach()), 2),
+        }
+
     res = {
         "run_name": run_name,
         "base_arch": base_arch_arm,
         "mode": mode,
         "warm_start": warm_start,
+        "reset_tf_open": reset_tf_open,
+        "learn_linker_edge": learn_linker_edge,
         "use_signed_tf_open": use_signed_tf_open,
         "train_pwm_delta": train_pwm_delta,
         "n_steps": n_steps,
@@ -768,6 +793,7 @@ def run_one_arm(
         "val_allelic": va_final,
         "test_allelic": te_allelic,
         "test_locus": te_locus,
+        "learned_nuc": nuc_params,
         "tf_shifts": top_tf_shifts(base_model, init_state, tfs) if mode == "allelic_contrast" else {},
         "history": history,
     }
@@ -816,6 +842,9 @@ def main() -> None:
     ap.add_argument("--lambda-corr", type=float, default=1.2)
     ap.add_argument("--seed", type=int, default=17)
     ap.add_argument("--init-checkpoint", type=Path, default=None, help="Optional Phase-1 checkpoint to initialize from (e.g. single-molecule .fmol pretrain).")
+    ap.add_argument("--reset-tf-open", action="store_true", help="Zero-init w_tf_open weights after loading --init-checkpoint (prevents locus bias leaking into allelic contrast).")
+    ap.add_argument("--learn-linker-edge", action="store_true", help="Enable learnable symmetric 3D 1KX5 linker-exit radial modulation.")
+    ap.add_argument("--bf16", action="store_true", help="Enable CUDA bfloat16 AMP (default: TF32/fp32 on CUDA, faster and higher precision on Ampere/Ada without Triton).")
     ap.add_argument("--compile", action="store_true", help="Enable torch.compile (Inductor C++/Triton fusion; ~1.6x CPU / ~2-3x GPU speedup).")
     ap.add_argument("--arms", nargs="*", default=None, help="Optional subset of SUITE_ARMS run names.")
     ap.add_argument("--skip-existing", action="store_true", help="Reload already-completed arms from --out-dir.")
@@ -834,7 +863,10 @@ def main() -> None:
     else:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    use_amp = device.type == "cuda"
+    if device.type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+    use_amp = (device.type == "cuda") and bool(args.bf16)
     if device.type == "cpu":
         torch.set_num_threads(max(1, args.threads // ddp_world))
 
@@ -930,7 +962,10 @@ def main() -> None:
             lambda_corr=args.lambda_corr,
             seed=args.seed, device=device, use_amp=use_amp,
             ddp_rank=ddp_rank, ddp_world=ddp_world,
-            init_checkpoint=args.init_checkpoint, use_compile=args.compile,
+            init_checkpoint=args.init_checkpoint,
+            reset_tf_open=args.reset_tf_open,
+            learn_linker_edge=args.learn_linker_edge,
+            use_compile=args.compile,
         )
         if ddp_rank == 0:
             results[run_name] = res

@@ -312,3 +312,39 @@ def compute_empirical_dinuc_matrix(seqs: list[str] | np.ndarray, width: int) -> 
             if di_idx is not None:
                 counts[di_idx, j] += 1.0
     return counts
+
+
+def c3_record_to_arrays(rec_or_path: dict | str | Path) -> dict[str, np.ndarray | int | str | None]:
+    """Decode a `.pfmc3` or `.admc3` record (or file path) into numeric NumPy arrays (`ND` -> `np.nan`)."""
+    if isinstance(rec_or_path, (str, Path)):
+        p = Path(rec_or_path)
+        rows = _read_raw_rows(p)
+        rec = read_admc3(p) if len(rows) == ADMC3_NUM_ROWS else read_pfmc3(p)
+    else:
+        rec = rec_or_path
+
+    def _to_f64(mat: list[list[str]]) -> np.ndarray:
+        return np.array(
+            [[np.nan if tok == "ND" else float(tok) for tok in row] for row in mat],
+            dtype=np.float64,
+        )
+
+    base = _to_f64(rec["base_rows"])  # [4, W]
+    mod = _to_f64(rec["mod_rows"])    # [4, W]
+    rows8 = np.concatenate([base, mod], axis=0)  # [8, W]
+    dinuc = _to_f64(rec["dinuc_rows"]) if "dinuc_rows" in rec else None  # [16, W-1]
+    contacts = _to_f64(rec["contacts"])  # [12, W]
+    env = np.array([np.nan if tok == "ND" else float(tok) for tok in rec["meta_rows"][7]], dtype=np.float64)
+    bitmask = np.array([-1 if tok == "ND" else int(tok) for tok in rec["meta_rows"][8]], dtype=np.int32)
+    return {
+        "format": rec["format"],
+        "version": rec["version"],
+        "width": int(rec["width"]),
+        "rows8": rows8,
+        "base_rows": base,
+        "mod_rows": mod,
+        "dinuc_rows": dinuc,
+        "contacts": contacts,
+        "envelope": env,
+        "footprint_bitmask": bitmask,
+    }

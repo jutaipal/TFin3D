@@ -60,3 +60,8 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "What to do next?"
 - "do 2, and 3 then. I need to go to sleep, so run longer please, predict the branches if needed, I will comment tomorrow"
 - "focus on the core loops etc first, so 2 first, 3 then (we can adapt to our farm once we get the specs, I do not have them now)"
+
+2026-12-26 (branch `admc3-fiberseq`, RTX 3060 GPU continuation):
+- "did we finish the work on the 8 row admc3 or is that still ongoing in some thread? can you see all my conversations?"
+- "OK, lets go on. do we need GPU?"
+- "I think we should have GPU, but please go on"

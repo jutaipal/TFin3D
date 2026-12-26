@@ -381,6 +381,9 @@ def build_train_command(
     arms: list[str],
     precomp_locus: Path | None,
     arm_dir: Path | None,
+    use_compile: bool = False,
+    learn_linker_edge: bool = False,
+    reset_tf_open: bool = False,
 ) -> list[str]:
     """Build single-process or multi-GPU `torchrun` DDP command for `train_fiberseq_allelic.py`."""
     script = str(BASE / "train_fiberseq_allelic.py")
@@ -413,6 +416,12 @@ def build_train_command(
         cmd.extend(["--arm-dir", str(arm_dir)])
     else:
         cmd.extend(["--arm-dir", str(work_dir / "__no_warm_start__")])
+    if use_compile:
+        cmd.append("--compile")
+    if learn_linker_edge:
+        cmd.append("--learn-linker-edge")
+    if reset_tf_open:
+        cmd.append("--reset-tf-open")
     if arms:
         cmd.append("--arms")
         cmd.extend(arms)
@@ -588,6 +597,9 @@ def main() -> None:
     ap.add_argument("--arms", nargs="*", default=DEFAULT_WGS_ARMS)
     ap.add_argument("--precomp-locus", type=Path, default=None, help="Optional locus-anchor .npz (omit for pure WGS runs).")
     ap.add_argument("--arm-dir", type=Path, default=None, help="Optional warm-start checkpoint directory.")
+    ap.add_argument("--compile", action="store_true", help="Enable torch.compile (Inductor C++/Triton fusion) during training.")
+    ap.add_argument("--learn-linker-edge", action="store_true", help="Enable learnable symmetric 3D 1KX5 linker-exit modulation.")
+    ap.add_argument("--reset-tf-open", action="store_true", help="Zero-init w_tf_open when warm-starting allelic contrast.")
 
     # SLURM HPC array script generation
     ap.add_argument("--slurm-array", action="store_true", help="Generate SLURM array + DDP scripts under <work-dir>/slurm/ and exit.")
@@ -681,6 +693,9 @@ def main() -> None:
         arms=args.arms,
         precomp_locus=args.precomp_locus,
         arm_dir=args.arm_dir,
+        use_compile=args.compile,
+        learn_linker_edge=args.learn_linker_edge,
+        reset_tf_open=args.reset_tf_open,
     )
 
     if args.dry_run:

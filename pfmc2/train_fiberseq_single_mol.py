@@ -32,6 +32,7 @@ from fiberseq_layer import (
     FiberSeq3DModel,
     fiberseq_allelic_contrast_loss,
     fiberseq_masked_bce_loss,
+    maybe_compile_model,
     pred_m6a_window_acc,
     split_x8_tensor,
 )
@@ -54,6 +55,7 @@ from train_fiberseq_allelic import (
     _build_mask4,
     _rc_pair_batch,
     _split_nuc_f,
+    compute_uniform_pwm_stats,
     evaluate_allelic_split,
     evaluate_locus_test,
     load_locus_anchor,
@@ -242,6 +244,8 @@ def run_sm_arm(
     device: torch.device,
     use_amp: bool,
     max_eval_mols: int,
+    learn_linker_edge: bool = False,
+    use_compile: bool = False,
 ) -> tuple[dict, np.ndarray, np.ndarray | None]:
     run_name, base_arch, task_mode, use_signed, use_aux_nuc, use_allelic, warm_start, n_steps = arm_spec
     t0 = time.perf_counter()
@@ -265,6 +269,7 @@ def run_sm_arm(
         nucleosome_mode=nuc_mode,
         decouple_active_eviction=True,
         enforce_nuc_blocking=True,
+        learn_linker_edge=learn_linker_edge,
         init_alpha_nuc=0.25 if cond_dyad else 0.05,
         train_footprints=False,
         n_steps=n_steps,
@@ -277,15 +282,29 @@ def run_sm_arm(
     elif use_nuc and model.coocc.nucleosome is not None:
         with torch.no_grad():
             model.coocc.nucleosome.w_gc.fill_(0.0)
-            x0 = locus_anchor["x8"][:64].to(device)
-            xs0, _, x50 = split_x8_tensor(x0)
-            model.calibrate_nucleosome(
-                xs0,
-                x_5mc=x50 if input_mode == "5base" else None,
-                a_seq_precomp=locus_anchor["a"][:64].to(device),
-                nuc_seq_feats=_split_nuc_f(locus_anchor["f"][:64].to(device)),
-                f_5mc=locus_anchor["f5"][:64].to(device) if input_mode == "5base" else None,
-            )
+            if locus_anchor is not None:
+                x0 = locus_anchor["x8"][:64].to(device)
+                xs0, _, x50 = split_x8_tensor(x0)
+                model.calibrate_nucleosome(
+                    xs0,
+                    x_5mc=x50 if input_mode == "5base" else None,
+                    a_seq_precomp=locus_anchor["a"][:64].to(device),
+                    nuc_seq_feats=_split_nuc_f(locus_anchor["f"][:64].to(device)),
+                    f_5mc=locus_anchor["f5"][:64].to(device) if input_mode == "5base" else None,
+                )
+            else:
+                mm_cal = FmolMmapFile(fmol_dir / "tr.fmol")
+                n0 = min(64, len(mm_cal))
+                rec0 = mm_cal.mmap[:n0]
+                x0 = unpack_fseq_u8_to_x8(
+                    torch.from_numpy(np.array(rec0["seq"], copy=True)).to(device),
+                    torch.from_numpy(np.array(rec0["mod"], copy=True)).to(device),
+                )
+                xs0, _, x50 = split_x8_tensor(x0)
+                model.calibrate_nucleosome(xs0, x_5mc=x50 if input_mode == "5base" else None)
+
+    exec_model = maybe_compile_model(model, device, use_compile)
+    is_compiled = exec_model is not model
 
     eff_lr = lr * (0.6 if warm_start else 1.5)
     reg_p = [p for n, p in model.named_parameters() if p.requires_grad and ("W_dinuc" in n or "W_5mc" in n)]
@@ -332,7 +351,7 @@ def run_sm_arm(
             seed=seed + 31,
         )
 
-    N_anc = len(locus_anchor["x8"])
+    N_anc = len(locus_anchor["x8"]) if locus_anchor is not None else 0
     best_score = -1e9
     best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
     history = []
@@ -364,7 +383,7 @@ def run_sm_arm(
 
             opt.zero_grad(set_to_none=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
-                lg, _, info = model(
+                lg, _, info = exec_model(
                     xs,
                     x_5mc=x5 if input_mode == "5base" else None,
                     log_w_nuc_override=ov,
@@ -398,7 +417,10 @@ def run_sm_arm(
                         xs1, xs2,
                         x_5mc_1=x51 if input_mode == "5base" else None,
                         x_5mc_2=x52 if input_mode == "5base" else None,
-                    )
+                    ) if not is_compiled else exec_model(
+                        torch.cat([xs1, xs2], dim=0),
+                        x_5mc=torch.cat([x51, x52], dim=0) if input_mode == "5base" else None,
+                    )[0].chunk(2, dim=0)
                     loss_pair, st_p = fiberseq_allelic_contrast_loss(
                         l1.float(), l2.float(), y1, y2, m1, m2,
                         input_mode=input_mode,
@@ -410,25 +432,29 @@ def run_sm_arm(
                         win_end=178,
                         snp_weights=w_snp,
                     )
-                    # Genome-wide locus anchor batch (16 windows)
-                    a_idx = torch.from_numpy(rng.integers(0, N_anc, size=16))
-                    ax8 = locus_anchor["x8"][a_idx].to(device, non_blocking=True)
-                    amask = locus_anchor["mask"][a_idx].to(device, non_blocking=True)
-                    aa = locus_anchor["a"][a_idx].to(device, non_blocking=True)
-                    af = locus_anchor["f"][a_idx].to(device, non_blocking=True)
-                    af5 = locus_anchor["f5"][a_idx].to(device, non_blocking=True)
-                    axs, ay, ax5 = split_x8_tensor(ax8)
-                    a_flip = torch.nonzero(torch.from_numpy(rng.random(16) < 0.5).to(device), as_tuple=False).squeeze(-1)
-                    axs, ay, amask, ax5, aa, af, af5 = _rc_pair_batch(axs, ay, amask, ax5, aa, af, af5, K, a_flip)
-                    lg_anc, _ = model(
-                        axs, x_5mc=ax5 if input_mode == "5base" else None,
-                        a_seq_precomp=aa, nuc_seq_feats=_split_nuc_f(af),
-                        f_5mc=af5 if input_mode == "5base" else None,
-                    )
-                    loss_anc, _ = fiberseq_masked_bce_loss(lg_anc.float(), ay, amask, input_mode=input_mode)
-                    loss = 0.6 * loss + loss_pair + 0.8 * loss_anc
+                    if locus_anchor is not None and N_anc > 0:
+                        # Genome-wide locus anchor batch (16 windows)
+                        a_idx = torch.from_numpy(rng.integers(0, N_anc, size=16))
+                        ax8 = locus_anchor["x8"][a_idx].to(device, non_blocking=True)
+                        amask = locus_anchor["mask"][a_idx].to(device, non_blocking=True)
+                        aa = locus_anchor["a"][a_idx].to(device, non_blocking=True)
+                        af = locus_anchor["f"][a_idx].to(device, non_blocking=True)
+                        af5 = locus_anchor["f5"][a_idx].to(device, non_blocking=True)
+                        axs, ay, ax5 = split_x8_tensor(ax8)
+                        a_flip = torch.nonzero(torch.from_numpy(rng.random(16) < 0.5).to(device), as_tuple=False).squeeze(-1)
+                        axs, ay, amask, ax5, aa, af, af5 = _rc_pair_batch(axs, ay, amask, ax5, aa, af, af5, K, a_flip)
+                        lg_anc, _ = exec_model(
+                            axs, x_5mc=ax5 if input_mode == "5base" else None,
+                            a_seq_precomp=aa, nuc_seq_feats=_split_nuc_f(af),
+                            f_5mc=af5 if input_mode == "5base" else None,
+                        )
+                        loss_anc, _ = fiberseq_masked_bce_loss(lg_anc.float(), ay, amask, input_mode=input_mode)
+                        loss = 0.6 * loss + loss_pair + 0.8 * loss_anc
+                        tot_seqs += 2 * len(x1) + 16
+                    else:
+                        loss = 0.6 * loss + loss_pair
+                        tot_seqs += 2 * len(x1)
                     l_all_val = st_p["loss_allelic"]
-                    tot_seqs += 2 * len(x1) + 16
 
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
@@ -484,7 +510,8 @@ def run_sm_arm(
                 model, fseq_te, input_mode=input_mode, win_start=78, win_end=178,
                 device=device, use_amp=use_amp, batch_size=32,
             )
-        te_locus = evaluate_locus_test(model, d_pre, input_mode=input_mode, device=device, use_amp=use_amp)
+        if d_pre is not None:
+            te_locus = evaluate_locus_test(model, d_pre, input_mode=input_mode, device=device, use_amp=use_amp)
 
     nuc_params = {}
     if use_nuc and model.coocc.nucleosome is not None:
@@ -493,6 +520,8 @@ def run_sm_arm(
             "alpha_nuc": round(float(nuc.alpha_nuc().detach()), 4),
             "w_arm_mask": round(float(nuc.w_arm_mask().detach()), 4),
             "w_gyre": None if nuc.w_gyre() is None else round(float(nuc.w_gyre().detach()), 4),
+            "edge_gain": None if nuc.linker_edge_gain() is None else round(float(nuc.linker_edge_gain().detach()), 4),
+            "edge_pos_bp": None if nuc.linker_edge_pos() is None else round(float(nuc.linker_edge_pos().detach()), 2),
         }
 
     res = {
@@ -546,27 +575,37 @@ def main() -> None:
     ap.add_argument("--max-eval-mols", type=int, default=2500)
     ap.add_argument("--lr", type=float, default=0.008)
     ap.add_argument("--seed", type=int, default=17)
+    ap.add_argument("--learn-linker-edge", action="store_true", help="Enable learnable symmetric 3D 1KX5 linker-exit radial modulation.")
+    ap.add_argument("--bf16", action="store_true", help="Enable CUDA bfloat16 AMP (default: TF32/fp32 on CUDA).")
+    ap.add_argument("--compile", action="store_true", help="Enable torch.compile (Inductor C++/Triton fusion).")
     ap.add_argument("--arms", nargs="*", default=None)
     ap.add_argument("--skip-existing", action="store_true")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    use_amp = device.type == "cuda"
+    if device.type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+    use_amp = (device.type == "cuda") and bool(args.bf16)
     if device.type == "cpu":
         torch.set_num_threads(args.threads)
 
     print(
-        f"Single-Mol Suite | device={device} amp={use_amp} threads={torch.get_num_threads()} "
-        f"epochs={args.epochs} epoch_mols={args.epoch_mols} max_eval_mols={args.max_eval_mols}",
+        f"Single-Mol Suite | device={device} amp={use_amp} compile={args.compile} edge={args.learn_linker_edge} "
+        f"threads={torch.get_num_threads()} epochs={args.epochs} epoch_mols={args.epoch_mols} max_eval_mols={args.max_eval_mols}",
         flush=True,
     )
 
-    d_pre = np.load(args.precomp_locus, allow_pickle=True)
+    d_pre = np.load(args.precomp_locus, allow_pickle=True) if (args.precomp_locus is not None and args.precomp_locus.exists()) else None
     tfs, pfms, fps = load_all_unique_tfs_panel(args.atlas)
     W_pwm = build_pwm_kernels(pfms, k_len=21)
-    pwm_means = torch.from_numpy(d_pre["pwm_means"])
-    pwm_stds = torch.from_numpy(d_pre["pwm_stds"])
-    locus_anchor = load_locus_anchor(d_pre, win_len=256)
+    if d_pre is not None:
+        pwm_means = torch.from_numpy(d_pre["pwm_means"])
+        pwm_stds = torch.from_numpy(d_pre["pwm_stds"])
+        locus_anchor = load_locus_anchor(d_pre, win_len=256)
+    else:
+        pwm_means, pwm_stds = compute_uniform_pwm_stats(W_pwm)
+        locus_anchor = None
 
     selected = SM_SUITE_ARMS if not args.arms else [a for a in SM_SUITE_ARMS if a[0] in set(args.arms)]
     results, bce_map, dp_map = {}, {}, {}
@@ -596,6 +635,7 @@ def main() -> None:
             epochs=args.epochs, epoch_mols=args.epoch_mols, batch_size=args.batch_size,
             io_workers=args.io_workers, lr=args.lr, seed=args.seed,
             device=device, use_amp=use_amp, max_eval_mols=args.max_eval_mols,
+            learn_linker_edge=args.learn_linker_edge, use_compile=args.compile,
         )
         results[run_name] = res
         bce_map[run_name] = mol_bce

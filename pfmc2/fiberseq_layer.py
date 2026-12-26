@@ -15,6 +15,7 @@ Supports:
 from __future__ import annotations
 
 from pathlib import Path
+import sysconfig
 import numpy as np
 import torch
 from torch import nn
@@ -23,6 +24,22 @@ from torch.nn import functional as F
 from admc3 import RC_PERM_8, RC_PERM_16
 from diff_footprint import N_CHANNELS, RC_PERM_10
 from torch_diff_footprint import DiffFootprintCooccupancyLayer
+
+
+def maybe_compile_model(model: nn.Module, device: torch.device, enabled: bool) -> nn.Module:
+    """Wrap `model` with `torch.compile` when requested, falling back cleanly if CUDA Triton headers are missing."""
+    if not enabled:
+        return model
+    if device.type == "cuda":
+        inc_dir = sysconfig.get_path("include") or ""
+        if not (Path(inc_dir) / "Python.h").exists():
+            print(
+                f"[warn] --compile requested on CUDA, but {inc_dir}/Python.h (python3-dev) is missing; "
+                "falling back to eager CUDA mode.",
+                flush=True,
+            )
+            return model
+    return torch.compile(model)
 
 
 def rc_x8_tensor(x8: torch.Tensor) -> torch.Tensor:
@@ -386,6 +403,7 @@ class FiberSeq3DModel(nn.Module):
         nucleosome_mode: str = "crystal_3d",
         decouple_active_eviction: bool = True,
         enforce_nuc_blocking: bool = True,
+        learn_linker_edge: bool = False,
         init_alpha_nuc: float = 0.05,
         train_footprints: bool = False,
         half_window: int = 10,
@@ -447,6 +465,7 @@ class FiberSeq3DModel(nn.Module):
             init_alpha_nuc=init_alpha_nuc,
             decouple_active_eviction=decouple_active_eviction,
             use_5mc_input=(input_mode == "5base"),
+            learn_linker_edge=learn_linker_edge,
             seed=seed,
             dtype=dtype,
         )

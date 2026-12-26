@@ -817,6 +817,73 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
             float(info_unit["cov_nuc"][0, 128] / info_cont["cov_nuc"][0, 128]), 147.0, delta=0.5
         )
 
+    def test_linker_edge_exact_rc_init_identity_and_admc3_atlas_export(self):
+        from admc3 import c3_record_to_arrays
+        from export_admc3_atlas import export_full_admc3_atlas
+
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        x8, mask = _random_x8(2, 240, seed=53, dtype=torch.float64)
+        x8_rc = rc_x8_tensor(x8)
+        xs, y4, x5 = split_x8_tensor(x8)
+        xs_rc, _, x5_rc = split_x8_tensor(x8_rc)
+
+        m_base = FiberSeq3DModel(
+            W_pwm, fps, input_mode="5base", use_dinuc=True, use_signed_tf_open=True,
+            use_nucleosome=True, nucleosome_mode="crystal_3d", learn_linker_edge=False,
+            init_alpha_nuc=0.5, seed=7, dtype=torch.float64,
+        )
+        m_edge = FiberSeq3DModel(
+            W_pwm, fps, input_mode="5base", use_dinuc=True, use_signed_tf_open=True,
+            use_nucleosome=True, nucleosome_mode="crystal_3d", learn_linker_edge=True,
+            init_alpha_nuc=0.5, seed=7, dtype=torch.float64,
+        )
+        # 1. At init (raw_edge_gain == 0), learn_linker_edge=True matches baseline identically!
+        with torch.no_grad():
+            l_base, _ = m_base(xs, x_5mc=x5)
+            l_edge0, _ = m_edge(xs, x_5mc=x5)
+        self.assertLess(float((l_base - l_edge0).abs().max()), 1e-12)
+
+        # 2. Non-trivial edge gain & position preserve exact 8-row RC equivariance and finite gradients!
+        with torch.no_grad():
+            m_edge.coocc.nucleosome.raw_edge_gain.fill_(0.85)
+            m_edge.coocc.nucleosome.raw_edge_pos.fill_(-0.4)
+            l_fwd, _ = m_edge(xs, x_5mc=x5)
+            l_rc, _ = m_edge(xs_rc, x_5mc=x5_rc)
+        self.assertLess(float((rc_mod4_tensor(l_fwd) - l_rc).abs().max()), 1e-12)
+
+        lg, _ = m_edge(xs, x_5mc=x5)
+        loss, _ = fiberseq_masked_bce_loss(lg, y4, mask, input_mode="5base")
+        loss.backward()
+        self.assertIsNotNone(m_edge.coocc.nucleosome.raw_edge_gain.grad)
+        self.assertIsNotNone(m_edge.coocc.nucleosome.raw_edge_pos.grad)
+        self.assertTrue(torch.isfinite(m_edge.coocc.nucleosome.raw_edge_gain.grad))
+        self.assertGreater(float(m_edge.coocc.nucleosome.raw_edge_gain.grad.abs()), 1e-8)
+
+        # 3. Full-atlas exporter & c3_record_to_arrays round-trip on synthetic locus .npz
+        x8_syn, _ = _random_x8(16, 256, seed=77, dtype=torch.float32)
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            npz_p = tdp / "syn_locus.npz"
+            np.savez(npz_p, tr_x8=x8_syn.numpy())
+            out_atlas = tdp / "c3_atlas"
+            man = export_full_admc3_atlas(
+                atlas_path=ATLAS_COMPACT,
+                out_dir=out_atlas,
+                locus_npz=npz_p,
+                z_thresh=2.0,
+                min_obs=1,
+                max_hits_per_tf=50,
+                device=torch.device("cpu"),
+            )
+            self.assertEqual(man["n_tfs"], 121)
+            self.assertGreater(man["n_tfs_with_dinuc_rows"], 100)
+            sample_a3 = out_atlas / "admc3" / "CTCF_5K5H.admc3"
+            self.assertTrue(sample_a3.exists())
+            arrs = c3_record_to_arrays(sample_a3)
+            self.assertEqual(arrs["format"], "admc3")
+            self.assertEqual(arrs["rows8"].shape[0], 8)
+            self.assertEqual(arrs["dinuc_rows"].shape[0], 16)
+
 
 if __name__ == "__main__":
     unittest.main()

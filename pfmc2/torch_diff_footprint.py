@@ -78,6 +78,7 @@ class Nucleosome3DCompetitionField(nn.Module):
         init_alpha_nuc: float = 0.02,
         decouple_active_eviction: bool = False,
         use_5mc_input: bool = False,
+        learn_linker_edge: bool = False,
         dtype: torch.dtype = torch.float32,
     ) -> None:
         super().__init__()
@@ -87,6 +88,7 @@ class Nucleosome3DCompetitionField(nn.Module):
         self.mode = mode
         self.decouple_active_eviction = bool(decouple_active_eviction)
         self.use_5mc_input = bool(use_5mc_input)
+        self.learn_linker_edge = bool(learn_linker_edge) and (mode == "crystal_3d")
         self.dtype = dtype
 
         if mode == "crystal_3d":
@@ -130,6 +132,7 @@ class Nucleosome3DCompetitionField(nn.Module):
         self.register_buffer("h_core", torch.tensor(h_core, dtype=dtype).view(1, 1, self.k_len))
         self.register_buffer("h_arm", torch.tensor(h_arm, dtype=dtype).view(1, 1, self.k_len))
         self.register_buffer("h_arm_norm", torch.tensor(h_arm_norm, dtype=dtype).view(1, 1, self.k_len))
+        self.register_buffer("abs_d", torch.tensor(np.abs(d), dtype=dtype))
 
         # Zero-anchored low-weight concentration coupling alpha_nuc = softplus(raw_alpha_nuc - alpha_shift).
         a0 = max(float(init_alpha_nuc), 1e-4)
@@ -157,6 +160,14 @@ class Nucleosome3DCompetitionField(nn.Module):
         else:
             self.register_parameter("raw_w_gyre", None)
 
+        if self.learn_linker_edge:
+            # Symmetric outer linker-exit radial modulation (strictly positive, 1.0 at init, RC-exact).
+            self.raw_edge_gain = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+            self.raw_edge_pos = nn.Parameter(torch.tensor(0.0, dtype=dtype))
+        else:
+            self.register_parameter("raw_edge_gain", None)
+            self.register_parameter("raw_edge_pos", None)
+
         # Residual per-TF sensitivity beyond 3D steric clash (sigmoid(+1.0) ~= 0.73).
         self.raw_nuc_sens = nn.Parameter(torch.full((self.K,), 1.0, dtype=dtype))
         if self.decouple_active_eviction and mode == "crystal_3d":
@@ -181,17 +192,40 @@ class Nucleosome3DCompetitionField(nn.Module):
             return None
         return torch.sigmoid(self.raw_w_gyre)
 
+    def linker_edge_pos(self) -> torch.Tensor | None:
+        if self.raw_edge_pos is None:
+            return None
+        return 48.0 + 20.0 * torch.sigmoid(self.raw_edge_pos)
+
+    def linker_edge_gain(self) -> torch.Tensor | None:
+        if self.raw_edge_gain is None:
+            return None
+        return self.raw_edge_gain.clamp(-2.5, 2.5)
+
+    def linker_edge_envelope(self) -> torch.Tensor | None:
+        """Strictly symmetric positive radial linker-exit envelope [1, L_nuc] (1.0 at init)."""
+        if not self.learn_linker_edge or self.raw_edge_gain is None or self.raw_edge_pos is None:
+            return None
+        d_exit = self.linker_edge_pos()
+        gain = self.linker_edge_gain()
+        s_exit = torch.sigmoid((self.abs_d - d_exit) / 3.0)
+        return torch.exp(gain * s_exit).unsqueeze(0)
+
     def effective_footprint_mask(self) -> torch.Tensor:
         """Effective [10, L_nuc] 3D nucleosome masking kernel (unnormalized per-dyad occupancy)."""
         if self.mode != "crystal_3d":
             raise RuntimeError("effective_footprint_mask is only defined for mode='crystal_3d'")
-        return self.F_core + self.w_arm_mask() * self.F_arm + self.w_gyre() * self.F_gyre
+        F_eff = self.F_core + self.w_arm_mask() * self.F_arm + self.w_gyre() * self.F_gyre
+        env = self.linker_edge_envelope()
+        return F_eff * env if env is not None else F_eff
 
     def effective_footprint_evict(self) -> torch.Tensor:
         """Effective [10, L_nuc] 3D nucleosome eviction kernel."""
         if self.mode != "crystal_3d":
             raise RuntimeError("effective_footprint_evict is only defined for mode='crystal_3d'")
-        return self.F_core + self.w_arm_evict() * self.F_arm + self.w_gyre() * self.F_gyre
+        F_eff = self.F_core + self.w_arm_evict() * self.F_arm + self.w_gyre() * self.F_gyre
+        env = self.linker_edge_envelope()
+        return F_eff * env if env is not None else F_eff
 
     def precompute_sequence_features(
         self, x_oh: torch.Tensor
@@ -436,6 +470,7 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         nuc_core_half_window: int = 36,
         decouple_active_eviction: bool = False,
         use_5mc_input: bool = False,
+        learn_linker_edge: bool = False,
         seed: int = 0,
         dtype: torch.dtype = torch.float32,
     ) -> None:
@@ -529,6 +564,7 @@ class DiffFootprintCooccupancyLayer(nn.Module):
                 init_alpha_nuc=init_alpha_nuc,
                 decouple_active_eviction=decouple_active_eviction,
                 use_5mc_input=use_5mc_input,
+                learn_linker_edge=learn_linker_edge,
                 dtype=dtype,
             )
             self.w_nuc_basal = nn.Parameter(torch.zeros(self.out_dim, dtype=dtype))
@@ -565,8 +601,10 @@ class DiffFootprintCooccupancyLayer(nn.Module):
 
     def render_kernels(self) -> torch.Tensor:
         """Render exact RC-equivariant C=10 kernels F_full of shape [2*K, 10, L_K]."""
+        is_compiling = hasattr(torch, "compiler") and torch.compiler.is_compiling()
         if (
             not self.train_footprints
+            and not is_compiling
             and self._cached_F_kern is not None
             and self._cached_F_kern.device == self.groove_logits.device
             and self._cached_F_kern.dtype == self.groove_logits.dtype
@@ -593,7 +631,7 @@ class DiffFootprintCooccupancyLayer(nn.Module):
         F_pos = torch.cat([F_grv, F_body], dim=1)  # [K, 10, L_K]
         F_neg = F_pos.index_select(1, self.rc_perm).flip(2)
         F_full = torch.cat([F_pos, F_neg], dim=0).contiguous()  # [2K, 10, L_K]
-        if not self.train_footprints:
+        if not self.train_footprints and not is_compiling:
             self._cached_F_kern = F_full.detach()
         return F_full
 

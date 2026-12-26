@@ -136,3 +136,50 @@ In Suite 2A above, normalizing discrete Dirac-delta single-molecule dyads by `1/
 - Initializing Phase-2 signed allelic-contrast training via `--init-checkpoint` from `sm_unsup_5base_3d_signed` or `sm_auxnuc_5base_3d_signed` reaches `all_r = 0.0859–0.0860` (`gen_r = 0.1145–0.1147` on `2,517` pure-genetic SNPs), vs `all_r = 0.0952` (`gen_r = 0.1185`, `z = -1.49` all / `-0.60` genetic) for bulk warm-start with zero-initialized `w_tf_open`.
 - **Mechanistic lesson**: Keeping per-TF signed opening weights `w_tf_open` initialized at **zero** at the start of allelic-contrast fine-tuning prevents locus-level clutter bias from leaking into causal allelic weights.
 
+---
+
+## 6. RTX 3060 GPU Verification, Learnable Linker-Exit Unwrapping, `--reset-tf-open` Curriculum & Full 121-TF `.admc3` Atlas
+
+Raw metrics & paired bootstraps: `pfmc2/diff_footprint_pilot/fiberseq_gpu_admc3_results.json`.
+
+### 6.1 CUDA Throughput & Precision Finding (NVIDIA RTX 3060 12 GiB, Ampere `sm_86`)
+Measured on `L=512, B=32`, 121 TFs, 5-base 3D `1KX5` (`forward + backward + AdamW` step):
+- **TF32 / `fp32` CUDA eager**: **`576.7 seq/s`** (`55.49 ms/batch`, `343.7 MB` peak VRAM) for `.pfmc3` and **`534.9 seq/s`** (`59.82 ms/batch`, `345.4 MB` peak VRAM) for `.admc3` — **`6.5×` faster than 4-thread CPU** with only **~345 MB VRAM**.
+- **Eager `bf16` AMP without Triton**: slower (`416.9 seq/s` `.pfmc3`, `383.4 seq/s` `.admc3`) due to cast overhead on small elementwise equilibrium ops and `1.94e-2` max logit drift; therefore CUDA training now defaults to **TF32/`fp32`** (`--bf16` opt-in), and `maybe_compile_model` falls back cleanly to eager CUDA when `python3-dev` (`Python.h`) is absent.
+
+### 6.2 Suite 2A GPU (`dyad_norm=1.0`, `8 ep × 8,192` fibers/ep) + Learnable 3D `1KX5` Linker-Exit (`--learn-linker-edge`)
+Adding a strictly symmetric, RC-exact 2-parameter outer radial modulation `exp(gain * sigmoid((|d| - d_exit) / 3.0))` on `Nucleosome3DCompetitionField` (`N=3,000` held-out `chr20:49–63 Mb` single-molecule fibers):
+
+| Arm (`dyad_norm=1.0`, RTX 3060) | SM `m6A` BCE ↓ | SM `m6A` AUROC ↑ | Intra-Nuc `m6A` AUROC ↑ | Learned `w_arm` / `w_gyre` | Learned `edge_pos` / `edge_gain` |
+|---|---:|---:|---:|---|---|
+| `sm_cond_1d_two_zone` | `0.22756` | `0.8897` | `0.5253` | `0.229` / — | — |
+| `sm_cond_3d_1kx5_pfmc3` | `0.22544` | `0.8925` | `0.5157` | `0.466` / `0.422` | — |
+| `sm_cond_5base_3d_admc3` | `0.22060` | `0.8979` | `0.5265` | `0.449` / `0.707` | — |
+| `sm_cond_3d_1kx5_pfmc3` + `--learn-linker-edge` | `0.21996` | `0.8988` | `0.5362` | `0.649` / `0.560` | `55.40 bp` / `-2.00` |
+| **`sm_cond_5base_3d_admc3` + `--learn-linker-edge`** | **`0.21431`** | **`0.9054`** | **`0.5498`** | **`0.646` / `0.785`** | **`55.56 bp` / `-2.21`** |
+
+- **Biophysical convergence**: Both `.pfmc3` and `.admc3` independently learned outer-arm nucleosome DNA unwrapping starting at **`±55.5 bp` from the dyad (`SHL ±5.5`)** with `edge_gain ≈ -2.0..-2.2` (~18 bp outer DNA breathing per side in living GM12878 nuclei).
+- **Paired bootstraps (`B=1,000`, 3,000 held-out fibers)**:
+  - `3D 1KX5 .pfmc3` vs `1D`: `z = +16.33`
+  - `+linker-edge` vs baseline `3D 1KX5`: **`z = +34.85`** (`.pfmc3`), **`z = +32.96`** (`.admc3`)
+  - `.admc3` 16-dinuc vs `.pfmc3` (with linker-edge): **`z = +30.22`**
+  - **`5-base 3D 1KX5 .admc3 + linker-edge` vs `1D`**: `+0.01362` BCE improvement (**`z = +49.43`**), breaking **`0.90` AUROC (`0.9054`)** and lifting intra-nucleosome AUROC to **`0.5498`**.
+
+### 6.3 Full-`chr20` GPU Two-Phase Curriculum (`--reset-tf-open` + `.admc3`, ALL `14,913` SNPs/ep × 8 ep)
+Evaluated strictly out-of-sample on all **6,039** held-out `chr20:49–63 Mb` diploid het SNPs and **800** locus windows:
+
+| Arm (GPU, `--learn-linker-edge`) | Phase-2 Init | VEP `all_r` ↑ | VEP `rho` ↑ | `strong_r` ↑ (`N=597`) | `gen_r` ↑ (`N=2,517`) | Locus `bp_r` ↑ |
+|---|---|---:|---:|---:|---:|---:|
+| `sm_unsup_5base_3d_signed` *(Phase 1, 0 allelic labels)* | Scratch | `0.0919` | — | `0.1568` | `0.1077` | **`0.6021`** |
+| `ac_signed_5base_3d_pfmc3` *(no reset)* | Phase-1 SM | `0.0903` | `0.0866` | `0.1501` | `0.1130` | `0.5820` |
+| `ac_signed_4base_3d_pfmc3` | Phase-1 + `--reset-tf-open` | `0.0720` | `0.0707` | `0.1073` | `0.1036` | `0.5798` |
+| `ac_signed_5base_3d_pfmc3` | Phase-1 + `--reset-tf-open` | `0.0944` | `0.0893` | `0.1651` | `0.1084` | `0.5847` |
+| **`ac_signed_5base_3d_admc3`** | **Phase-1 + `--reset-tf-open`** | **`0.0971`** | **`0.0917`** | **`0.1714`** | **`0.1203`** | `0.5980` |
+| `ac_signed_pwmd_5base_3d_admc3` | Phase-1 + `--reset-tf-open` | `0.0865` | `0.0854` | `0.1399` | `0.1155` | `0.5930` |
+
+- **`--reset-tf-open` confirmed**: Zeroing `w_tf_open` before Phase-2 allelic fine-tuning lifted `ac_signed_5base_3d_pfmc3` from `0.0903 → 0.0944` (`strong_r: 0.1501 → 0.1651`, `z = +1.79`).
+- **`.admc3` 16-dinucleotide lift confirmed on pure-genetic VEP**: **`ac_signed_5base_3d_admc3`** achieved a new overall best across **all** VEP metrics (`all_r = 0.0971`, `strong_r = 0.1714`, pure-genetic `gen_r = 0.1203`), beating `.pfmc3` on pure-genetic SNPs (`0.1084 → 0.1203`, **`z = +2.38`**), beating 4-base (`z = +2.94`), and beating unconstrained `W_pwm_delta` (`0.0865 → 0.0971`, **`z = +2.76`** all / **`z = +2.99`** strong).
+
+### 6.4 Full 121-TF Validated `.pfmc3` & `.admc3` Atlas Export (`pfmc2/export_admc3_atlas.py`)
+- Scanned all **53,377** GM12878 `chr20` single-molecule chromatin fibers (`.fmol`) on GPU in **12.9 s** (`484,000` strand-aligned motif hits) and exported **121/121** validated numbers-only 29-row `.pfmc3` and 45-row `.admc3` files (100% populated with both empirical 8-row `mA/TomA/mC/GomC` profiles and 16 adjacent dinucleotides `AA..TT`, 0 validation errors, exact RC involution + `c3_record_to_arrays` verified on all 242 files) under `pfmc2/atlas_v03/fiberseq_c3_atlas/` (1.1 MB total, with `atlas_admc3_manifest.json` including learned checkpoint diagnostics from `state_ac_signed_5base_3d_admc3.pt`).
+
