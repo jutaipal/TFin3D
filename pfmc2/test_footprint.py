@@ -791,6 +791,44 @@ class FootprintTests(unittest.TestCase):
         self.assertEqual(len(out_seq[0]["interactions"]), 1)
         self.assertTrue(out_seq[0]["interactions"][0]["is_opposite_side"])
 
+    def test_pytorch_boltzmann_pair_coop_rank_rc_and_grad(self):
+        try:
+            import torch
+            from torch_footprint import BoltzmannFootprintCooccupancyNet
+        except ImportError:
+            self.skipTest("PyTorch not installed")
+
+        rng = np.random.default_rng(31)
+        B, K, L, hw = 2, 4, 28, 6
+        m = BoltzmannFootprintCooccupancyNet(
+            K, half_window=hw, use_opp_bb_clamping=True, pair_coop_rank=3, seed=7, dtype=torch.float64,
+        )
+        with torch.no_grad():
+            m.pair_s_opp.copy_(torch.tensor([0.7, -0.5, 0.3], dtype=torch.float64))
+            m.pair_s_bb.copy_(torch.tensor([-0.4, 0.9, 0.2], dtype=torch.float64))
+            m.w_opp_boost.fill_(0.3)
+            m.w_bb_boost.fill_(0.4)
+
+        a = torch.tensor(rng.normal(-1.0, 1.5, size=(B, 2 * K, L)), dtype=torch.float64, requires_grad=True)
+        a_rc = torch.cat([torch.flip(a[:, K:, :], [2]), torch.flip(a[:, :K, :], [2])], dim=1)
+        y_f, p_f = m(a)
+        y_r, p_r = m(a_rc)
+        self.assertLess(float((y_f - y_r).abs().max().detach()), 1e-12)
+        p_r_back = torch.cat([torch.flip(p_r[:, K:, :], [2]), torch.flip(p_r[:, :K, :], [2])], dim=1)
+        self.assertLess(float((p_f - p_r_back).abs().max().detach()), 1e-12)
+
+        loss = (y_f ** 2).sum() + 0.1 * m.pair_coop_reg()
+        loss.backward()
+        for pname in ("pair_u_opp", "pair_s_opp", "pair_u_bb", "pair_s_bb"):
+            g = getattr(m, pname).grad
+            self.assertIsNotNone(g)
+            self.assertGreater(float(g.abs().sum()), 1e-8)
+
+        mats = m.pair_interaction_matrices()
+        self.assertIn("M_opp", mats)
+        self.assertIn("M_bb", mats)
+        self.assertLess(float(np.max(np.abs(mats["M_bb"] - mats["M_bb"].T))), 1e-12)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -57,4 +57,7 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 2026-12-26 (branch `pfmc2-footprint`):
 - "please suggest where to go next? should we consolidate, optimise what is there to C etc, or go on to cover more ground?"
 - "OK, go along with these steps, again like intel CPU, branch predicting and reporting later, rather than asking early"
+- "OK, we also now have access to GPU, but need to commit progress and ask the CLI project thread to go on. Should we do that?"
+- "OK do the trial, then give me handoff"
+
 

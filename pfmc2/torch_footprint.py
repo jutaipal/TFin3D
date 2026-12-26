@@ -116,6 +116,7 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
         use_opp_bb_clamping=False,
         init_charge_kernels=None,
         use_q_attr=False,
+        pair_coop_rank=0,
         seed=0,
         dtype=torch.float32,
     ):
@@ -128,6 +129,7 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
         self.use_opp_bb_clamping = bool(use_opp_bb_clamping)
         self.use_electrostatics = init_charge_kernels is not None
         self.use_q_attr = bool(use_q_attr) and self.use_electrostatics
+        self.pair_coop_rank = int(pair_coop_rank)
 
         rng = np.random.default_rng(seed)
         if init_footprints is not None:
@@ -205,6 +207,16 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
             if self.use_q_attr:
                 self.w_q_attr = nn.Parameter(torch.tensor(0.0, dtype=dtype))
 
+        # Optional O(R*L) RC-invariant symmetric rank-R TF-pair cooperativity for opposite-groove & opp-BB
+        if self.pair_coop_rank > 0:
+            R = self.pair_coop_rank
+            s_init = np.array([0.05 if (m % 2 == 0) else -0.05 for m in range(R)], dtype=np.float64)
+            self.pair_u_opp = nn.Parameter(torch.tensor(rng.normal(0.0, 0.5, size=(K, R)), dtype=dtype))
+            self.pair_s_opp = nn.Parameter(torch.tensor(s_init, dtype=dtype))
+            if self.use_opp_bb_clamping:
+                self.pair_u_bb = nn.Parameter(torch.tensor(rng.normal(0.0, 0.5, size=(K, R)), dtype=dtype))
+                self.pair_s_bb = nn.Parameter(torch.tensor(s_init, dtype=dtype))
+
     @classmethod
     def from_pfmc2_files(cls, paths, **kwargs):
         fps = [read_pfmc2_footprint(p) for p in paths]
@@ -252,6 +264,27 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
         if mode == "all":
             loss = loss + ((self.groove_logits - self.prior_groove_logits) ** 2).sum()
         return 0.5 * loss
+
+    def pair_coop_reg(self):
+        """L2 regularization 0.5 * ||U, s||^2 for optional rank-R pair-conditioned 3D cooperativity."""
+        if self.pair_coop_rank <= 0:
+            return self.readout_b.new_tensor(0.0)
+        reg = (self.pair_u_opp ** 2).sum() + (self.pair_s_opp ** 2).sum()
+        if self.use_opp_bb_clamping:
+            reg = reg + (self.pair_u_bb ** 2).sum() + (self.pair_s_bb ** 2).sum()
+        return 0.5 * reg
+
+    def pair_interaction_matrices(self):
+        """Return detached symmetric `[K, K]` pair cooperativity matrices `M = U diag(s) U^T`."""
+        out = {}
+        if self.pair_coop_rank > 0:
+            with torch.no_grad():
+                u_o = self.pair_u_opp.detach()
+                out["M_opp"] = ((u_o * self.pair_s_opp.detach()[None, :]) @ u_o.T).cpu().numpy()
+                if self.use_opp_bb_clamping:
+                    u_b = self.pair_u_bb.detach()
+                    out["M_bb"] = ((u_b * self.pair_s_bb.detach()[None, :]) @ u_b.T).cpu().numpy()
+        return out
 
     def render_kernels(self):
         """Render `[2*K, 10, L_K]` RC-equivariant local base-pair-frame 3D footprint kernels."""
@@ -364,12 +397,22 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
 
         p = z_eff / (1.0 + z_eff + Z_comp)
 
-        # Fused readout splat across opposite-groove (+ optional asymmetric BB + optional Q_pos/Q_neg attraction)
+        # Fused readout splat across opposite-groove (+ optional asymmetric BB + Q_pos/Q_neg + rank-R pair coop)
         read_chunks = [Ft_opp]
         if self.use_opp_bb_clamping:
             read_chunks.append(Ft_bb)
         if self.use_q_attr:
             read_chunks.extend([Q_pos, Q_neg])
+        if self.pair_coop_rank > 0:
+            R = self.pair_coop_rank
+            u2_opp = torch.cat([self.pair_u_opp, self.pair_u_opp], dim=0)  # [2K, R]
+            W_opp_r = (u2_opp[:, :, None, None] * Ft_opp[:, None, :, :]).reshape(2 * K, 2 * R, self.k_len)
+            read_chunks.append(W_opp_r)
+            if self.use_opp_bb_clamping:
+                u2_bb = torch.cat([self.pair_u_bb, self.pair_u_bb], dim=0)  # [2K, R]
+                W_bb_r = (u2_bb[:, :, None, None] * Ft_bb[:, None, :, :]).reshape(2 * K, 2 * R, self.k_len)
+                read_chunks.append(W_bb_r)
+
         W_read = read_chunks[0] if len(read_chunks) == 1 else torch.cat(read_chunks, dim=1)
         O_read = F.conv_transpose1d(p, W_read, padding=hw)  # [B, C_read, L]
 
@@ -396,11 +439,26 @@ class BoltzmannFootprintCooccupancyNet(nn.Module):
         if self.use_q_attr:
             Op_qp = O_read[:, off : off + N_SECTOR_CH, :]
             Op_qn = O_read[:, off + N_SECTOR_CH : off + 2 * N_SECTOR_CH, :]
+            off += 2 * N_SECTOR_CH
             Qpn_self = (Q_pos * Q_neg).sum(dim=(1, 2))  # [2K]
             q_attr_raw = torch.clamp(
                 (Op_qp * Op_qn).sum(dim=(1, 2)) - ((p * p) * Qpn_self[None, :, None]).sum(dim=(1, 2)),
                 min=0.0,
             )
             y_hat = y_hat + self.w_q_attr * torch.tanh(q_attr_raw)
+
+        if self.pair_coop_rank > 0:
+            R = self.pair_coop_rank
+            O_or = O_read[:, off : off + 2 * R, :].reshape(p.shape[0], R, 2, p.shape[2])
+            off += 2 * R
+            raw_or = (O_or[:, :, 0, :] * O_or[:, :, 1, :]).sum(dim=2)  # [B, R]
+            p_sq_self = ((p * p) * F01_self[None, :, None]).sum(dim=2)  # [B, 2K]
+            self_or = p_sq_self @ (u2_opp * u2_opp)  # [B, R]
+            y_hat = y_hat + torch.tanh(raw_or - self_or) @ self.pair_s_opp
+            if self.use_opp_bb_clamping:
+                O_br = O_read[:, off : off + 2 * R, :].reshape(p.shape[0], R, 2, p.shape[2])
+                off += 2 * R
+                raw_br = (O_br[:, :, 0, :] * O_br[:, :, 1, :]).sum(dim=2)  # [B, R] (self-overlap == 0 identically)
+                y_hat = y_hat + torch.tanh(raw_br) @ self.pair_s_bb
 
         return y_hat, p
