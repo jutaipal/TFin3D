@@ -1278,6 +1278,169 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
         self.assertTrue(torch.isfinite(m_kbg.head.kmer_bg.scale.grad))
         self.assertGreater(float(m_kbg.head.kmer_bg.delta_logits.grad.abs().max()), 1e-8)
 
+    def test_atac_3d_model_rc_equivariance_tn5_bias_transfer_and_bam_cuts(self):
+        from atac_data import (
+            Tn5KmerBiasLayer,
+            Tn5KmerBiasModel,
+            extract_tn5_cutsites_from_bam,
+            tn5_kmer_indices_from_seq_u8,
+        )
+        from atac_layer import ATACSeq3DModel, atac_profile_count_loss
+
+        # 1. Exact RC invariance of Tn5 canonical 5-mer/7-mer indexing & Tn5KmerBiasLayer
+        rng = np.random.default_rng(314)
+        seq = rng.integers(0, 4, size=(4, 128), dtype=np.uint8)
+        seq_rc = (3 - seq[:, ::-1]).astype(np.uint8)
+        for k in (5, 7):
+            i_f, v_f = tn5_kmer_indices_from_seq_u8(seq, k=k)
+            i_r, v_r = tn5_kmer_indices_from_seq_u8(seq_rc, k=k)
+            self.assertTrue(np.array_equal(i_f[:, ::-1], i_r))
+            self.assertTrue(np.array_equal(v_f[:, ::-1], v_r))
+
+        cuts_syn = rng.poisson(0.3, size=(4, 128)).astype(np.int32)
+        tn5_m = Tn5KmerBiasModel.fit_from_cutsites(seq, cuts_syn, k=5, alpha=5.0)
+        x8, _ = _random_x8(2, 256, seed=71, dtype=torch.float64)
+        x8_rc = rc_x8_tensor(x8)
+        xs, _, _ = split_x8_tensor(x8)
+        xs_rc, _, _ = split_x8_tensor(x8_rc)
+
+        tn5_lay = Tn5KmerBiasLayer(tn5_m.log_rate_bias, learnable_delta=True, dtype=torch.float64)
+        with torch.no_grad():
+            tn5_lay.delta_bias.copy_(torch.linspace(-0.3, 0.3, tn5_lay.delta_bias.numel(), dtype=torch.float64))
+            b_f = tn5_lay(xs)
+            b_r = tn5_lay(xs_rc)
+        self.assertLess(float((b_f.flip(2) - b_r).abs().max()), 1e-12)
+
+        # 2. Full ATACSeq3DModel exact RC equivariance (profile, chromatin_drive, log_count, peak_logit) + grads
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        m_atac = ATACSeq3DModel(
+            W_pwm, fps, use_dinuc=True, use_nucleosome=True, nucleosome_mode="crystal_3d",
+            tn5_bias_log_rate=torch.from_numpy(tn5_m.log_rate_bias), learn_tn5_bias_delta=True,
+            n_steps=1, seed=19, dtype=torch.float64,
+        )
+        with torch.no_grad():
+            m_atac.head.w_tf_open_narrow.copy_(torch.tensor([0.3, -0.2, 0.5], dtype=torch.float64))
+            m_atac.head.w_tf_open_broad.copy_(torch.tensor([0.4, 0.1, -0.1], dtype=torch.float64))
+            out_f = m_atac(xs)
+            out_r = m_atac(xs_rc)
+        self.assertLess(float((out_f["profile_logits"].flip(1) - out_r["profile_logits"]).abs().max()), 1e-12)
+        self.assertLess(float((out_f["chromatin_drive"].flip(1) - out_r["chromatin_drive"]).abs().max()), 1e-12)
+        self.assertLess(float((out_f["log_count"] - out_r["log_count"]).abs().max()), 1e-12)
+        self.assertLess(float((out_f["peak_logit"] - out_r["peak_logit"]).abs().max()), 1e-12)
+
+        # Backprop through BPNet-style profile + count + peak loss
+        out = m_atac(xs)
+        t_prof = torch.rand((2, 16), dtype=torch.float64) * 5.0
+        t_cnt = torch.log1p(t_prof[:, 4:12].sum(dim=1))
+        t_pk = torch.tensor([1.0, 0.0], dtype=torch.float64)
+        loss, _ = atac_profile_count_loss(
+            out["profile_logits"], out["log_count"], out["peak_logit"],
+            t_prof, t_cnt, t_pk, bin_bp=16,
+        )
+        loss.backward()
+        self.assertIsNotNone(m_atac.head.w_tf_open_broad.grad)
+        self.assertIsNotNone(m_atac.head.tn5_bias.delta_bias.grad)
+        self.assertTrue(torch.isfinite(m_atac.head.w_tf_open_broad.grad).all())
+
+        # 3. Core weight transfer FiberSeq3DModel -> ATACSeq3DModel
+        m_fs = FiberSeq3DModel(
+            W_pwm, fps, input_mode="4base", use_dinuc=True, use_signed_tf_open=True,
+            use_nucleosome=True, nucleosome_mode="crystal_3d", n_steps=1, seed=5, dtype=torch.float64,
+        )
+        with torch.no_grad():
+            m_fs.head.w_tf_open_m6a.copy_(torch.tensor([0.7, -0.3, 0.2], dtype=torch.float64))
+        copied = m_atac.transfer_core_from_fiberseq(m_fs)
+        self.assertIn("W_dinuc_fwd", copied)
+        self.assertIn("head.w_tf_open_from_m6a", copied)
+        self.assertTrue(torch.allclose(m_atac.head.w_tf_open_narrow, m_fs.head.w_tf_open_m6a))
+
+        # 4. Synthetic paired-end BAM Tn5 +4 / -5 cut-site extraction & NFR/nucleosome fragment split
+        import pysam
+        with tempfile.TemporaryDirectory() as td:
+            bam_p = Path(td) / "syn_atac.bam"
+            hdr = {"HD": {"VN": "1.6", "SO": "coordinate"}, "SQ": [{"SN": "chrSyn", "LN": 2000}]}
+            with pysam.AlignmentFile(str(bam_p), "wb", header=hdr) as ob:
+                # Forward read (pos=200, tlen=+80 -> NFR cut at 200+4=204)
+                r1 = pysam.AlignedSegment()
+                r1.query_name = "p1"; r1.flag = 99; r1.reference_id = 0; r1.reference_start = 200
+                r1.mapping_quality = 60; r1.query_sequence = "A" * 50; r1.cigartuples = [(0, 50)]; r1.template_length = 80
+                ob.write(r1)
+                # Reverse read (pos=300..350, tlen=-200 -> mononucleosomal cut at 350-5=345)
+                r2 = pysam.AlignedSegment()
+                r2.query_name = "p2"; r2.flag = 147; r2.reference_id = 0; r2.reference_start = 300
+                r2.mapping_quality = 60; r2.query_sequence = "C" * 50; r2.cigartuples = [(0, 50)]; r2.template_length = -200
+                ob.write(r2)
+            pysam.index(str(bam_p))
+            tr = extract_tn5_cutsites_from_bam(bam_p, "chrSyn", 100, 500)
+            self.assertEqual(int(tr["nfr_cuts"][104]), 1)  # 204 - 100
+            self.assertEqual(int(tr["nuc_cuts"][245]), 1)  # 345 - 100
+            self.assertEqual(int(tr["all_cuts"].sum()), 2)
+
+    def test_atac_to_fiberseq_3d_exact_rc_equivariance_ablations_and_targets(self):
+        from atac_to_fiberseq import (
+            ATACToFiberSeq3DModel,
+            atac_to_fiberseq_loss,
+            extract_fiberseq_architecture_targets,
+        )
+        from fiberseq_kmer_bg import FiberSeqKmerBackground
+
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        x8, _ = _random_x8(2, 256, seed=97, dtype=torch.float64)
+        xs, _, _ = split_x8_tensor(x8)
+        xs_rc = xs.flip(1).flip(2)
+        rng = np.random.default_rng(97)
+        x_atac = torch.from_numpy(rng.uniform(0.0, 3.0, size=(2, 1, 256))).to(dtype=torch.float64)
+        x_atac_rc = x_atac.flip(2)
+
+        # 1. Exact RC equivariance across ALL 5 outputs + per-TF footprint attribution!
+        m = ATACToFiberSeq3DModel(
+            W_pwm, fps, use_dna=True, use_atac=True, use_dinuc=True,
+            use_nucleosome=True, n_steps=1, nrl_hw=64, seed=11, dtype=torch.float64,
+        )
+        with torch.no_grad():
+            m.nrl_occ.w_rings.normal_(0.0, 0.05)
+            m.nrl_dyad.w_rings.normal_(0.0, 0.05)
+            m.nrl_dyad.w_cos.fill_(0.15)
+            m.w_tf_evict.copy_(torch.tensor([0.3, 0.5, -0.2], dtype=torch.float64))
+            m.w_border_tf.copy_(torch.tensor([0.1, 0.4, -0.1], dtype=torch.float64))
+            o_f = m(xs, x_atac, return_tf_attr=True)
+            o_r = m(xs_rc, x_atac_rc, return_tf_attr=True)
+        for key in ("nuc_occ_prob", "open_prob", "border_pred", "dyad_pred", "fp_pred", "acc_pred"):
+            self.assertLess(float((o_f[key].flip(1) - o_r[key]).abs().max()), 1e-11, msg=f"RC failed on {key}")
+        self.assertLess(float((o_f["tf_fp_attr"].flip(2) - o_r["tf_fp_attr"]).abs().max()), 1e-11)
+
+        # 2. Target extraction (borders, dyads, k-mer-debiased TF footprint) on synthetic single-molecule locus
+        sq_m = rng.integers(0, 4, size=(40, 256), dtype=np.uint8)
+        nuc_m = np.ones((40, 256), dtype=np.uint8)
+        nuc_m[:, 80:176] = 0  # open NFR in center [80..176] with sharp borders at 80 & 176!
+        # Left nucleosome [8..79] dyad ~44, right nucleosome [177..248] dyad ~212
+        nuc_m[:, :8] = 0; nuc_m[:, 248:] = 0
+        mod_m = np.where(nuc_m == 0, 240, 0).astype(np.uint8)
+        # Carve a sharp 16-bp TF footprint right at [120..136] inside the open NFR!
+        mod_m[:, 120:136] = 0
+        bg = FiberSeqKmerBackground.fit_from_arrays(sq_m, mod_m, nuc_m, alpha5=5.0, alpha7=10.0)
+        tg = extract_fiberseq_architecture_targets(sq_m, mod_m, nuc_m, bg, n_bins=32, k=5)
+        # Border wall peaks near bins 10 (bp 80) and 22 (bp 176)
+        self.assertGreater(float(tg["border_wall"][10]), 0.5)
+        self.assertGreater(float(tg["border_wall"][22]), 0.5)
+        # Dyad density peaks in left & right flanking nucleosomes (bins ~5 and ~26), zero in NFR center (bin 16)
+        self.assertGreater(float(tg["dyad_rate"][4:7].sum()), 0.5)
+        self.assertLess(float(tg["dyad_rate"][15]), 0.05)
+        # Footprint score peaks inside the carved TF footprint (bins 15..16 = bp 120..136) vs open shoulders!
+        self.assertGreater(float(tg["fp_score"][15:17].mean()), float(tg["fp_score"][11:13].mean()) + 0.1)
+
+        # 3. Multi-task loss & finite gradients across all heads
+        o_tr = m(xs, x_atac)
+        t_dict = {
+            k: torch.from_numpy(np.stack([tg[k], tg[k]], axis=0)).to(dtype=torch.float64)
+            for k in ("nuc_occ", "border_wall", "dyad_rate", "fp_score", "acc_debiased")
+        }
+        loss, _ = atac_to_fiberseq_loss(o_tr, t_dict, n_bins=32, core_lo=4, core_hi=28)
+        loss.backward()
+        self.assertTrue(torch.isfinite(m.w_border_grad.grad))
+        self.assertTrue(torch.isfinite(m.nrl_dyad.w_rings.grad).all())
+        self.assertTrue(torch.isfinite(m.raw_w_tf_fp.grad).all())
+
 
 if __name__ == "__main__":
     unittest.main()
