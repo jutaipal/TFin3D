@@ -141,3 +141,16 @@ Add PFM-relative protein COM cylindrical coordinates with B-DNA extrapolation
 
 11. `2026-12-27T11:26:26Z`
 > OK add that throughout
+
+### Follow-up prompt (Astra suggestion: smallest discriminating experiment)
+
+- **Associated commits:**
+  - `jutaipal/self-abstracting-networks`: `main@68d032d`, `flagship@e472424`, `review@b7d6493`, `formal-fog-theory@e488df2`, `feature-injection-neural-pilot@614ca31`, `pilot/approx-multilayer-scaffold-combing@81beb00`, `pwm500-v2-feedback-results@0f19965`, `vep-footprint-baselines@9621337`, `vep-3d-steric-clutter@2fb561c`, `wormhole-flow-wave-pilot@b1cc3f3`
+  - `jutaipal/TFin3D`: `main@332bc6d`, `flagship@92df30d`, `admc3-fiberseq@1085033`, `pfmc2-steric-envelope@c295bad`, `pfmc2-footprint@051f718`
+  - `jutaipal/reasoning_helper`: `main@fe1a749`, `review@7b665a4`, `research/feature-injection-overhead@ec483bb`, `research/power-levers@ca19929`
+  - `jutaipal/composable-science`: `recovered-backup@0a9f069`
+  - `jutaipal/solving-biology`: `main@e188805`, `review@95c0960`
+
+12. `2026-12-27T11:40:26Z`
+> OK, Astra suggests to add
+> The capability-wall instruction is worth keeping. It prevents future models from inheriting a predecessor’s limitations as scientific conclusions. I would additionally request the smallest discriminating experiment that could reopen each abandoned path.
