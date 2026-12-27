@@ -1,0 +1,233 @@
+{
+  "dataset": "PUBLIC GM12878 chr20 (Hia5)",
+  "elapsed_s": 31.0,
+  "n_5mers": 256,
+  "strand_sym_r": 0.99806,
+  "p5_open_min": 0.00446,
+  "p5_open_min_kmer": "AAAAA",
+  "p5_open_max": 0.66021,
+  "p5_open_max_kmer": "CGAGC",
+  "p5_open_fold_range": 147.9,
+  "cloglog_open_vs_nuc_r": 0.9178,
+  "cloglog_open_vs_nuc_slope": 0.9464,
+  "hierarchy_heldout_open": {
+    "n_eval_open_at": 1491487,
+    "1mer_const": {
+      "nll": 0.6034,
+      "r2": -0.0
+    },
+    "3mer_pm1": {
+      "nll": 0.5144,
+      "r2": 0.15971
+    },
+    "5mer_additive": {
+      "nll": 0.50137,
+      "r2": 0.1816
+    },
+    "5mer_full": {
+      "nll": 0.4954,
+      "r2": 0.19143
+    },
+    "7mer_hier_eb": {
+      "nll": 0.49083,
+      "r2": 0.19928
+    }
+  },
+  "top_10_epistatic_5mers": [
+    {
+      "kmer": "CGACG",
+      "emp": 0.5008,
+      "add": 0.804,
+      "diff": -0.3032,
+      "n": 323
+    },
+    {
+      "kmer": "GGACG",
+      "emp": 0.5234,
+      "add": 0.7736,
+      "diff": -0.2502,
+      "n": 1537
+    },
+    {
+      "kmer": "CGAGG",
+      "emp": 0.5419,
+      "add": 0.7715,
+      "diff": -0.2296,
+      "n": 3005
+    },
+    {
+      "kmer": "GGAGG",
+      "emp": 0.5404,
+      "add": 0.7377,
+      "diff": -0.1973,
+      "n": 20959
+    },
+    {
+      "kmer": "TGACG",
+      "emp": 0.4582,
+      "add": 0.634,
+      "diff": -0.1757,
+      "n": 1563
+    },
+    {
+      "kmer": "CGACC",
+      "emp": 0.6038,
+      "add": 0.7542,
+      "diff": -0.1504,
+      "n": 1192
+    },
+    {
+      "kmer": "CGAAG",
+      "emp": 0.4565,
+      "add": 0.3108,
+      "diff": 0.1457,
+      "n": 1685
+    },
+    {
+      "kmer": "CCACG",
+      "emp": 0.5743,
+      "add": 0.7192,
+      "diff": -0.1449,
+      "n": 3399
+    },
+    {
+      "kmer": "CGACT",
+      "emp": 0.5606,
+      "add": 0.6926,
+      "diff": -0.132,
+      "n": 1274
+    },
+    {
+      "kmer": "AGACG",
+      "emp": 0.5568,
+      "add": 0.6785,
+      "diff": -0.1217,
+      "n": 2775
+    }
+  ],
+  "debiasing_eval": {
+    "n_loci": 1500,
+    "n_open_bins": 667,
+    "open_bins_r_with_gc_raw_m6a_at": 0.575,
+    "open_bins_r_with_gc_a_map": -0.0365,
+    "open_bins_r_with_gc_llr": -0.0946,
+    "all_bins_r_with_open_raw_m6a_at": 0.5894,
+    "all_bins_r_with_open_a_map": 0.6258,
+    "all_bins_r_with_open_llr": 0.629,
+    "poly_at_n_sites": 336,
+    "poly_at_center_raw_rel": 0.0315,
+    "poly_at_center_amap_rel": 0.2533,
+    "poly_at_flank_raw_rel": 0.362,
+    "poly_at_flank_amap_rel": 0.3925,
+    "poly_at_prof_raw": [
+      0.3632,
+      0.3925,
+      0.3525,
+      0.3454,
+      0.3187,
+      0.3283,
+      0.3039,
+      0.2639,
+      0.2443,
+      0.1556,
+      0.0315,
+      0.1406,
+      0.2557,
+      0.2917,
+      0.3241,
+      0.3767,
+      0.3485,
+      0.3607,
+      0.3715,
+      0.362,
+      0.3619
+    ],
+    "poly_at_prof_amap": [
+      0.3902,
+      0.4004,
+      0.3937,
+      0.3776,
+      0.3612,
+      0.3658,
+      0.3491,
+      0.3195,
+      0.3212,
+      0.2721,
+      0.2533,
+      0.2735,
+      0.3352,
+      0.3642,
+      0.3728,
+      0.3982,
+      0.3888,
+      0.3806,
+      0.3912,
+      0.3839,
+      0.3873
+    ],
+    "high_gc_n_sites": 3920,
+    "high_gc_prof_raw": [
+      0.4238,
+      0.4224,
+      0.4245,
+      0.4237,
+      0.427,
+      0.4263,
+      0.4178,
+      0.4081,
+      0.4152,
+      0.4356,
+      0.5865,
+      0.4328,
+      0.4118,
+      0.4117,
+      0.4182,
+      0.4196,
+      0.4296,
+      0.4324,
+      0.4301,
+      0.4227,
+      0.4259
+    ],
+    "high_gc_prof_amap": [
+      0.4088,
+      0.4039,
+      0.4078,
+      0.4076,
+      0.3993,
+      0.396,
+      0.3913,
+      0.3842,
+      0.3826,
+      0.3761,
+      0.3832,
+      0.3735,
+      0.3768,
+      0.3855,
+      0.3918,
+      0.3933,
+      0.4018,
+      0.4058,
+      0.4082,
+      0.4071,
+      0.4136
+    ]
+  },
+  "fiberseq3d_arms": {
+    "baseline_additive7": {
+      "heldout_m6a_nll": 0.29006,
+      "heldout_m6a_auroc": 0.7411,
+      "learned_kmer_scale": 0.0
+    },
+    "prob_5mer_bg": {
+      "heldout_m6a_nll": 0.28676,
+      "heldout_m6a_auroc": 0.7495,
+      "learned_kmer_scale": 0.943
+    },
+    "prob_7mer_eb_bg": {
+      "heldout_m6a_nll": 0.28626,
+      "heldout_m6a_auroc": 0.7511,
+      "learned_kmer_scale": 0.927
+    }
+  }
+}

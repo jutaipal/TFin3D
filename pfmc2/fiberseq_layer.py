@@ -23,6 +23,7 @@ from torch.nn import functional as F
 
 from admc3 import RC_PERM_8, RC_PERM_16
 from diff_footprint import N_CHANNELS, RC_PERM_10
+from fiberseq_kmer_bg import FiberSeqKmerBackgroundLayer
 from torch_diff_footprint import DiffFootprintCooccupancyLayer
 
 
@@ -236,6 +237,8 @@ class FiberSeqReadoutHead(nn.Module):
         seq_half_window: int = 3,
         use_nucleosome: bool = True,
         enforce_nuc_blocking: bool = True,
+        kmer_bg_logits: torch.Tensor | None = None,
+        learn_kmer_bg_delta: bool = False,
         dtype: torch.dtype = torch.float32,
     ) -> None:
         super().__init__()
@@ -291,6 +294,16 @@ class FiberSeqReadoutHead(nn.Module):
             self.register_parameter("w_tf_open_m5c", None)
             self.register_parameter("raw_signed_patch_m6a", None)
             self.register_parameter("raw_signed_patch_m5c", None)
+
+        if kmer_bg_logits is not None:
+            self.kmer_bg = FiberSeqKmerBackgroundLayer(
+                kmer_bg_logits,
+                learnable_delta=learn_kmer_bg_delta,
+                learnable_scale=True,
+                dtype=dtype,
+            )
+        else:
+            self.kmer_bg = None
 
         if self.use_nucleosome:
             # 3D C=10 steric probe over nucleosome occupancy O_nuc [B, 10, L].
@@ -349,6 +362,9 @@ class FiberSeqReadoutHead(nn.Module):
             - F.conv1d(O_tf, P_tf4, padding=self.probe_hw)
             + F.conv1d(tf_tot, K_pat2, padding=self.patch_hw).repeat_interleave(2, dim=1)
         )
+        if self.kmer_bg is not None:
+            k_off = self.kmer_bg(x_seq)  # [B, 2, L] RC-equivariant [mA, TomA] enzyme offset
+            logits = torch.cat([logits[:, 0:2, :] + k_off, logits[:, 2:4, :]], dim=1)
 
         # Signed per-TF activator (+) / repressor (-) chromatin opening field (strictly RC-equivariant!)
         if self.use_signed_tf_open and p_tf is not None and self.w_tf_open_m6a is not None:
@@ -409,6 +425,8 @@ class FiberSeq3DModel(nn.Module):
         half_window: int = 10,
         n_steps: int = 2,
         nucleosome_footprint_path: str | Path | None = None,
+        kmer_bg_logits: torch.Tensor | None = None,
+        learn_kmer_bg_delta: bool = False,
         seed: int = 0,
         dtype: torch.dtype = torch.float32,
     ) -> None:
@@ -474,6 +492,8 @@ class FiberSeq3DModel(nn.Module):
             use_signed_tf_open=self.use_signed_tf_open,
             use_nucleosome=use_nucleosome,
             enforce_nuc_blocking=enforce_nuc_blocking,
+            kmer_bg_logits=kmer_bg_logits,
+            learn_kmer_bg_delta=learn_kmer_bg_delta,
             dtype=dtype,
         )
 

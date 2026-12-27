@@ -1178,6 +1178,106 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
             self.assertTrue(np.array_equal(np.array(mb.mmap["mod"]), np.array(mc.mmap["mod"])))
             self.assertTrue(np.array_equal(np.array(mb.mmap["nuc_flags"]), np.array(mc.mmap["nuc_flags"])))
 
+    def test_kmer_background_rc_equivariance_kinetic_mle_and_model_integration(self):
+        from fiberseq_kmer_bg import (
+            FiberSeqKmerBackground,
+            FiberSeqKmerBackgroundLayer,
+            kmer5_name,
+            kmer_indices_from_seq_u8,
+        )
+
+        # 1. Exact RC invariance of canonical 3-mer, 5-mer, and 7-mer indexing on NumPy uint8 sequences
+        rng = np.random.default_rng(2026)
+        seq = rng.integers(0, 4, size=(4, 128), dtype=np.uint8)
+        seq_rc = (3 - seq[:, ::-1]).astype(np.uint8)
+        for k in (3, 5, 7):
+            i_f, v_f = kmer_indices_from_seq_u8(seq, k=k)
+            i_r, v_r = kmer_indices_from_seq_u8(seq_rc, k=k)
+            self.assertTrue(np.array_equal(i_f[:, ::-1], i_r))
+            self.assertTrue(np.array_equal(v_f[:, ::-1], v_r))
+
+        # 2. Synthetic single-molecule recovery under strong 5-mer enzyme bias:
+        #    Fit background on 1,600 random molecules where GC-flanked 5-mers are ~60% open and AT-flanked ~1% open
+        n_mol, L = 1600, 128
+        sq_syn = rng.integers(0, 4, size=(n_mol, L), dtype=np.uint8)
+        k5_syn, v5_syn = kmer_indices_from_seq_u8(sq_syn, k=5)
+        # True per-5-mer open probability depending strongly on flank GC (0..4 GC bases -> 0.01 .. 0.65)
+        gc_count = np.array(
+            [sum(ch in ("C", "G") for ch in (kmer5_name(i)[:2] + kmer5_name(i)[3:])) for i in range(256)],
+            dtype=np.float64,
+        )
+        p_true_open = np.array([0.01, 0.06, 0.18, 0.40, 0.65])[gc_count.astype(int)]
+        lam_true = -np.log1p(-p_true_open)
+        nuc_fl = np.zeros((n_mol, L), dtype=np.uint8)
+        nuc_fl[:, :64] = 1  # left half nucleosome (a=0.04), right half open (a=1.0)
+        a_true = np.where(nuc_fl == 1, 0.04, 1.0)
+        p_obs = np.where(v5_syn, 1.0 - np.exp(-lam_true[np.maximum(k5_syn, 0)] * a_true), 0.0)
+        mod_syn = np.where(rng.random((n_mol, L)) < p_obs, 240, 0).astype(np.uint8)
+
+        bg = FiberSeqKmerBackground.fit_from_arrays(sq_syn, mod_syn, nuc_fl, alpha5=5.0, alpha7=20.0, label="syn")
+        self.assertGreater(bg.strand_sym_r, 0.95)
+        self.assertGreater(float(np.corrcoef(bg.p5_open, p_true_open)[0, 1]), 0.97)
+
+        # Save/load round-trip parity
+        with tempfile.TemporaryDirectory() as td:
+            p_npz = bg.save_npz(Path(td) / "bg.npz")
+            bg2 = FiberSeqKmerBackground.load_npz(p_npz)
+            self.assertTrue(np.allclose(bg.p5_open, bg2.p5_open))
+            self.assertTrue(np.allclose(bg.p7_open, bg2.p7_open))
+            self.assertEqual(bg.label, bg2.label)
+
+        # Kinetic MAP accessibility recovers true a=1.0 on OPEN AT-rich bin vs a=0.08 on CLOSED GC-rich bin!
+        # Construct 200 fibers of a locus: bin 2 (bp 32..48) = CLOSED GC-rich (CGAGC repeats, a=0.06),
+        # bin 5 (bp 80..96) = OPEN AT-rich (TAAAT / AAAAT, a=1.0).
+        loc_seq = np.tile(np.array([1, 2, 0, 2, 1], dtype=np.uint8), (200, 26))[:, :128]  # CGAGC...
+        loc_seq[:, 76:100] = np.tile(np.array([0, 3, 0, 0, 3], dtype=np.uint8), 5)[:24]   # AT-rich cold!
+        k5_loc, v5_loc = kmer_indices_from_seq_u8(loc_seq, k=5)
+        a_loc = np.full((200, 128), 0.06, dtype=np.float64)
+        a_loc[:, 76:100] = 1.0  # AT-rich region is physically OPEN!
+        p_loc = np.where(v5_loc, 1.0 - np.exp(-lam_true[np.maximum(k5_loc, 0)] * a_loc), 0.0)
+        y_loc = (rng.random((200, 128)) < p_loc).astype(np.float32)
+
+        inf = bg.infer_accessibility_mle(loc_seq, y_loc, n_bins=8, k=5, aggregate_axis0=True)
+        # Raw m6A/AT is nearly indistinguishable or inverted because CGAGC*0.06 ~ 0.06 while cold AT*1.0 ~ 0.01..0.06,
+        # whereas de-biased kinetic a_map cleanly identifies bin 5 (OPEN) >> bin 2 (CLOSED) AND higher SE on cold AT!
+        self.assertGreater(float(inf["a_map"][5]), 4.0 * float(inf["a_map"][2]))
+        self.assertGreater(float(inf["llr_bin"][5]), float(inf["llr_bin"][2]))
+        self.assertGreater(float(inf["log_a_se"][5]), float(inf["log_a_se"][2]))
+
+        # 3. PyTorch FiberSeqKmerBackgroundLayer & full FiberSeq3DModel exact RC equivariance + gradients
+        x8, mask4 = _random_x8(2, 192, seed=88, dtype=torch.float64)
+        x8_rc = rc_x8_tensor(x8)
+        xs, y4, x5 = split_x8_tensor(x8)
+        xs_rc, _, x5_rc = split_x8_tensor(x8_rc)
+
+        for k_tbl in (bg.centered_logit_table(k=5), bg.centered_logit_table(k=7)):
+            lay = FiberSeqKmerBackgroundLayer(k_tbl, learnable_delta=True, dtype=torch.float64)
+            with torch.no_grad():
+                lay.delta_logits.copy_(torch.linspace(-0.2, 0.2, lay.delta_logits.numel(), dtype=torch.float64))
+                o_f = lay(xs)
+                o_r = lay(xs_rc)
+            self.assertLess(float((o_f[:, [1, 0], :].flip(2) - o_r).abs().max()), 1e-12)
+
+        W_pwm, fps = _load_tfs("FOXK1", "CTCF", "SPI1")
+        m_kbg = FiberSeq3DModel(
+            W_pwm, fps, input_mode="5base", use_dinuc=True, use_signed_tf_open=True,
+            use_nucleosome=True, nucleosome_mode="crystal_3d",
+            kmer_bg_logits=torch.from_numpy(bg.centered_logit_table(k=5)),
+            learn_kmer_bg_delta=True, n_steps=1, seed=11, dtype=torch.float64,
+        )
+        with torch.no_grad():
+            l_f, _ = m_kbg(xs, x_5mc=x5)
+            l_r, _ = m_kbg(xs_rc, x_5mc=x5_rc)
+        self.assertLess(float((rc_mod4_tensor(l_f) - l_r).abs().max()), 1e-12)
+
+        lg, _ = m_kbg(xs, x_5mc=x5)
+        loss, _ = fiberseq_masked_bce_loss(lg, y4, mask4, input_mode="5base")
+        (loss + 1e-3 * m_kbg.head.kmer_bg.delta_l2_penalty()).backward()
+        self.assertIsNotNone(m_kbg.head.kmer_bg.scale.grad)
+        self.assertIsNotNone(m_kbg.head.kmer_bg.delta_logits.grad)
+        self.assertTrue(torch.isfinite(m_kbg.head.kmer_bg.scale.grad))
+        self.assertGreater(float(m_kbg.head.kmer_bg.delta_logits.grad.abs().max()), 1e-8)
+
 
 if __name__ == "__main__":
     unittest.main()
