@@ -126,3 +126,18 @@ Add PFM-relative protein COM cylindrical coordinates with B-DNA extrapolation
 
 9. `2026-12-27T10:32:12Z`
 > OK, add this across the board
+
+### Follow-up prompts (capability-wall surrender & clues rollout)
+
+- **Associated commits:**
+  - `jutaipal/self-abstracting-networks`: `main@f9d0460`, `flagship@dc418f6`, `review@e13e85d`, `formal-fog-theory@a51cb9e`, `feature-injection-neural-pilot@5c0a5cf`, `pilot/approx-multilayer-scaffold-combing@d49f5bb`, `pwm500-v2-feedback-results@315e09c`, `vep-footprint-baselines@f55eef5`, `vep-3d-steric-clutter@c04cd45`, `wormhole-flow-wave-pilot@e59fc7b`
+  - `jutaipal/TFin3D`: `main@3303234`, `flagship@dff11f9`, `admc3-fiberseq@23de26e`, `pfmc2-steric-envelope@547e8f0`, `pfmc2-footprint@ab3641f`
+  - `jutaipal/reasoning_helper`: `main@097c49a`, `review@0d2e260`, `research/feature-injection-overhead@71ecbf7`, `research/power-levers@0a8b6ea`
+  - `jutaipal/composable-science`: `recovered-backup@351ca70`
+  - `jutaipal/solving-biology`: `main@a03c17b`, `review@f40c6b4`
+
+10. `2026-12-27T11:23:36Z`
+> should we somehow also add that the programs should use the repos to indicate where they failed or gave up because the solution was too hard? leaving clues where the solution may lay to stronger models
+
+11. `2026-12-27T11:26:26Z`
+> OK add that throughout
