@@ -1,5 +1,5 @@
 {
-  "elapsed_s": 25419.44,
+  "elapsed_s": 32538.78,
   "torch_version": "2.8.0+cu128",
   "gpu_name": "NVIDIA GeForce RTX 3060",
   "n_tfs": 160,
@@ -4200,6 +4200,3994 @@
           "http_overhead_ratio": 2.53
         }
       }
+    },
+    {
+      "cell": "K562",
+      "split_info": {
+        "total_unique_rev0": 196664,
+        "train_folds_1_8": 157328,
+        "val_fold_9": 19666,
+        "test_fold_10": 19670
+      },
+      "strata_counts": {
+        "total": 19670,
+        "close_le12": 5056,
+        "wide_gt12": 2784,
+        "lt2_hits": 11830
+      },
+      "summary": {
+        "500": {
+          "n_train": 500,
+          "models": {
+            "pwm_additive": {
+              "params": 481,
+              "train_s_mean": 2.32,
+              "overall": {
+                "pearson_mean": 0.4082,
+                "pearson_std": 0.0051,
+                "spearman_mean": 0.3516,
+                "r2_mean": 0.1275,
+                "r2_std": 0.0153,
+                "rmse_mean": 0.4533,
+                "top5_rmse_mean": 1.0068,
+                "cat_gt1_mean": 0.0388,
+                "per_seed_r": [
+                  0.4138,
+                  0.4015,
+                  0.4093
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.4325,
+                "pearson_std": 0.0158,
+                "spearman_mean": 0.3688,
+                "r2_mean": 0.0801,
+                "r2_std": 0.0329,
+                "rmse_mean": 0.4631,
+                "top5_rmse_mean": 1.0297,
+                "cat_gt1_mean": 0.0425,
+                "per_seed_r": [
+                  0.4545,
+                  0.4181,
+                  0.4249
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4208,
+                "pearson_std": 0.0076,
+                "spearman_mean": 0.3712,
+                "r2_mean": 0.088,
+                "r2_std": 0.0453,
+                "rmse_mean": 0.4445,
+                "top5_rmse_mean": 1.0692,
+                "cat_gt1_mean": 0.0381,
+                "per_seed_r": [
+                  0.4306,
+                  0.4196,
+                  0.4122
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.412,
+                "pearson_std": 0.0057,
+                "spearman_mean": 0.3564,
+                "r2_mean": 0.1488,
+                "r2_std": 0.006,
+                "rmse_mean": 0.4511,
+                "top5_rmse_mean": 0.9795,
+                "cat_gt1_mean": 0.0375,
+                "per_seed_r": [
+                  0.4092,
+                  0.4199,
+                  0.4068
+                ]
+              }
+            },
+            "pwm_additive_anchored": {
+              "params": 14081,
+              "train_s_mean": 3.72,
+              "overall": {
+                "pearson_mean": 0.4264,
+                "pearson_std": 0.0117,
+                "spearman_mean": 0.368,
+                "r2_mean": 0.1672,
+                "r2_std": 0.0099,
+                "rmse_mean": 0.4429,
+                "top5_rmse_mean": 0.9669,
+                "cat_gt1_mean": 0.0323,
+                "per_seed_r": [
+                  0.4297,
+                  0.4389,
+                  0.4107
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.4455,
+                "pearson_std": 0.0166,
+                "spearman_mean": 0.3815,
+                "r2_mean": 0.1607,
+                "r2_std": 0.01,
+                "rmse_mean": 0.4424,
+                "top5_rmse_mean": 0.9754,
+                "cat_gt1_mean": 0.0322,
+                "per_seed_r": [
+                  0.4623,
+                  0.4514,
+                  0.4229
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4155,
+                "pearson_std": 0.0092,
+                "spearman_mean": 0.3657,
+                "r2_mean": 0.135,
+                "r2_std": 0.0063,
+                "rmse_mean": 0.433,
+                "top5_rmse_mean": 1.0315,
+                "cat_gt1_mean": 0.0321,
+                "per_seed_r": [
+                  0.4182,
+                  0.4252,
+                  0.4032
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.4282,
+                "pearson_std": 0.0165,
+                "spearman_mean": 0.3681,
+                "r2_mean": 0.1702,
+                "r2_std": 0.0138,
+                "rmse_mean": 0.4454,
+                "top5_rmse_mean": 0.9475,
+                "cat_gt1_mean": 0.0325,
+                "per_seed_r": [
+                  0.4257,
+                  0.4495,
+                  0.4093
+                ]
+              }
+            },
+            "pwm_boltz_shuffled_3d_anchored": {
+              "params": 14891,
+              "train_s_mean": 20.1,
+              "overall": {
+                "pearson_mean": 0.4326,
+                "pearson_std": 0.0038,
+                "spearman_mean": 0.3687,
+                "r2_mean": 0.178,
+                "r2_std": 0.0055,
+                "rmse_mean": 0.44,
+                "top5_rmse_mean": 0.9622,
+                "cat_gt1_mean": 0.0319,
+                "per_seed_r": [
+                  0.4335,
+                  0.4276,
+                  0.4367
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.4472,
+                "pearson_std": 0.0098,
+                "spearman_mean": 0.3835,
+                "r2_mean": 0.1852,
+                "r2_std": 0.0142,
+                "rmse_mean": 0.4359,
+                "top5_rmse_mean": 0.9988,
+                "cat_gt1_mean": 0.0301,
+                "per_seed_r": [
+                  0.4593,
+                  0.4353,
+                  0.4469
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4093,
+                "pearson_std": 0.0078,
+                "spearman_mean": 0.3545,
+                "r2_mean": 0.13,
+                "r2_std": 0.0074,
+                "rmse_mean": 0.4342,
+                "top5_rmse_mean": 1.0474,
+                "cat_gt1_mean": 0.0323,
+                "per_seed_r": [
+                  0.4013,
+                  0.4067,
+                  0.4198
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.4385,
+                "pearson_std": 0.0031,
+                "spearman_mean": 0.3701,
+                "r2_mean": 0.1788,
+                "r2_std": 0.0015,
+                "rmse_mean": 0.4431,
+                "top5_rmse_mean": 0.921,
+                "cat_gt1_mean": 0.0327,
+                "per_seed_r": [
+                  0.4341,
+                  0.4413,
+                  0.44
+                ]
+              }
+            },
+            "pwm_boltz_v03_anchored": {
+              "params": 14891,
+              "train_s_mean": 19.56,
+              "overall": {
+                "pearson_mean": 0.4143,
+                "pearson_std": 0.0153,
+                "spearman_mean": 0.3596,
+                "r2_mean": 0.1466,
+                "r2_std": 0.0083,
+                "rmse_mean": 0.4484,
+                "top5_rmse_mean": 0.972,
+                "cat_gt1_mean": 0.0344,
+                "per_seed_r": [
+                  0.394,
+                  0.418,
+                  0.431
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.4172,
+                "pearson_std": 0.0078,
+                "spearman_mean": 0.3645,
+                "r2_mean": 0.1374,
+                "r2_std": 0.0137,
+                "rmse_mean": 0.4485,
+                "top5_rmse_mean": 1.0212,
+                "cat_gt1_mean": 0.0329,
+                "per_seed_r": [
+                  0.4113,
+                  0.4121,
+                  0.4283
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.3921,
+                "pearson_std": 0.0169,
+                "spearman_mean": 0.349,
+                "r2_mean": 0.083,
+                "r2_std": 0.0297,
+                "rmse_mean": 0.4457,
+                "top5_rmse_mean": 1.0557,
+                "cat_gt1_mean": 0.0347,
+                "per_seed_r": [
+                  0.3751,
+                  0.3859,
+                  0.4152
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.4249,
+                "pearson_std": 0.0208,
+                "spearman_mean": 0.3637,
+                "r2_mean": 0.1572,
+                "r2_std": 0.0079,
+                "rmse_mean": 0.4489,
+                "top5_rmse_mean": 0.9231,
+                "cat_gt1_mean": 0.0349,
+                "per_seed_r": [
+                  0.3955,
+                  0.4381,
+                  0.441
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r4_anchored": {
+              "params": 16179,
+              "train_s_mean": 22.14,
+              "overall": {
+                "pearson_mean": 0.4111,
+                "pearson_std": 0.0157,
+                "spearman_mean": 0.3582,
+                "r2_mean": 0.1555,
+                "r2_std": 0.0042,
+                "rmse_mean": 0.446,
+                "top5_rmse_mean": 0.9885,
+                "cat_gt1_mean": 0.0338,
+                "per_seed_r": [
+                  0.3964,
+                  0.4041,
+                  0.4328
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.4158,
+                "pearson_std": 0.0062,
+                "spearman_mean": 0.3665,
+                "r2_mean": 0.1492,
+                "r2_std": 0.0109,
+                "rmse_mean": 0.4454,
+                "top5_rmse_mean": 1.036,
+                "cat_gt1_mean": 0.0331,
+                "per_seed_r": [
+                  0.4135,
+                  0.4097,
+                  0.4243
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.3966,
+                "pearson_std": 0.015,
+                "spearman_mean": 0.3539,
+                "r2_mean": 0.1109,
+                "r2_std": 0.0121,
+                "rmse_mean": 0.4389,
+                "top5_rmse_mean": 1.0635,
+                "cat_gt1_mean": 0.0323,
+                "per_seed_r": [
+                  0.3792,
+                  0.3948,
+                  0.4158
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.4201,
+                "pearson_std": 0.0192,
+                "spearman_mean": 0.3605,
+                "r2_mean": 0.1611,
+                "r2_std": 0.01,
+                "rmse_mean": 0.4479,
+                "top5_rmse_mean": 0.9428,
+                "cat_gt1_mean": 0.0344,
+                "per_seed_r": [
+                  0.3973,
+                  0.4188,
+                  0.4443
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r8_anchored": {
+              "params": 17467,
+              "train_s_mean": 25.96,
+              "overall": {
+                "pearson_mean": 0.4115,
+                "pearson_std": 0.0117,
+                "spearman_mean": 0.3585,
+                "r2_mean": 0.157,
+                "r2_std": 0.0055,
+                "rmse_mean": 0.4456,
+                "top5_rmse_mean": 0.9912,
+                "cat_gt1_mean": 0.0339,
+                "per_seed_r": [
+                  0.4058,
+                  0.4009,
+                  0.4278
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.4168,
+                "pearson_std": 0.0077,
+                "spearman_mean": 0.3678,
+                "r2_mean": 0.1512,
+                "r2_std": 0.0164,
+                "rmse_mean": 0.4449,
+                "top5_rmse_mean": 1.0408,
+                "cat_gt1_mean": 0.0334,
+                "per_seed_r": [
+                  0.423,
+                  0.406,
+                  0.4214
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.3964,
+                "pearson_std": 0.0102,
+                "spearman_mean": 0.3522,
+                "r2_mean": 0.1132,
+                "r2_std": 0.0197,
+                "rmse_mean": 0.4384,
+                "top5_rmse_mean": 1.0652,
+                "cat_gt1_mean": 0.0338,
+                "per_seed_r": [
+                  0.3885,
+                  0.39,
+                  0.4108
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.4211,
+                "pearson_std": 0.0135,
+                "spearman_mean": 0.3617,
+                "r2_mean": 0.1621,
+                "r2_std": 0.0024,
+                "rmse_mean": 0.4476,
+                "top5_rmse_mean": 0.9442,
+                "cat_gt1_mean": 0.0342,
+                "per_seed_r": [
+                  0.4071,
+                  0.4169,
+                  0.4394
+                ]
+              }
+            },
+            "hybrid_boltz_rescnn": {
+              "params": 77725,
+              "train_s_mean": 37.63,
+              "overall": {
+                "pearson_mean": 0.4201,
+                "pearson_std": 0.013,
+                "spearman_mean": 0.3647,
+                "r2_mean": 0.1469,
+                "r2_std": 0.0086,
+                "rmse_mean": 0.4483,
+                "top5_rmse_mean": 0.9554,
+                "cat_gt1_mean": 0.0333,
+                "per_seed_r": [
+                  0.4044,
+                  0.4196,
+                  0.4362
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.422,
+                "pearson_std": 0.0079,
+                "spearman_mean": 0.369,
+                "r2_mean": 0.1404,
+                "r2_std": 0.0161,
+                "rmse_mean": 0.4477,
+                "top5_rmse_mean": 1.0025,
+                "cat_gt1_mean": 0.0306,
+                "per_seed_r": [
+                  0.4194,
+                  0.4138,
+                  0.4327
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.3947,
+                "pearson_std": 0.0173,
+                "spearman_mean": 0.3512,
+                "r2_mean": 0.081,
+                "r2_std": 0.0295,
+                "rmse_mean": 0.4462,
+                "top5_rmse_mean": 1.0441,
+                "cat_gt1_mean": 0.0345,
+                "per_seed_r": [
+                  0.3789,
+                  0.3864,
+                  0.4188
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.4309,
+                "pearson_std": 0.017,
+                "spearman_mean": 0.3687,
+                "r2_mean": 0.157,
+                "r2_std": 0.0062,
+                "rmse_mean": 0.4489,
+                "top5_rmse_mean": 0.9066,
+                "cat_gt1_mean": 0.0341,
+                "per_seed_r": [
+                  0.4071,
+                  0.4397,
+                  0.4458
+                ]
+              }
+            },
+            "hybrid_boltz_legnet": {
+              "params": 872717,
+              "train_s_mean": 49.81,
+              "overall": {
+                "pearson_mean": 0.4168,
+                "pearson_std": 0.0144,
+                "spearman_mean": 0.3616,
+                "r2_mean": 0.1456,
+                "r2_std": 0.0078,
+                "rmse_mean": 0.4486,
+                "top5_rmse_mean": 0.9495,
+                "cat_gt1_mean": 0.0329,
+                "per_seed_r": [
+                  0.3978,
+                  0.4198,
+                  0.4328
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.4194,
+                "pearson_std": 0.0074,
+                "spearman_mean": 0.3663,
+                "r2_mean": 0.1444,
+                "r2_std": 0.0165,
+                "rmse_mean": 0.4467,
+                "top5_rmse_mean": 0.9973,
+                "cat_gt1_mean": 0.0307,
+                "per_seed_r": [
+                  0.4148,
+                  0.4136,
+                  0.4298
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.3928,
+                "pearson_std": 0.0167,
+                "spearman_mean": 0.3494,
+                "r2_mean": 0.088,
+                "r2_std": 0.031,
+                "rmse_mean": 0.4445,
+                "top5_rmse_mean": 1.0357,
+                "cat_gt1_mean": 0.0338,
+                "per_seed_r": [
+                  0.3765,
+                  0.3862,
+                  0.4158
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.4274,
+                "pearson_std": 0.0198,
+                "spearman_mean": 0.3655,
+                "r2_mean": 0.1517,
+                "r2_std": 0.0089,
+                "rmse_mean": 0.4504,
+                "top5_rmse_mean": 0.9008,
+                "cat_gt1_mean": 0.0337,
+                "per_seed_r": [
+                  0.3994,
+                  0.4399,
+                  0.4428
+                ]
+              }
+            },
+            "denovo_res_cnn": {
+              "params": 62833,
+              "train_s_mean": 7.29,
+              "overall": {
+                "pearson_mean": 0.3524,
+                "pearson_std": 0.0272,
+                "spearman_mean": 0.3058,
+                "r2_mean": 0.1134,
+                "r2_std": 0.0192,
+                "rmse_mean": 0.457,
+                "top5_rmse_mean": 1.0405,
+                "cat_gt1_mean": 0.0399,
+                "per_seed_r": [
+                  0.3158,
+                  0.3606,
+                  0.3809
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.4081,
+                "pearson_std": 0.0368,
+                "spearman_mean": 0.3542,
+                "r2_mean": 0.139,
+                "r2_std": 0.0282,
+                "rmse_mean": 0.4481,
+                "top5_rmse_mean": 1.1071,
+                "cat_gt1_mean": 0.0388,
+                "per_seed_r": [
+                  0.3587,
+                  0.4468,
+                  0.4188
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.354,
+                "pearson_std": 0.036,
+                "spearman_mean": 0.3135,
+                "r2_mean": 0.0948,
+                "r2_std": 0.0275,
+                "rmse_mean": 0.4429,
+                "top5_rmse_mean": 1.1269,
+                "cat_gt1_mean": 0.0366,
+                "per_seed_r": [
+                  0.3177,
+                  0.3413,
+                  0.4031
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.3496,
+                "pearson_std": 0.0261,
+                "spearman_mean": 0.3007,
+                "r2_mean": 0.0997,
+                "r2_std": 0.0184,
+                "rmse_mean": 0.4639,
+                "top5_rmse_mean": 0.9807,
+                "cat_gt1_mean": 0.0411,
+                "per_seed_r": [
+                  0.3168,
+                  0.3513,
+                  0.3806
+                ]
+              }
+            },
+            "human_legnet": {
+              "params": 857825,
+              "train_s_mean": 24.3,
+              "overall": {
+                "pearson_mean": 0.4074,
+                "pearson_std": 0.0383,
+                "spearman_mean": 0.3561,
+                "r2_mean": 0.1509,
+                "r2_std": 0.0438,
+                "rmse_mean": 0.447,
+                "top5_rmse_mean": 0.988,
+                "cat_gt1_mean": 0.0337,
+                "per_seed_r": [
+                  0.4045,
+                  0.362,
+                  0.4558
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.3936,
+                "pearson_std": 0.0389,
+                "spearman_mean": 0.3421,
+                "r2_mean": 0.1381,
+                "r2_std": 0.0371,
+                "rmse_mean": 0.4482,
+                "top5_rmse_mean": 1.0691,
+                "cat_gt1_mean": 0.0343,
+                "per_seed_r": [
+                  0.3996,
+                  0.3433,
+                  0.4379
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.3882,
+                "pearson_std": 0.0272,
+                "spearman_mean": 0.3409,
+                "r2_mean": 0.1314,
+                "r2_std": 0.0265,
+                "rmse_mean": 0.4338,
+                "top5_rmse_mean": 1.0805,
+                "cat_gt1_mean": 0.0288,
+                "per_seed_r": [
+                  0.3828,
+                  0.3579,
+                  0.4238
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.4245,
+                "pearson_std": 0.0368,
+                "spearman_mean": 0.3698,
+                "r2_mean": 0.1538,
+                "r2_std": 0.0509,
+                "rmse_mean": 0.4496,
+                "top5_rmse_mean": 0.9249,
+                "cat_gt1_mean": 0.0347,
+                "per_seed_r": [
+                  0.4223,
+                  0.3806,
+                  0.4706
+                ]
+              }
+            }
+          }
+        },
+        "2000": {
+          "n_train": 2000,
+          "models": {
+            "pwm_additive": {
+              "params": 481,
+              "train_s_mean": 4.82,
+              "overall": {
+                "pearson_mean": 0.4989,
+                "pearson_std": 0.0011,
+                "spearman_mean": 0.4333,
+                "r2_mean": 0.2298,
+                "r2_std": 0.0092,
+                "rmse_mean": 0.4259,
+                "top5_rmse_mean": 0.888,
+                "cat_gt1_mean": 0.03,
+                "per_seed_r": [
+                  0.5005,
+                  0.4983,
+                  0.498
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5107,
+                "pearson_std": 0.0045,
+                "spearman_mean": 0.4484,
+                "r2_mean": 0.2282,
+                "r2_std": 0.0162,
+                "rmse_mean": 0.4242,
+                "top5_rmse_mean": 0.8814,
+                "cat_gt1_mean": 0.0273,
+                "per_seed_r": [
+                  0.5099,
+                  0.5165,
+                  0.5056
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4636,
+                "pearson_std": 0.0125,
+                "spearman_mean": 0.4031,
+                "r2_mean": 0.1612,
+                "r2_std": 0.0258,
+                "rmse_mean": 0.4263,
+                "top5_rmse_mean": 0.9256,
+                "cat_gt1_mean": 0.0318,
+                "per_seed_r": [
+                  0.48,
+                  0.4611,
+                  0.4498
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5005,
+                "pearson_std": 0.0034,
+                "spearman_mean": 0.4251,
+                "r2_mean": 0.239,
+                "r2_std": 0.004,
+                "rmse_mean": 0.4265,
+                "top5_rmse_mean": 0.8825,
+                "cat_gt1_mean": 0.0307,
+                "per_seed_r": [
+                  0.4991,
+                  0.4971,
+                  0.5052
+                ]
+              }
+            },
+            "pwm_additive_anchored": {
+              "params": 14081,
+              "train_s_mean": 7.48,
+              "overall": {
+                "pearson_mean": 0.5097,
+                "pearson_std": 0.0058,
+                "spearman_mean": 0.4433,
+                "r2_mean": 0.2411,
+                "r2_std": 0.0102,
+                "rmse_mean": 0.4228,
+                "top5_rmse_mean": 0.859,
+                "cat_gt1_mean": 0.0274,
+                "per_seed_r": [
+                  0.5176,
+                  0.5079,
+                  0.5037
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5171,
+                "pearson_std": 0.0067,
+                "spearman_mean": 0.455,
+                "r2_mean": 0.2362,
+                "r2_std": 0.015,
+                "rmse_mean": 0.422,
+                "top5_rmse_mean": 0.8505,
+                "cat_gt1_mean": 0.0258,
+                "per_seed_r": [
+                  0.5221,
+                  0.5215,
+                  0.5077
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4711,
+                "pearson_std": 0.0158,
+                "spearman_mean": 0.4075,
+                "r2_mean": 0.1737,
+                "r2_std": 0.0278,
+                "rmse_mean": 0.4231,
+                "top5_rmse_mean": 0.8953,
+                "cat_gt1_mean": 0.0307,
+                "per_seed_r": [
+                  0.491,
+                  0.4701,
+                  0.4523
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5132,
+                "pearson_std": 0.0044,
+                "spearman_mean": 0.4359,
+                "r2_mean": 0.2516,
+                "r2_std": 0.0075,
+                "rmse_mean": 0.423,
+                "top5_rmse_mean": 0.855,
+                "cat_gt1_mean": 0.0273,
+                "per_seed_r": [
+                  0.5189,
+                  0.5083,
+                  0.5124
+                ]
+              }
+            },
+            "pwm_boltz_shuffled_3d_anchored": {
+              "params": 14891,
+              "train_s_mean": 49.1,
+              "overall": {
+                "pearson_mean": 0.5129,
+                "pearson_std": 0.0019,
+                "spearman_mean": 0.4433,
+                "r2_mean": 0.243,
+                "r2_std": 0.0055,
+                "rmse_mean": 0.4223,
+                "top5_rmse_mean": 0.8616,
+                "cat_gt1_mean": 0.0267,
+                "per_seed_r": [
+                  0.5105,
+                  0.513,
+                  0.5151
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5225,
+                "pearson_std": 0.0092,
+                "spearman_mean": 0.4635,
+                "r2_mean": 0.2547,
+                "r2_std": 0.0164,
+                "rmse_mean": 0.4169,
+                "top5_rmse_mean": 0.8784,
+                "cat_gt1_mean": 0.0224,
+                "per_seed_r": [
+                  0.5105,
+                  0.5327,
+                  0.5244
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.463,
+                "pearson_std": 0.0088,
+                "spearman_mean": 0.399,
+                "r2_mean": 0.1622,
+                "r2_std": 0.0194,
+                "rmse_mean": 0.4261,
+                "top5_rmse_mean": 0.9225,
+                "cat_gt1_mean": 0.0304,
+                "per_seed_r": [
+                  0.4507,
+                  0.4708,
+                  0.4675
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5168,
+                "pearson_std": 0.0038,
+                "spearman_mean": 0.4347,
+                "r2_mean": 0.2495,
+                "r2_std": 0.004,
+                "rmse_mean": 0.4236,
+                "top5_rmse_mean": 0.8369,
+                "cat_gt1_mean": 0.0277,
+                "per_seed_r": [
+                  0.5198,
+                  0.5114,
+                  0.5193
+                ]
+              }
+            },
+            "pwm_boltz_v03_anchored": {
+              "params": 14891,
+              "train_s_mean": 52.87,
+              "overall": {
+                "pearson_mean": 0.5205,
+                "pearson_std": 0.0047,
+                "spearman_mean": 0.4485,
+                "r2_mean": 0.2539,
+                "r2_std": 0.0038,
+                "rmse_mean": 0.4192,
+                "top5_rmse_mean": 0.854,
+                "cat_gt1_mean": 0.0265,
+                "per_seed_r": [
+                  0.5272,
+                  0.5166,
+                  0.5178
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5329,
+                "pearson_std": 0.0081,
+                "spearman_mean": 0.4695,
+                "r2_mean": 0.2699,
+                "r2_std": 0.0127,
+                "rmse_mean": 0.4126,
+                "top5_rmse_mean": 0.8742,
+                "cat_gt1_mean": 0.0243,
+                "per_seed_r": [
+                  0.5308,
+                  0.5437,
+                  0.5241
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4713,
+                "pearson_std": 0.0082,
+                "spearman_mean": 0.4046,
+                "r2_mean": 0.1796,
+                "r2_std": 0.0093,
+                "rmse_mean": 0.4217,
+                "top5_rmse_mean": 0.9169,
+                "cat_gt1_mean": 0.0259,
+                "per_seed_r": [
+                  0.4811,
+                  0.4719,
+                  0.461
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.523,
+                "pearson_std": 0.0079,
+                "spearman_mean": 0.4391,
+                "r2_mean": 0.2572,
+                "r2_std": 0.009,
+                "rmse_mean": 0.4214,
+                "top5_rmse_mean": 0.8275,
+                "cat_gt1_mean": 0.0277,
+                "per_seed_r": [
+                  0.5319,
+                  0.5127,
+                  0.5245
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r4_anchored": {
+              "params": 16179,
+              "train_s_mean": 64.13,
+              "overall": {
+                "pearson_mean": 0.5181,
+                "pearson_std": 0.0017,
+                "spearman_mean": 0.4454,
+                "r2_mean": 0.2513,
+                "r2_std": 0.0029,
+                "rmse_mean": 0.4199,
+                "top5_rmse_mean": 0.8743,
+                "cat_gt1_mean": 0.0266,
+                "per_seed_r": [
+                  0.5187,
+                  0.5158,
+                  0.5197
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5309,
+                "pearson_std": 0.0091,
+                "spearman_mean": 0.4648,
+                "r2_mean": 0.267,
+                "r2_std": 0.0134,
+                "rmse_mean": 0.4135,
+                "top5_rmse_mean": 0.8838,
+                "cat_gt1_mean": 0.0228,
+                "per_seed_r": [
+                  0.5193,
+                  0.5416,
+                  0.5318
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4689,
+                "pearson_std": 0.0062,
+                "spearman_mean": 0.4016,
+                "r2_mean": 0.1705,
+                "r2_std": 0.004,
+                "rmse_mean": 0.424,
+                "top5_rmse_mean": 0.9387,
+                "cat_gt1_mean": 0.0283,
+                "per_seed_r": [
+                  0.4718,
+                  0.4747,
+                  0.4603
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5203,
+                "pearson_std": 0.0061,
+                "spearman_mean": 0.4363,
+                "r2_mean": 0.2562,
+                "r2_std": 0.0081,
+                "rmse_mean": 0.4217,
+                "top5_rmse_mean": 0.8521,
+                "cat_gt1_mean": 0.0279,
+                "per_seed_r": [
+                  0.5247,
+                  0.5117,
+                  0.5244
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r8_anchored": {
+              "params": 17467,
+              "train_s_mean": 65.74,
+              "overall": {
+                "pearson_mean": 0.5139,
+                "pearson_std": 0.001,
+                "spearman_mean": 0.44,
+                "r2_mean": 0.2485,
+                "r2_std": 0.0016,
+                "rmse_mean": 0.4207,
+                "top5_rmse_mean": 0.8754,
+                "cat_gt1_mean": 0.0267,
+                "per_seed_r": [
+                  0.5152,
+                  0.5129,
+                  0.5135
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5291,
+                "pearson_std": 0.0095,
+                "spearman_mean": 0.4586,
+                "r2_mean": 0.2656,
+                "r2_std": 0.0146,
+                "rmse_mean": 0.4139,
+                "top5_rmse_mean": 0.8843,
+                "cat_gt1_mean": 0.0236,
+                "per_seed_r": [
+                  0.5173,
+                  0.5405,
+                  0.5295
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4588,
+                "pearson_std": 0.0116,
+                "spearman_mean": 0.3916,
+                "r2_mean": 0.1623,
+                "r2_std": 0.0147,
+                "rmse_mean": 0.4261,
+                "top5_rmse_mean": 0.944,
+                "cat_gt1_mean": 0.028,
+                "per_seed_r": [
+                  0.4539,
+                  0.4749,
+                  0.4477
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5166,
+                "pearson_std": 0.0065,
+                "spearman_mean": 0.4331,
+                "r2_mean": 0.2538,
+                "r2_std": 0.0084,
+                "rmse_mean": 0.4224,
+                "top5_rmse_mean": 0.8515,
+                "cat_gt1_mean": 0.0278,
+                "per_seed_r": [
+                  0.5236,
+                  0.5079,
+                  0.5183
+                ]
+              }
+            },
+            "hybrid_boltz_rescnn": {
+              "params": 77725,
+              "train_s_mean": 95.27,
+              "overall": {
+                "pearson_mean": 0.5356,
+                "pearson_std": 0.0077,
+                "spearman_mean": 0.466,
+                "r2_mean": 0.2606,
+                "r2_std": 0.0061,
+                "rmse_mean": 0.4174,
+                "top5_rmse_mean": 0.8392,
+                "cat_gt1_mean": 0.0246,
+                "per_seed_r": [
+                  0.5374,
+                  0.5439,
+                  0.5254
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5471,
+                "pearson_std": 0.014,
+                "spearman_mean": 0.4832,
+                "r2_mean": 0.2738,
+                "r2_std": 0.0109,
+                "rmse_mean": 0.4116,
+                "top5_rmse_mean": 0.8477,
+                "cat_gt1_mean": 0.0231,
+                "per_seed_r": [
+                  0.5448,
+                  0.5653,
+                  0.5313
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4823,
+                "pearson_std": 0.0116,
+                "spearman_mean": 0.4159,
+                "r2_mean": 0.1724,
+                "r2_std": 0.0105,
+                "rmse_mean": 0.4235,
+                "top5_rmse_mean": 0.9064,
+                "cat_gt1_mean": 0.0254,
+                "per_seed_r": [
+                  0.4827,
+                  0.4963,
+                  0.468
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.539,
+                "pearson_std": 0.0046,
+                "spearman_mean": 0.4596,
+                "r2_mean": 0.268,
+                "r2_std": 0.005,
+                "rmse_mean": 0.4183,
+                "top5_rmse_mean": 0.8177,
+                "cat_gt1_mean": 0.0251,
+                "per_seed_r": [
+                  0.5423,
+                  0.5421,
+                  0.5325
+                ]
+              }
+            },
+            "hybrid_boltz_legnet": {
+              "params": 872717,
+              "train_s_mean": 116.79,
+              "overall": {
+                "pearson_mean": 0.5391,
+                "pearson_std": 0.0161,
+                "spearman_mean": 0.472,
+                "r2_mean": 0.2613,
+                "r2_std": 0.0093,
+                "rmse_mean": 0.4172,
+                "top5_rmse_mean": 0.8334,
+                "cat_gt1_mean": 0.0244,
+                "per_seed_r": [
+                  0.5553,
+                  0.5172,
+                  0.5448
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5486,
+                "pearson_std": 0.0045,
+                "spearman_mean": 0.4857,
+                "r2_mean": 0.2716,
+                "r2_std": 0.0118,
+                "rmse_mean": 0.4121,
+                "top5_rmse_mean": 0.8502,
+                "cat_gt1_mean": 0.0227,
+                "per_seed_r": [
+                  0.555,
+                  0.5454,
+                  0.5455
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.487,
+                "pearson_std": 0.0097,
+                "spearman_mean": 0.4266,
+                "r2_mean": 0.1713,
+                "r2_std": 0.0107,
+                "rmse_mean": 0.4238,
+                "top5_rmse_mean": 0.9056,
+                "cat_gt1_mean": 0.0268,
+                "per_seed_r": [
+                  0.4901,
+                  0.4738,
+                  0.497
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5438,
+                "pearson_std": 0.0229,
+                "spearman_mean": 0.4682,
+                "r2_mean": 0.2704,
+                "r2_std": 0.0211,
+                "rmse_mean": 0.4176,
+                "top5_rmse_mean": 0.804,
+                "cat_gt1_mean": 0.0245,
+                "per_seed_r": [
+                  0.5666,
+                  0.5125,
+                  0.5523
+                ]
+              }
+            },
+            "denovo_res_cnn": {
+              "params": 62833,
+              "train_s_mean": 10.78,
+              "overall": {
+                "pearson_mean": 0.4821,
+                "pearson_std": 0.0156,
+                "spearman_mean": 0.411,
+                "r2_mean": 0.2181,
+                "r2_std": 0.0213,
+                "rmse_mean": 0.4291,
+                "top5_rmse_mean": 0.9139,
+                "cat_gt1_mean": 0.0283,
+                "per_seed_r": [
+                  0.4951,
+                  0.4602,
+                  0.491
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.513,
+                "pearson_std": 0.0225,
+                "spearman_mean": 0.4286,
+                "r2_mean": 0.2436,
+                "r2_std": 0.0192,
+                "rmse_mean": 0.42,
+                "top5_rmse_mean": 0.938,
+                "cat_gt1_mean": 0.0264,
+                "per_seed_r": [
+                  0.5332,
+                  0.4816,
+                  0.5242
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.4446,
+                "pearson_std": 0.0155,
+                "spearman_mean": 0.381,
+                "r2_mean": 0.1679,
+                "r2_std": 0.0067,
+                "rmse_mean": 0.4247,
+                "top5_rmse_mean": 0.986,
+                "cat_gt1_mean": 0.0268,
+                "per_seed_r": [
+                  0.4614,
+                  0.424,
+                  0.4483
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.4799,
+                "pearson_std": 0.0141,
+                "spearman_mean": 0.4122,
+                "r2_mean": 0.212,
+                "r2_std": 0.0257,
+                "rmse_mean": 0.434,
+                "top5_rmse_mean": 0.8776,
+                "cat_gt1_mean": 0.0294,
+                "per_seed_r": [
+                  0.4915,
+                  0.4601,
+                  0.4882
+                ]
+              }
+            },
+            "human_legnet": {
+              "params": 857825,
+              "train_s_mean": 51.37,
+              "overall": {
+                "pearson_mean": 0.5832,
+                "pearson_std": 0.0074,
+                "spearman_mean": 0.5074,
+                "r2_mean": 0.3353,
+                "r2_std": 0.0047,
+                "rmse_mean": 0.3957,
+                "top5_rmse_mean": 0.8258,
+                "cat_gt1_mean": 0.0194,
+                "per_seed_r": [
+                  0.5936,
+                  0.5767,
+                  0.5794
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5827,
+                "pearson_std": 0.0113,
+                "spearman_mean": 0.5042,
+                "r2_mean": 0.3323,
+                "r2_std": 0.0103,
+                "rmse_mean": 0.3946,
+                "top5_rmse_mean": 0.8547,
+                "cat_gt1_mean": 0.0201,
+                "per_seed_r": [
+                  0.5986,
+                  0.5753,
+                  0.5741
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5273,
+                "pearson_std": 0.0065,
+                "spearman_mean": 0.4599,
+                "r2_mean": 0.2551,
+                "r2_std": 0.0126,
+                "rmse_mean": 0.4018,
+                "top5_rmse_mean": 0.9438,
+                "cat_gt1_mean": 0.0199,
+                "per_seed_r": [
+                  0.5278,
+                  0.5192,
+                  0.535
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5942,
+                "pearson_std": 0.0084,
+                "spearman_mean": 0.5153,
+                "r2_mean": 0.3484,
+                "r2_std": 0.0062,
+                "rmse_mean": 0.3947,
+                "top5_rmse_mean": 0.7808,
+                "cat_gt1_mean": 0.019,
+                "per_seed_r": [
+                  0.606,
+                  0.5871,
+                  0.5894
+                ]
+              }
+            }
+          }
+        },
+        "5000": {
+          "n_train": 5000,
+          "models": {
+            "pwm_additive": {
+              "params": 481,
+              "train_s_mean": 11.37,
+              "overall": {
+                "pearson_mean": 0.5322,
+                "pearson_std": 0.0064,
+                "spearman_mean": 0.4681,
+                "r2_mean": 0.2789,
+                "r2_std": 0.0071,
+                "rmse_mean": 0.4121,
+                "top5_rmse_mean": 0.8629,
+                "cat_gt1_mean": 0.0238,
+                "per_seed_r": [
+                  0.5253,
+                  0.5304,
+                  0.5408
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5496,
+                "pearson_std": 0.0099,
+                "spearman_mean": 0.4906,
+                "r2_mean": 0.2948,
+                "r2_std": 0.012,
+                "rmse_mean": 0.4055,
+                "top5_rmse_mean": 0.8609,
+                "cat_gt1_mean": 0.0218,
+                "per_seed_r": [
+                  0.5358,
+                  0.5545,
+                  0.5584
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5018,
+                "pearson_std": 0.0129,
+                "spearman_mean": 0.4366,
+                "r2_mean": 0.2347,
+                "r2_std": 0.0136,
+                "rmse_mean": 0.4072,
+                "top5_rmse_mean": 0.885,
+                "cat_gt1_mean": 0.0244,
+                "per_seed_r": [
+                  0.4838,
+                  0.5081,
+                  0.5136
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5295,
+                "pearson_std": 0.0057,
+                "spearman_mean": 0.4575,
+                "r2_mean": 0.2759,
+                "r2_std": 0.0075,
+                "rmse_mean": 0.4161,
+                "top5_rmse_mean": 0.8595,
+                "cat_gt1_mean": 0.0245,
+                "per_seed_r": [
+                  0.5267,
+                  0.5243,
+                  0.5375
+                ]
+              }
+            },
+            "pwm_additive_anchored": {
+              "params": 14081,
+              "train_s_mean": 17.32,
+              "overall": {
+                "pearson_mean": 0.5572,
+                "pearson_std": 0.0036,
+                "spearman_mean": 0.4918,
+                "r2_mean": 0.3036,
+                "r2_std": 0.0041,
+                "rmse_mean": 0.405,
+                "top5_rmse_mean": 0.8321,
+                "cat_gt1_mean": 0.0222,
+                "per_seed_r": [
+                  0.556,
+                  0.5535,
+                  0.5621
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5715,
+                "pearson_std": 0.003,
+                "spearman_mean": 0.5135,
+                "r2_mean": 0.3165,
+                "r2_std": 0.0064,
+                "rmse_mean": 0.3993,
+                "top5_rmse_mean": 0.8364,
+                "cat_gt1_mean": 0.0206,
+                "per_seed_r": [
+                  0.5672,
+                  0.5739,
+                  0.5734
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5246,
+                "pearson_std": 0.0095,
+                "spearman_mean": 0.4603,
+                "r2_mean": 0.2475,
+                "r2_std": 0.0187,
+                "rmse_mean": 0.4038,
+                "top5_rmse_mean": 0.8686,
+                "cat_gt1_mean": 0.0247,
+                "per_seed_r": [
+                  0.512,
+                  0.5268,
+                  0.5349
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5564,
+                "pearson_std": 0.0055,
+                "spearman_mean": 0.4818,
+                "r2_mean": 0.3048,
+                "r2_std": 0.0054,
+                "rmse_mean": 0.4077,
+                "top5_rmse_mean": 0.8223,
+                "cat_gt1_mean": 0.0222,
+                "per_seed_r": [
+                  0.5591,
+                  0.5487,
+                  0.5614
+                ]
+              }
+            },
+            "pwm_boltz_shuffled_3d_anchored": {
+              "params": 14891,
+              "train_s_mean": 117.8,
+              "overall": {
+                "pearson_mean": 0.5686,
+                "pearson_std": 0.0043,
+                "spearman_mean": 0.4976,
+                "r2_mean": 0.3156,
+                "r2_std": 0.0065,
+                "rmse_mean": 0.4015,
+                "top5_rmse_mean": 0.8178,
+                "cat_gt1_mean": 0.0211,
+                "per_seed_r": [
+                  0.5625,
+                  0.5708,
+                  0.5724
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5774,
+                "pearson_std": 0.0049,
+                "spearman_mean": 0.5119,
+                "r2_mean": 0.3263,
+                "r2_std": 0.0071,
+                "rmse_mean": 0.3964,
+                "top5_rmse_mean": 0.845,
+                "cat_gt1_mean": 0.0198,
+                "per_seed_r": [
+                  0.5715,
+                  0.5835,
+                  0.5771
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5271,
+                "pearson_std": 0.0113,
+                "spearman_mean": 0.4645,
+                "r2_mean": 0.2477,
+                "r2_std": 0.0208,
+                "rmse_mean": 0.4038,
+                "top5_rmse_mean": 0.8821,
+                "cat_gt1_mean": 0.024,
+                "per_seed_r": [
+                  0.5115,
+                  0.5378,
+                  0.5319
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5725,
+                "pearson_std": 0.0037,
+                "spearman_mean": 0.4917,
+                "r2_mean": 0.3202,
+                "r2_std": 0.0056,
+                "rmse_mean": 0.4032,
+                "top5_rmse_mean": 0.7867,
+                "cat_gt1_mean": 0.021,
+                "per_seed_r": [
+                  0.5686,
+                  0.5714,
+                  0.5775
+                ]
+              }
+            },
+            "pwm_boltz_v03_anchored": {
+              "params": 14891,
+              "train_s_mean": 120.28,
+              "overall": {
+                "pearson_mean": 0.5714,
+                "pearson_std": 0.0053,
+                "spearman_mean": 0.4994,
+                "r2_mean": 0.3189,
+                "r2_std": 0.0082,
+                "rmse_mean": 0.4005,
+                "top5_rmse_mean": 0.8187,
+                "cat_gt1_mean": 0.0207,
+                "per_seed_r": [
+                  0.564,
+                  0.5757,
+                  0.5746
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5752,
+                "pearson_std": 0.0089,
+                "spearman_mean": 0.5075,
+                "r2_mean": 0.3232,
+                "r2_std": 0.013,
+                "rmse_mean": 0.3973,
+                "top5_rmse_mean": 0.8443,
+                "cat_gt1_mean": 0.0206,
+                "per_seed_r": [
+                  0.5637,
+                  0.5854,
+                  0.5764
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5356,
+                "pearson_std": 0.0104,
+                "spearman_mean": 0.473,
+                "r2_mean": 0.2582,
+                "r2_std": 0.0213,
+                "rmse_mean": 0.4009,
+                "top5_rmse_mean": 0.8846,
+                "cat_gt1_mean": 0.0213,
+                "per_seed_r": [
+                  0.5209,
+                  0.5439,
+                  0.5421
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5761,
+                "pearson_std": 0.0031,
+                "spearman_mean": 0.4947,
+                "r2_mean": 0.3247,
+                "r2_std": 0.0046,
+                "rmse_mean": 0.4018,
+                "top5_rmse_mean": 0.7865,
+                "cat_gt1_mean": 0.0206,
+                "per_seed_r": [
+                  0.5718,
+                  0.5774,
+                  0.5791
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r4_anchored": {
+              "params": 16179,
+              "train_s_mean": 137.75,
+              "overall": {
+                "pearson_mean": 0.5713,
+                "pearson_std": 0.0044,
+                "spearman_mean": 0.4961,
+                "r2_mean": 0.3198,
+                "r2_std": 0.0065,
+                "rmse_mean": 0.4003,
+                "top5_rmse_mean": 0.8193,
+                "cat_gt1_mean": 0.0202,
+                "per_seed_r": [
+                  0.5664,
+                  0.5703,
+                  0.5771
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5806,
+                "pearson_std": 0.0053,
+                "spearman_mean": 0.5086,
+                "r2_mean": 0.3325,
+                "r2_std": 0.0076,
+                "rmse_mean": 0.3945,
+                "top5_rmse_mean": 0.8402,
+                "cat_gt1_mean": 0.0183,
+                "per_seed_r": [
+                  0.5738,
+                  0.5867,
+                  0.5812
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5346,
+                "pearson_std": 0.0111,
+                "spearman_mean": 0.4684,
+                "r2_mean": 0.2611,
+                "r2_std": 0.0189,
+                "rmse_mean": 0.4001,
+                "top5_rmse_mean": 0.8848,
+                "cat_gt1_mean": 0.0201,
+                "per_seed_r": [
+                  0.5197,
+                  0.5376,
+                  0.5464
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5738,
+                "pearson_std": 0.0046,
+                "spearman_mean": 0.4897,
+                "r2_mean": 0.3217,
+                "r2_std": 0.0064,
+                "rmse_mean": 0.4027,
+                "top5_rmse_mean": 0.7908,
+                "cat_gt1_mean": 0.0211,
+                "per_seed_r": [
+                  0.5715,
+                  0.5697,
+                  0.5803
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r8_anchored": {
+              "params": 17467,
+              "train_s_mean": 146.05,
+              "overall": {
+                "pearson_mean": 0.5686,
+                "pearson_std": 0.006,
+                "spearman_mean": 0.4953,
+                "r2_mean": 0.3157,
+                "r2_std": 0.0079,
+                "rmse_mean": 0.4015,
+                "top5_rmse_mean": 0.822,
+                "cat_gt1_mean": 0.0208,
+                "per_seed_r": [
+                  0.5627,
+                  0.5662,
+                  0.5769
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5774,
+                "pearson_std": 0.0077,
+                "spearman_mean": 0.5067,
+                "r2_mean": 0.3281,
+                "r2_std": 0.009,
+                "rmse_mean": 0.3958,
+                "top5_rmse_mean": 0.8416,
+                "cat_gt1_mean": 0.0194,
+                "per_seed_r": [
+                  0.5741,
+                  0.5701,
+                  0.588
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5262,
+                "pearson_std": 0.0113,
+                "spearman_mean": 0.4616,
+                "r2_mean": 0.2488,
+                "r2_std": 0.0171,
+                "rmse_mean": 0.4035,
+                "top5_rmse_mean": 0.8934,
+                "cat_gt1_mean": 0.0208,
+                "per_seed_r": [
+                  0.5107,
+                  0.5302,
+                  0.5376
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5721,
+                "pearson_std": 0.0048,
+                "spearman_mean": 0.4902,
+                "r2_mean": 0.3194,
+                "r2_std": 0.0063,
+                "rmse_mean": 0.4034,
+                "top5_rmse_mean": 0.7926,
+                "cat_gt1_mean": 0.0214,
+                "per_seed_r": [
+                  0.5674,
+                  0.5703,
+                  0.5787
+                ]
+              }
+            },
+            "hybrid_boltz_rescnn": {
+              "params": 77725,
+              "train_s_mean": 208.6,
+              "overall": {
+                "pearson_mean": 0.6143,
+                "pearson_std": 0.0022,
+                "spearman_mean": 0.5466,
+                "r2_mean": 0.3586,
+                "r2_std": 0.0062,
+                "rmse_mean": 0.3887,
+                "top5_rmse_mean": 0.7627,
+                "cat_gt1_mean": 0.0176,
+                "per_seed_r": [
+                  0.6167,
+                  0.6113,
+                  0.6148
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6115,
+                "pearson_std": 0.0026,
+                "spearman_mean": 0.5412,
+                "r2_mean": 0.3523,
+                "r2_std": 0.0067,
+                "rmse_mean": 0.3886,
+                "top5_rmse_mean": 0.7922,
+                "cat_gt1_mean": 0.0195,
+                "per_seed_r": [
+                  0.6139,
+                  0.6079,
+                  0.6126
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5696,
+                "pearson_std": 0.0072,
+                "spearman_mean": 0.5148,
+                "r2_mean": 0.2798,
+                "r2_std": 0.0292,
+                "rmse_mean": 0.395,
+                "top5_rmse_mean": 0.854,
+                "cat_gt1_mean": 0.0194,
+                "per_seed_r": [
+                  0.5639,
+                  0.5652,
+                  0.5798
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6238,
+                "pearson_std": 0.0035,
+                "spearman_mean": 0.5497,
+                "r2_mean": 0.373,
+                "r2_std": 0.0033,
+                "rmse_mean": 0.3872,
+                "top5_rmse_mean": 0.7214,
+                "cat_gt1_mean": 0.0164,
+                "per_seed_r": [
+                  0.6287,
+                  0.6209,
+                  0.6218
+                ]
+              }
+            },
+            "hybrid_boltz_legnet": {
+              "params": 872717,
+              "train_s_mean": 285.82,
+              "overall": {
+                "pearson_mean": 0.6125,
+                "pearson_std": 0.0097,
+                "spearman_mean": 0.5463,
+                "r2_mean": 0.3516,
+                "r2_std": 0.0165,
+                "rmse_mean": 0.3908,
+                "top5_rmse_mean": 0.7682,
+                "cat_gt1_mean": 0.0176,
+                "per_seed_r": [
+                  0.6021,
+                  0.6099,
+                  0.6254
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.602,
+                "pearson_std": 0.007,
+                "spearman_mean": 0.5342,
+                "r2_mean": 0.3331,
+                "r2_std": 0.0125,
+                "rmse_mean": 0.3944,
+                "top5_rmse_mean": 0.805,
+                "cat_gt1_mean": 0.0209,
+                "per_seed_r": [
+                  0.5947,
+                  0.5997,
+                  0.6115
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5613,
+                "pearson_std": 0.0203,
+                "spearman_mean": 0.5022,
+                "r2_mean": 0.2562,
+                "r2_std": 0.0394,
+                "rmse_mean": 0.4014,
+                "top5_rmse_mean": 0.8523,
+                "cat_gt1_mean": 0.0201,
+                "per_seed_r": [
+                  0.5349,
+                  0.5647,
+                  0.5842
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6262,
+                "pearson_std": 0.0088,
+                "spearman_mean": 0.5557,
+                "r2_mean": 0.3745,
+                "r2_std": 0.0143,
+                "rmse_mean": 0.3867,
+                "top5_rmse_mean": 0.7255,
+                "cat_gt1_mean": 0.0155,
+                "per_seed_r": [
+                  0.6183,
+                  0.6218,
+                  0.6385
+                ]
+              }
+            },
+            "denovo_res_cnn": {
+              "params": 62833,
+              "train_s_mean": 21.19,
+              "overall": {
+                "pearson_mean": 0.5855,
+                "pearson_std": 0.0089,
+                "spearman_mean": 0.5157,
+                "r2_mean": 0.328,
+                "r2_std": 0.0129,
+                "rmse_mean": 0.3979,
+                "top5_rmse_mean": 0.8413,
+                "cat_gt1_mean": 0.0197,
+                "per_seed_r": [
+                  0.5889,
+                  0.5733,
+                  0.5943
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6003,
+                "pearson_std": 0.018,
+                "spearman_mean": 0.5211,
+                "r2_mean": 0.3432,
+                "r2_std": 0.0303,
+                "rmse_mean": 0.3913,
+                "top5_rmse_mean": 0.862,
+                "cat_gt1_mean": 0.0196,
+                "per_seed_r": [
+                  0.6185,
+                  0.5757,
+                  0.6066
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5395,
+                "pearson_std": 0.0106,
+                "spearman_mean": 0.4757,
+                "r2_mean": 0.2715,
+                "r2_std": 0.0134,
+                "rmse_mean": 0.3973,
+                "top5_rmse_mean": 0.9035,
+                "cat_gt1_mean": 0.0199,
+                "per_seed_r": [
+                  0.5261,
+                  0.5406,
+                  0.5519
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5887,
+                "pearson_std": 0.0077,
+                "spearman_mean": 0.5198,
+                "r2_mean": 0.3283,
+                "r2_std": 0.0127,
+                "rmse_mean": 0.4007,
+                "top5_rmse_mean": 0.8123,
+                "cat_gt1_mean": 0.0196,
+                "per_seed_r": [
+                  0.5888,
+                  0.5792,
+                  0.5981
+                ]
+              }
+            },
+            "human_legnet": {
+              "params": 857825,
+              "train_s_mean": 84.7,
+              "overall": {
+                "pearson_mean": 0.6387,
+                "pearson_std": 0.0273,
+                "spearman_mean": 0.5662,
+                "r2_mean": 0.3917,
+                "r2_std": 0.0275,
+                "rmse_mean": 0.3784,
+                "top5_rmse_mean": 0.7428,
+                "cat_gt1_mean": 0.0165,
+                "per_seed_r": [
+                  0.6665,
+                  0.6016,
+                  0.6481
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6324,
+                "pearson_std": 0.0322,
+                "spearman_mean": 0.5641,
+                "r2_mean": 0.3871,
+                "r2_std": 0.0414,
+                "rmse_mean": 0.3779,
+                "top5_rmse_mean": 0.7978,
+                "cat_gt1_mean": 0.0169,
+                "per_seed_r": [
+                  0.6611,
+                  0.5874,
+                  0.6486
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.6017,
+                "pearson_std": 0.024,
+                "spearman_mean": 0.5461,
+                "r2_mean": 0.3499,
+                "r2_std": 0.0407,
+                "rmse_mean": 0.3752,
+                "top5_rmse_mean": 0.8406,
+                "cat_gt1_mean": 0.0168,
+                "per_seed_r": [
+                  0.6157,
+                  0.5679,
+                  0.6215
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6504,
+                "pearson_std": 0.0269,
+                "spearman_mean": 0.5685,
+                "r2_mean": 0.3977,
+                "r2_std": 0.0206,
+                "rmse_mean": 0.3795,
+                "top5_rmse_mean": 0.6903,
+                "cat_gt1_mean": 0.0162,
+                "per_seed_r": [
+                  0.6792,
+                  0.6144,
+                  0.6577
+                ]
+              }
+            }
+          }
+        },
+        "20000": {
+          "n_train": 20000,
+          "models": {
+            "pwm_additive": {
+              "params": 481,
+              "train_s_mean": 25.18,
+              "overall": {
+                "pearson_mean": 0.5527,
+                "pearson_std": 0.0034,
+                "spearman_mean": 0.4838,
+                "r2_mean": 0.3013,
+                "r2_std": 0.0055,
+                "rmse_mean": 0.4057,
+                "top5_rmse_mean": 0.8782,
+                "cat_gt1_mean": 0.0235,
+                "per_seed_r": [
+                  0.5539,
+                  0.5481,
+                  0.5561
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5712,
+                "pearson_std": 0.0039,
+                "spearman_mean": 0.5053,
+                "r2_mean": 0.3204,
+                "r2_std": 0.0081,
+                "rmse_mean": 0.3981,
+                "top5_rmse_mean": 0.8741,
+                "cat_gt1_mean": 0.0203,
+                "per_seed_r": [
+                  0.5718,
+                  0.5661,
+                  0.5757
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5166,
+                "pearson_std": 0.0024,
+                "spearman_mean": 0.4418,
+                "r2_mean": 0.2449,
+                "r2_std": 0.0152,
+                "rmse_mean": 0.4045,
+                "top5_rmse_mean": 0.9004,
+                "cat_gt1_mean": 0.0247,
+                "per_seed_r": [
+                  0.5168,
+                  0.5135,
+                  0.5194
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5502,
+                "pearson_std": 0.0036,
+                "spearman_mean": 0.4739,
+                "r2_mean": 0.2999,
+                "r2_std": 0.0041,
+                "rmse_mean": 0.4091,
+                "top5_rmse_mean": 0.877,
+                "cat_gt1_mean": 0.0246,
+                "per_seed_r": [
+                  0.5529,
+                  0.5451,
+                  0.5526
+                ]
+              }
+            },
+            "pwm_additive_anchored": {
+              "params": 14081,
+              "train_s_mean": 42.5,
+              "overall": {
+                "pearson_mean": 0.6368,
+                "pearson_std": 0.0025,
+                "spearman_mean": 0.5677,
+                "r2_mean": 0.4046,
+                "r2_std": 0.0032,
+                "rmse_mean": 0.3745,
+                "top5_rmse_mean": 0.7752,
+                "cat_gt1_mean": 0.0145,
+                "per_seed_r": [
+                  0.6339,
+                  0.6364,
+                  0.64
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6405,
+                "pearson_std": 0.0023,
+                "spearman_mean": 0.5763,
+                "r2_mean": 0.4068,
+                "r2_std": 0.0033,
+                "rmse_mean": 0.372,
+                "top5_rmse_mean": 0.7883,
+                "cat_gt1_mean": 0.0141,
+                "per_seed_r": [
+                  0.6374,
+                  0.6413,
+                  0.6429
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5893,
+                "pearson_std": 0.0052,
+                "spearman_mean": 0.5212,
+                "r2_mean": 0.3307,
+                "r2_std": 0.0097,
+                "rmse_mean": 0.3808,
+                "top5_rmse_mean": 0.8331,
+                "cat_gt1_mean": 0.0163,
+                "per_seed_r": [
+                  0.5821,
+                  0.5917,
+                  0.594
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6441,
+                "pearson_std": 0.0019,
+                "spearman_mean": 0.5652,
+                "r2_mean": 0.4147,
+                "r2_std": 0.0024,
+                "rmse_mean": 0.3741,
+                "top5_rmse_mean": 0.7548,
+                "cat_gt1_mean": 0.0142,
+                "per_seed_r": [
+                  0.643,
+                  0.6425,
+                  0.6468
+                ]
+              }
+            },
+            "pwm_boltz_shuffled_3d_anchored": {
+              "params": 14891,
+              "train_s_mean": 295.73,
+              "overall": {
+                "pearson_mean": 0.6451,
+                "pearson_std": 0.0012,
+                "spearman_mean": 0.578,
+                "r2_mean": 0.4149,
+                "r2_std": 0.0013,
+                "rmse_mean": 0.3713,
+                "top5_rmse_mean": 0.7628,
+                "cat_gt1_mean": 0.0145,
+                "per_seed_r": [
+                  0.6446,
+                  0.6439,
+                  0.6468
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6454,
+                "pearson_std": 0.0027,
+                "spearman_mean": 0.5798,
+                "r2_mean": 0.4146,
+                "r2_std": 0.0041,
+                "rmse_mean": 0.3695,
+                "top5_rmse_mean": 0.7869,
+                "cat_gt1_mean": 0.0146,
+                "per_seed_r": [
+                  0.645,
+                  0.6489,
+                  0.6423
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5899,
+                "pearson_std": 0.0078,
+                "spearman_mean": 0.5298,
+                "r2_mean": 0.3312,
+                "r2_std": 0.0126,
+                "rmse_mean": 0.3807,
+                "top5_rmse_mean": 0.8512,
+                "cat_gt1_mean": 0.0182,
+                "per_seed_r": [
+                  0.5805,
+                  0.5895,
+                  0.5997
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6549,
+                "pearson_std": 0.0024,
+                "spearman_mean": 0.5795,
+                "r2_mean": 0.4282,
+                "r2_std": 0.003,
+                "rmse_mean": 0.3697,
+                "top5_rmse_mean": 0.7282,
+                "cat_gt1_mean": 0.0137,
+                "per_seed_r": [
+                  0.6569,
+                  0.6516,
+                  0.6562
+                ]
+              }
+            },
+            "pwm_boltz_v03_anchored": {
+              "params": 14891,
+              "train_s_mean": 300.32,
+              "overall": {
+                "pearson_mean": 0.6475,
+                "pearson_std": 0.0011,
+                "spearman_mean": 0.5793,
+                "r2_mean": 0.4178,
+                "r2_std": 0.0018,
+                "rmse_mean": 0.3703,
+                "top5_rmse_mean": 0.7566,
+                "cat_gt1_mean": 0.0144,
+                "per_seed_r": [
+                  0.6491,
+                  0.6467,
+                  0.6467
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6454,
+                "pearson_std": 0.0053,
+                "spearman_mean": 0.5763,
+                "r2_mean": 0.4142,
+                "r2_std": 0.0074,
+                "rmse_mean": 0.3696,
+                "top5_rmse_mean": 0.7818,
+                "cat_gt1_mean": 0.015,
+                "per_seed_r": [
+                  0.6467,
+                  0.6512,
+                  0.6384
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5927,
+                "pearson_std": 0.0041,
+                "spearman_mean": 0.5365,
+                "r2_mean": 0.3336,
+                "r2_std": 0.008,
+                "rmse_mean": 0.38,
+                "top5_rmse_mean": 0.8478,
+                "cat_gt1_mean": 0.0168,
+                "per_seed_r": [
+                  0.5904,
+                  0.5893,
+                  0.5984
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6585,
+                "pearson_std": 0.0024,
+                "spearman_mean": 0.5817,
+                "r2_mean": 0.4327,
+                "r2_std": 0.0033,
+                "rmse_mean": 0.3683,
+                "top5_rmse_mean": 0.7197,
+                "cat_gt1_mean": 0.0136,
+                "per_seed_r": [
+                  0.6615,
+                  0.6557,
+                  0.6582
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r4_anchored": {
+              "params": 16179,
+              "train_s_mean": 353.34,
+              "overall": {
+                "pearson_mean": 0.6428,
+                "pearson_std": 0.0037,
+                "spearman_mean": 0.5747,
+                "r2_mean": 0.4087,
+                "r2_std": 0.0055,
+                "rmse_mean": 0.3732,
+                "top5_rmse_mean": 0.747,
+                "cat_gt1_mean": 0.0141,
+                "per_seed_r": [
+                  0.6453,
+                  0.6376,
+                  0.6456
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6372,
+                "pearson_std": 0.0044,
+                "spearman_mean": 0.5652,
+                "r2_mean": 0.3991,
+                "r2_std": 0.0065,
+                "rmse_mean": 0.3743,
+                "top5_rmse_mean": 0.7835,
+                "cat_gt1_mean": 0.0153,
+                "per_seed_r": [
+                  0.6422,
+                  0.6315,
+                  0.638
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5908,
+                "pearson_std": 0.0037,
+                "spearman_mean": 0.5279,
+                "r2_mean": 0.3294,
+                "r2_std": 0.007,
+                "rmse_mean": 0.3812,
+                "top5_rmse_mean": 0.817,
+                "cat_gt1_mean": 0.0172,
+                "per_seed_r": [
+                  0.5885,
+                  0.5878,
+                  0.596
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6539,
+                "pearson_std": 0.0041,
+                "spearman_mean": 0.5797,
+                "r2_mean": 0.425,
+                "r2_std": 0.0058,
+                "rmse_mean": 0.3708,
+                "top5_rmse_mean": 0.7114,
+                "cat_gt1_mean": 0.0129,
+                "per_seed_r": [
+                  0.6569,
+                  0.6482,
+                  0.6567
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r8_anchored": {
+              "params": 17467,
+              "train_s_mean": 363.12,
+              "overall": {
+                "pearson_mean": 0.64,
+                "pearson_std": 0.0025,
+                "spearman_mean": 0.5716,
+                "r2_mean": 0.4023,
+                "r2_std": 0.003,
+                "rmse_mean": 0.3752,
+                "top5_rmse_mean": 0.7376,
+                "cat_gt1_mean": 0.0144,
+                "per_seed_r": [
+                  0.6365,
+                  0.6415,
+                  0.6419
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6337,
+                "pearson_std": 0.0001,
+                "spearman_mean": 0.563,
+                "r2_mean": 0.391,
+                "r2_std": 0.0004,
+                "rmse_mean": 0.3769,
+                "top5_rmse_mean": 0.7644,
+                "cat_gt1_mean": 0.0155,
+                "per_seed_r": [
+                  0.6337,
+                  0.6335,
+                  0.6338
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.591,
+                "pearson_std": 0.0125,
+                "spearman_mean": 0.5254,
+                "r2_mean": 0.3262,
+                "r2_std": 0.015,
+                "rmse_mean": 0.3821,
+                "top5_rmse_mean": 0.8188,
+                "cat_gt1_mean": 0.0182,
+                "per_seed_r": [
+                  0.5734,
+                  0.6014,
+                  0.5982
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6509,
+                "pearson_std": 0.0011,
+                "spearman_mean": 0.5761,
+                "r2_mean": 0.4186,
+                "r2_std": 0.0016,
+                "rmse_mean": 0.3728,
+                "top5_rmse_mean": 0.7015,
+                "cat_gt1_mean": 0.0131,
+                "per_seed_r": [
+                  0.6494,
+                  0.6511,
+                  0.6521
+                ]
+              }
+            },
+            "hybrid_boltz_rescnn": {
+              "params": 77725,
+              "train_s_mean": 533.77,
+              "overall": {
+                "pearson_mean": 0.6757,
+                "pearson_std": 0.0046,
+                "spearman_mean": 0.6153,
+                "r2_mean": 0.4527,
+                "r2_std": 0.0059,
+                "rmse_mean": 0.359,
+                "top5_rmse_mean": 0.7217,
+                "cat_gt1_mean": 0.012,
+                "per_seed_r": [
+                  0.6814,
+                  0.6702,
+                  0.6755
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6638,
+                "pearson_std": 0.0039,
+                "spearman_mean": 0.6005,
+                "r2_mean": 0.4338,
+                "r2_std": 0.0061,
+                "rmse_mean": 0.3634,
+                "top5_rmse_mean": 0.7591,
+                "cat_gt1_mean": 0.0136,
+                "per_seed_r": [
+                  0.6689,
+                  0.6632,
+                  0.6594
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.621,
+                "pearson_std": 0.0057,
+                "spearman_mean": 0.5721,
+                "r2_mean": 0.3687,
+                "r2_std": 0.0083,
+                "rmse_mean": 0.3699,
+                "top5_rmse_mean": 0.8141,
+                "cat_gt1_mean": 0.0134,
+                "per_seed_r": [
+                  0.6208,
+                  0.6142,
+                  0.6281
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6906,
+                "pearson_std": 0.006,
+                "spearman_mean": 0.6242,
+                "r2_mean": 0.4742,
+                "r2_std": 0.0072,
+                "rmse_mean": 0.3546,
+                "top5_rmse_mean": 0.6788,
+                "cat_gt1_mean": 0.0109,
+                "per_seed_r": [
+                  0.6982,
+                  0.6835,
+                  0.69
+                ]
+              }
+            },
+            "hybrid_boltz_legnet": {
+              "params": 872717,
+              "train_s_mean": 706.64,
+              "overall": {
+                "pearson_mean": 0.669,
+                "pearson_std": 0.0048,
+                "spearman_mean": 0.6035,
+                "r2_mean": 0.4259,
+                "r2_std": 0.0117,
+                "rmse_mean": 0.3677,
+                "top5_rmse_mean": 0.7282,
+                "cat_gt1_mean": 0.0146,
+                "per_seed_r": [
+                  0.6628,
+                  0.6744,
+                  0.6698
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6447,
+                "pearson_std": 0.0072,
+                "spearman_mean": 0.5712,
+                "r2_mean": 0.3894,
+                "r2_std": 0.0201,
+                "rmse_mean": 0.3773,
+                "top5_rmse_mean": 0.7712,
+                "cat_gt1_mean": 0.0171,
+                "per_seed_r": [
+                  0.6347,
+                  0.6516,
+                  0.6477
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.6175,
+                "pearson_std": 0.0066,
+                "spearman_mean": 0.5524,
+                "r2_mean": 0.3386,
+                "r2_std": 0.0125,
+                "rmse_mean": 0.3786,
+                "top5_rmse_mean": 0.802,
+                "cat_gt1_mean": 0.0158,
+                "per_seed_r": [
+                  0.6188,
+                  0.6249,
+                  0.6088
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6877,
+                "pearson_std": 0.0039,
+                "spearman_mean": 0.6216,
+                "r2_mean": 0.4553,
+                "r2_std": 0.0083,
+                "rmse_mean": 0.3609,
+                "top5_rmse_mean": 0.6882,
+                "cat_gt1_mean": 0.0132,
+                "per_seed_r": [
+                  0.6826,
+                  0.692,
+                  0.6885
+                ]
+              }
+            },
+            "denovo_res_cnn": {
+              "params": 62833,
+              "train_s_mean": 79.96,
+              "overall": {
+                "pearson_mean": 0.6711,
+                "pearson_std": 0.0074,
+                "spearman_mean": 0.6019,
+                "r2_mean": 0.4427,
+                "r2_std": 0.011,
+                "rmse_mean": 0.3623,
+                "top5_rmse_mean": 0.7066,
+                "cat_gt1_mean": 0.0124,
+                "per_seed_r": [
+                  0.6774,
+                  0.6607,
+                  0.6751
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6659,
+                "pearson_std": 0.0032,
+                "spearman_mean": 0.5911,
+                "r2_mean": 0.4333,
+                "r2_std": 0.0059,
+                "rmse_mean": 0.3635,
+                "top5_rmse_mean": 0.7393,
+                "cat_gt1_mean": 0.0132,
+                "per_seed_r": [
+                  0.6691,
+                  0.6616,
+                  0.667
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.6272,
+                "pearson_std": 0.0084,
+                "spearman_mean": 0.5531,
+                "r2_mean": 0.3808,
+                "r2_std": 0.0086,
+                "rmse_mean": 0.3663,
+                "top5_rmse_mean": 0.762,
+                "cat_gt1_mean": 0.0134,
+                "per_seed_r": [
+                  0.6256,
+                  0.6179,
+                  0.6382
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.6806,
+                "pearson_std": 0.0101,
+                "spearman_mean": 0.6112,
+                "r2_mean": 0.4555,
+                "r2_std": 0.0139,
+                "rmse_mean": 0.3608,
+                "top5_rmse_mean": 0.6778,
+                "cat_gt1_mean": 0.0118,
+                "per_seed_r": [
+                  0.6903,
+                  0.6667,
+                  0.6847
+                ]
+              }
+            },
+            "human_legnet": {
+              "params": 857825,
+              "train_s_mean": 288.36,
+              "overall": {
+                "pearson_mean": 0.7124,
+                "pearson_std": 0.0055,
+                "spearman_mean": 0.6373,
+                "r2_mean": 0.4985,
+                "r2_std": 0.0093,
+                "rmse_mean": 0.3437,
+                "top5_rmse_mean": 0.6453,
+                "cat_gt1_mean": 0.0119,
+                "per_seed_r": [
+                  0.7048,
+                  0.7177,
+                  0.7146
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.6931,
+                "pearson_std": 0.0033,
+                "spearman_mean": 0.6247,
+                "r2_mean": 0.4633,
+                "r2_std": 0.0077,
+                "rmse_mean": 0.3538,
+                "top5_rmse_mean": 0.6982,
+                "cat_gt1_mean": 0.0148,
+                "per_seed_r": [
+                  0.6956,
+                  0.6884,
+                  0.6953
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.6708,
+                "pearson_std": 0.0102,
+                "spearman_mean": 0.5998,
+                "r2_mean": 0.4259,
+                "r2_std": 0.0224,
+                "rmse_mean": 0.3527,
+                "top5_rmse_mean": 0.6991,
+                "cat_gt1_mean": 0.0127,
+                "per_seed_r": [
+                  0.6616,
+                  0.6657,
+                  0.6851
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7279,
+                "pearson_std": 0.0078,
+                "spearman_mean": 0.646,
+                "r2_mean": 0.5247,
+                "r2_std": 0.0112,
+                "rmse_mean": 0.3371,
+                "top5_rmse_mean": 0.6066,
+                "cat_gt1_mean": 0.0105,
+                "per_seed_r": [
+                  0.719,
+                  0.7381,
+                  0.7267
+                ]
+              }
+            }
+          }
+        },
+        "full": {
+          "n_train": 157328,
+          "models": {
+            "pwm_additive": {
+              "params": 481,
+              "train_s_mean": 66.97,
+              "overall": {
+                "pearson_mean": 0.561,
+                "pearson_std": 0.0008,
+                "spearman_mean": 0.4908,
+                "r2_mean": 0.3129,
+                "r2_std": 0.0008,
+                "rmse_mean": 0.4023,
+                "top5_rmse_mean": 0.8647,
+                "cat_gt1_mean": 0.0223,
+                "per_seed_r": [
+                  0.5602,
+                  0.5621,
+                  0.5607
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.5844,
+                "pearson_std": 0.0028,
+                "spearman_mean": 0.5188,
+                "r2_mean": 0.3388,
+                "r2_std": 0.0039,
+                "rmse_mean": 0.3927,
+                "top5_rmse_mean": 0.8527,
+                "cat_gt1_mean": 0.0191,
+                "per_seed_r": [
+                  0.5856,
+                  0.5806,
+                  0.5871
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.5264,
+                "pearson_std": 0.0008,
+                "spearman_mean": 0.4519,
+                "r2_mean": 0.263,
+                "r2_std": 0.0061,
+                "rmse_mean": 0.3997,
+                "top5_rmse_mean": 0.9029,
+                "cat_gt1_mean": 0.0242,
+                "per_seed_r": [
+                  0.5266,
+                  0.5253,
+                  0.5272
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.5565,
+                "pearson_std": 0.0022,
+                "spearman_mean": 0.479,
+                "r2_mean": 0.3074,
+                "r2_std": 0.0002,
+                "rmse_mean": 0.4069,
+                "top5_rmse_mean": 0.8633,
+                "cat_gt1_mean": 0.0231,
+                "per_seed_r": [
+                  0.5549,
+                  0.5596,
+                  0.555
+                ]
+              }
+            },
+            "pwm_additive_anchored": {
+              "params": 14081,
+              "train_s_mean": 135.14,
+              "overall": {
+                "pearson_mean": 0.7312,
+                "pearson_std": 0.001,
+                "spearman_mean": 0.6745,
+                "r2_mean": 0.5344,
+                "r2_std": 0.0015,
+                "rmse_mean": 0.3312,
+                "top5_rmse_mean": 0.6671,
+                "cat_gt1_mean": 0.0086,
+                "per_seed_r": [
+                  0.7317,
+                  0.732,
+                  0.7298
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.7161,
+                "pearson_std": 0.0005,
+                "spearman_mean": 0.659,
+                "r2_mean": 0.5114,
+                "r2_std": 0.0003,
+                "rmse_mean": 0.3376,
+                "top5_rmse_mean": 0.7082,
+                "cat_gt1_mean": 0.0108,
+                "per_seed_r": [
+                  0.7168,
+                  0.7157,
+                  0.7157
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.7012,
+                "pearson_std": 0.0023,
+                "spearman_mean": 0.6469,
+                "r2_mean": 0.4848,
+                "r2_std": 0.0057,
+                "rmse_mean": 0.3341,
+                "top5_rmse_mean": 0.7095,
+                "cat_gt1_mean": 0.0091,
+                "per_seed_r": [
+                  0.7032,
+                  0.7024,
+                  0.698
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7424,
+                "pearson_std": 0.001,
+                "spearman_mean": 0.6795,
+                "r2_mean": 0.5508,
+                "r2_std": 0.0016,
+                "rmse_mean": 0.3277,
+                "top5_rmse_mean": 0.6374,
+                "cat_gt1_mean": 0.0075,
+                "per_seed_r": [
+                  0.7424,
+                  0.7436,
+                  0.7411
+                ]
+              }
+            },
+            "pwm_boltz_shuffled_3d_anchored": {
+              "params": 14891,
+              "train_s_mean": 937.18,
+              "overall": {
+                "pearson_mean": 0.7343,
+                "pearson_std": 0.0005,
+                "spearman_mean": 0.6766,
+                "r2_mean": 0.5388,
+                "r2_std": 0.0008,
+                "rmse_mean": 0.3296,
+                "top5_rmse_mean": 0.6583,
+                "cat_gt1_mean": 0.0081,
+                "per_seed_r": [
+                  0.7349,
+                  0.7345,
+                  0.7336
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.7114,
+                "pearson_std": 0.0027,
+                "spearman_mean": 0.6518,
+                "r2_mean": 0.5048,
+                "r2_std": 0.0037,
+                "rmse_mean": 0.3398,
+                "top5_rmse_mean": 0.7195,
+                "cat_gt1_mean": 0.0107,
+                "per_seed_r": [
+                  0.715,
+                  0.7107,
+                  0.7086
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.6973,
+                "pearson_std": 0.0031,
+                "spearman_mean": 0.643,
+                "r2_mean": 0.4808,
+                "r2_std": 0.0033,
+                "rmse_mean": 0.3354,
+                "top5_rmse_mean": 0.7139,
+                "cat_gt1_mean": 0.0081,
+                "per_seed_r": [
+                  0.6933,
+                  0.6975,
+                  0.701
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7498,
+                "pearson_std": 0.0006,
+                "spearman_mean": 0.6865,
+                "r2_mean": 0.5618,
+                "r2_std": 0.0006,
+                "rmse_mean": 0.3237,
+                "top5_rmse_mean": 0.6125,
+                "cat_gt1_mean": 0.007,
+                "per_seed_r": [
+                  0.7501,
+                  0.7504,
+                  0.749
+                ]
+              }
+            },
+            "pwm_boltz_v03_anchored": {
+              "params": 14891,
+              "train_s_mean": 800.79,
+              "overall": {
+                "pearson_mean": 0.7372,
+                "pearson_std": 0.0009,
+                "spearman_mean": 0.6796,
+                "r2_mean": 0.5431,
+                "r2_std": 0.0011,
+                "rmse_mean": 0.3281,
+                "top5_rmse_mean": 0.652,
+                "cat_gt1_mean": 0.008,
+                "per_seed_r": [
+                  0.7367,
+                  0.7384,
+                  0.7365
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.7135,
+                "pearson_std": 0.0009,
+                "spearman_mean": 0.6526,
+                "r2_mean": 0.5079,
+                "r2_std": 0.001,
+                "rmse_mean": 0.3388,
+                "top5_rmse_mean": 0.7117,
+                "cat_gt1_mean": 0.0103,
+                "per_seed_r": [
+                  0.7139,
+                  0.7144,
+                  0.7123
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.7019,
+                "pearson_std": 0.0025,
+                "spearman_mean": 0.6501,
+                "r2_mean": 0.4871,
+                "r2_std": 0.0053,
+                "rmse_mean": 0.3334,
+                "top5_rmse_mean": 0.7099,
+                "cat_gt1_mean": 0.0074,
+                "per_seed_r": [
+                  0.6997,
+                  0.7055,
+                  0.7006
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7526,
+                "pearson_std": 0.0005,
+                "spearman_mean": 0.6896,
+                "r2_mean": 0.5661,
+                "r2_std": 0.0004,
+                "rmse_mean": 0.3221,
+                "top5_rmse_mean": 0.607,
+                "cat_gt1_mean": 0.0072,
+                "per_seed_r": [
+                  0.7522,
+                  0.7534,
+                  0.7523
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r4_anchored": {
+              "params": 16179,
+              "train_s_mean": 970.59,
+              "overall": {
+                "pearson_mean": 0.7364,
+                "pearson_std": 0.0007,
+                "spearman_mean": 0.6778,
+                "r2_mean": 0.5418,
+                "r2_std": 0.0011,
+                "rmse_mean": 0.3285,
+                "top5_rmse_mean": 0.6455,
+                "cat_gt1_mean": 0.0077,
+                "per_seed_r": [
+                  0.737,
+                  0.7355,
+                  0.7368
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.7133,
+                "pearson_std": 0.0035,
+                "spearman_mean": 0.649,
+                "r2_mean": 0.5076,
+                "r2_std": 0.0051,
+                "rmse_mean": 0.3389,
+                "top5_rmse_mean": 0.702,
+                "cat_gt1_mean": 0.0102,
+                "per_seed_r": [
+                  0.7182,
+                  0.7114,
+                  0.7103
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.7003,
+                "pearson_std": 0.0034,
+                "spearman_mean": 0.6434,
+                "r2_mean": 0.4831,
+                "r2_std": 0.0039,
+                "rmse_mean": 0.3347,
+                "top5_rmse_mean": 0.7024,
+                "cat_gt1_mean": 0.0084,
+                "per_seed_r": [
+                  0.7026,
+                  0.6955,
+                  0.7027
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7519,
+                "pearson_std": 0.0012,
+                "spearman_mean": 0.6901,
+                "r2_mean": 0.5649,
+                "r2_std": 0.0018,
+                "rmse_mean": 0.3225,
+                "top5_rmse_mean": 0.6029,
+                "cat_gt1_mean": 0.0065,
+                "per_seed_r": [
+                  0.7503,
+                  0.7523,
+                  0.7532
+                ]
+              }
+            },
+            "pwm_boltz_v03_paircoop_r8_anchored": {
+              "params": 17467,
+              "train_s_mean": 984.42,
+              "overall": {
+                "pearson_mean": 0.7352,
+                "pearson_std": 0.001,
+                "spearman_mean": 0.6757,
+                "r2_mean": 0.5397,
+                "r2_std": 0.0017,
+                "rmse_mean": 0.3293,
+                "top5_rmse_mean": 0.6442,
+                "cat_gt1_mean": 0.0075,
+                "per_seed_r": [
+                  0.7362,
+                  0.7339,
+                  0.7356
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.7148,
+                "pearson_std": 0.0022,
+                "spearman_mean": 0.6519,
+                "r2_mean": 0.5095,
+                "r2_std": 0.0036,
+                "rmse_mean": 0.3382,
+                "top5_rmse_mean": 0.7004,
+                "cat_gt1_mean": 0.0102,
+                "per_seed_r": [
+                  0.7137,
+                  0.7128,
+                  0.7178
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.6981,
+                "pearson_std": 0.0036,
+                "spearman_mean": 0.6405,
+                "r2_mean": 0.4803,
+                "r2_std": 0.0065,
+                "rmse_mean": 0.3356,
+                "top5_rmse_mean": 0.7056,
+                "cat_gt1_mean": 0.0084,
+                "per_seed_r": [
+                  0.6981,
+                  0.7024,
+                  0.6937
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7497,
+                "pearson_std": 0.0018,
+                "spearman_mean": 0.6857,
+                "r2_mean": 0.5614,
+                "r2_std": 0.0033,
+                "rmse_mean": 0.3238,
+                "top5_rmse_mean": 0.6011,
+                "cat_gt1_mean": 0.0062,
+                "per_seed_r": [
+                  0.7518,
+                  0.7475,
+                  0.7499
+                ]
+              }
+            },
+            "hybrid_boltz_rescnn": {
+              "params": 77725,
+              "train_s_mean": 1428.09,
+              "overall": {
+                "pearson_mean": 0.7481,
+                "pearson_std": 0.0018,
+                "spearman_mean": 0.6942,
+                "r2_mean": 0.5586,
+                "r2_std": 0.0024,
+                "rmse_mean": 0.3224,
+                "top5_rmse_mean": 0.6312,
+                "cat_gt1_mean": 0.007,
+                "per_seed_r": [
+                  0.7461,
+                  0.7505,
+                  0.7477
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.7243,
+                "pearson_std": 0.0011,
+                "spearman_mean": 0.6676,
+                "r2_mean": 0.5226,
+                "r2_std": 0.0012,
+                "rmse_mean": 0.3337,
+                "top5_rmse_mean": 0.6939,
+                "cat_gt1_mean": 0.0092,
+                "per_seed_r": [
+                  0.7232,
+                  0.7259,
+                  0.7239
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.7165,
+                "pearson_std": 0.0042,
+                "spearman_mean": 0.6655,
+                "r2_mean": 0.5103,
+                "r2_std": 0.0061,
+                "rmse_mean": 0.3258,
+                "top5_rmse_mean": 0.6818,
+                "cat_gt1_mean": 0.0055,
+                "per_seed_r": [
+                  0.7123,
+                  0.7223,
+                  0.715
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7627,
+                "pearson_std": 0.0015,
+                "spearman_mean": 0.7047,
+                "r2_mean": 0.5804,
+                "r2_std": 0.0023,
+                "rmse_mean": 0.3167,
+                "top5_rmse_mean": 0.5867,
+                "cat_gt1_mean": 0.0065,
+                "per_seed_r": [
+                  0.761,
+                  0.7647,
+                  0.7624
+                ]
+              }
+            },
+            "hybrid_boltz_legnet": {
+              "params": 872717,
+              "train_s_mean": 1905.59,
+              "overall": {
+                "pearson_mean": 0.7504,
+                "pearson_std": 0.003,
+                "spearman_mean": 0.6971,
+                "r2_mean": 0.549,
+                "r2_std": 0.0103,
+                "rmse_mean": 0.3259,
+                "top5_rmse_mean": 0.6175,
+                "cat_gt1_mean": 0.0066,
+                "per_seed_r": [
+                  0.7546,
+                  0.7487,
+                  0.7478
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.7272,
+                "pearson_std": 0.0032,
+                "spearman_mean": 0.6712,
+                "r2_mean": 0.5065,
+                "r2_std": 0.016,
+                "rmse_mean": 0.3392,
+                "top5_rmse_mean": 0.6711,
+                "cat_gt1_mean": 0.0087,
+                "per_seed_r": [
+                  0.7317,
+                  0.7244,
+                  0.7256
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.7166,
+                "pearson_std": 0.0021,
+                "spearman_mean": 0.663,
+                "r2_mean": 0.4981,
+                "r2_std": 0.0077,
+                "rmse_mean": 0.3298,
+                "top5_rmse_mean": 0.6591,
+                "cat_gt1_mean": 0.006,
+                "per_seed_r": [
+                  0.7193,
+                  0.7143,
+                  0.7162
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7652,
+                "pearson_std": 0.0034,
+                "spearman_mean": 0.709,
+                "r2_mean": 0.574,
+                "r2_std": 0.0102,
+                "rmse_mean": 0.3191,
+                "top5_rmse_mean": 0.581,
+                "cat_gt1_mean": 0.0058,
+                "per_seed_r": [
+                  0.7698,
+                  0.764,
+                  0.7618
+                ]
+              }
+            },
+            "denovo_res_cnn": {
+              "params": 62833,
+              "train_s_mean": 235.8,
+              "overall": {
+                "pearson_mean": 0.7482,
+                "pearson_std": 0.0071,
+                "spearman_mean": 0.6852,
+                "r2_mean": 0.5576,
+                "r2_std": 0.0102,
+                "rmse_mean": 0.3228,
+                "top5_rmse_mean": 0.6185,
+                "cat_gt1_mean": 0.0079,
+                "per_seed_r": [
+                  0.7381,
+                  0.7524,
+                  0.754
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.7324,
+                "pearson_std": 0.0089,
+                "spearman_mean": 0.6681,
+                "r2_mean": 0.5328,
+                "r2_std": 0.0147,
+                "rmse_mean": 0.3301,
+                "top5_rmse_mean": 0.6627,
+                "cat_gt1_mean": 0.0092,
+                "per_seed_r": [
+                  0.7221,
+                  0.7439,
+                  0.7312
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.7126,
+                "pearson_std": 0.013,
+                "spearman_mean": 0.649,
+                "r2_mean": 0.5034,
+                "r2_std": 0.0154,
+                "rmse_mean": 0.328,
+                "top5_rmse_mean": 0.6845,
+                "cat_gt1_mean": 0.0093,
+                "per_seed_r": [
+                  0.7002,
+                  0.707,
+                  0.7306
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7605,
+                "pearson_std": 0.0069,
+                "spearman_mean": 0.6953,
+                "r2_mean": 0.5761,
+                "r2_std": 0.0104,
+                "rmse_mean": 0.3183,
+                "top5_rmse_mean": 0.5817,
+                "cat_gt1_mean": 0.007,
+                "per_seed_r": [
+                  0.7509,
+                  0.7639,
+                  0.7666
+                ]
+              }
+            },
+            "human_legnet": {
+              "params": 857825,
+              "train_s_mean": 963.58,
+              "overall": {
+                "pearson_mean": 0.7717,
+                "pearson_std": 0.006,
+                "spearman_mean": 0.7096,
+                "r2_mean": 0.5866,
+                "r2_std": 0.0063,
+                "rmse_mean": 0.3121,
+                "top5_rmse_mean": 0.5534,
+                "cat_gt1_mean": 0.0072,
+                "per_seed_r": [
+                  0.7754,
+                  0.7632,
+                  0.7765
+                ]
+              },
+              "close_le12": {
+                "pearson_mean": 0.7536,
+                "pearson_std": 0.0081,
+                "spearman_mean": 0.6912,
+                "r2_mean": 0.5529,
+                "r2_std": 0.0108,
+                "rmse_mean": 0.3229,
+                "top5_rmse_mean": 0.6096,
+                "cat_gt1_mean": 0.0075,
+                "per_seed_r": [
+                  0.7593,
+                  0.7422,
+                  0.7594
+                ]
+              },
+              "wide_gt12": {
+                "pearson_mean": 0.7385,
+                "pearson_std": 0.0096,
+                "spearman_mean": 0.6778,
+                "r2_mean": 0.5287,
+                "r2_std": 0.0112,
+                "rmse_mean": 0.3196,
+                "top5_rmse_mean": 0.605,
+                "cat_gt1_mean": 0.0079,
+                "per_seed_r": [
+                  0.7404,
+                  0.7259,
+                  0.7491
+                ]
+              },
+              "lt2_hits": {
+                "pearson_mean": 0.7862,
+                "pearson_std": 0.0049,
+                "spearman_mean": 0.7224,
+                "r2_mean": 0.6097,
+                "r2_std": 0.0056,
+                "rmse_mean": 0.3055,
+                "top5_rmse_mean": 0.5127,
+                "cat_gt1_mean": 0.007,
+                "per_seed_r": [
+                  0.7884,
+                  0.7794,
+                  0.7907
+                ]
+              }
+            }
+          }
+        }
+      },
+      "learned_physics": [
+        {
+          "cell": "K562",
+          "n_train": 157328,
+          "seed": 11,
+          "lam_maj": 0.887,
+          "lam_min": 0.122,
+          "lam_bb": 0.219,
+          "lam_body": 0.655,
+          "w_opp_boost": -1.478,
+          "w_syn_opp": -0.033,
+          "w_bb_boost": 0.244,
+          "w_syn_bb": 0.07,
+          "top_tf_weights": [
+            [
+              "ALX4",
+              2.043
+            ],
+            [
+              "DUXA",
+              1.858
+            ],
+            [
+              "ZSCAN23",
+              1.378
+            ],
+            [
+              "EN1",
+              1.167
+            ],
+            [
+              "GATA3",
+              1.127
+            ],
+            [
+              "ETV3",
+              1.123
+            ],
+            [
+              "ETV6",
+              1.012
+            ],
+            [
+              "ERG",
+              0.976
+            ],
+            [
+              "HESX1",
+              -0.969
+            ],
+            [
+              "LHX2",
+              -0.952
+            ]
+          ]
+        },
+        {
+          "cell": "K562",
+          "n_train": 157328,
+          "seed": 22,
+          "lam_maj": 1.005,
+          "lam_min": 0.08,
+          "lam_bb": 0.212,
+          "lam_body": 0.647,
+          "w_opp_boost": -1.458,
+          "w_syn_opp": -0.037,
+          "w_bb_boost": 0.257,
+          "w_syn_bb": 0.026,
+          "top_tf_weights": [
+            [
+              "DUXA",
+              1.866
+            ],
+            [
+              "ZSCAN9",
+              1.762
+            ],
+            [
+              "ALX4",
+              1.596
+            ],
+            [
+              "ZSCAN23",
+              1.332
+            ],
+            [
+              "EN1",
+              1.203
+            ],
+            [
+              "ETV3",
+              1.199
+            ],
+            [
+              "ZSCAN16",
+              -1.059
+            ],
+            [
+              "HESX1",
+              -1.04
+            ],
+            [
+              "GATA3",
+              1.008
+            ],
+            [
+              "POU1F1",
+              0.926
+            ]
+          ]
+        },
+        {
+          "cell": "K562",
+          "n_train": 157328,
+          "seed": 33,
+          "lam_maj": 0.907,
+          "lam_min": 0.195,
+          "lam_bb": 0.293,
+          "lam_body": 0.827,
+          "w_opp_boost": -1.161,
+          "w_syn_opp": -0.008,
+          "w_bb_boost": 0.231,
+          "w_syn_bb": 0.096,
+          "top_tf_weights": [
+            [
+              "DUXA",
+              1.348
+            ],
+            [
+              "ZSCAN9",
+              1.336
+            ],
+            [
+              "ZSCAN23",
+              1.249
+            ],
+            [
+              "EN1",
+              0.99
+            ],
+            [
+              "HESX1",
+              -0.927
+            ],
+            [
+              "E2F7",
+              0.912
+            ],
+            [
+              "GATA3",
+              0.861
+            ],
+            [
+              "ATF2",
+              0.837
+            ],
+            [
+              "ELK1",
+              0.807
+            ],
+            [
+              "ZNF435",
+              -0.762
+            ]
+          ]
+        }
+      ],
+      "pair_coop_top": [
+        {
+          "rank_4": {
+            "seed": 11,
+            "M_bb": {
+              "top_pos": [
+                [
+                  "ALX4+BCL6B",
+                  58.7189
+                ],
+                [
+                  "ALX4+DLX2",
+                  54.116
+                ],
+                [
+                  "ALX4+KLF17",
+                  45.3695
+                ],
+                [
+                  "ALX4+ESR1",
+                  37.3743
+                ],
+                [
+                  "BCL6B+DUXA",
+                  36.4079
+                ]
+              ],
+              "top_neg": [
+                [
+                  "ALX4+ALX4",
+                  -108.6669
+                ],
+                [
+                  "ALX4+DUXA",
+                  -46.2865
+                ],
+                [
+                  "ALX4+MAFF",
+                  -34.2465
+                ],
+                [
+                  "ALX4+MSX1",
+                  -32.5354
+                ],
+                [
+                  "ALX4+POU3F4",
+                  -31.4584
+                ]
+              ]
+            },
+            "M_opp": {
+              "top_pos": [
+                [
+                  "ATF2+EN1",
+                  113.0883
+                ],
+                [
+                  "DUXA+POU3F4",
+                  106.4868
+                ],
+                [
+                  "ATF2+ZNF143",
+                  101.1441
+                ],
+                [
+                  "ATF2+SPI1",
+                  93.7257
+                ],
+                [
+                  "ATF2+CEBPB",
+                  90.4967
+                ]
+              ],
+              "top_neg": [
+                [
+                  "ATF2+ATF2",
+                  -155.0041
+                ],
+                [
+                  "EN1+EN1",
+                  -139.559
+                ],
+                [
+                  "ARNT+POU3F4",
+                  -98.6801
+                ],
+                [
+                  "EN1+ETS2",
+                  -85.8297
+                ],
+                [
+                  "ZNF143+ZNF143",
+                  -85.58
+                ]
+              ]
+            }
+          },
+          "rank_8": {
+            "seed": 11,
+            "M_bb": {
+              "top_pos": [
+                [
+                  "DLX2+DUXA",
+                  54.1436
+                ],
+                [
+                  "DUXA+NR2C2",
+                  45.1216
+                ],
+                [
+                  "CEBPB+DUXA",
+                  44.6849
+                ],
+                [
+                  "DUXA+POU2F3",
+                  40.9175
+                ],
+                [
+                  "ALX4+DLX2",
+                  39.6805
+                ]
+              ],
+              "top_neg": [
+                [
+                  "ALX4+ALX4",
+                  -53.3537
+                ],
+                [
+                  "ALX4+DUXA",
+                  -47.9451
+                ],
+                [
+                  "DUXA+ETV4",
+                  -40.2936
+                ],
+                [
+                  "ZNF684+ZNF684",
+                  -39.8952
+                ],
+                [
+                  "DUXA+VENTX",
+                  -34.5726
+                ]
+              ]
+            },
+            "M_opp": {
+              "top_pos": [
+                [
+                  "ATF2+CEBPB",
+                  118.4411
+                ],
+                [
+                  "EN1+HOXA13",
+                  102.0455
+                ],
+                [
+                  "EN1+PAX4",
+                  100.9719
+                ],
+                [
+                  "ATF2+SPI1",
+                  90.1009
+                ],
+                [
+                  "ALX4+HOXA13",
+                  88.3474
+                ]
+              ],
+              "top_neg": [
+                [
+                  "ATF2+ATF2",
+                  -172.8315
+                ],
+                [
+                  "ARNT+ARNT",
+                  -117.7203
+                ],
+                [
+                  "ARNT+ATF2",
+                  -97.8575
+                ],
+                [
+                  "ARNT+HOXA13",
+                  -90.918
+                ],
+                [
+                  "CEBPB+EN1",
+                  -85.3642
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "rank_4": {
+            "seed": 22,
+            "M_bb": {
+              "top_pos": [
+                [
+                  "DLX2+DUXA",
+                  41.4309
+                ],
+                [
+                  "BCL6B+DUXA",
+                  40.6527
+                ],
+                [
+                  "DUXA+ZNF684",
+                  30.1256
+                ],
+                [
+                  "GRHL1+GRHL1",
+                  27.9475
+                ],
+                [
+                  "DUXA+GLI2",
+                  27.7876
+                ]
+              ],
+              "top_neg": [
+                [
+                  "DUXA+E2F7",
+                  -26.7904
+                ],
+                [
+                  "DUXA+EGR1",
+                  -25.9711
+                ],
+                [
+                  "TBX2+VDR",
+                  -25.7405
+                ],
+                [
+                  "ALX4+ALX4",
+                  -25.2623
+                ],
+                [
+                  "ZNF684+ZNF684",
+                  -23.642
+                ]
+              ]
+            },
+            "M_opp": {
+              "top_pos": [
+                [
+                  "DUXA+POU3F4",
+                  111.0819
+                ],
+                [
+                  "ALX4+ALX4",
+                  108.8782
+                ],
+                [
+                  "SPI1+SPI1",
+                  92.3385
+                ],
+                [
+                  "HOXA13+ZSCAN5A",
+                  89.6184
+                ],
+                [
+                  "ALX4+EN1",
+                  86.1331
+                ]
+              ],
+              "top_neg": [
+                [
+                  "ALX4+SPI1",
+                  -99.1815
+                ],
+                [
+                  "ALX4+SRF",
+                  -88.4055
+                ],
+                [
+                  "EN1+SPI1",
+                  -75.1318
+                ],
+                [
+                  "SPI1+ZSCAN5A",
+                  -64.811
+                ],
+                [
+                  "GATA3+SPI1",
+                  -64.0322
+                ]
+              ]
+            }
+          },
+          "rank_8": {
+            "seed": 22,
+            "M_bb": {
+              "top_pos": [
+                [
+                  "DUXA+EN1",
+                  35.0457
+                ],
+                [
+                  "CEBPB+DUXA",
+                  33.8168
+                ],
+                [
+                  "DLX2+DUXA",
+                  30.4061
+                ],
+                [
+                  "DUXA+ZNF684",
+                  29.7566
+                ],
+                [
+                  "EOMES+VDR",
+                  25.2816
+                ]
+              ],
+              "top_neg": [
+                [
+                  "BCL6B+EN1",
+                  -30.8228
+                ],
+                [
+                  "DUXA+POU2F3",
+                  -27.2012
+                ],
+                [
+                  "ESR1+ZNF444",
+                  -26.2073
+                ],
+                [
+                  "DUXA+GLI2",
+                  -26.0273
+                ],
+                [
+                  "DMRTC2+DUXA",
+                  -25.0372
+                ]
+              ]
+            },
+            "M_opp": {
+              "top_pos": [
+                [
+                  "ARNT+ARNT",
+                  146.1525
+                ],
+                [
+                  "ATF2+CEBPB",
+                  127.4407
+                ],
+                [
+                  "ALX4+ALX4",
+                  123.0947
+                ],
+                [
+                  "ATF2+ZNF143",
+                  119.2424
+                ],
+                [
+                  "ALX4+VENTX",
+                  98.8415
+                ]
+              ],
+              "top_neg": [
+                [
+                  "ARNT+ZNF143",
+                  -120.3532
+                ],
+                [
+                  "EN1+SPI1",
+                  -97.6282
+                ],
+                [
+                  "ARNT+SPI1",
+                  -81.0602
+                ],
+                [
+                  "ARNT+ZNF282",
+                  -78.0734
+                ],
+                [
+                  "ALX4+SPI1",
+                  -76.081
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "rank_4": {
+            "seed": 33,
+            "M_bb": {
+              "top_pos": [
+                [
+                  "DLX2+DUXA",
+                  53.3385
+                ],
+                [
+                  "DUXA+ESR1",
+                  49.2725
+                ],
+                [
+                  "DUXA+NR2C2",
+                  44.7063
+                ],
+                [
+                  "DUXA+SRF",
+                  40.0412
+                ],
+                [
+                  "CEBPB+DUXA",
+                  39.0221
+                ]
+              ],
+              "top_neg": [
+                [
+                  "ALX4+DUXA",
+                  -56.7614
+                ],
+                [
+                  "ALX4+ALX4",
+                  -50.0272
+                ],
+                [
+                  "DUXA+VENTX",
+                  -42.5695
+                ],
+                [
+                  "DUXA+SPI1",
+                  -41.7932
+                ],
+                [
+                  "DUXA+E2F7",
+                  -41.1914
+                ]
+              ]
+            },
+            "M_opp": {
+              "top_pos": [
+                [
+                  "ATF2+CEBPB",
+                  138.7444
+                ],
+                [
+                  "ALX4+ALX4",
+                  129.6214
+                ],
+                [
+                  "ARNT+ARNT",
+                  109.0705
+                ],
+                [
+                  "ATF2+ETS2",
+                  100.0698
+                ],
+                [
+                  "SPI1+SPI1",
+                  99.447
+                ]
+              ],
+              "top_neg": [
+                [
+                  "ALX4+SRF",
+                  -113.4779
+                ],
+                [
+                  "ATF2+ATF2",
+                  -107.9937
+                ],
+                [
+                  "SPI1+VENTX",
+                  -96.4571
+                ],
+                [
+                  "SPDEF+SRF",
+                  -93.4933
+                ],
+                [
+                  "ARNT+SPI1",
+                  -89.1604
+                ]
+              ]
+            }
+          },
+          "rank_8": {
+            "seed": 33,
+            "M_bb": {
+              "top_pos": [
+                [
+                  "DUXA+POU3F4",
+                  34.4672
+                ],
+                [
+                  "DLX2+DUXA",
+                  25.114
+                ],
+                [
+                  "CRX+POU3F4",
+                  22.884
+                ],
+                [
+                  "POU3F4+ZNF684",
+                  22.4486
+                ],
+                [
+                  "DLX2+ZNF684",
+                  21.9973
+                ]
+              ],
+              "top_neg": [
+                [
+                  "DUXA+VENTX",
+                  -24.0055
+                ],
+                [
+                  "GLI2+SREBF1",
+                  -19.2883
+                ],
+                [
+                  "DUXA+ZBTB20",
+                  -18.8055
+                ],
+                [
+                  "BCL6B+DUXA",
+                  -18.5669
+                ],
+                [
+                  "DUXA+ONECUT1",
+                  -17.4418
+                ]
+              ]
+            },
+            "M_opp": {
+              "top_pos": [
+                [
+                  "ATF2+EN1",
+                  69.3594
+                ],
+                [
+                  "ATF2+ZSCAN5A",
+                  61.8625
+                ],
+                [
+                  "SPI1+SPI1",
+                  60.9322
+                ],
+                [
+                  "ALX4+EN1",
+                  56.5834
+                ],
+                [
+                  "ATF2+CEBPB",
+                  54.9818
+                ]
+              ],
+              "top_neg": [
+                [
+                  "ATF2+ATF2",
+                  -99.2188
+                ],
+                [
+                  "DUXA+SRF",
+                  -63.7369
+                ],
+                [
+                  "ALX4+SPI1",
+                  -61.4666
+                ],
+                [
+                  "EN1+EN1",
+                  -60.4368
+                ],
+                [
+                  "ARNT+SPI1",
+                  -53.9856
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "game_checks": {}
     }
   ],
   "game_checks": {

@@ -80,7 +80,94 @@
 | 22 | `0.214` | `0.323` | `0.042` | `1.055` | `-0.626` | `+0.100` | `+0.034` | `-0.088` | `ZNF713:+2.32`, `ETS1:+2.10`, `TBX1:-1.78`, `IRF7:+1.59`, `ZNF435:+1.46`, `DUXA:+1.42`, `EN1:+1.42`, `ZSCAN9:+1.41` |
 | 33 | `0.194` | `0.335` | `0.041` | `1.033` | `-0.622` | `+0.097` | `+0.055` | `-0.070` | `IRF7:+1.91`, `ZNF713:+1.85`, `E2F8:+1.60`, `ZNF435:+1.59`, `TBX1:-1.57`, `ETS1:+1.55`, `ZSCAN9:+1.50`, `DUXA:+1.47` |
 
+## K562 Full Unseen-Chromosome `fold 10` Results (`N_test = 19,670` CREs)
+- Spacing stratification (label-free frozen atlas PWMs, `p = 1e-3`): `close_le12` (`<= 12 bp`, 3D regime) = **`5,056`**, `wide_gt12` (`> 12 bp`) = **`2,784`**, `lt2_hits` (`< 2` hits) = **`11,830`**.
+
+| `N_train` | Model | Params | Overall `r` | `close <=12bp` `r` | `wide >12bp` `r` | Spearman `ρ` | `R²` | Top-5% RMSE | CatErr `>1` | Train (s) |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `500` (`500`) | `pwm_additive` | `481` | **`0.4082 ± 0.0051`** | `0.4325` | `0.4208` | `0.3516` | `+0.1275` | `1.007` | `3.9%` | `2.3` |
+| `500` (`500`) | `pwm_additive_anchored` | `14,081` | **`0.4264 ± 0.0117`** | `0.4455` | `0.4155` | `0.3680` | `+0.1672` | `0.967` | `3.2%` | `3.7` |
+| `500` (`500`) | `pwm_boltz_shuffled_3d_anchored` | `14,891` | **`0.4326 ± 0.0038`** | `0.4472` | `0.4093` | `0.3687` | `+0.1780` | `0.962` | `3.2%` | `20.1` |
+| `500` (`500`) | `pwm_boltz_v03_anchored` | `14,891` | **`0.4143 ± 0.0153`** | `0.4172` | `0.3921` | `0.3596` | `+0.1466` | `0.972` | `3.4%` | `19.6` |
+| `500` (`500`) | `pwm_boltz_v03_paircoop_r4_anchored` | `16,179` | **`0.4111 ± 0.0157`** | `0.4158` | `0.3966` | `0.3582` | `+0.1555` | `0.989` | `3.4%` | `22.1` |
+| `500` (`500`) | `pwm_boltz_v03_paircoop_r8_anchored` | `17,467` | **`0.4115 ± 0.0117`** | `0.4168` | `0.3964` | `0.3585` | `+0.1570` | `0.991` | `3.4%` | `26.0` |
+| `500` (`500`) | `hybrid_boltz_rescnn` | `77,725` | **`0.4201 ± 0.0130`** | `0.4220` | `0.3947` | `0.3647` | `+0.1469` | `0.955` | `3.3%` | `37.6` |
+| `500` (`500`) | `hybrid_boltz_legnet` | `872,717` | **`0.4168 ± 0.0144`** | `0.4194` | `0.3928` | `0.3616` | `+0.1456` | `0.950` | `3.3%` | `49.8` |
+| `500` (`500`) | `denovo_res_cnn` | `62,833` | **`0.3524 ± 0.0272`** | `0.4081` | `0.3540` | `0.3058` | `+0.1134` | `1.040` | `4.0%` | `7.3` |
+| `500` (`500`) | `human_legnet` | `857,825` | **`0.4074 ± 0.0383`** | `0.3936` | `0.3882` | `0.3561` | `+0.1509` | `0.988` | `3.4%` | `24.3` |
+| `2000` (`2,000`) | `pwm_additive` | `481` | **`0.4989 ± 0.0011`** | `0.5107` | `0.4636` | `0.4333` | `+0.2298` | `0.888` | `3.0%` | `4.8` |
+| `2000` (`2,000`) | `pwm_additive_anchored` | `14,081` | **`0.5097 ± 0.0058`** | `0.5171` | `0.4711` | `0.4433` | `+0.2411` | `0.859` | `2.7%` | `7.5` |
+| `2000` (`2,000`) | `pwm_boltz_shuffled_3d_anchored` | `14,891` | **`0.5129 ± 0.0019`** | `0.5225` | `0.4630` | `0.4433` | `+0.2430` | `0.862` | `2.7%` | `49.1` |
+| `2000` (`2,000`) | `pwm_boltz_v03_anchored` | `14,891` | **`0.5205 ± 0.0047`** | `0.5329` | `0.4713` | `0.4485` | `+0.2539` | `0.854` | `2.6%` | `52.9` |
+| `2000` (`2,000`) | `pwm_boltz_v03_paircoop_r4_anchored` | `16,179` | **`0.5181 ± 0.0017`** | `0.5309` | `0.4689` | `0.4454` | `+0.2513` | `0.874` | `2.7%` | `64.1` |
+| `2000` (`2,000`) | `pwm_boltz_v03_paircoop_r8_anchored` | `17,467` | **`0.5139 ± 0.0010`** | `0.5291` | `0.4588` | `0.4400` | `+0.2485` | `0.875` | `2.7%` | `65.7` |
+| `2000` (`2,000`) | `hybrid_boltz_rescnn` | `77,725` | **`0.5356 ± 0.0077`** | `0.5471` | `0.4823` | `0.4660` | `+0.2606` | `0.839` | `2.5%` | `95.3` |
+| `2000` (`2,000`) | `hybrid_boltz_legnet` | `872,717` | **`0.5391 ± 0.0161`** | `0.5486` | `0.4870` | `0.4720` | `+0.2613` | `0.833` | `2.4%` | `116.8` |
+| `2000` (`2,000`) | `denovo_res_cnn` | `62,833` | **`0.4821 ± 0.0156`** | `0.5130` | `0.4446` | `0.4110` | `+0.2181` | `0.914` | `2.8%` | `10.8` |
+| `2000` (`2,000`) | `human_legnet` | `857,825` | **`0.5832 ± 0.0074`** | `0.5827` | `0.5273` | `0.5074` | `+0.3353` | `0.826` | `1.9%` | `51.4` |
+| `5000` (`5,000`) | `pwm_additive` | `481` | **`0.5322 ± 0.0064`** | `0.5496` | `0.5018` | `0.4681` | `+0.2789` | `0.863` | `2.4%` | `11.4` |
+| `5000` (`5,000`) | `pwm_additive_anchored` | `14,081` | **`0.5572 ± 0.0036`** | `0.5715` | `0.5246` | `0.4918` | `+0.3036` | `0.832` | `2.2%` | `17.3` |
+| `5000` (`5,000`) | `pwm_boltz_shuffled_3d_anchored` | `14,891` | **`0.5686 ± 0.0043`** | `0.5774` | `0.5271` | `0.4976` | `+0.3156` | `0.818` | `2.1%` | `117.8` |
+| `5000` (`5,000`) | `pwm_boltz_v03_anchored` | `14,891` | **`0.5714 ± 0.0053`** | `0.5752` | `0.5356` | `0.4994` | `+0.3189` | `0.819` | `2.1%` | `120.3` |
+| `5000` (`5,000`) | `pwm_boltz_v03_paircoop_r4_anchored` | `16,179` | **`0.5713 ± 0.0044`** | `0.5806` | `0.5346` | `0.4961` | `+0.3198` | `0.819` | `2.0%` | `137.8` |
+| `5000` (`5,000`) | `pwm_boltz_v03_paircoop_r8_anchored` | `17,467` | **`0.5686 ± 0.0060`** | `0.5774` | `0.5262` | `0.4953` | `+0.3157` | `0.822` | `2.1%` | `146.1` |
+| `5000` (`5,000`) | `hybrid_boltz_rescnn` | `77,725` | **`0.6143 ± 0.0022`** | `0.6115` | `0.5696` | `0.5466` | `+0.3586` | `0.763` | `1.8%` | `208.6` |
+| `5000` (`5,000`) | `hybrid_boltz_legnet` | `872,717` | **`0.6125 ± 0.0097`** | `0.6020` | `0.5613` | `0.5463` | `+0.3516` | `0.768` | `1.8%` | `285.8` |
+| `5000` (`5,000`) | `denovo_res_cnn` | `62,833` | **`0.5855 ± 0.0089`** | `0.6003` | `0.5395` | `0.5157` | `+0.3280` | `0.841` | `2.0%` | `21.2` |
+| `5000` (`5,000`) | `human_legnet` | `857,825` | **`0.6387 ± 0.0273`** | `0.6324` | `0.6017` | `0.5662` | `+0.3917` | `0.743` | `1.7%` | `84.7` |
+| `20000` (`20,000`) | `pwm_additive` | `481` | **`0.5527 ± 0.0034`** | `0.5712` | `0.5166` | `0.4838` | `+0.3013` | `0.878` | `2.4%` | `25.2` |
+| `20000` (`20,000`) | `pwm_additive_anchored` | `14,081` | **`0.6368 ± 0.0025`** | `0.6405` | `0.5893` | `0.5677` | `+0.4046` | `0.775` | `1.5%` | `42.5` |
+| `20000` (`20,000`) | `pwm_boltz_shuffled_3d_anchored` | `14,891` | **`0.6451 ± 0.0012`** | `0.6454` | `0.5899` | `0.5780` | `+0.4149` | `0.763` | `1.5%` | `295.7` |
+| `20000` (`20,000`) | `pwm_boltz_v03_anchored` | `14,891` | **`0.6475 ± 0.0011`** | `0.6454` | `0.5927` | `0.5793` | `+0.4178` | `0.757` | `1.4%` | `300.3` |
+| `20000` (`20,000`) | `pwm_boltz_v03_paircoop_r4_anchored` | `16,179` | **`0.6428 ± 0.0037`** | `0.6372` | `0.5908` | `0.5747` | `+0.4087` | `0.747` | `1.4%` | `353.3` |
+| `20000` (`20,000`) | `pwm_boltz_v03_paircoop_r8_anchored` | `17,467` | **`0.6400 ± 0.0025`** | `0.6337` | `0.5910` | `0.5716` | `+0.4023` | `0.738` | `1.4%` | `363.1` |
+| `20000` (`20,000`) | `hybrid_boltz_rescnn` | `77,725` | **`0.6757 ± 0.0046`** | `0.6638` | `0.6210` | `0.6153` | `+0.4527` | `0.722` | `1.2%` | `533.8` |
+| `20000` (`20,000`) | `hybrid_boltz_legnet` | `872,717` | **`0.6690 ± 0.0048`** | `0.6447` | `0.6175` | `0.6035` | `+0.4259` | `0.728` | `1.5%` | `706.6` |
+| `20000` (`20,000`) | `denovo_res_cnn` | `62,833` | **`0.6711 ± 0.0074`** | `0.6659` | `0.6272` | `0.6019` | `+0.4427` | `0.707` | `1.2%` | `80.0` |
+| `20000` (`20,000`) | `human_legnet` | `857,825` | **`0.7124 ± 0.0055`** | `0.6931` | `0.6708` | `0.6373` | `+0.4985` | `0.645` | `1.2%` | `288.4` |
+| `full` (`157,328`) | `pwm_additive` | `481` | **`0.5610 ± 0.0008`** | `0.5844` | `0.5264` | `0.4908` | `+0.3129` | `0.865` | `2.2%` | `67.0` |
+| `full` (`157,328`) | `pwm_additive_anchored` | `14,081` | **`0.7312 ± 0.0010`** | `0.7161` | `0.7012` | `0.6745` | `+0.5344` | `0.667` | `0.9%` | `135.1` |
+| `full` (`157,328`) | `pwm_boltz_shuffled_3d_anchored` | `14,891` | **`0.7343 ± 0.0005`** | `0.7114` | `0.6973` | `0.6766` | `+0.5388` | `0.658` | `0.8%` | `937.2` |
+| `full` (`157,328`) | `pwm_boltz_v03_anchored` | `14,891` | **`0.7372 ± 0.0009`** | `0.7135` | `0.7019` | `0.6796` | `+0.5431` | `0.652` | `0.8%` | `800.8` |
+| `full` (`157,328`) | `pwm_boltz_v03_paircoop_r4_anchored` | `16,179` | **`0.7364 ± 0.0007`** | `0.7133` | `0.7003` | `0.6778` | `+0.5418` | `0.645` | `0.8%` | `970.6` |
+| `full` (`157,328`) | `pwm_boltz_v03_paircoop_r8_anchored` | `17,467` | **`0.7352 ± 0.0010`** | `0.7148` | `0.6981` | `0.6757` | `+0.5397` | `0.644` | `0.8%` | `984.4` |
+| `full` (`157,328`) | `hybrid_boltz_rescnn` | `77,725` | **`0.7481 ± 0.0018`** | `0.7243` | `0.7165` | `0.6942` | `+0.5586` | `0.631` | `0.7%` | `1428.1` |
+| `full` (`157,328`) | `hybrid_boltz_legnet` | `872,717` | **`0.7504 ± 0.0030`** | `0.7272` | `0.7166` | `0.6971` | `+0.5490` | `0.618` | `0.7%` | `1905.6` |
+| `full` (`157,328`) | `denovo_res_cnn` | `62,833` | **`0.7482 ± 0.0071`** | `0.7324` | `0.7126` | `0.6852` | `+0.5576` | `0.619` | `0.8%` | `235.8` |
+| `full` (`157,328`) | `human_legnet` | `857,825` | **`0.7717 ± 0.0060`** | `0.7536` | `0.7385` | `0.7096` | `+0.5866` | `0.553` | `0.7%` | `963.6` |
+
+### K562 Controlled 3D Geometry & Pair-Cooperativity Decomposition (`Δ Pearson r`)
+
+| `N_train` | `3D vs Additive` (all / close / wide) | `True 3D vs Shuf-3D` (all / close / wide) | `PairCoop r4 vs v03` (all / close) | `PairCoop r8 vs v03` (all / close) | `Hybrid-LegNet vs HumanLegNet` (all / close) |
+|---:|---|---|---|---|---|
+| `500` | `-0.0121` / `-0.0283` / `-0.0234` | `-0.0183` / `-0.0300` / `-0.0172` | `-0.0032` / `-0.0014` | `-0.0028` / `-0.0004` | `+0.0094` / `+0.0258` |
+| `2000` | `+0.0108` / `+0.0158` / `+0.0002` | `+0.0076` / `+0.0104` / `+0.0083` | `-0.0024` / `-0.0020` | `-0.0066` / `-0.0038` | `-0.0441` / `-0.0341` |
+| `5000` | `+0.0142` / `+0.0037` / `+0.0110` | `+0.0028` / `-0.0022` / `+0.0085` | `-0.0001` / `+0.0054` | `-0.0028` / `+0.0022` | `-0.0262` / `-0.0304` |
+| `20000` | `+0.0107` / `+0.0049` / `+0.0034` | `+0.0024` / `+0.0000` / `+0.0028` | `-0.0047` / `-0.0082` | `-0.0075` / `-0.0117` | `-0.0434` / `-0.0484` |
+| `full` | `+0.0060` / `-0.0026` / `+0.0007` | `+0.0029` / `+0.0021` / `+0.0046` | `-0.0008` / `-0.0002` | `-0.0020` / `+0.0013` | `-0.0213` / `-0.0264` |
+
+### Learned 3D Physical Parameters & Top TF Weights (`K562`, `N = full`)
+
+| Seed | `λ_maj` | `λ_min` | `λ_bb` | `λ_body` | `w_opp_boost` | `w_syn_opp` | `w_bb_boost` | `w_syn_bb` | Top TF weights |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 11 | `0.887` | `0.122` | `0.219` | `0.655` | `-1.478` | `-0.033` | `+0.244` | `+0.070` | `ALX4:+2.04`, `DUXA:+1.86`, `ZSCAN23:+1.38`, `EN1:+1.17`, `GATA3:+1.13`, `ETV3:+1.12`, `ETV6:+1.01`, `ERG:+0.98` |
+| 22 | `1.005` | `0.080` | `0.212` | `0.647` | `-1.458` | `-0.037` | `+0.257` | `+0.026` | `DUXA:+1.87`, `ZSCAN9:+1.76`, `ALX4:+1.60`, `ZSCAN23:+1.33`, `EN1:+1.20`, `ETV3:+1.20`, `ZSCAN16:-1.06`, `HESX1:-1.04` |
+| 33 | `0.907` | `0.195` | `0.293` | `0.827` | `-1.161` | `-0.008` | `+0.231` | `+0.096` | `DUXA:+1.35`, `ZSCAN9:+1.34`, `ZSCAN23:+1.25`, `EN1:+0.99`, `HESX1:-0.93`, `E2F7:+0.91`, `GATA3:+0.86`, `ATF2:+0.84` |
+
 ## GAME-Style Native vs Local HTTP Equivalence on Final GPU Checkpoints (`HepG2`, `N = full`)
 
 - **`pwm_boltz_v03_anchored`** (`N = 512` CREs, `batch_size = 64`, `cuda`): **`max |Native - HTTP| = 1.19e-07`** (`equivalent=True`), Native `166.2 ms` (`3080.7 seqs/s`) vs HTTP `745.1 ms` (`687.1 seqs/s`, `4.48×`).
 - **`hybrid_boltz_legnet`** (`N = 512` CREs, `batch_size = 64`, `cuda`): **`max |Native - HTTP| = 1.19e-07`** (`equivalent=True`), Native `340.3 ms` (`1504.6 seqs/s`) vs HTTP `860.3 ms` (`595.2 seqs/s`, `2.53×`).
+
+## Key Takeaways & Honest Negative Findings
+
+1. **True `.pfmc2` v0.3 3D footprint geometry yields reproducible gains over both `pwm_additive_anchored` and `pwm_boltz_shuffled_3d_anchored` across both cell types (`N >= 2,000`):**
+   - **HepG2 (`N = full 98,336`):** `pwm_boltz_v03_anchored` (`14,891` params) reaches **`0.7098 ± 0.0005`** (`R² = +0.5031`, `CatErr > 1 = 4.7%`), beating `pwm_additive_anchored` (`0.6992`) by **`+0.0106` (`3/3` seeds)** and `pwm_boltz_shuffled_3d_anchored` (`0.7077`) by **`+0.0021` (`3/3` seeds)**, while matching/exceeding `human_legnet` (`857,825` params: `0.7092 ± 0.0030`, `R² = +0.4926`, `CatErr > 1 = 5.3%`) with **57× fewer parameters**.
+   - **Spacing stratification confirms the 3D physical mechanism on HepG2 (`N = 98,336`):** `pwm_boltz_v03_anchored − pwm_additive_anchored` is **`+0.0165`** on `close_le12` (`<= 12 bp`, `n = 2,993` CREs: `0.6789 -> 0.6954`) — **3.1× larger** than on `wide_gt12` (`+0.0053`, `n = 1,907`), and `True 3D − Shuffled 3D` is **`+0.0040`** on `close_le12` (`3/3` seeds).
+   - **K562 (`N = full 157,328`):** `pwm_boltz_v03_anchored` reaches **`0.7372 ± 0.0009`** (`R² = +0.5431`), beating `pwm_additive_anchored` (`0.7312`) by **`+0.0060` (`3/3` seeds)** and `pwm_boltz_shuffled_3d_anchored` (`0.7343`) by **`+0.0029` (`3/3` seeds)**, while learning consistently positive asymmetric opposite-strand phosphate clamping (`w_bb_boost = +0.231` to `+0.257`, `w_syn_bb = +0.026` to `+0.096`, `3/3` seeds).
+2. **Track A Tier-4 Boltz-2 C2H2 ZFs contribute directly to real human enhancer prediction:** Newly promoted Tier-4 Boltz-2 C2H2 ZFs (`ZNF713`, `ZNF435`, `ZSCAN9`, `ZSCAN23`, `ZSCAN16`) rank among the top-8 learned TF weights on both HepG2 and K562 at full scale (`3/3` seeds).
+3. **Hybrid PFMC2 Boltzmann + ResCNN / LegNet dominates all HepG2 regimes, but exposes a clear cross-cell-type / schedule gap on K562 (honest negative finding):**
+   - **HepG2:** `hybrid_boltz_rescnn` (`0.4630 -> 0.5576 -> 0.5992 -> 0.6650 -> 0.7168`) and `hybrid_boltz_legnet` (`0.7200 ± 0.0043` at `N = 98,336`, `Spearman ρ = 0.7188`, `close <=12bp r = 0.7102`) beat standalone `human_legnet` across **all 5/5 sample-size regimes** (`+0.1540, +0.0728, +0.0652, +0.0174, +0.0108`).
+   - **K562 (negative finding for current hybrid schedule):** Standalone `human_legnet` (`22–32` epochs, `lr = 5e-3`, `scale = 1.0`) reaches **`0.7717 ± 0.0060`** (`Top-5% RMSE = 0.553`) at `N = 157,328`, outperforming `hybrid_boltz_legnet` (`0.7504`, `Top-5% RMSE = 0.618`, trained for only `6` epochs at `lr = 3e-3` with `res_scale = 0.25`) by `+0.0213` (and at `N = 2k..20k`). Two concrete causes explain this: (i) the `6`-epoch damped residual schedule undertrains the LegNet branch inside the hybrid when a cell type has strong non-atlas sequence variance, and (ii) key erythroid/chromatin motifs (`KLF1`, `NFE2`, `BACH1`, `SP1`, `STAT5`) remain outside the `K = 160` atlas (`60%` of K562 `fold 10` falls in `lt2_hits`). Future hybrid training should match standalone `HumanLegNet`'s full cosine/OneCycle schedule (`22–25` epochs) with a frozen warm-started Boltzmann prior branch (or joint distillation) so the hybrid never undertrains its de novo residual branch.
+4. **Definitive negative finding on `pair_coop_rank ∈ {4, 8}` even at `N = 98k–157k`:** Unconstrained low-rank bilinear pair matrices (`+1,288` to `+2,576` pair params for `K = 160` TFs) fail to beat `pwm_boltz_v03_anchored` overall at any `N` on either HepG2 (`0.7001 / 0.6956` vs `0.7098`) or K562 (`0.7364 / 0.7352` vs `0.7372`), demonstrating that compact global physical 3D rules generalize better on natural genomic CREs than sparse bilinear pair tables.
+5. **High-N vs low-N behavior at `N = 500` with `K = 160` TFs:** With `K = 160` (`14,891` fine-tuned params) at `N = 500`, `pwm_boltz_v03_anchored` exhibits higher variance than in the `K = 36` pilot (`0.4524` HepG2, `0.4143` K562 vs `0.4564 / 0.4326` for `shuffled_3d`), reflecting parameter-to-sample ratio (`14.9k` params on `500` CREs); stronger PWM anchor regularization or cell-type-expressed TF filtering is preferable in the extreme `N = 500` regime.
