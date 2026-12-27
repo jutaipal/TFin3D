@@ -1536,6 +1536,66 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
             self.assertTrue(np.allclose(em_m.p5_open, em2.p5_open))
             self.assertTrue(np.allclose(em_m.dur_N, em2.dur_N))
 
+    def test_kmer_nucleosome_mixture_recovers_partial_and_breathing_states(self):
+        from fiberseq_hsmm import FiberSeqHSMM
+        from fiberseq_kmer_bg import kmer5_name, kmer_indices_from_seq_u8
+        from fiberseq_nuc_states import KmerNucleosomeMixture, analyze_internal_m6a_biophysics
+
+        rng = np.random.default_rng(909)
+        gc_c = np.array(
+            [sum(ch in ("C", "G") for ch in (kmer5_name(i)[:2] + kmer5_name(i)[3:])) for i in range(256)],
+            dtype=np.float64,
+        )
+        p_op = np.array([0.006, 0.08, 0.25, 0.50, 0.70])[gc_c.astype(int)]
+        p_pr = p_op * 0.015
+        hsmm = FiberSeqHSMM(
+            p5_open=p_op,
+            p5_prot=p_pr,
+            dur_N=np.where((np.arange(206) >= 85) & (np.arange(206) <= 205), 1.0 / 121.0, 0.0),
+            dur_F=np.where((np.arange(61) >= 10) & (np.arange(61) <= 60), 1.0 / 51.0, 0.0),
+        )
+
+        # Simulate 4 distinct single-molecule states around fixed dyad x=0 (W=201, [-100..+100]):
+        #   0: Full octamer [-73..+73]
+        #   1: Left-peeled hexasome [-30..+73]
+        #   2: Right-peeled hexasome [-73..+30]
+        #   3: Both-ends peeled tetrasome [-38..+38]
+        N, W, hw = 1600, 201, 100
+        sq = rng.integers(0, 4, size=(N, W), dtype=np.uint8)
+        k5, v5 = kmer_indices_from_seq_u8(sq, k=5)
+        x = np.arange(-hw, hw + 1)
+        true_open = np.zeros((N, W), dtype=bool)
+        z_true = rng.choice(4, size=N, p=[0.40, 0.22, 0.22, 0.16])
+        true_open[z_true == 0] = np.abs(x) > 73
+        true_open[z_true == 1] = (x < -30) | (x > 73)
+        true_open[z_true == 2] = (x < -73) | (x > 30)
+        true_open[z_true == 3] = np.abs(x) > 38
+
+        pe = np.where(true_open, p_op[np.maximum(k5, 0)], p_pr[np.maximum(k5, 0)])
+        mod = np.where(v5 & (rng.random((N, W)) < pe), 240, 0).astype(np.uint8)
+
+        # De novo random-init EM (K=4 vs K=2 baseline)
+        m2, _, h2 = KmerNucleosomeMixture.fit_em(sq[:1200], mod[:1200], hsmm, K=2, bin_size=5, n_iters=15, seed=3, init_mode="random", smooth_alpha=0.05)
+        m4, _, h4 = KmerNucleosomeMixture.fit_em(sq[:1200], mod[:1200], hsmm, K=4, bin_size=5, n_iters=20, seed=3, init_mode="random", smooth_alpha=0.05)
+        self.assertGreater(h4[-1], h4[0] + 1.0)
+        # Held-out log-likelihood must cleanly beat K=2!
+        _, ll2_te = m2.score_and_responsibilities(sq[1200:], mod[1200:], hsmm)
+        _, ll4_te = m4.score_and_responsibilities(sq[1200:], mod[1200:], hsmm)
+        self.assertGreater(float(ll4_te.mean()), float(ll2_te.mean()) + 0.8)
+
+        # Check all 4 structural labels (Full, Left-End Peeled, Right-End Peeled, Both-Ends Peeled) are recovered!
+        lbl_txt = " | ".join(m4.labels or [])
+        self.assertIn("Left-End Peeled", lbl_txt)
+        self.assertIn("Right-End Peeled", lbl_txt)
+        self.assertIn("Both-Ends Peeled", lbl_txt)
+
+        # Check internal m6A biophysics returns clean finite outputs
+        post_N_fake = (~true_open).astype(np.float32)
+        bio = analyze_internal_m6a_biophysics(sq, mod, post_N_fake, hsmm, core_postN_thresh=0.60)
+        self.assertGreater(bio["n_intact_center_fibers"], 1000)
+        self.assertGreater(bio["end_breathing_intact_core"]["frac_left_only_open"], 0.10)
+        self.assertGreater(bio["end_breathing_intact_core"]["frac_right_only_open"], 0.10)
+
 
 if __name__ == "__main__":
     unittest.main()

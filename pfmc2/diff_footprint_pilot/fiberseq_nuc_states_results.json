@@ -1,0 +1,137 @@
+{
+  "dataset": "PUBLIC GM12878 chr20 (Hia5)",
+  "elapsed_s": 425.6,
+  "n_consensus_dyads": 2914,
+  "n_single_nucleosomes": 40402,
+  "k_model_selection_de_novo": {
+    "2": {
+      "train_logZ": -28.299,
+      "heldout_logZ": -28.058
+    },
+    "4": {
+      "train_logZ": -25.7208,
+      "heldout_logZ": -25.4986
+    },
+    "6": {
+      "train_logZ": -24.4075,
+      "heldout_logZ": -24.1433
+    },
+    "8": {
+      "train_logZ": -23.9471,
+      "heldout_logZ": -23.7008
+    },
+    "10": {
+      "train_logZ": -23.5029,
+      "heldout_logZ": -23.2241
+    }
+  },
+  "delta_heldout_logZ_K8_vs_K2": 4.3572,
+  "k8_discovered_clusters": [
+    {
+      "cluster": 0,
+      "label": "Full Canonical Octamer (125bp)",
+      "weight": 0.2528,
+      "protected_bp_lt035": 125.0,
+      "nfr_end_acc": 0.26,
+      "core_acc": 0.005,
+      "array_end_acc": 0.116
+    },
+    {
+      "cluster": 1,
+      "label": "Right-End Peeled / Hexasome (115bp)",
+      "weight": 0.0851,
+      "protected_bp_lt035": 115.0,
+      "nfr_end_acc": 0.084,
+      "core_acc": 0.018,
+      "array_end_acc": 0.688
+    },
+    {
+      "cluster": 2,
+      "label": "Closed / Tight Array (200bp)",
+      "weight": 0.2147,
+      "protected_bp_lt035": 200.0,
+      "nfr_end_acc": 0.035,
+      "core_acc": 0.008,
+      "array_end_acc": 0.076
+    },
+    {
+      "cluster": 3,
+      "label": "Intermediate (145bp)",
+      "weight": 0.1078,
+      "protected_bp_lt035": 145.0,
+      "nfr_end_acc": 0.423,
+      "core_acc": 0.276,
+      "array_end_acc": 0.005
+    },
+    {
+      "cluster": 4,
+      "label": "Intermediate (150bp)",
+      "weight": 0.1034,
+      "protected_bp_lt035": 150.0,
+      "nfr_end_acc": 0.005,
+      "core_acc": 0.381,
+      "array_end_acc": 0.225
+    },
+    {
+      "cluster": 5,
+      "label": "Intermediate (110bp)",
+      "weight": 0.0958,
+      "protected_bp_lt035": 110.0,
+      "nfr_end_acc": 0.993,
+      "core_acc": 0.272,
+      "array_end_acc": 0.015
+    },
+    {
+      "cluster": 6,
+      "label": "Intermediate (120bp)",
+      "weight": 0.0781,
+      "protected_bp_lt035": 120.0,
+      "nfr_end_acc": 0.008,
+      "core_acc": 0.322,
+      "array_end_acc": 0.971
+    },
+    {
+      "cluster": 7,
+      "label": "Split / Right-Flank Nuc",
+      "weight": 0.0623,
+      "protected_bp_lt035": 105.0,
+      "nfr_end_acc": 0.313,
+      "core_acc": 0.927,
+      "array_end_acc": 0.227
+    }
+  ],
+  "internal_m6a_n_core_fibers": 24163,
+  "rotational_10bp_psd_ratio": 1.31,
+  "rotational_10bp_peak_period_bp": 10.09,
+  "pair_dx_oe_short_1_15bp": 3.393,
+  "pair_dx_oe_10bp_9_12bp": 3.03,
+  "pair_dx_oe_long_50_80bp": 0.52,
+  "shl_debiased_acc": {
+    "SHL-7": 0.4323,
+    "SHL-6": 0.26303,
+    "SHL-5": 0.14729,
+    "SHL-4": 0.07311,
+    "SHL-3": 0.02974,
+    "SHL-2": 0.02006,
+    "SHL-1": 0.01817,
+    "SHL+0": 0.01941,
+    "SHL+1": 0.0181,
+    "SHL+2": 0.02197,
+    "SHL+3": 0.02853,
+    "SHL+4": 0.07255,
+    "SHL+5": 0.13895,
+    "SHL+6": 0.24486,
+    "SHL+7": 0.39299
+  },
+  "end_breathing_nfr_oriented": {
+    "frac_neither_end_open": 0.3909,
+    "frac_left_only_open": 0.2639,
+    "frac_right_only_open": 0.2445,
+    "frac_both_ends_open": 0.1007,
+    "expected_both_if_independent": 0.1258,
+    "both_ends_cooperativity_ratio": 0.8,
+    "left_open_marginal": 0.3646,
+    "right_open_marginal": 0.3452,
+    "left_vs_right_ratio": 1.056
+  }
+}
