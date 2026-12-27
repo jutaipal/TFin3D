@@ -397,9 +397,12 @@ def predict_gpu(model, X_u8, device, *, batch_size=512, returns_tuple=False, amp
     model.eval()
     preds = []
     use_amp = amp_bf16 and (device.type == "cuda")
+    is_tensor = isinstance(X_u8, torch.Tensor)
+    n = len(X_u8)
     with torch.no_grad():
-        for i in range(0, len(X_u8), batch_size):
-            xb = torch.from_numpy(X_u8[i : i + batch_size]).to(device=device, dtype=torch.float32, non_blocking=True)
+        for i in range(0, n, batch_size):
+            chunk = X_u8[i : i + batch_size]
+            xb = chunk.to(device=device, dtype=torch.float32) if is_tensor else torch.from_numpy(chunk).to(device=device, dtype=torch.float32, non_blocking=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
                 out = model(xb)
                 if returns_tuple:
@@ -417,7 +420,7 @@ def train_gpu(
     device,
     *,
     epochs=24,
-    batch_size=256,
+    batch_size=512,
     lr=1e-2,
     weight_decay=1e-4,
     param_groups=None,
@@ -427,7 +430,7 @@ def train_gpu(
     cosine_lr=False,
     amp_bf16=False,
     val_every=2,
-    patience=6,
+    patience=5,
     seed=0,
 ):
     torch.manual_seed(seed)
@@ -447,9 +450,9 @@ def train_gpu(
     no_imp = 0
     t0 = time.monotonic()
 
-    # For very fast GPU throughput, keep subsampled X_tr on GPU if <= 160k (~125 MB uint8!)
-    X_tr_dev = torch.from_numpy(X_tr_u8).to(device)
+    X_tr_dev = X_tr_u8 if isinstance(X_tr_u8, torch.Tensor) else torch.from_numpy(X_tr_u8).to(device)
     y_tr_dev = torch.from_numpy(y_tr_np).to(device=device, dtype=torch.float32)
+    X_va_dev = X_va_u8 if isinstance(X_va_u8, torch.Tensor) else torch.from_numpy(X_va_u8).to(device)
 
     for ep in range(epochs):
         model.train()
@@ -477,7 +480,7 @@ def train_gpu(
             sched.step()
 
         if (ep + 1) % val_every == 0 or ep == epochs - 1:
-            va_pred = predict_gpu(model, X_va_u8, device, batch_size=512, returns_tuple=returns_tuple, amp_bf16=amp_bf16)
+            va_pred = predict_gpu(model, X_va_dev, device, batch_size=512, returns_tuple=returns_tuple, amp_bf16=amp_bf16)
             va_mse = float(np.mean((va_pred - y_va_np) ** 2))
             if va_mse < best_va - 1e-6:
                 best_va = va_mse
@@ -488,19 +491,25 @@ def train_gpu(
                 if no_imp >= patience:
                     break
 
-    del X_tr_dev, y_tr_dev
+    if not isinstance(X_tr_u8, torch.Tensor):
+        del X_tr_dev
+    if not isinstance(X_va_u8, torch.Tensor):
+        del X_va_dev
+    del y_tr_dev
     if best_state is not None:
         model.load_state_dict({k: v.to(device) for k, v in best_state.items()})
     return round(time.monotonic() - t0, 2)
 
 
 def _scale_schedule(n_tr):
-    """Adaptive epochs & batch size so low-N doesn't undertrain and full-N converges smoothly without wasting GPU time."""
+    """Adaptive epochs & batch size calibrated for RTX 3060 so low-N and full-N match gradient-step budgets."""
     if n_tr <= 5000:
-        return dict(bs_boltz=256, bs_cnn=128, ep_warm=28, ep_ft=12, ep_cnn=36, ep_leg=36, ep_hyb=24, val_ev=2)
+        return dict(bs_boltz=512, bs_cnn=128, ep_warm=24, ep_ft=10, ep_cnn=32, ep_leg=32, ep_hyb=18, val_ev=4, val_ev_ft=2)
     if n_tr <= 20000:
-        return dict(bs_boltz=256, bs_cnn=256, ep_warm=22, ep_ft=10, ep_cnn=30, ep_leg=30, ep_hyb=18, val_ev=2)
-    return dict(bs_boltz=256, bs_cnn=512, ep_warm=16, ep_ft=10, ep_cnn=26, ep_leg=28, ep_hyb=16, val_ev=2)
+        return dict(bs_boltz=512, bs_cnn=256, ep_warm=14, ep_ft=8, ep_cnn=26, ep_leg=28, ep_hyb=12, val_ev=2, val_ev_ft=2)
+    if n_tr <= 120000:
+        return dict(bs_boltz=512, bs_cnn=512, ep_warm=8, ep_ft=6, ep_cnn=22, ep_leg=24, ep_hyb=8, val_ev=2, val_ev_ft=2)
+    return dict(bs_boltz=512, bs_cnn=512, ep_warm=6, ep_ft=5, ep_cnn=20, ep_leg=22, ep_hyb=6, val_ev=2, val_ev_ft=2)
 
 
 def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_cache_dir, device):
@@ -510,9 +519,19 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
 
     t_enc = time.monotonic()
     X_tr_all = encode_dna_uint8(tr_seqs)
-    X_va = encode_dna_uint8(va_seqs)
+    X_va_full = encode_dna_uint8(va_seqs)
     X_te = encode_dna_uint8(te_seqs)
-    print(f"Encoded uint8 DNA tensors in {time.monotonic()-t_enc:.1f}s: train={X_tr_all.shape}, val={X_va.shape}, test={X_te.shape}", flush=True)
+    # Fixed deterministic 4,000-CRE fold-9 validation subset kept resident on GPU (3 MB VRAM) for fast early stopping;
+    # test evaluation ALWAYS uses the FULL unseen-chromosome fold 10 test set!
+    rng_va = np.random.default_rng(42)
+    if len(X_va_full) > 4000:
+        va_idx = np.sort(rng_va.choice(len(X_va_full), size=4000, replace=False))
+        X_va = torch.from_numpy(X_va_full[va_idx]).to(device)
+        va_y_es = va_y[va_idx]
+    else:
+        X_va = torch.from_numpy(X_va_full).to(device)
+        va_y_es = va_y
+    print(f"Encoded uint8 DNA tensors in {time.monotonic()-t_enc:.1f}s: train={X_tr_all.shape}, val_es={tuple(X_va.shape)} (of {len(va_seqs)}), test={X_te.shape}", flush=True)
 
     t_st = time.monotonic()
     strata = stratify_fold10_by_spacing(X_te, pfms, device, p_thresh=1e-3, max_close_bp=12.0, seed=7)
@@ -582,7 +601,7 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             with torch.no_grad():
                 m_add.head.readout_b.fill_(y_va_mean)
             dt_add = train_gpu(
-                m_add, X_tr, y_tr, X_va, va_y, device,
+                m_add, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_warm"], batch_size=sch["bs_boltz"], lr=0.04, weight_decay=1e-4,
                 val_every=sch["val_ev"], seed=sd,
             )
@@ -595,10 +614,10 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             m_add_anc.scanner.W_pwm.requires_grad_(True)
             m_add_anc.scanner.b_pwm.requires_grad_(True)
             dt_add_ft = train_gpu(
-                m_add_anc, X_tr, y_tr, X_va, va_y, device,
+                m_add_anc, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_ft"], batch_size=sch["bs_boltz"], lr=6e-3, weight_decay=1e-4,
                 anchor_fn=lambda: 0.5 * m_add_anc.scanner.pwm_anchor_loss(),
-                cosine_lr=True, val_every=sch["val_ev"], seed=sd,
+                cosine_lr=True, val_every=sch["val_ev_ft"], seed=sd,
             )
             pr = predict_gpu(m_add_anc, X_te, device)
             run_recs["pwm_additive_anchored"] = dict(
@@ -616,7 +635,7 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             with torch.no_grad():
                 m_shuf.boltz.readout_b.fill_(y_va_mean)
             dt_s0 = train_gpu(
-                m_shuf, X_tr, y_tr, X_va, va_y, device,
+                m_shuf, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_warm"], batch_size=sch["bs_boltz"], lr=0.035, weight_decay=1e-4,
                 val_every=sch["val_ev"], seed=sd,
             )
@@ -624,10 +643,10 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             m_shuf.scanner.b_pwm.requires_grad_(True)
             m_shuf.boltz.set_footprint_grad("body_only")
             dt_s1 = train_gpu(
-                m_shuf, X_tr, y_tr, X_va, va_y, device,
+                m_shuf, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_ft"], batch_size=sch["bs_boltz"], lr=6e-3, weight_decay=1e-4,
                 anchor_fn=lambda: 2.0 * m_shuf.boltz.prior_anchor_loss("body_only") + 0.5 * m_shuf.scanner.pwm_anchor_loss(),
-                cosine_lr=True, val_every=sch["val_ev"], seed=sd,
+                cosine_lr=True, val_every=sch["val_ev_ft"], seed=sd,
             )
             pr = predict_gpu(m_shuf, X_te, device)
             run_recs["pwm_boltz_shuffled_3d_anchored"] = dict(
@@ -641,7 +660,7 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             with torch.no_grad():
                 m_v03.boltz.readout_b.fill_(y_va_mean)
             dt_v0 = train_gpu(
-                m_v03, X_tr, y_tr, X_va, va_y, device,
+                m_v03, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_warm"], batch_size=sch["bs_boltz"], lr=0.035, weight_decay=1e-4,
                 val_every=sch["val_ev"], seed=sd,
             )
@@ -649,10 +668,10 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             m_v03.scanner.b_pwm.requires_grad_(True)
             m_v03.boltz.set_footprint_grad("body_only")
             dt_v1 = train_gpu(
-                m_v03, X_tr, y_tr, X_va, va_y, device,
+                m_v03, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_ft"], batch_size=sch["bs_boltz"], lr=6e-3, weight_decay=1e-4,
                 anchor_fn=lambda: 2.0 * m_v03.boltz.prior_anchor_loss("body_only") + 0.5 * m_v03.scanner.pwm_anchor_loss(),
-                cosine_lr=True, val_every=sch["val_ev"], seed=sd,
+                cosine_lr=True, val_every=sch["val_ev_ft"], seed=sd,
             )
             pr = predict_gpu(m_v03, X_te, device)
             run_recs["pwm_boltz_v03_anchored"] = dict(
@@ -682,7 +701,7 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
                 with torch.no_grad():
                     m_pc.boltz.readout_b.fill_(y_va_mean)
                 dt_p0 = train_gpu(
-                    m_pc, X_tr, y_tr, X_va, va_y, device,
+                    m_pc, X_tr, y_tr, X_va, va_y_es, device,
                     epochs=sch["ep_warm"], batch_size=sch["bs_boltz"], lr=0.035, weight_decay=1e-4,
                     anchor_fn=lambda m=m_pc: 0.05 * m.boltz.pair_coop_reg(),
                     val_every=sch["val_ev"], seed=sd,
@@ -691,14 +710,14 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
                 m_pc.scanner.b_pwm.requires_grad_(True)
                 m_pc.boltz.set_footprint_grad("body_only")
                 dt_p1 = train_gpu(
-                    m_pc, X_tr, y_tr, X_va, va_y, device,
+                    m_pc, X_tr, y_tr, X_va, va_y_es, device,
                     epochs=sch["ep_ft"], batch_size=sch["bs_boltz"], lr=6e-3, weight_decay=1e-4,
                     anchor_fn=lambda m=m_pc: (
                         2.0 * m.boltz.prior_anchor_loss("body_only")
                         + 0.5 * m.scanner.pwm_anchor_loss()
                         + 0.05 * m.boltz.pair_coop_reg()
                     ),
-                    cosine_lr=True, val_every=sch["val_ev"], seed=sd,
+                    cosine_lr=True, val_every=sch["val_ev_ft"], seed=sd,
                 )
                 pr = predict_gpu(m_pc, X_te, device)
                 run_recs[f"pwm_boltz_v03_paircoop_r{rank}_anchored"] = dict(
@@ -720,14 +739,14 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             m_hyb_r.boltz_branch.scanner.W_pwm.requires_grad_(True)
             m_hyb_r.boltz_branch.scanner.b_pwm.requires_grad_(True)
             dt_hr = train_gpu(
-                m_hyb_r, X_tr, y_tr, X_va, va_y, device,
+                m_hyb_r, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_hyb"], batch_size=sch["bs_boltz"],
                 param_groups=[
                     {"params": [p for p in m_hyb_r.boltz_branch.parameters() if p.requires_grad], "lr": 1.5e-3, "weight_decay": 1e-4},
                     {"params": list(m_hyb_r.res_branch.parameters()) + [m_hyb_r.res_scale], "lr": 2e-3, "weight_decay": 1e-3},
                 ],
                 anchor_fn=lambda: 2.0 * m_hyb_r.boltz_branch.boltz.prior_anchor_loss("body_only") + 0.5 * m_hyb_r.boltz_branch.scanner.pwm_anchor_loss(),
-                rc_augment=True, cosine_lr=True, val_every=sch["val_ev"], seed=sd,
+                rc_augment=True, cosine_lr=True, val_every=sch["val_ev_ft"], seed=sd,
             )
             pr = predict_gpu(m_hyb_r, X_te, device)
             run_recs["hybrid_boltz_rescnn"] = dict(
@@ -743,14 +762,14 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             m_hyb_l.boltz_branch.scanner.W_pwm.requires_grad_(True)
             m_hyb_l.boltz_branch.scanner.b_pwm.requires_grad_(True)
             dt_hl = train_gpu(
-                m_hyb_l, X_tr, y_tr, X_va, va_y, device,
+                m_hyb_l, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_hyb"], batch_size=sch["bs_boltz"],
                 param_groups=[
                     {"params": [p for p in m_hyb_l.boltz_branch.parameters() if p.requires_grad], "lr": 1.5e-3, "weight_decay": 1e-4},
                     {"params": list(m_hyb_l.res_branch.parameters()) + [m_hyb_l.res_scale], "lr": 3e-3, "weight_decay": 2e-2},
                 ],
                 anchor_fn=lambda: 2.0 * m_hyb_l.boltz_branch.boltz.prior_anchor_loss("body_only") + 0.5 * m_hyb_l.boltz_branch.scanner.pwm_anchor_loss(),
-                rc_augment=True, cosine_lr=True, val_every=sch["val_ev"], seed=sd,
+                rc_augment=True, cosine_lr=True, val_every=sch["val_ev_ft"], seed=sd,
             )
             pr = predict_gpu(m_hyb_l, X_te, device)
             run_recs["hybrid_boltz_legnet"] = dict(
@@ -781,9 +800,9 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             # 9. denovo_res_cnn (end-to-end RC-invariant compact ResCNN from scratch)
             m_dn = DeNovoResCNN(channels=48, seed=sd).to(device)
             dt_dn = train_gpu(
-                m_dn, X_tr, y_tr, X_va, va_y, device,
+                m_dn, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_cnn"], batch_size=sch["bs_cnn"], lr=2e-3, weight_decay=5e-4,
-                rc_augment=True, cosine_lr=True, amp_bf16=True, val_every=sch["val_ev"], seed=sd,
+                rc_augment=True, cosine_lr=True, amp_bf16=True, val_every=sch["val_ev_ft"], seed=sd,
             )
             pr = predict_gpu(m_dn, X_te, device, amp_bf16=True)
             run_recs["denovo_res_cnn"] = dict(
@@ -793,9 +812,9 @@ def run_cell_gpu(cell_name, tsv_path, tfs, fps, pfms, *, n_trains, seeds, fold_c
             # 10. human_legnet (full published autosome-ru/human_legnet architecture, RC-invariant)
             m_leg = HumanLegNet(seed=sd).to(device)
             dt_leg = train_gpu(
-                m_leg, X_tr, y_tr, X_va, va_y, device,
+                m_leg, X_tr, y_tr, X_va, va_y_es, device,
                 epochs=sch["ep_leg"], batch_size=sch["bs_cnn"], lr=5e-3, weight_decay=5e-2,
-                rc_augment=True, cosine_lr=True, amp_bf16=True, val_every=sch["val_ev"], seed=sd,
+                rc_augment=True, cosine_lr=True, amp_bf16=True, val_every=sch["val_ev_ft"], seed=sd,
             )
             pr = predict_gpu(m_leg, X_te, device, amp_bf16=True)
             run_recs["human_legnet"] = dict(
@@ -969,7 +988,8 @@ def main():
     device = torch.device(("cuda" if torch.cuda.is_available() else "cpu") if args.device == "auto" else args.device)
     if device.type == "cuda":
         torch.set_float32_matmul_precision("high")
-        torch.backends.cudnn.benchmark = True
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cudnn.allow_tf32 = True
 
     t0 = time.monotonic()
     tfs, fps, pfms, _, tiers = load_full_atlas_panel(args.atlas)
