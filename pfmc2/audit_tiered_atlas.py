@@ -44,11 +44,11 @@ def validate_pfmc2_file(pf_path, expected_tier, cache_dir):
     prov = json.loads(prov_path.read_text())
 
     lines = pf_path.read_text().splitlines()
-    if len(lines) not in (23, 25):
-        return [f"{pf_path.name}: expected 23 (v0.2) or 25 (v0.3) lines, got {len(lines)}"]
+    if len(lines) not in (23, 25, 26):
+        return [f"{pf_path.name}: expected 23 (v0.2) or 25/26 (v0.3) lines, got {len(lines)}"]
     fmt_ver = lines[20].split("\t")[0] if len(lines) >= 21 else ""
-    if fmt_ver == "0.3" and len(lines) != 25:
-        return [f"{pf_path.name}: v0.3 requires 25 lines, got {len(lines)}"]
+    if fmt_ver == "0.3" and len(lines) not in (25, 26):
+        return [f"{pf_path.name}: v0.3 requires 25 or 26 lines, got {len(lines)}"]
     if fmt_ver == "0.2" and len(lines) != 23:
         return [f"{pf_path.name}: v0.2 requires 23 lines, got {len(lines)}"]
 
@@ -74,9 +74,9 @@ def validate_pfmc2_file(pf_path, expected_tier, cache_dir):
         if len(toks) != width:
             errors.append(f"row {r+1}: width {len(toks)} != {width}")
             continue
-        if expected_tier == 3:
+        if expected_tier in (3, 4):
             if any(t != "ND" for t in toks):
-                errors.append(f"row {r+1}: Tier-3 contact row must be all ND")
+                errors.append(f"row {r+1}: Tier-{expected_tier} contact row must be all ND")
         else:
             for t in toks:
                 if t != "ND":
@@ -109,7 +109,7 @@ def validate_pfmc2_file(pf_path, expected_tier, cache_dir):
             errors.append(f"row 21: unsupported version {r21[0]}")
         if int(r21[6]) != expected_tier:
             errors.append(f"row 21: evidence_flag {r21[6]} != {expected_tier}")
-        exp_com = 1 if expected_tier == 3 else 0
+        exp_com = 1 if expected_tier in (3, 4) else 0
         if int(r21[8]) != exp_com:
             errors.append(f"row 21: com_scope_flag {r21[8]} != {exp_com}")
 
@@ -190,6 +190,19 @@ def validate_pfmc2_file(pf_path, expected_tier, cache_dir):
                     exp_s = "ND" if exp == "ND" or exp is None else str(int(exp))
                     if t != exp_s:
                         errors.append(f"row 25[{idx}]: '{t}' != prov '{exp_s}'")
+        if len(lines) == 26 and lines[25].strip() != "ND":
+            r26 = lines[25].split("\t")
+            if len(r26) < 2:
+                errors.append(f"row 26: malformed body_sec6 '{lines[25]}'")
+            else:
+                try:
+                    int(r26[0])
+                    for tok in r26[1:]:
+                        iv = int(tok)
+                        if not (0 <= iv <= 63):
+                            errors.append(f"row 26: 6-bit mask out of [0,63]: {tok}")
+                except ValueError:
+                    errors.append(f"row 26: non-integer body_sec6 token in '{lines[25]}'")
 
     # Tier-specific provenance checks
     if expected_tier == 2:
@@ -211,6 +224,16 @@ def validate_pfmc2_file(pf_path, expected_tier, cache_dir):
             errors.append("Tier-3 pfm_alignment_emp_p > 0.05")
         if lines[19].strip() != "ND\tND":
             errors.append(f"row 20: Tier-3 contact program should be ND\\tND, got '{lines[19]}'")
+    elif expected_tier == 4:
+        if lines[19].strip() != "ND\tND":
+            errors.append(f"row 20: Tier-4 contact program should be ND\\tND, got '{lines[19]}'")
+        gate = prov.get("tier4_gate") or {}
+        if not gate.get("passed"):
+            errors.append(f"Tier-4 gate did not pass: {gate}")
+        if (gate.get("conf_true") or 0.0) < 0.90 or (gate.get("plddt_true") or 0.0) < 0.90:
+            errors.append(f"Tier-4 confidence/pLDDT below 0.90: {gate}")
+        if (gate.get("groove_frac") or 0.0) < 0.50:
+            errors.append(f"Tier-4 groove_frac below 0.50: {gate}")
 
     return errors
 

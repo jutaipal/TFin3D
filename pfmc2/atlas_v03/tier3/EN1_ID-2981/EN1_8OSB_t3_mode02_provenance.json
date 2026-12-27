@@ -113,7 +113,24 @@
       9,
       9
     ],
+    "body_sec6": {
+      "pos_start": 1,
+      "masks": [
+        32,
+        48,
+        60,
+        14,
+        15,
+        7,
+        35,
+        35,
+        33,
+        32
+      ]
+    },
     "n_prot_atoms": 496,
-    "n_contact_atoms": 98
+    "n_body_atoms": 496,
+    "n_contact_atoms": 98,
+    "body_dna_cutoff_A": 20.0
   }
 }

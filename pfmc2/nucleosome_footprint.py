@@ -426,21 +426,30 @@ def score_159tf_clash_atlas(nuc_data: dict, atlas_compact_path: Path, half_windo
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--cif", type=Path, required=True, help="Path to 1KX5.cif")
+    ap.add_argument("--cif", type=Path, default=None, help="Path to 1KX5.cif (optional if --nuc-json exists)")
+    ap.add_argument("--nuc-json", type=Path, default=None, help="Existing nucleosome_1kx5_footprint.json to reuse")
     ap.add_argument("--atlas", type=Path, default=Path("pfmc2/atlas_v03/atlas_v03_compact.json"))
     ap.add_argument("--out-nuc", type=Path, default=Path("pfmc2/atlas_v03/nucleosome_1kx5_footprint.json"))
     ap.add_argument("--out-clash-tsv", type=Path, default=Path("pfmc2/atlas_v03/nucleosome_159tf_clash_atlas.tsv"))
     ap.add_argument("--out-clash-json", type=Path, default=Path("pfmc2/atlas_v03/nucleosome_159tf_clash_atlas.json"))
     args = ap.parse_args()
 
-    nuc = extract_1kx5_nucleosome_footprint(args.cif, globular_core_only=True)
-    args.out_nuc.parent.mkdir(parents=True, exist_ok=True)
-    args.out_nuc.write_text(json.dumps(nuc, indent=2) + "\n")
+    if args.nuc_json is not None and args.nuc_json.exists():
+        nuc = json.loads(args.nuc_json.read_text())
+    else:
+        if args.cif is None:
+            raise ValueError("Provide either --cif or an existing --nuc-json")
+        nuc = extract_1kx5_nucleosome_footprint(args.cif, globular_core_only=True)
+        args.out_nuc.parent.mkdir(parents=True, exist_ok=True)
+        args.out_nuc.write_text(json.dumps(nuc, indent=2) + "\n")
     print("1KX5 3D C=10 Nucleosome Footprint Summary:")
     print(json.dumps(nuc["summary"], indent=2))
 
     rows = score_159tf_clash_atlas(nuc, args.atlas)
-    args.out_clash_json.write_text(json.dumps({"pdb_id": "1KX5", "n_tfs": len(rows), "entries": rows}, indent=2) + "\n")
+    n_unique_tfs = len({r["tf"] for r in rows})
+    args.out_clash_json.write_text(
+        json.dumps({"pdb_id": "1KX5", "n_tfs": len(rows), "n_unique_tfs": n_unique_tfs, "entries": rows}, indent=2) + "\n"
+    )
     with args.out_clash_tsv.open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), delimiter="\t")
         w.writeheader()

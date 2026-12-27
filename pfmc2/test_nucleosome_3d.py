@@ -72,6 +72,30 @@ class Nucleosome3DTests(unittest.TestCase):
         for wrapper in ("CTCF", "ZNF410", "ZBTB20"):
             self.assertGreater(by_tf[wrapper]["min_clash_core"], 0.34, wrapper)
 
+    def test_160tf_tier4_compact_and_1kx5_clash_atlas(self):
+        compact_160 = BASE / "atlas_v03" / "atlas_v03_compact_160tf.json"
+        clash_160 = BASE / "atlas_v03" / "nucleosome_160tf_clash_atlas.json"
+        self.assertTrue(compact_160.exists(), f"Missing {compact_160}")
+        self.assertTrue(clash_160.exists(), f"Missing {clash_160}")
+        c_data = json.loads(compact_160.read_text())
+        self.assertEqual(c_data["n_unique_tfs"], 160)
+        self.assertGreaterEqual(c_data["n_motifs"], 200)
+        self.assertGreaterEqual(c_data["tier_counts"]["4"], 23)
+        tfs = {e["tf"] for e in c_data["entries"]}
+        for req in ("GATA1", "TAL1", "CTCF", "FOXK1", "ZNF713", "ZSCAN9"):
+            self.assertIn(req, tfs, req)
+
+        cl_data = json.loads(clash_160.read_text())
+        self.assertEqual(cl_data["n_unique_tfs"], 160)
+        self.assertEqual(cl_data["n_tfs"], c_data["n_motifs"])
+        by_tf = {}
+        for row in cl_data["entries"]:
+            self.assertGreaterEqual(row["min_clash_core"], 0.0)
+            self.assertLessEqual(row["max_clash_core"], 1.0)
+            by_tf.setdefault(row["tf"], row)
+        for req in ("GATA1", "TAL1", "ZNF713"):
+            self.assertIn(req, by_tf, req)
+
     def test_alpha_zero_recovers_exact_naked_dna(self):
         fps = _load_atlas_fps("FOXK1", "CTCF")
         a_raw = torch.tensor(np.random.default_rng(7).normal(-2.0, 2.0, size=(3, 4, 180)), dtype=torch.float32)

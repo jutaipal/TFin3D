@@ -117,7 +117,24 @@
       "ND",
       "ND"
     ],
+    "body_sec6": {
+      "pos_start": -5,
+      "masks": [
+        16,
+        24,
+        12,
+        14,
+        14,
+        7,
+        39,
+        35,
+        32,
+        0
+      ]
+    },
     "n_prot_atoms": 461,
-    "n_contact_atoms": 94
+    "n_body_atoms": 461,
+    "n_contact_atoms": 94,
+    "body_dna_cutoff_A": 20.0
   }
 }

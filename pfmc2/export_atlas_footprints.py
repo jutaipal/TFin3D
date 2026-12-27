@@ -61,9 +61,10 @@ def export_compact_atlas(atlas_dir: Path, out_json: Path) -> dict:
     payload = dict(
         format="pfmc2_v03_compact_atlas",
         n_motifs=len(entries),
+        n_unique_tfs=len({e["tf"] for e in entries}),
         tier_counts={
             str(t): sum(1 for e in entries if e["tier"] == t)
-            for t in (1, 2, 3)
+            for t in (1, 2, 3, 4)
         },
         entries=entries,
     )
