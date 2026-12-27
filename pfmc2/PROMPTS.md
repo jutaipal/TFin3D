@@ -68,3 +68,7 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK did we make progress, summarise in 2-3 sentences, then push."
 - "do you think more training data would help, or the recent masked diffusion and diffusion models, can we learn something from their approaches"
 - "OK, but I need to get back to work and get our full dataset & farm for this. lets do prototyping for now"
+- "but using the end to end diffusion and our quasi-features first is exactly on the path of the research program"
+- "OK first read on evoflow, is that something we should consider for fiberseq"
+- "what I want is an edit graph between the single fiber states, and then flow on that, does that make sense?"
+- "OK, please go on"

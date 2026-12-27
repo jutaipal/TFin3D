@@ -968,6 +968,96 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
         self.assertEqual(ac.shape, (50,))
         self.assertTrue(np.all(np.isfinite(ac)))
 
+    def test_edit_graph_alignment_rc_equivariant_ctmc_flow_and_gillespie(self):
+        from fiberseq_edit_graph_flow import (
+            BiophysicalEditGraphFlow,
+            MIN_SEP_BINS,
+            N_BINS,
+            align_dyad_states,
+            apply_op_np,
+            build_locus_edit_graph,
+            dyads_to_vec,
+            edit_flow_ctmc_loss,
+            expand_edit_path,
+            legal_ops_mask_np,
+            legal_ops_mask_torch,
+            pseudo_likelihood_steady_loss,
+        )
+
+        # 1. Exact DP symmetry & collision-free edit-path expansion
+        a = [10, 32, 52]
+        b = [13, 30, 56]
+        ca, sl_a, del_a, ins_a = align_dyad_states(a, b)
+        cb, _, _, _ = align_dyad_states(b, a)
+        self.assertAlmostEqual(ca, cb, places=10)
+        self.assertEqual(len(del_a), 0)
+        self.assertEqual(len(ins_a), 0)
+        self.assertEqual(len(sl_a), 3)
+
+        # Complex path combining eviction + slide + insertion
+        c_src = [10, 28, 48]
+        c_dst = [14, 40]
+        steps = expand_edit_path(c_src, c_dst)
+        self.assertGreater(len(steps), 0)
+        curr = dyads_to_vec(c_src)
+        for st_b, op, u in steps:
+            self.assertTrue(np.array_equal(st_b, curr))
+            lm = legal_ops_mask_np(curr)
+            self.assertTrue(bool(lm[op, u]), f"Illegal op={op} u={u} on {np.flatnonzero(curr)}")
+            # Verify Torch vs NumPy legal mask parity
+            lm_t = legal_ops_mask_torch(torch.from_numpy(curr).unsqueeze(0)).squeeze(0).numpy() > 0.5
+            self.assertTrue(np.array_equal(lm, lm_t))
+            curr = apply_op_np(curr, op, u)
+        self.assertTrue(np.array_equal(curr, dyads_to_vec(c_dst)))
+
+        # Connected per-locus edit graph
+        g = build_locus_edit_graph([a, b, c_src, c_dst, [20, 45]])
+        self.assertEqual(g["n_nodes"], 5)
+        self.assertGreaterEqual(len(g["edges"]), 4)
+
+        # 2. Exact RC equivariance of BiophysicalEditGraphFlow rates (< 1e-11 in float64)
+        rng = np.random.default_rng(131)
+        K = 12
+        flow = BiophysicalEditGraphFlow(n_bins=N_BINS, n_tfs=K, feature_mode="full_admc3", dtype=torch.float64)
+        with torch.no_grad():
+            flow.w_tf_evict.copy_(torch.tensor(rng.normal(0, 0.3, K), dtype=torch.float64))
+            flow.w_tf_slide.copy_(torch.tensor(rng.normal(0, 0.3, K), dtype=torch.float64))
+            flow.w_slide_nbr.copy_(torch.tensor([0.4, -0.2, 0.15], dtype=torch.float64))
+
+        st_t = torch.tensor(np.stack([dyads_to_vec(a), dyads_to_vec(c_dst)]), dtype=torch.float64)
+        qf_t = torch.tensor(rng.normal(0, 1.0, (2, 4, N_BINS)), dtype=torch.float64)
+        tf_t = torch.tensor(rng.uniform(0, 0.5, (2, K, N_BINS)), dtype=torch.float64)
+
+        r_fwd, lr_fwd, lm_fwd = flow(st_t, qf_t, tf_t)
+        r_rc, _, _ = flow(st_t.flip(1), qf_t.flip(2), tf_t.flip(2))
+        perm_op = torch.tensor([0, 1, 3, 2], dtype=torch.long)  # INS, DEL, RIGHT<->LEFT
+        r_fwd_rc = r_fwd.index_select(1, perm_op).flip(2)
+        self.assertLess(float((r_fwd_rc - r_rc).abs().max()), 1e-11)
+
+        # 3. Finite non-zero gradients on CTMC edit-flow + pseudo-likelihood losses
+        op_t = torch.tensor([3, 1], dtype=torch.long)  # legal RIGHT at 10, DEL at 14
+        u_t = torch.tensor([10, 14], dtype=torch.long)
+        dt_t = torch.tensor([0.25, 0.5], dtype=torch.float64)
+        l_ctmc, _ = edit_flow_ctmc_loss(r_fwd, lr_fwd, lm_fwd, op_t, u_t, dt_t)
+        l_pl = pseudo_likelihood_steady_loss(flow, st_t, qf_t, tf_t)
+        (l_ctmc + l_pl).backward()
+        for name, p in [
+            ("w_pair_energy", flow.w_pair_energy),
+            ("w_slide_nbr", flow.w_slide_nbr),
+            ("w_tf_evict", flow.w_tf_evict),
+            ("w_tf_slide", flow.w_tf_slide),
+        ]:
+            self.assertIsNotNone(p.grad, f"Missing grad for {name}")
+            self.assertTrue(torch.all(torch.isfinite(p.grad)))
+            self.assertGreater(float(p.grad.abs().max()), 1e-8)
+
+        # 4. Gillespie rollout strictly preserves hard steric exclusion |u - v| >= MIN_SEP_BINS
+        sim = flow.simulate_gillespie(qf_t, tf_t, batch_size=2, horizon_T=2.0, max_jumps=20, seed=41).numpy()
+        for row in sim:
+            occ = np.flatnonzero(row > 0.5)
+            if len(occ) >= 2:
+                self.assertGreaterEqual(int(np.diff(occ).min()), MIN_SEP_BINS)
+
 
 if __name__ == "__main__":
     unittest.main()
