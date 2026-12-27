@@ -1110,6 +1110,74 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
         max_err = float((f_fwd.flip(2) - f_rc).abs().max())
         self.assertLess(max_err, 1e-11, f"DNA/5mC barrier features broke RC invariance: max_err={max_err}")
 
+    def test_cram_reference_parity_with_bam_in_c99_hts_extractor(self):
+        import pysam
+        from fiberseq_mmap import (
+            FmolMmapFile,
+            extract_single_molecules_hts_fmol,
+            load_hts_extractor_lib,
+        )
+
+        # Force fresh compile check if _fiberseq_hts.c was updated
+        lib = load_hts_extractor_lib(compile_if_missing=True)
+        self.assertIsNotNone(lib)
+
+        rng = np.random.default_rng(77)
+        bases = np.array(list("ACGT"))
+        ref_seq = "".join(bases[rng.integers(0, 4, size=4000)])
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            fa_p = td_p / "syn.fa"
+            fa_p.write_text(">chrSyn\n" + "\n".join(ref_seq[i : i + 80] for i in range(0, len(ref_seq), 80)) + "\n")
+            pysam.faidx(str(fa_p))
+
+            bam_p = td_p / "syn.bam"
+            cram_p = td_p / "syn.cram"
+            hdr = {"HD": {"VN": "1.6", "SO": "coordinate"}, "SQ": [{"SN": "chrSyn", "LN": len(ref_seq)}]}
+            with pysam.AlignmentFile(str(bam_p), "wb", header=hdr) as out_b:
+                for ri in range(4):
+                    a = pysam.AlignedSegment()
+                    a.query_name = f"read_{ri}"
+                    a.flag = 0
+                    a.reference_id = 0
+                    a.reference_start = 100
+                    a.mapping_quality = 60
+                    qseq = ref_seq[100:2600]
+                    a.query_sequence = qseq
+                    a.query_qualities = pysam.qualitystring_to_array("I" * len(qseq))
+                    a.cigartuples = [(0, len(qseq))]
+                    # Add m6A MM/ML across the full 2,500-bp read (every 2nd A) + fibertools ns/nl + HP tag
+                    import array as _arr
+                    n_a = qseq.count("A")
+                    n_m = min(200, n_a // 2)
+                    a.set_tag("MM", "A+a," + ",".join(["1"] * n_m) + ";")
+                    a.set_tag("ML", _arr.array("B", [240] * n_m))
+                    a.set_tag("ns", _arr.array("i", [150, 450, 750, 1050, 1350, 1650, 1950]))
+                    a.set_tag("nl", _arr.array("i", [147] * 7))
+                    a.set_tag("HP", 1 if ri < 2 else 2)
+                    out_b.write(a)
+            pysam.index(str(bam_p))
+
+            # Convert identical BAM -> CRAM + CRAI using reference FASTA
+            pysam.view("-C", "-T", str(fa_p), "-o", str(cram_p), str(bam_p), catch_stdout=False)
+            pysam.index(str(cram_p))
+
+            fmol_bam = td_p / "from_bam.fmol"
+            fmol_cram = td_p / "from_cram.fmol"
+            st_b = extract_single_molecules_hts_fmol(
+                bam_p, "chrSyn", 0, 4000, fmol_bam, threads=1, win_len=512, stride_bp=500, max_per_locus=8, min_m6a=1, min_dyads=1
+            )
+            st_c = extract_single_molecules_hts_fmol(
+                cram_p, "chrSyn", 0, 4000, fmol_cram, ref_fasta=fa_p, threads=1, win_len=512, stride_bp=500, max_per_locus=8, min_m6a=1, min_dyads=1
+            )
+            self.assertGreater(st_b["n_molecules"], 0)
+            self.assertEqual(st_b["n_molecules"], st_c["n_molecules"])
+            mb = FmolMmapFile(fmol_bam)
+            mc = FmolMmapFile(fmol_cram)
+            self.assertTrue(np.array_equal(np.array(mb.mmap["seq"]), np.array(mc.mmap["seq"])))
+            self.assertTrue(np.array_equal(np.array(mb.mmap["mod"]), np.array(mc.mmap["mod"])))
+            self.assertTrue(np.array_equal(np.array(mb.mmap["nuc_flags"]), np.array(mc.mmap["nuc_flags"])))
+
 
 if __name__ == "__main__":
     unittest.main()

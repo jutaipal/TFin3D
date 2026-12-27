@@ -605,6 +605,33 @@ static void extract_snps_from_tile(
     free(mod_f[0]);   free(mod_f[1]);
 }
 
+static char g_ref_fasta[4096] = {0};
+
+void set_hts_reference_c(const char *ref_fasta) {
+    if (ref_fasta && ref_fasta[0] != '\0') {
+        strncpy(g_ref_fasta, ref_fasta, sizeof(g_ref_fasta) - 1);
+        g_ref_fasta[sizeof(g_ref_fasta) - 1] = '\0';
+    } else {
+        g_ref_fasta[0] = '\0';
+    }
+}
+
+static samFile *open_alignment_c(const char *path, int bgzf_threads) {
+    samFile *fp = sam_open(path, "r");
+    if (!fp) return NULL;
+    const char *ref = (g_ref_fasta[0] != '\0') ? g_ref_fasta : getenv("FIBERSEQ_REF_FASTA");
+    if (ref && ref[0] != '\0' && fp->format.format == cram) {
+        if (hts_set_opt(fp, CRAM_OPT_REFERENCE, ref) != 0) {
+            sam_close(fp);
+            return NULL;
+        }
+    }
+    if (bgzf_threads > 1) {
+        hts_set_threads(fp, bgzf_threads);
+    }
+    return fp;
+}
+
 static void *worker_main(void *arg) {
     WorkerArg *wa = (WorkerArg *)arg;
     ExtractCtx *ctx = (ExtractCtx *)wa->ctx;
@@ -616,11 +643,8 @@ static void *worker_main(void *arg) {
 
     int open_ok = 1;
     for (int bi = 0; bi < ctx->n_bams; ++bi) {
-        fps[bi] = sam_open(ctx->bam_paths[bi], "r");
+        fps[bi] = open_alignment_c(ctx->bam_paths[bi], ctx->bgzf_threads);
         if (!fps[bi]) { open_ok = 0; break; }
-        if (ctx->bgzf_threads > 1) {
-            hts_set_threads(fps[bi], ctx->bgzf_threads);
-        }
         hdrs[bi] = sam_hdr_read(fps[bi]);
         idxs[bi] = sam_index_load(fps[bi], ctx->bam_paths[bi]);
         if (!hdrs[bi] || !idxs[bi]) { open_ok = 0; break; }
@@ -1243,9 +1267,8 @@ static void *sm_worker_main(void *arg) {
 
     int open_ok = 1;
     for (int bi = 0; bi < ctx->n_bams; ++bi) {
-        fps[bi] = sam_open(ctx->bam_paths[bi], "r");
+        fps[bi] = open_alignment_c(ctx->bam_paths[bi], ctx->bgzf_threads);
         if (!fps[bi]) { open_ok = 0; break; }
-        if (ctx->bgzf_threads > 1) hts_set_threads(fps[bi], ctx->bgzf_threads);
         hdrs[bi] = sam_hdr_read(fps[bi]);
         idxs[bi] = sam_index_load(fps[bi], ctx->bam_paths[bi]);
         if (!hdrs[bi] || !idxs[bi]) { open_ok = 0; break; }
@@ -1450,9 +1473,8 @@ static void *fused_worker_main(void *arg) {
 
     int open_ok = 1;
     for (int bi = 0; bi < ectx->n_bams; ++bi) {
-        fps[bi] = sam_open(ectx->bam_paths[bi], "r");
+        fps[bi] = open_alignment_c(ectx->bam_paths[bi], ectx->bgzf_threads);
         if (!fps[bi]) { open_ok = 0; break; }
-        if (ectx->bgzf_threads > 1) hts_set_threads(fps[bi], ectx->bgzf_threads);
         hdrs[bi] = sam_hdr_read(fps[bi]);
         idxs[bi] = sam_index_load(fps[bi], ectx->bam_paths[bi]);
         if (!hdrs[bi] || !idxs[bi]) { open_ok = 0; break; }

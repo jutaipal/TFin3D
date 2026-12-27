@@ -163,8 +163,17 @@ def load_hts_extractor_lib(*, compile_if_missing: bool = True) -> ctypes.CDLL:
         ctypes.POINTER(_ExtractSummaryC), # out_fmol_summary
     ]
     lib.extract_region_fused_c.restype = ctypes.c_int
+    lib.set_hts_reference_c.argtypes = [ctypes.c_char_p]
+    lib.set_hts_reference_c.restype = None
     _HTS_LIB = lib
     return lib
+
+
+def _set_lib_ref(lib: ctypes.CDLL, ref_fasta: Path | str | None) -> None:
+    if ref_fasta is not None and str(ref_fasta).strip():
+        lib.set_hts_reference_c(str(ref_fasta).encode("utf-8"))
+    else:
+        lib.set_hts_reference_c(b"")
 
 
 def extract_region_hts_fseq(
@@ -174,6 +183,7 @@ def extract_region_hts_fseq(
     reg_end: int,
     out_fseq: Path,
     *,
+    ref_fasta: Path | str | None = None,
     threads: int = 4,
     bgzf_threads: int = 1,
     chunk_bp: int = 2_000_000,
@@ -189,9 +199,10 @@ def extract_region_hts_fseq(
     max_snps_tile: int = 0,
     candidate_sites: np.ndarray | None = None,
 ) -> dict:
-    """Run bare-metal C+htslib+pthreads extraction directly into a flat mmap `.fseq` file."""
+    """Run bare-metal C+htslib+pthreads extraction directly into a flat mmap `.fseq` file (BAM or CRAM)."""
     t0 = time.perf_counter()
     lib = load_hts_extractor_lib(compile_if_missing=True)
+    _set_lib_ref(lib, ref_fasta)
     if isinstance(bam_paths, (str, Path)):
         bam_list = [Path(bam_paths)]
     else:
@@ -513,6 +524,7 @@ def extract_single_molecules_hts_fmol(
     reg_end: int,
     out_fmol: Path,
     *,
+    ref_fasta: Path | str | None = None,
     threads: int = 4,
     bgzf_threads: int = 1,
     chunk_bp: int = 2_000_000,
@@ -526,9 +538,10 @@ def extract_single_molecules_hts_fmol(
     require_phased: bool = False,
     max_mols_tile: int = 0,
 ) -> dict:
-    """Pure-C99 multi-threaded single-molecule fiber extraction -> flat mmap `.fmol`."""
+    """Pure-C99 multi-threaded single-molecule fiber extraction -> flat mmap `.fmol` (BAM or CRAM)."""
     t0 = time.perf_counter()
     lib = load_hts_extractor_lib(compile_if_missing=True)
+    _set_lib_ref(lib, ref_fasta)
     bam_list = [Path(bam_paths)] if isinstance(bam_paths, (str, Path)) else [Path(p) for p in bam_paths]
     c_bams = (ctypes.c_char_p * len(bam_list))(*[str(p).encode("utf-8") for p in bam_list])
     out_fmol = Path(out_fmol)
@@ -589,6 +602,7 @@ def extract_region_hts_fused(
     out_fseq: Path,
     out_fmol: Path,
     *,
+    ref_fasta: Path | str | None = None,
     threads: int = 4,
     bgzf_threads: int = 1,
     chunk_bp: int = 2_000_000,
@@ -611,9 +625,10 @@ def extract_region_hts_fused(
     sm_require_phased: bool = False,
     sm_max_mols_tile: int = 0,
 ) -> tuple[dict, dict]:
-    """Single-pass pure-C99 `htslib+pthreads` extractor emitting BOTH `.fseq` and `.fmol` in one BAM pass."""
+    """Single-pass pure-C99 `htslib+pthreads` extractor emitting BOTH `.fseq` and `.fmol` in one BAM/CRAM pass."""
     t0 = time.perf_counter()
     lib = load_hts_extractor_lib(compile_if_missing=True)
+    _set_lib_ref(lib, ref_fasta)
     bam_list = [Path(bam_paths)] if isinstance(bam_paths, (str, Path)) else [Path(p) for p in bam_paths]
     c_bams = (ctypes.c_char_p * len(bam_list))(*[str(p).encode("utf-8") for p in bam_list])
     out_fseq, out_fmol = Path(out_fseq), Path(out_fmol)
@@ -875,9 +890,11 @@ def build_fmol_mmap_dataloader(
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--mode", choices=("allelic", "single-mol", "both"), default="allelic")
-    ap.add_argument("--bam", type=Path, nargs="+", default=[DEFAULT_BAM], help="One or more phased BAM files.")
-    ap.add_argument("--bam-list", type=Path, default=None, help="Optional newline-delimited list of BAM paths (1000x multi-flowcell).")
+    ap.add_argument("--bam", type=Path, nargs="+", default=[DEFAULT_BAM], help="One or more phased BAM/CRAM files.")
+    ap.add_argument("--bam-list", type=Path, default=None, help="Optional newline-delimited list of BAM/CRAM paths (1000x multi-flowcell).")
+    ap.add_argument("--ref", type=Path, default=None, help="Reference FASTA (.fa with .fai) required when reading CRAM files.")
     ap.add_argument("--chrom", default="chr20")
+    ap.add_argument("--chroms", default=None, help="Comma-separated chromosomes for full-chromosome multi-chrom extraction (e.g. chr1,chr2,...,chr20).")
     ap.add_argument("--start", type=int, default=None, help="Single-region 0-based start (omit for default chr20 tr/va/te splits).")
     ap.add_argument("--end", type=int, default=None, help="Single-region 0-based end.")
     ap.add_argument("--out-dir", type=Path, default=Path("/tmp/tfin3d_fiberseq/chr20_fseq"))
@@ -902,12 +919,58 @@ def main() -> None:
     cand = load_candidate_sites(args.vcf, args.chrom) if args.vcf is not None else None
     chunk_bp = int(round(args.chunk_mb * 1_000_000))
 
+    if args.chroms:
+        import pysam
+        chrom_list = [c.strip() for c in args.chroms.split(",") if c.strip()]
+        mode_open = "rc" if str(bams[0]).endswith(".cram") else "rb"
+        with pysam.AlignmentFile(str(bams[0]), mode_open, reference_filename=(str(args.ref) if args.ref else None)) as af:
+            sq_lens = {af.get_reference_name(i): int(af.get_reference_length(af.get_reference_name(i))) for i in range(af.nreferences)}
+        all_st = {"win_len": args.win_len, "sm_win_len": args.sm_win_len, "contrast_len": args.contrast_len, "chroms": {}}
+        t0 = time.perf_counter()
+        for ch in chrom_list:
+            if ch not in sq_lens:
+                raise ValueError(f"Chromosome {ch!r} not found in alignment header")
+            s0, s1 = 0, sq_lens[ch]
+            cand_c = load_candidate_sites(args.vcf, ch) if args.vcf is not None else None
+            if args.mode == "both":
+                st_f, st_m = extract_region_hts_fused(
+                    bams, ch, s0, s1, args.out_dir / f"{ch}.fseq", args.out_dir / f"{ch}.fmol",
+                    ref_fasta=args.ref, threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                    win_len=args.win_len, contrast_len=args.contrast_len, min_hp_cov=args.min_hp_cov,
+                    min_acc=args.min_acc, candidate_sites=cand_c, sm_win_len=args.sm_win_len,
+                    sm_stride_bp=args.sm_stride_bp, sm_max_per_locus=args.sm_max_per_locus,
+                )
+                all_st["chroms"][ch] = {"fseq": st_f, "fmol": st_m}
+                print(f"FUSED {ch}: snps={st_f['n_het_snps']} mols={st_m['n_molecules']} ({st_f['wall_s']}s)", flush=True)
+            elif args.mode == "allelic":
+                st_f = extract_region_hts_fseq(
+                    bams, ch, s0, s1, args.out_dir / f"{ch}.fseq",
+                    ref_fasta=args.ref, threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                    win_len=args.win_len, contrast_len=args.contrast_len, min_hp_cov=args.min_hp_cov,
+                    min_acc=args.min_acc, candidate_sites=cand_c,
+                )
+                all_st["chroms"][ch] = st_f
+                print(f"FSEQ {ch}: snps={st_f['n_het_snps']} ({st_f['wall_s']}s)", flush=True)
+            else:
+                st_m = extract_single_molecules_hts_fmol(
+                    bams, ch, s0, s1, args.out_dir / f"{ch}.fmol",
+                    ref_fasta=args.ref, threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                    win_len=args.sm_win_len, stride_bp=args.sm_stride_bp, max_per_locus=args.sm_max_per_locus,
+                )
+                all_st["chroms"][ch] = st_m
+                print(f"FMOL {ch}: mols={st_m['n_molecules']} ({st_m['wall_s']}s)", flush=True)
+        all_st["total_wall_s"] = round(time.perf_counter() - t0, 3)
+        args.out_dir.mkdir(parents=True, exist_ok=True)
+        (args.out_dir / "manifest.json").write_text(json.dumps(all_st, indent=2) + "\n")
+        print(f"Wrote multi-chrom mmap files to {args.out_dir} in {all_st['total_wall_s']:.2f}s", flush=True)
+        return
+
     if args.start is not None and args.end is not None:
         if args.mode in ("allelic", "both"):
             out_p = args.out_file if (args.out_file and args.mode == "allelic") else (args.out_dir / f"{args.chrom}_{args.start}_{args.end}.fseq")
             st = extract_region_hts_fseq(
                 bams, args.chrom, args.start, args.end, out_p,
-                threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                ref_fasta=args.ref, threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
                 win_len=args.win_len, contrast_len=args.contrast_len,
                 min_hp_cov=args.min_hp_cov, min_acc=args.min_acc, candidate_sites=cand,
             )
@@ -916,7 +979,7 @@ def main() -> None:
             out_m = args.out_file if (args.out_file and args.mode == "single-mol") else (args.out_dir / f"{args.chrom}_{args.start}_{args.end}.fmol")
             st_m = extract_single_molecules_hts_fmol(
                 bams, args.chrom, args.start, args.end, out_m,
-                threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                ref_fasta=args.ref, threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
                 win_len=args.sm_win_len, stride_bp=args.sm_stride_bp, max_per_locus=args.sm_max_per_locus,
             )
             print(json.dumps(st_m, indent=2), flush=True)
@@ -929,7 +992,7 @@ def main() -> None:
         if args.mode in ("allelic", "both"):
             st = extract_region_hts_fseq(
                 bams, args.chrom, s0, s1, args.out_dir / f"{name}.fseq",
-                threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                ref_fasta=args.ref, threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
                 win_len=args.win_len, contrast_len=args.contrast_len,
                 min_hp_cov=args.min_hp_cov, min_acc=args.min_acc, candidate_sites=cand,
             )
@@ -938,7 +1001,7 @@ def main() -> None:
         if args.mode in ("single-mol", "both"):
             st_m = extract_single_molecules_hts_fmol(
                 bams, args.chrom, s0, s1, args.out_dir / f"{name}.fmol",
-                threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
+                ref_fasta=args.ref, threads=args.threads, bgzf_threads=args.bgzf_threads, chunk_bp=chunk_bp,
                 win_len=args.sm_win_len, stride_bp=args.sm_stride_bp, max_per_locus=args.sm_max_per_locus,
             )
             all_st[f"sm_{name}"] = st_m
