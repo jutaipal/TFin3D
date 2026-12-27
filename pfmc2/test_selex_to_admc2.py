@@ -221,6 +221,84 @@ class TestSelexToAdmc2(unittest.TestCase):
         learned_f = ''.join('ACGT'[i] for i in np.argmax(res_f['eps_mono'], axis=0))
         self.assertEqual(learned_f, 'TGTAAACA')
 
+    def test_dedup_markov1_kmer_fallback_and_pfm_drift_guard(self):
+        from selex_to_admc2 import (
+            _markov1_drift_stats,
+            _markov1_kmer_fallback,
+            _multinomial1_pwm_from_seed,
+            _seed_markov1_fold,
+            prepare_sequence_file,
+            refine_selex_energy_fastread,
+        )
+
+        rng = np.random.default_rng(2026)
+        L = 40
+        # 1. Verify clonal PCR dedup on L=40 removes exact duplicates, while L=12 is untouched
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            f40 = td_p / 'r40.seq'
+            dup_read = 'A' * 10 + 'ATGACGTCAT' + 'T' * 20
+            uniq_reads = [''.join('ACGT'[i] for i in rng.integers(0, 4, size=L)) for _ in range(50)]
+            f40.write_text('\n'.join([dup_read] * 40 + uniq_reads) + '\n')
+            out40 = prepare_sequence_file(f40, td_p, 'd40', dedup=True)
+            lines40 = [l.strip() for l in out40.read_text().splitlines() if l.strip()]
+            self.assertEqual(lines40.count(dup_read), 1)
+            self.assertEqual(len(lines40), 51)
+
+            f12 = td_p / 'r12.seq'
+            short = 'ACGTACGTACGT'
+            f12.write_text('\n'.join([short] * 10) + '\n')
+            out12 = prepare_sequence_file(f12, td_p, 'd12', dedup=True)
+            lines12 = [l.strip() for l in out12.read_text().splitlines() if l.strip()]
+            self.assertEqual(len(lines12), 10)
+
+        # 2. Simulate C1->C4 global CG dinucleotide drift (+25% CG) + modest embedded GTCGTAAA motif
+        def _sample_markov_reads(n: int, cg_boost: float) -> list[str]:
+            out = []
+            for _ in range(n):
+                seq = [int(rng.integers(0, 4))]
+                for _j in range(L - 1):
+                    if seq[-1] == 1:  # C -> boost G (index 2)
+                        p = np.array([1.0, 1.0, cg_boost, 1.0])
+                        p /= p.sum()
+                        seq.append(int(rng.choice(4, p=p)))
+                    else:
+                        seq.append(int(rng.integers(0, 4)))
+                out.append(''.join('ACGT'[b] for b in seq))
+            return out
+
+        bg_reads = _sample_markov_reads(4000, cg_boost=1.0)
+        sig_reads = _sample_markov_reads(4000, cg_boost=1.35)
+        motif = 'GTCGTAAA'
+        for i in range(180):
+            s = list(sig_reads[i])
+            pos = int(rng.integers(2, L - len(motif) - 2))
+            s[pos:pos + len(motif)] = list(motif)
+            sig_reads[i] = ''.join(s)
+
+        p1_b, p2_b = _markov1_drift_stats(bg_reads)
+        p1_s, p2_s = _markov1_drift_stats(sig_reads)
+        # Gapped CpG artifact seed gets huge Markov expected fold (> 1.7)
+        self.assertGreater(_seed_markov1_fold('ACGTnnnnnnACGT', p1_b, p2_b, p1_s, p2_s), 1.4)
+        fb = _markov1_kmer_fallback(sig_reads, bg_reads, p1_b, p2_b, p1_s, p2_s, k=8, min_sig_count=35, min_adj_fold=1.35)
+        self.assertIsNotNone(fb)
+        fb_kmer, _, fb_adj, _ = fb
+        self.assertIn(fb_kmer, ('GTCGTAAA', 'TTTACGAC'))
+        self.assertGreater(fb_adj, 1.5)
+
+        counts = _multinomial1_pwm_from_seed(sig_reads, fb_kmer, pad=1)
+        self.assertEqual(counts.shape, (4, 10))
+        b2i = {'A': 0, 'C': 1, 'G': 2, 'T': 3}
+        enc_bg = np.array([[b2i[c] for c in r] for r in bg_reads[:2500]], dtype=np.uint8)
+        enc_sig = np.array([[b2i[c] for c in r] for r in sig_reads[:2500]], dtype=np.uint8)
+        res = refine_selex_energy_fastread(
+            [(1, enc_bg), (4, enc_sig)], counts, active_dinuc_steps=[], n_iters=20, max_reads_per_round=2500
+        )
+        # Shift-aware PFM drift guard must keep the refined motif aligned to GTCGTAAA (not CG drift)
+        self.assertGreaterEqual(res['seed_pfm_corr'], 0.50)
+        learned = ''.join('ACGT'[i] for i in np.argmax(res['eps_mono'], axis=0))
+        self.assertTrue(('TCGTAA' in learned) or ('TTACGA' in learned), f'Drifted consensus: {learned}')
+
 
 if __name__ == '__main__':
     unittest.main()

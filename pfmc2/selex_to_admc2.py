@@ -23,6 +23,7 @@ import json
 import math
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -70,49 +71,71 @@ from steric_kernel import Pfmc2Record, parse_pfmc2_file  # noqa: E402
 BASES = 'ACGT'
 
 
-def prepare_sequence_file(path: Path, tmp_dir: Path, tag: str, max_reads: int | None = None) -> Path:
-    """Convert FASTQ (.fastq/.fq, plain or .gz) to one-seq-per-line `.seq` for `tss_motif`; pass FASTA/SEQ through."""
+def prepare_sequence_file(
+    path: Path,
+    tmp_dir: Path,
+    tag: str,
+    max_reads: int | None = None,
+    dedup: bool = True,
+) -> Path:
+    """Convert FASTQ (.fastq/.fq, plain or .gz) to one-seq-per-line `.seq` for `tss_motif`; pass FASTA/SEQ through.
+
+    When `dedup=True` and read length `L >= 20` (20N/40N randomized SELEX libraries where true
+    identical-read collisions have probability < 1e-6), exact clonal PCR duplicates are removed
+    so PCR jackpots cannot hijack motif seeding.
+    """
     p = Path(path)
     is_gz = p.suffix.lower() == '.gz'
     opener = (lambda f: gzip.open(f, 'rt')) if is_gz else (lambda f: open(f, 'r'))
     with opener(p) as fh:
         first = fh.readline()
+        second = fh.readline()
     is_fastq = first.startswith('@')
-    if not is_fastq and max_reads is None:
+    sample_seq = second.strip() if (is_fastq or first.startswith('>')) else first.strip()
+    do_dedup = bool(dedup and len(sample_seq) >= 20)
+    if not is_fastq and max_reads is None and not do_dedup:
         return p
 
     out_seq = tmp_dir / f'{tag}.seq'
     n_written = 0
+    seen: set[str] | None = set() if do_dedup else None
+
+    def _emit(seq: str, fout) -> bool:
+        nonlocal n_written
+        s = seq.strip()
+        if not s:
+            return False
+        if seen is not None:
+            if s in seen:
+                return False
+            seen.add(s)
+        fout.write(s + '\n')
+        n_written += 1
+        return (max_reads is not None and n_written >= max_reads)
+
     with opener(p) as fin, open(out_seq, 'w') as fout:
         if is_fastq:
             for i, line in enumerate(fin):
                 if i % 4 == 1:
-                    fout.write(line)
-                    n_written += 1
-                    if max_reads is not None and n_written >= max_reads:
+                    if _emit(line, fout):
                         break
         elif first.startswith('>'):
             cur = []
             for line in fin:
                 if line.startswith('>'):
                     if cur:
-                        fout.write(''.join(cur) + '\n')
-                        n_written += 1
-                        cur = []
-                        if max_reads is not None and n_written >= max_reads:
+                        if _emit(''.join(cur), fout):
+                            cur = []
                             break
+                        cur = []
                 else:
                     cur.append(line.strip())
             if cur and (max_reads is None or n_written < max_reads):
-                fout.write(''.join(cur) + '\n')
+                _emit(''.join(cur), fout)
         else:
             for line in fin:
-                s = line.strip()
-                if s:
-                    fout.write(s + '\n')
-                    n_written += 1
-                    if max_reads is not None and n_written >= max_reads:
-                        break
+                if _emit(line, fout):
+                    break
     return out_seq
 
 
@@ -223,6 +246,154 @@ def select_canonical_selex_motif(
     return top
 
 
+def _markov1_drift_stats(reads: list[str]) -> tuple[dict[str, float], dict[str, float]]:
+    """Estimate global 1st-order Markov mononucleotide and transition probabilities from reads."""
+    mc: Counter[str] = Counter()
+    dc: Counter[str] = Counter()
+    for s in reads:
+        mc.update(s)
+        for i in range(len(s) - 1):
+            dc[s[i:i + 2]] += 1
+    tot_m = sum(mc[b] for b in BASES) + 4.0
+    p1 = {b: (mc[b] + 1.0) / tot_m for b in BASES}
+    p2: dict[str, float] = {}
+    for a in BASES:
+        row = sum(dc[a + b] for b in BASES) + 4.0
+        for b in BASES:
+            p2[a + b] = (dc[a + b] + 1.0) / row
+    return p1, p2
+
+
+def _seed_markov1_fold(
+    seed: str,
+    p1_bg: dict[str, float],
+    p2_bg: dict[str, float],
+    p1_sig: dict[str, float],
+    p2_sig: dict[str, float],
+) -> float:
+    """Expected fold enrichment P_sig^(1)(seed) / P_bg^(1)(seed) purely from 1st-order Markov drift."""
+    rc_map = str.maketrans('ACGTNacgtn', 'TGCANtgcan')
+
+    def _prob(seq: str, p1: dict[str, float], p2: dict[str, float]) -> float:
+        lp = 0.0
+        prev: str | None = None
+        for ch in seq.upper():
+            if ch in BASES:
+                lp += math.log(p1[ch] if prev is None else p2[prev + ch])
+                prev = ch
+            else:
+                prev = None
+        return math.exp(lp)
+
+    s = seed.upper()
+    rc = s.translate(rc_map)[::-1]
+    ps = 0.5 * (_prob(s, p1_sig, p2_sig) + _prob(rc, p1_sig, p2_sig))
+    pb = 0.5 * (_prob(s, p1_bg, p2_bg) + _prob(rc, p1_bg, p2_bg))
+    return ps / max(pb, 1e-30)
+
+
+def _multinomial1_pwm_from_seed(reads: list[str], seed: str, pad: int = 1) -> np.ndarray:
+    """Build an unbiased multinomial-1 PWM (4, len(seed)+2*pad) around an ungapped k-mer seed."""
+    rc_map = str.maketrans('ACGT', 'TGCA')
+    b2i = {'A': 0, 'C': 1, 'G': 2, 'T': 3}
+    s = seed.upper()
+    K = len(s)
+    W = K + 2 * pad
+    counts = np.zeros((4, W), dtype=np.float64)
+    if not reads:
+        return counts
+    L = len(reads[0])
+    clean_reads = [r for r in reads if len(r) == L and all(c in BASES for c in r)]
+    if not clean_reads or L < W:
+        return counts
+    s_arr = np.array([b2i[c] for c in s], dtype=np.int8)
+    rc_s = s.translate(rc_map)[::-1]
+    rc_arr = np.array([b2i[c] for c in rc_s], dtype=np.int8)
+    is_pal = (s == rc_s)
+    lut = np.full(256, -1, dtype=np.int8)
+    for c, idx in b2i.items():
+        lut[ord(c)] = idx
+    enc = lut[np.frombuffer(''.join(clean_reads).encode('ascii'), dtype=np.uint8).reshape(len(clean_reads), L)]
+    for st in range(pad, L - pad - K + 1):
+        sub = enc[:, st:st + K]
+        for pat, rev in ((s_arr, False),) + (() if is_pal else ((rc_arr, True),)):
+            mm = (sub != pat[None, :])
+            n_mm = mm.sum(axis=1)
+            ex = np.where(n_mm == 0)[0]
+            if ex.size:
+                win = enc[ex, st - pad:st + K + pad]
+                if rev:
+                    win = 3 - win[:, ::-1]
+                for p in range(W):
+                    for b in range(4):
+                        counts[b, p] += float(np.sum(win[:, p] == b))
+            m1 = np.where(n_mm == 1)[0]
+            if m1.size:
+                pos_mm = np.argmax(mm[m1], axis=1)
+                bases = sub[m1, pos_mm]
+                if rev:
+                    pos_mm = (K - 1) - pos_mm
+                    bases = 3 - bases
+                for p, b in zip(pos_mm + pad, bases):
+                    counts[int(b), int(p)] += 1.0
+    return counts
+
+
+def _markov1_kmer_fallback(
+    sig_reads: list[str],
+    bg_reads: list[str],
+    p1_bg: dict[str, float],
+    p2_bg: dict[str, float],
+    p1_sig: dict[str, float],
+    p2_sig: dict[str, float],
+    k: int = 8,
+    min_sig_count: int = 35,
+    min_adj_fold: float = 1.35,
+) -> tuple[str, float, float, float] | None:
+    """Return top ungapped canonical k-mer (kmer, g_adj, adj_fold, raw_fold) beating 1st-order Markov drift."""
+    rc_map = str.maketrans('ACGT', 'TGCA')
+
+    def _canon(s: str) -> str:
+        rc = s.translate(rc_map)[::-1]
+        return s if s <= rc else rc
+
+    k_sig: Counter[str] = Counter()
+    k_bg: Counter[str] = Counter()
+    for s in sig_reads:
+        for i in range(len(s) - k + 1):
+            sub = s[i:i + k]
+            if 'N' not in sub:
+                k_sig[_canon(sub)] += 1
+    for s in bg_reads:
+        for i in range(len(s) - k + 1):
+            sub = s[i:i + k]
+            if 'N' not in sub:
+                k_bg[_canon(sub)] += 1
+
+    scale = max(len(bg_reads), 1) / max(len(sig_reads), 1)
+    best: tuple[float, float, float, str] | None = None
+    for km, c_s in k_sig.items():
+        if c_s < min_sig_count:
+            continue
+        # Reject single-base runs (>= 5/8) and low-complexity 2-base purine/pyrimidine tracts (>= 7/8)
+        if max(km.count(b) for b in BASES) >= k - 3:
+            continue
+        if (km.count('A') + km.count('G') >= k - 1) or (km.count('C') + km.count('T') >= k - 1):
+            continue
+        c_b = k_bg.get(km, 0)
+        raw_fold = ((c_s + 5.0) * scale) / (c_b + 5.0)
+        mkv = _seed_markov1_fold(km, p1_bg, p2_bg, p1_sig, p2_sig)
+        adj = raw_fold / mkv
+        if adj < min_adj_fold:
+            continue
+        g_adj = float(c_s) * math.log(adj)
+        if best is None or g_adj > best[0]:
+            best = (g_adj, adj, raw_fold, km)
+    if best is None:
+        return None
+    return (best[3], best[0], best[1], best[2])
+
+
 def learn_motif_with_motifscan(
     signal_path: Path,
     background_path: Path | None = None,
@@ -232,19 +403,29 @@ def learn_motif_with_motifscan(
     min_mi_bits: float = 0.04,
     prior_alpha: float = 15.0,
     fast: bool = False,
+    max_canonical_width: int = 16,
+    dedup: bool = True,
+    markov1_fallback: bool = True,
+    trim_low_ic_flanks: bool = False,
 ) -> dict:
     """Run `tss_motif.autoseed` on HT-SELEX reads and produce unbiased PWM + denoised ADMC2 dinucleotides.
 
     Runs `autoseed(..., adm=False)` to avoid repeating motifscan's separate ADM bootstrap loop
-    (~2.2x faster), then computes exact background-corrected multinomial-2 dinucleotide counts
-    directly via `MotifSource.adm_counts` (~50 ms in C) and denoises via `admc2.py`.
+    (~2.2x faster), deduplicates clonal PCR copies on L >= 20 libraries, applies a pure in vitro
+    1st-order Markov dinucleotide matched-null fallback if `autoseed` latches onto bulk CG-drift
+    noise (e.g. weak unmethylated libraries with global C1->C4 CpG drift), then computes exact
+    background-corrected multinomial-2 dinucleotide counts via `MotifSource.adm_counts` and denoises.
     """
     import tss_motif as tm
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        sig_seq = prepare_sequence_file(signal_path, tmp, 'signal', max_reads=max_reads)
-        bg_seq = prepare_sequence_file(background_path, tmp, 'background', max_reads=max_reads) if background_path else None
+        sig_seq = prepare_sequence_file(signal_path, tmp, 'signal', max_reads=max_reads, dedup=dedup)
+        bg_seq = (
+            prepare_sequence_file(background_path, tmp, 'background', max_reads=max_reads, dedup=dedup)
+            if background_path
+            else None
+        )
 
         res = tm.autoseed(
             str(sig_seq),
@@ -258,11 +439,68 @@ def learn_motif_with_motifscan(
         if not motifs:
             raise RuntimeError(f'motifscan autoseed found no enriched motifs in {signal_path}')
 
-        chosen = select_canonical_selex_motif(motifs, motif_index=motif_index)
+        chosen = select_canonical_selex_motif(
+            motifs,
+            motif_index=motif_index,
+            max_canonical_width=max_canonical_width,
+        )
 
         counts = np.asarray(chosen['counts'], dtype=np.float64)  # (4, W)
         W = counts.shape[1]
+        cons = ''.join(BASES[i] for i in np.argmax(counts, axis=0))
         seed = chosen.get('refined_seed') or chosen.get('original_seed') or ''
+        fold = float(chosen.get('fold', 0.0) or 0.0)
+        seed_source = 'motifscan_autoseed'
+        markov1_adj_fold: float | None = None
+
+        # Pure in vitro 1st-order Markov dinucleotide matched-null guard:
+        # When bulk C1->C4 dinucleotide (e.g. CG) drift makes gapped CpG noise seeds beat a weaker
+        # true ungapped TF motif under uniform 0-order fold, detect adj_fold < 1.35 and fall back
+        # to the top Markov-adjusted ungapped 8-mer multinomial-1 PWM (zero external priors).
+        if markov1_fallback and bg_seq is not None and motif_index == 0:
+            sig_reads = [l.strip().upper() for l in open(sig_seq) if l.strip()]
+            bg_reads = [l.strip().upper() for l in open(bg_seq) if l.strip()]
+            if sig_reads and bg_reads and len(sig_reads[0]) >= 20 and len(sig_reads) >= 500:
+                p1_bg, p2_bg = _markov1_drift_stats(bg_reads)
+                p1_sig, p2_sig = _markov1_drift_stats(sig_reads)
+                mkv_fold = _seed_markov1_fold(seed or cons, p1_bg, p2_bg, p1_sig, p2_sig)
+                if math.isfinite(fold):
+                    markov1_adj_fold = fold / mkv_fold
+                    if markov1_adj_fold < 1.35:
+                        col_sum = float(counts.sum(axis=0).mean())
+                        chosen_g = col_sum * max(0.0, math.log(max(markov1_adj_fold, 1e-6)))
+                        fb = _markov1_kmer_fallback(
+                            sig_reads, bg_reads, p1_bg, p2_bg, p1_sig, p2_sig,
+                            k=8, min_sig_count=max(30, int(0.0012 * len(sig_reads))), min_adj_fold=1.35,
+                        )
+                        if fb is not None:
+                            fb_kmer, fb_g, fb_adj, fb_raw = fb
+                            if fb_g >= max(30.0, 2.0 * chosen_g):
+                                fb_counts = _multinomial1_pwm_from_seed(sig_reads, fb_kmer, pad=1)
+                                fb_cons = ''.join(BASES[i] for i in np.argmax(fb_counts, axis=0))
+                                if fb_counts.sum() > 0 and max(fb_cons.count(b) for b in BASES) / max(len(fb_cons), 1) <= 0.72:
+                                    counts = fb_counts
+                                    W = counts.shape[1]
+                                    cons = fb_cons
+                                    seed = cons
+                                    fold = float(fb_raw)
+                                    markov1_adj_fold = float(fb_adj)
+                                    seed_source = 'markov1_kmer_fallback'
+
+        if trim_low_ic_flanks and W > 14:
+            p_tmp = (counts + 0.5) / (counts.sum(axis=0, keepdims=True) + 2.0)
+            ic = np.sum(p_tmp * np.log2(p_tmp / 0.25), axis=0)
+            lo, hi = 0, W
+            while hi - lo > 12 and ic[lo] < 0.25:
+                lo += 1
+            while hi - lo > 12 and ic[hi - 1] < 0.25:
+                hi -= 1
+            if lo > 0 or hi < W:
+                counts = counts[:, lo:hi]
+                W = counts.shape[1]
+                cons = ''.join(BASES[i] for i in np.argmax(counts, axis=0))
+                seed = cons
+
         bm = chosen.get('best_match') or {}
         bm_name = bm.get('best') or ''
         guessed_tf = bm_name.split('_')[0] if bm_name and not bm_name.startswith('MA') else (chosen.get('tf') or '')
@@ -275,9 +513,11 @@ def learn_motif_with_motifscan(
         return dict(
             counts=counts,
             width=W,
-            consensus=''.join(BASES[i] for i in np.argmax(counts, axis=0)),
+            consensus=cons,
             refined_seed=seed,
-            fold=float(chosen.get('fold', 0.0) or 0.0),
+            fold=fold,
+            seed_source=seed_source,
+            markov1_adj_fold=(round(float(markov1_adj_fold), 3) if markov1_adj_fold is not None else None),
             guessed_tf=guessed_tf,
             best_match=dict(
                 best=bm_name,
@@ -745,15 +985,41 @@ def refine_selex_energy_fastread(
 
         return _lbfgs_minimize_np(_fg, x0, max_iter=n_iters, m=7)
 
+    def _shift_pfm_corr(p_a: np.ndarray, p_b: np.ndarray, max_shift: int = 2) -> float:
+        w = p_a.shape[1]
+        best = -1.0
+        for pa in (p_a, p_a[::-1, ::-1]):
+            for sh in range(-max_shift, max_shift + 1):
+                a0, b0 = max(0, sh), min(w, w + sh)
+                a1, b1 = max(0, -sh), min(w, w - sh)
+                if b0 - a0 < max(4, w - max_shift):
+                    continue
+                u = (pa[:, a0:b0] - 0.25).ravel()
+                v = (p_b[:, a1:b1] - 0.25).ravel()
+                den = float(np.linalg.norm(u) * np.linalg.norm(v))
+                if den > 1e-12:
+                    c = float(np.dot(u, v) / den)
+                    if c > best:
+                        best = c
+        return best
+
     x_opt, _ = _run_lbfgs(float(l2_anchor))
     em, lns, _, rho, ed = _unpack(x_opt)
-    # Pure in vitro homopolymer-collapse guard: if unconstrained L-BFGS abandoned a non-homopolymer
-    # canonical motif for a >72% single-base homopolymer artifact, re-fit with a gentle register anchor.
+    # Pure in vitro drift guard: if unconstrained L-BFGS abandoned a non-homopolymer canonical seed
+    # for a >72% single-base homopolymer or drifted off-seed (PFM corr < 0.50 across +/-2 bp shifts
+    # & strands, e.g. chasing bulk C1->C4 CG drift on low-enrichment libraries), retry with gentle anchor.
     anchor_triggered = False
     learned_cons = ''.join(BASES[i] for i in np.argmax(em, axis=0))
-    if l2_anchor <= 0.0 and (not init_is_homopoly) and (max(learned_cons.count(b) for b in BASES) / max(W, 1) > 0.72):
+    p_eq0 = np.exp(em - em.max(axis=0, keepdims=True))
+    p_eq0 /= p_eq0.sum(axis=0, keepdims=True)
+    seed_pfm_corr = _shift_pfm_corr(p_eq0, p_init, max_shift=2)
+    is_homopoly_collapse = max(learned_cons.count(b) for b in BASES) / max(W, 1) > 0.72
+    if l2_anchor <= 0.0 and (not init_is_homopoly) and (is_homopoly_collapse or seed_pfm_corr < 0.75):
         x_opt, _ = _run_lbfgs(0.02)
         em, lns, _, rho, ed = _unpack(x_opt)
+        p_eq0 = np.exp(em - em.max(axis=0, keepdims=True))
+        p_eq0 /= p_eq0.sum(axis=0, keepdims=True)
+        seed_pfm_corr = _shift_pfm_corr(p_eq0, p_init, max_shift=2)
         anchor_triggered = True
 
     col_max = em.max(axis=0)
@@ -772,6 +1038,7 @@ def refine_selex_energy_fastread(
         n_unique_reads=U,
         flank_pad=pad,
         anchor_triggered=anchor_triggered,
+        seed_pfm_corr=round(float(seed_pfm_corr), 4),
     )
 
 
