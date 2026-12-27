@@ -74,3 +74,5 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "OK, please go on"
 - "OK go on, and can you figure out the edits and their weights also, present as image. is it feasible to derive edit graph with probabilities for individual loci with 1000 fibers?"
 - "can you show the graph as fibers edited to other fibers also?"
+- "can you commit"
+- "but can you find barrier features? So explanatory variables for the barrier positions across the data?"

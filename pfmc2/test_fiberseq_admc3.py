@@ -1068,6 +1068,48 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
         self.assertAlmostEqual(sum(n["pi"] for n in pg["nodes"]), 1.0, places=4)
         self.assertGreaterEqual(pg["n_edges"], 4)
 
+    def test_empirical_barrier_tracks_and_dna_epigenetic_rc_invariance(self):
+        from discover_barrier_features import _compute_dna_epigenetic_features, compute_empirical_barrier_tracks
+
+        # 1. Synthetic multi-fiber locus with a strong physical barrier at bin u=32 (256 bp):
+        #    - Flanking nucleosomes pinned near bins 19 (~152 bp) and 45 (~360 bp) (±104 bp from 32)
+        #    - Slight mobile flanking jitter (18..20 and 44..46) with ZERO slides crossing u=32!
+        #    - Open NFR + high m6A at center bins [29..35]
+        dyad_lists = [
+            [18, 45], [19, 45], [19, 46], [20, 44], [19, 45], [18, 46], [20, 45], [19, 44],
+        ]
+        n_f = len(dyad_lists)
+        in_nuc = np.zeros((n_f, 512), dtype=np.float32)
+        m6a = np.zeros((n_f, 512), dtype=np.float32)
+        for k, dl in enumerate(dyad_lists):
+            for u in dl:
+                c = u * 8 + 4
+                in_nuc[k, max(0, c - 73) : min(512, c + 74)] = 1.0
+            m6a[k, 232:280] = 0.5  # open accessible barrier center
+
+        tr_bar = compute_empirical_barrier_tracks(in_nuc, dyad_lists, m6a)
+        # Center bin 32 must have zero slide crossings and strictly higher barrier_score than flanked nucleosome bins
+        self.assertEqual(float(tr_bar["slide_cross"][32]), 0.0)
+        self.assertGreater(float(tr_bar["barrier_score"][32]), float(tr_bar["barrier_score"][19]) + 0.5)
+        self.assertGreater(float(tr_bar["barrier_wall"][32]), float(tr_bar["barrier_wall"][45]) + 0.5)
+        self.assertGreater(float(tr_bar["slide_div"][32]), 0.0)
+
+        # Compare against uniform closed nucleosomal chromatin (no barrier)
+        closed_nuc = np.ones((n_f, 512), dtype=np.float32)
+        closed_dyads = [[10, 32, 54], [11, 33, 55], [9, 31, 53], [10, 32, 54]] * 2
+        tr_closed = compute_empirical_barrier_tracks(closed_nuc, closed_dyads, np.zeros_like(m6a))
+        self.assertGreater(float(tr_bar["barrier_score"][32]), float(tr_closed["barrier_score"][32]) + 0.7)
+
+        # 2. Exact RC invariance (< 1e-11 in float64) of all 9 DNA/5mC explanatory feature tracks!
+        x8, _ = _random_x8(3, 512, seed=211, dtype=torch.float64)
+        x8_rc = rc_x8_tensor(x8)
+        f_fwd, f_names = _compute_dna_epigenetic_features(x8)
+        f_rc, _ = _compute_dna_epigenetic_features(x8_rc)
+        self.assertEqual(len(f_names), 9)
+        self.assertEqual(tuple(f_fwd.shape), (3, 9, 64))
+        max_err = float((f_fwd.flip(2) - f_rc).abs().max())
+        self.assertLess(max_err, 1e-11, f"DNA/5mC barrier features broke RC invariance: max_err={max_err}")
+
 
 if __name__ == "__main__":
     unittest.main()
