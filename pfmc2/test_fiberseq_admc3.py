@@ -1441,6 +1441,101 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
         self.assertTrue(torch.isfinite(m.nrl_dyad.w_rings.grad).all())
         self.assertTrue(torch.isfinite(m.raw_w_tf_fp.grad).all())
 
+    def test_fiberseq_hsmm_exact_posteriors_rc_polyA_footprint_and_unsupervised_em(self):
+        from fiberseq_hsmm import FiberSeqHSMM
+        from fiberseq_kmer_bg import kmer5_name, kmer_indices_from_seq_u8
+
+        rng = np.random.default_rng(777)
+        # Build realistic 256 5-mer Hia5 bias (cold AT-flanked = 0.005 .. hot GC-flanked = 0.65)
+        gc_c = np.array(
+            [sum(ch in ("C", "G") for ch in (kmer5_name(i)[:2] + kmer5_name(i)[3:])) for i in range(256)],
+            dtype=np.float64,
+        )
+        p_op_true = np.array([0.005, 0.06, 0.20, 0.45, 0.65])[gc_c.astype(int)]
+        p_pr_true = p_op_true * 0.015
+
+        hsmm = FiberSeqHSMM(
+            p5_open=p_op_true,
+            p5_prot=p_pr_true,
+            dur_N=np.where((np.arange(206) >= 85) & (np.arange(206) <= 205), np.exp(-0.5 * ((np.arange(206) - 147.0) / 14.0) ** 2), 0.0),
+            dur_F=np.where((np.arange(61) >= 10) & (np.arange(61) <= 60), np.exp(-0.5 * ((np.arange(61) - 24.0) / 10.0) ** 2), 0.0),
+            dN_min=85, dN_max=205, dF_min=10, dF_max=60,
+        )
+        hsmm.dur_N /= hsmm.dur_N.sum()
+        hsmm.dur_F /= hsmm.dur_F.sum()
+
+        # 1. Exact sum-to-1 posteriors + exact RC equivariance in interior on random fibers
+        L = 512
+        sq = rng.integers(0, 4, size=(4, L), dtype=np.uint8)
+        k5, v5 = kmer_indices_from_seq_u8(sq, k=5)
+        # Put a real 147-bp nucleosome [110..257] and a 26-bp TF footprint [340..366], open elsewhere!
+        true_state = np.zeros((4, L), dtype=np.uint8)
+        true_state[:, 110:257] = 1
+        true_state[:, 340:366] = 2
+        p_emit = np.where(true_state == 0, p_op_true[np.maximum(k5, 0)], p_pr_true[np.maximum(k5, 0)])
+        m6a = np.where(v5 & (rng.random((4, L)) < p_emit), 1.0, 0.0).astype(np.float32)
+
+        res_f = hsmm.infer_batch(sq, m6a, threads=2, compute_viterbi=True)
+        tot = res_f["post_O"] + res_f["post_N"] + res_f["post_F"]
+        self.assertLess(float(np.max(np.abs(tot - 1.0))), 1e-4)
+
+        # Exact full-window RC equivariance (even at boundaries 0..L-1!) via detailed-balance renewal prior!
+        sq_rc = (3 - sq[:, ::-1]).astype(np.uint8)
+        m6a_rc = m6a[:, ::-1].copy()
+        res_r = hsmm.infer_batch(sq_rc, m6a_rc, threads=2)
+        self.assertLess(float(np.max(np.abs(res_f["post_N"][:, ::-1] - res_r["post_N"]))), 1e-5)
+        self.assertLess(float(np.max(np.abs(res_f["post_F"][:, ::-1] - res_r["post_F"]))), 1e-5)
+        self.assertLess(float(np.max(np.abs(res_f["logZ"] - res_r["logZ"]))), 1e-4)
+
+        # 2. Biophysical separation: 147-bp Nucleosome vs 26-bp TF Footprint vs Cold poly-A Open Linker!
+        # Construct deterministic hot-context fiber (CGAGC repeats) with:
+        #   - [100..247]: protected nucleosome (0 m6A)
+        #   - [340..366]: protected 26-bp TF footprint (0 m6A) flanked by open m6A=1
+        #   - [400..445]: cold poly-A open tract (45 bp of AAAAA with 0 m6A!)
+        seq_bio = np.tile(np.array([1, 2, 0, 2, 1], dtype=np.uint8), 105)[:L]
+        seq_bio[400:445] = 0  # pure AAAAA!
+        m6a_bio = np.where(seq_bio == 0, 1.0, 0.0).astype(np.float32)
+        m6a_bio[100:247] = 0.0  # nucleosome
+        m6a_bio[340:366] = 0.0  # 26-bp TF footprint
+        m6a_bio[400:445] = 0.0  # cold AAAAA -> zero m6A purely from enzyme bias!
+        rb = hsmm.infer_batch(seq_bio, m6a_bio, threads=1, compute_viterbi=True)
+        # Nucleosome recovered cleanly with dyad near 173
+        self.assertGreater(float(rb["post_N"][130:220].mean()), 0.95)
+        self.assertLess(abs(int(np.argmax(rb["post_dyad"][120:230])) + 120 - 173), 12)
+        # 26-bp TF footprint recovered cleanly in State F (NOT State N!)
+        self.assertGreater(float(rb["post_F"][345:361].mean()), 0.60)
+        self.assertLess(float(rb["post_N"][345:361].mean()), 0.05)
+        # Cold AAAAA tract is NOT called a nucleosome OR footprint (stays Open!)
+        self.assertGreater(float(rb["post_O"][410:435].mean()), 0.85)
+        self.assertLess(float(rb["post_N"][410:435].mean()), 0.05)
+
+        # 3. 100% Unsupervised Baum-Welch EM recovers true 5-mer rates & monotonic logZ + npz round-trip!
+        N_em = 300
+        sq_em = rng.integers(0, 4, size=(N_em, L), dtype=np.uint8)
+        k5_em, v5_em = kmer_indices_from_seq_u8(sq_em, k=5)
+        st_em = np.zeros((N_em, L), dtype=np.uint8)
+        for i in range(N_em):
+            s0 = int(rng.integers(40, 140))
+            st_em[i, s0 : s0 + 147] = 1
+            s1 = s0 + 147 + int(rng.integers(30, 70))
+            if s1 + 147 < L - 20:
+                st_em[i, s1 : s1 + 147] = 1
+        pe_em = np.where(st_em == 0, p_op_true[np.maximum(k5_em, 0)], p_pr_true[np.maximum(k5_em, 0)])
+        mod_em = np.where(v5_em & (rng.random((N_em, L)) < pe_em), 240, 0).astype(np.uint8)
+
+        em_m = FiberSeqHSMM.init_unsupervised(sq_em, mod_em)
+        hist = em_m.fit_em(sq_em, mod_em, n_iters=4, threads=4)
+        self.assertGreater(hist[-1]["mean_logZ_per_fiber"], hist[0]["mean_logZ_per_fiber"])
+        self.assertGreater(float(np.corrcoef(em_m.p5_open, p_op_true)[0, 1]), 0.94)
+        self.assertGreater(hist[-1]["mean_nuc_len_bp"], 135.0)
+        self.assertLess(hist[-1]["mean_nuc_len_bp"], 160.0)
+
+        with tempfile.TemporaryDirectory() as td:
+            p_npz = em_m.save_npz(Path(td) / "hsmm.npz")
+            em2 = FiberSeqHSMM.load_npz(p_npz)
+            self.assertTrue(np.allclose(em_m.p5_open, em2.p5_open))
+            self.assertTrue(np.allclose(em_m.dur_N, em2.dur_N))
+
 
 if __name__ == "__main__":
     unittest.main()
