@@ -53,3 +53,8 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "please do all of these, starting with your indicated order"
 - "OK, lets train on allelic contrasts. but we have 1000X genome fiber-seq, so focus on speed of execution and parallelisation from the outset. I do not want slow code"
 
+
+2026-12-27 (branch `pilot/atlas-v03-160tf-1kx5`):
+- "OK, what is the best future direction? review progress across the repos and suggest"
+- "review the current state, then reprioritise"
+- "go with 2"
