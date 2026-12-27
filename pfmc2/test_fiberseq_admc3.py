@@ -1058,6 +1058,16 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
             if len(occ) >= 2:
                 self.assertGreaterEqual(int(np.diff(occ).min()), MIN_SEP_BINS)
 
+        # 5. Per-locus probabilistic edit-graph derivation returns normalized pi and jump probabilities
+        from fiberseq_edit_graph_flow import derive_probabilistic_locus_edit_graph
+        pg = derive_probabilistic_locus_edit_graph(
+            [a, a, b, c_src, c_dst, [20, 45]], flow, qf_t[:1], tf_t[:1], merge_tol_bins=0, k_nn=3
+        )
+        self.assertEqual(pg["n_fibers"], 6)
+        self.assertEqual(pg["n_nodes"], 5)
+        self.assertAlmostEqual(sum(n["pi"] for n in pg["nodes"]), 1.0, places=4)
+        self.assertGreaterEqual(pg["n_edges"], 4)
+
 
 if __name__ == "__main__":
     unittest.main()

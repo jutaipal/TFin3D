@@ -590,12 +590,12 @@ class BiophysicalEditGraphFlow(nn.Module):
         tf_sym: torch.Tensor | None,
         *,
         batch_size: int,
-        horizon_T: float = 1.5,
-        max_jumps: int = 24,
+        horizon_T: float = 6.0,
+        max_jumps: int = 48,
         init_state: torch.Tensor | None = None,
         seed: int = 17,
     ) -> torch.Tensor:
-        """Vectorized exact Gillespie CTMC rollout on the single-fiber edit graph from `init_state`."""
+        """Fully vectorized exact Gillespie CTMC rollout on the single-fiber edit graph."""
         self.eval()
         dev = q_feats.device if q_feats is not None else self.b_ins_del.device
         dtype = self.b_ins_del.dtype
@@ -608,6 +608,7 @@ class BiophysicalEditGraphFlow(nn.Module):
         t_curr = torch.zeros(batch_size, device=dev, dtype=dtype)
         gen = torch.Generator(device=dev)
         gen.manual_seed(seed)
+        b_all = torch.arange(batch_size, device=dev)
 
         for _ in range(max_jumps):
             active = t_curr < float(horizon_T)
@@ -619,7 +620,6 @@ class BiophysicalEditGraphFlow(nn.Module):
             can_jump = active & (tot_r > 1e-8)
             if not bool(can_jump.any()):
                 break
-            # Exponential waiting time Δt ~ Exp(tot_r)
             u_exp = torch.rand(batch_size, device=dev, dtype=dtype, generator=gen).clamp(1e-6, 1.0 - 1e-6)
             dt = -torch.log(u_exp) / tot_r.clamp_min(1e-8)
             t_next = t_curr + dt
@@ -629,27 +629,29 @@ class BiophysicalEditGraphFlow(nn.Module):
                 break
 
             probs = flat_r / tot_r.clamp_min(1e-8).unsqueeze(1)
-            # Sample categorical jump index in 0..4*G-1
             cdf = probs.cumsum(dim=1)
             u_cat = torch.rand((batch_size, 1), device=dev, dtype=dtype, generator=gen)
             chosen = (cdf < u_cat).sum(dim=1).clamp(0, 4 * G - 1)
             op = chosen // G
             u = chosen % G
 
-            idx_j = torch.nonzero(do_jump, as_tuple=False).squeeze(-1)
-            for bi in idx_j.tolist():
-                opi = int(op[bi].item())
-                ui = int(u[bi].item())
-                if opi == OP_INS:
-                    state[bi, ui] = 1.0
-                elif opi == OP_DEL:
-                    state[bi, ui] = 0.0
-                elif opi == OP_LEFT and ui > 0:
-                    state[bi, ui] = 0.0
-                    state[bi, ui - 1] = 1.0
-                elif opi == OP_RIGHT and ui + 1 < G:
-                    state[bi, ui] = 0.0
-                    state[bi, ui + 1] = 1.0
+            # Vectorized GPU state update (zero Python per-fiber loop!)
+            m_ins = do_jump & (op == OP_INS)
+            m_del = do_jump & (op == OP_DEL)
+            m_lft = do_jump & (op == OP_LEFT) & (u > 0)
+            m_rgt = do_jump & (op == OP_RIGHT) & (u + 1 < G)
+            if bool(m_ins.any()):
+                state[b_all[m_ins], u[m_ins]] = 1.0
+            if bool(m_del.any()):
+                state[b_all[m_del], u[m_del]] = 0.0
+            if bool(m_lft.any()):
+                bi, ui = b_all[m_lft], u[m_lft]
+                state[bi, ui] = 0.0
+                state[bi, ui - 1] = 1.0
+            if bool(m_rgt.any()):
+                bi, ui = b_all[m_rgt], u[m_rgt]
+                state[bi, ui] = 0.0
+                state[bi, ui + 1] = 1.0
         return state
 
 
@@ -660,19 +662,25 @@ def edit_flow_ctmc_loss(
     target_op: torch.Tensor,
     target_u: torch.Tensor,
     step_dt: torch.Tensor,
+    *,
+    op_weights: torch.Tensor | None = None,
 ) -> tuple[torch.Tensor, dict[str, float]]:
     """Exact continuous-time Edit-Flow CTMC generator-matching negative log-likelihood.
 
     For each transition `(s_k -> s_{k+1})` with target `(op, u)` and Poisson step time `dt`:
-      `L = -log λ(op, u) + dt * sum_{legal e} λ(e)`.
+      `L = -log λ(op, u) + dt * sum_{legal e} λ(e)` (with optional `op_weights` balancing INS/DEL vs SLIDE).
     """
     B, _, G = rates.shape
     b_idx = torch.arange(B, device=rates.device)
     chosen_log_r = log_rates[b_idx, target_op, target_u]
     tot_r = rates.sum(dim=(1, 2))
-    nll = (-chosen_log_r + step_dt * tot_r).mean()
+    per_step = -chosen_log_r + step_dt * tot_r
+    if op_weights is not None:
+        w = op_weights[target_op].to(dtype=per_step.dtype)
+        nll = (per_step * w).sum() / w.sum().clamp_min(1e-6)
+    else:
+        nll = per_step.mean()
 
-    # Exact categorical next-edit accuracy & top-5 accuracy (conditional on a jump firing)
     flat_log = log_rates.masked_fill(legal_mask < 0.5, -1e9).reshape(B, 4 * G)
     tgt_flat = target_op * G + target_u
     ce_cond = F.cross_entropy(flat_log, tgt_flat)
@@ -724,13 +732,20 @@ def encode_locus_bundles(
     mdlm: MaskedFiberDiffusion3D,
     *,
     device: torch.device,
+    dyad_source: str = "fibertools",
     min_fibers: int = 8,
     max_loci: int = 1200,
     dyad_thresh: float = 0.25,
     batch_size: int = 32,
     seed: int = 17,
 ) -> dict:
-    """Encode multi-fiber `.fmol` bundles into denoised dyad states, quasi-features, and edit graphs."""
+    """Encode multi-fiber `.fmol` bundles into dyad states, quasi-features, and edit graphs.
+
+    `dyad_source`:
+      - `"fibertools"` (default): exact single-molecule `fibertools` `ns/nl` dyads (bit 1 of `nuc_flags`,
+        126x physical protection, exact open/closed polarity).
+      - `"mdlm"`: unsupervised `mdlm` (`t=0` inference) dyad peaks (no `fibertools` labels).
+    """
     mm = FmolMmapFile(fmol_path)
     coords = np.array(mm.mmap["coord"])
     hps = np.array(mm.mmap["hp"])
@@ -842,10 +857,10 @@ def encode_locus_bundles(
             hp_q_feats.append((q1[k_i], q2[k_i]))
             hp_tf_sym.append((p1[k_i], p2[k_i]))
 
-    # 2. Infer denoised single-molecule dyad positions for EVERY fiber via `mdlm` (`t=0` evidence, ZERO fibertools!)
+    # 2. Extract single-molecule dyad positions for EVERY fiber (`fibertools` exact or `mdlm` unsupervised)
     flat_fidx = np.concatenate(locus_fiber_idx, axis=0)
     n_tot_f = len(flat_fidx)
-    all_dyads_inferred: list[list[int]] = []
+    all_dyads_chosen: list[list[int]] = []
     all_dyads_ft: list[list[int]] = []
     all_m6a_rates = np.empty(n_tot_f, dtype=np.float32)
     all_hps = hps[flat_fidx].astype(np.uint8)
@@ -853,23 +868,30 @@ def encode_locus_bundles(
     for s0 in range(0, n_tot_f, batch_size):
         s1 = min(s0 + batch_size, n_tot_f)
         rec = mm.mmap[flat_fidx[s0:s1]]
-        s_u8 = torch.from_numpy(np.array(rec["seq"], copy=True)).to(device)
-        m_u8 = torch.from_numpy(np.array(rec["mod"], copy=True)).to(device)
         f_u8 = np.array(rec["nuc_flags"], copy=True)
         all_m6a_rates[s0:s1] = rec["m6a_rate"]
 
-        x8 = unpack_fseq_u8_to_x8(s_u8, m_u8)
-        xs, y4, x5 = split_x8_tensor(x8)
-        m_at = _build_mask4(x8)[:, 0:2, :]
-        _, _, info = mdlm(xs, x_5mc=x5, y_m6a_obs=y4, obs_mask=m_at, return_details=True)
-        # Use denoised p_nuc_dyad [B, 1, 512] -> NMS discrete dyad bins!
-        p_dyad = info["p_nuc_dyad"].squeeze(1).cpu().numpy()  # [B, 512]
-        for bi in range(s1 - s0):
-            all_dyads_inferred.append(extract_dyad_bins_nms(p_dyad[bi], thresh=dyad_thresh))
-            ft_d = ((f_u8[bi] & 2) != 0).astype(np.float32)
-            all_dyads_ft.append(extract_dyad_bins_nms(ft_d, thresh=0.5))
+        if dyad_source == "mdlm":
+            s_u8 = torch.from_numpy(np.array(rec["seq"], copy=True)).to(device)
+            m_u8 = torch.from_numpy(np.array(rec["mod"], copy=True)).to(device)
+            x8 = unpack_fseq_u8_to_x8(s_u8, m_u8)
+            xs, y4, x5 = split_x8_tensor(x8)
+            m_at = _build_mask4(x8)[:, 0:2, :]
+            _, _, info = mdlm(xs, x_5mc=x5, y_m6a_obs=y4, obs_mask=m_at, return_details=True)
+            p_dyad = info["p_nuc_dyad"].squeeze(1).cpu().numpy()  # [B, 512]
+        else:
+            p_dyad = None
 
-    # Split back per locus & measure unsupervised agreement with independent fibertools dyads!
+        for bi in range(s1 - s0):
+            ft_d = ((f_u8[bi] & 2) != 0).astype(np.float32)
+            d_ft = extract_dyad_bins_nms(ft_d, thresh=0.5)
+            all_dyads_ft.append(d_ft)
+            if p_dyad is not None:
+                all_dyads_chosen.append(extract_dyad_bins_nms(p_dyad[bi], thresh=dyad_thresh))
+            else:
+                all_dyads_chosen.append(d_ft)
+
+    # Split back per locus & measure agreement with independent fibertools dyads!
     locus_dyads: list[list[list[int]]] = []
     locus_hps: list[np.ndarray] = []
     locus_m6a: list[np.ndarray] = []
@@ -877,7 +899,7 @@ def encode_locus_bundles(
     pos = 0
     for f_idx in locus_fiber_idx:
         nf = len(f_idx)
-        dl = all_dyads_inferred[pos : pos + nf]
+        dl = all_dyads_chosen[pos : pos + nf]
         fl = all_dyads_ft[pos : pos + nf]
         locus_dyads.append(dl)
         locus_hps.append(all_hps[pos : pos + nf])
@@ -1011,6 +1033,228 @@ def _pack_real_states(pack: dict) -> dict[str, np.ndarray]:
     }
 
 
+@torch.no_grad()
+def derive_probabilistic_locus_edit_graph(
+    dyad_lists: list[list[int]],
+    model: BiophysicalEditGraphFlow,
+    q_feat_1: torch.Tensor | None,
+    tf_sym_1: torch.Tensor | None,
+    *,
+    merge_tol_bins: int = 0,
+    k_nn: int = 4,
+    max_edge_cost: float = 2.5,
+    max_nodes: int = 300,
+) -> dict:
+    """Derive a probability-weighted single-locus chromatin edit graph from `N` single fibers.
+
+    Works identically at `N = 20` fibers (20x) and `N = 1,000+` fibers (1000x WGS):
+      1. Deduplicates fibers (optionally snapping dyads within `merge_tol_bins` = `8*tol` bp)
+         into unique microstates `V_L = [s_0, ..., s_{M-1}]` with empirical stationary probabilities
+         `pi_i = count_i / N`.
+      2. Builds the connected physical edit graph `G_L = (V_L, E_L)` with typed moves
+         (`SLIDE`, `EVICT`, `ASSEMBLE`, `MIXED`).
+      3. Evaluates the trained biophysical EvoFlow CTMC model along every directed edge `i -> j`
+         to compute biophysical rate `W_bio(i -> j)`, exact reversible Metropolis-calibrated
+         transition probability `P(i -> j)` matching `pi`, and steady-state flux `J(i -> j) = pi_i * P(i -> j)`.
+    """
+    t0 = time.perf_counter()
+    n_fibers = len(dyad_lists)
+    dev = model.b_ins_del.device
+    dtype = model.b_ins_del.dtype
+
+    # 1. Deduplicate / snap microstates into exact unique configurations with multiplicities
+    counts_map: dict[tuple[int, ...], int] = {}
+    for d in dyad_lists:
+        if merge_tol_bins > 0:
+            step = merge_tol_bins + 1
+            key = tuple(sorted({int(round(u / step) * step) for u in d}))
+        else:
+            key = tuple(sorted(int(u) for u in d))
+        counts_map[key] = counts_map.get(key, 0) + 1
+
+    # Order states by descending empirical frequency (keep top max_nodes if very sparse/diffuse)
+    ordered_items = sorted(counts_map.items(), key=lambda kv: (-kv[1], kv[0]))
+    if len(ordered_items) > max_nodes:
+        ordered_items = ordered_items[:max_nodes]
+    states_list = [list(k) for k, _ in ordered_items]
+    counts = np.array([c for _, c in ordered_items], dtype=np.float64)
+    pi = counts / max(float(counts.sum()), 1.0)
+    M = len(states_list)
+
+    # 2. Exact DP edit graph over the M unique states
+    g = build_locus_edit_graph(states_list, k_nn=k_nn, max_edge_cost=max_edge_cost)
+
+    # 3. Evaluate biophysical EvoFlow CTMC rate on all directed edges in ONE batched GPU forward pass!
+    directed_edges: list[tuple[int, int, list[tuple[np.ndarray, int, int]]]] = []
+    flat_states: list[np.ndarray] = []
+    flat_ops: list[int] = []
+    flat_us: list[int] = []
+    edge_slices: list[tuple[int, int]] = []
+
+    for i, j in g["edges"]:
+        for src_i, dst_j in ((i, j), (j, i)):
+            path = expand_edit_path(states_list[src_i], states_list[dst_j])
+            if not path:
+                continue
+            s0 = len(flat_states)
+            for st_b, op, u in path:
+                flat_states.append(st_b)
+                flat_ops.append(op)
+                flat_us.append(u)
+            edge_slices.append((s0, len(flat_states)))
+            directed_edges.append((src_i, dst_j, path))
+
+    W_bio = np.zeros((M, M), dtype=np.float64)
+    if flat_states:
+        S_all = torch.from_numpy(np.stack(flat_states, axis=0)).to(device=dev, dtype=dtype)
+        ns = len(flat_states)
+        qf_rep = q_feat_1.to(device=dev, dtype=dtype).expand(ns, -1, -1) if q_feat_1 is not None else None
+        tf_rep = tf_sym_1.to(device=dev, dtype=dtype).expand(ns, -1, -1) if tf_sym_1 is not None else None
+        rates_all, _, _ = model(S_all, qf_rep, tf_rep)  # [ns, 4, G]
+        idx_s = torch.arange(ns, device=dev)
+        op_t = torch.tensor(flat_ops, device=dev, dtype=torch.long)
+        u_t = torch.tensor(flat_us, device=dev, dtype=torch.long)
+        step_r = rates_all[idx_s, op_t, u_t].clamp_min(1e-8)
+        step_tot = rates_all.sum(dim=(1, 2)).clamp_min(1e-8)
+        # Path transition rate = harmonic-geometric rate (prod of step conditional probs * first-step rate)
+        step_prob = (step_r / step_tot).cpu().numpy()
+        step_r_np = step_r.cpu().numpy()
+
+        for (src_i, dst_j, _), (s0, s1) in zip(directed_edges, edge_slices):
+            # Effective macro-edge rate along the multi-step elementary edit path
+            k_len = s1 - s0
+            eff_rate = float(step_r_np[s0] * np.prod(step_prob[s0 + 1 : s1])) if k_len > 1 else float(step_r_np[s0])
+            W_bio[src_i, dst_j] = max(eff_rate, 1e-9)
+
+    # 4. Exact reversible empirical-prior calibrated CTMC generator Q & jump transition matrix P
+    #    Q_ij = sqrt(W_bio_ij * W_bio_ji) * sqrt(pi_j / pi_i) satisfies pi_i * Q_ij == pi_j * Q_ji identically!
+    Q = np.zeros((M, M), dtype=np.float64)
+    for i, j in g["edges"]:
+        w_sym = math.sqrt(max(W_bio[i, j], 1e-12) * max(W_bio[j, i], 1e-12))
+        Q[i, j] = w_sym * math.sqrt(max(pi[j], 1e-12) / max(pi[i], 1e-12))
+        Q[j, i] = w_sym * math.sqrt(max(pi[i], 1e-12) / max(pi[j], 1e-12))
+
+    row_sum = Q.sum(axis=1)
+    P_jump = np.zeros((M, M), dtype=np.float64)
+    for i in range(M):
+        if row_sum[i] > 1e-12:
+            P_jump[i] = Q[i] / row_sum[i]
+    flux = pi[:, None] * P_jump  # steady-state transition probability flux J_ij = pi_i * P_ij
+
+    nodes = [
+        {
+            "id": i,
+            "dyads_bins": states_list[i],
+            "dyads_bp": [int(u * BIN_BP) for u in states_list[i]],
+            "n_dyads": len(states_list[i]),
+            "count": int(counts[i]),
+            "pi": round(float(pi[i]), 5),
+            "cov_frac": round(float(_dyads_to_cov_frac(dyads_to_vec(states_list[i])[None, :])[0]), 4),
+        }
+        for i in range(M)
+    ]
+    edge_records = []
+    for i, j in g["edges"]:
+        n_sl, n_del, n_ins, sl_d = g["edge_meta"][(i, j)]
+        if n_sl > 0 and n_del == 0 and n_ins == 0:
+            etype = "SLIDE"
+            label = f"SLIDE {sl_d[0]*BIN_BP:+d}bp" if len(sl_d) == 1 else f"{len(sl_d)}x SLIDE"
+        elif n_sl == 0 and n_del > 0 and n_ins == 0:
+            etype = "EVICT"
+            label = f"EVICT ({n_del})"
+        elif n_sl == 0 and n_ins > 0 and n_del == 0:
+            etype = "ASSEMBLE"
+            label = f"ASSEMBLE ({n_ins})"
+        else:
+            etype = "MIXED"
+            parts = []
+            if n_sl:
+                parts.append(f"SL{n_sl}")
+            if n_del:
+                parts.append(f"-{n_del}")
+            if n_ins:
+                parts.append(f"+{n_ins}")
+            label = "/".join(parts)
+        edge_records.append({
+            "src": int(i),
+            "dst": int(j),
+            "edit_cost": round(float(g["dist_mat"][i, j]), 3),
+            "edit_type": etype,
+            "label": label,
+            "p_fwd": round(float(P_jump[i, j]), 4),
+            "p_rev": round(float(P_jump[j, i]), 4),
+            "rate_bio_fwd": round(float(W_bio[i, j]), 5),
+            "rate_bio_rev": round(float(W_bio[j, i]), 5),
+            "flux_fwd": round(float(flux[i, j]), 5),
+            "flux_rev": round(float(flux[j, i]), 5),
+        })
+
+    wall_ms = (time.perf_counter() - t0) * 1000.0
+    return {
+        "n_fibers": n_fibers,
+        "n_unique_states_raw": len(counts_map),
+        "n_nodes": M,
+        "n_edges": len(edge_records),
+        "wall_ms": round(wall_ms, 2),
+        "nodes": nodes,
+        "edges": edge_records,
+    }
+
+
+@torch.no_grad()
+def benchmark_1000_fiber_locus_scaling(
+    model: BiophysicalEditGraphFlow,
+    te_pack: dict,
+    *,
+    device: torch.device,
+    fiber_depths: tuple[int, ...] = (20, 100, 250, 500, 1000, 2000),
+    n_test_loci: int = 8,
+    seed: int = 17,
+) -> list[dict]:
+    """Empirically benchmark deriving per-locus probabilistic edit graphs up to N=2,000 fibers/locus."""
+    rows = []
+    # Pick diverse real held-out loci (spanning open/intermediate/closed)
+    m6a_means = np.array([m.mean() for m in te_pack["locus_m6a"]])
+    order = np.argsort(m6a_means)
+    pick_lids = [int(order[int(q * (len(order) - 1))]) for q in np.linspace(0.1, 0.95, n_test_loci)]
+
+    for depth in fiber_depths:
+        wall_list, v_raw_list, v_snap_list, e_list, top_pi_se = [], [], [], [], []
+        for idx_k, lid in enumerate(pick_lids):
+            qf_1 = torch.from_numpy(te_pack["q_feats_norm"][lid : lid + 1]).to(device, dtype=torch.float32)
+            tf_1 = (
+                torch.from_numpy(te_pack["tf_sym"][lid : lid + 1].astype(np.float32)).to(device)
+                if model.feature_mode == "full_admc3" else None
+            )
+            # Sample `depth` realistic single-molecule fibers at this locus via our trained Gillespie CTMC
+            sim = model.simulate_gillespie(
+                qf_1.expand(depth, -1, -1),
+                tf_1.expand(depth, -1, -1) if tf_1 is not None else None,
+                batch_size=depth, horizon_T=6.0, max_jumps=48, seed=seed + depth + idx_k,
+            ).cpu().numpy()
+            dl = [np.flatnonzero(row > 0.5).tolist() for row in sim]
+            # Exact 8-bp bin graph AND 16-bp snapped (merge_tol_bins=1) graph
+            g_exact = derive_probabilistic_locus_edit_graph(dl, model, qf_1, tf_1, merge_tol_bins=0, max_nodes=250)
+            g_snap = derive_probabilistic_locus_edit_graph(dl, model, qf_1, tf_1, merge_tol_bins=1, max_nodes=250)
+            wall_list.append(g_snap["wall_ms"])
+            v_raw_list.append(g_exact["n_unique_states_raw"])
+            v_snap_list.append(g_snap["n_unique_states_raw"])
+            e_list.append(g_snap["n_edges"])
+            p_top = g_snap["nodes"][0]["pi"] if g_snap["nodes"] else 0.0
+            top_pi_se.append(math.sqrt(max(p_top * (1.0 - p_top), 1e-6) / float(depth)))
+
+        rows.append({
+            "n_fibers_per_locus": int(depth),
+            "median_unique_states_8bp": round(float(np.median(v_raw_list)), 1),
+            "median_unique_states_16bp": round(float(np.median(v_snap_list)), 1),
+            "median_edges_16bp": round(float(np.median(e_list)), 1),
+            "median_wall_ms_per_locus": round(float(np.median(wall_list)), 2),
+            "est_100k_loci_64cores_s": round(float(np.median(wall_list)) * 100_000.0 / (1000.0 * 64.0), 1),
+            "top_state_pi_se": round(float(np.mean(top_pi_se)), 4),
+        })
+    return rows
+
+
 def train_and_benchmark_edit_graph_flow(
     *,
     bundle_dir: Path,
@@ -1019,12 +1263,15 @@ def train_and_benchmark_edit_graph_flow(
     atlas_path: Path,
     out_dir: Path,
     out_json: Path,
+    dyad_source: str = "fibertools",
+    balance_ops: bool = True,
+    horizon_T: float = 6.0,
     min_fibers: int = 8,
     max_train_loci: int = 2000,
     max_val_loci: int = 500,
     max_test_loci: int = 1000,
     epochs: int = 12,
-    batch_size: int = 256,
+    batch_size: int = 512,
     lr: float = 0.015,
     seed: int = 17,
 ) -> dict:
@@ -1053,15 +1300,14 @@ def train_and_benchmark_edit_graph_flow(
     mdlm.load_state_dict(torch.load(mdlm_ckpt, map_location=device, weights_only=True))
     mdlm.eval()
 
-    print("Encoding multi-fiber chr20 bundles & building per-locus physical edit graphs...", flush=True)
-    tr_pack = encode_locus_bundles(bundle_dir / "tr.fmol", mdlm, device=device, min_fibers=min_fibers, max_loci=max_train_loci, seed=seed)
-    va_pack = encode_locus_bundles(bundle_dir / "va.fmol", mdlm, device=device, min_fibers=min_fibers, max_loci=max_val_loci, seed=seed + 1)
-    te_pack = encode_locus_bundles(bundle_dir / "te.fmol", mdlm, device=device, min_fibers=min_fibers, max_loci=max_test_loci, seed=seed + 2)
+    print(f"Encoding multi-fiber chr20 bundles (dyad_source={dyad_source}) & building per-locus edit graphs...", flush=True)
+    tr_pack = encode_locus_bundles(bundle_dir / "tr.fmol", mdlm, device=device, dyad_source=dyad_source, min_fibers=min_fibers, max_loci=max_train_loci, seed=seed)
+    va_pack = encode_locus_bundles(bundle_dir / "va.fmol", mdlm, device=device, dyad_source=dyad_source, min_fibers=min_fibers, max_loci=max_val_loci, seed=seed + 1)
+    te_pack = encode_locus_bundles(bundle_dir / "te.fmol", mdlm, device=device, dyad_source=dyad_source, min_fibers=min_fibers, max_loci=max_test_loci, seed=seed + 2)
     print("  TR graph stats:", tr_pack["stats"], flush=True)
     print("  VA graph stats:", va_pack["stats"], flush=True)
     print("  TE graph stats:", te_pack["stats"], flush=True)
 
-    # Free MDLM encoder from GPU before training lightweight EvoFlow arms
     del mdlm, base_m
     if device.type == "cuda":
         torch.cuda.empty_cache()
@@ -1078,7 +1324,28 @@ def train_and_benchmark_edit_graph_flow(
     for pk in (tr_pack, va_pack, te_pack):
         pk["q_feats_norm"] = ((pk["q_feats"] - q_mean) / q_std).astype(np.float32)
 
-    # Real test-split ground-truth locus & spacing statistics for CTMC rollout validation
+    # Pre-stage compact locus feature tables & transition tensors on GPU (~60 MB total -> 50x speedup!)
+    gpu_packs = {}
+    for name_p, pk in (("tr", tr_pack), ("va", va_pack), ("te", te_pack)):
+        gpu_packs[name_p] = {
+            "q": torch.from_numpy(pk["q_feats_norm"]).to(device),
+            "tf": torch.from_numpy(pk["tf_sym"]).to(device),  # float16 on GPU (~30 MB for 2000 loci!)
+        }
+
+    tr_t_gpu = {k: torch.from_numpy(v).to(device) for k, v in tr_t.items()}
+    va_t_gpu = {k: torch.from_numpy(v).to(device) for k, v in va_t.items()}
+    te_t_gpu = {k: torch.from_numpy(v).to(device) for k, v in te_t.items()}
+    tr_r_gpu = {k: torch.from_numpy(v).to(device) for k, v in tr_r.items()}
+
+    # Compute mild inverse-sqrt op class weights from train split to prevent slide dominance over INS/DEL
+    op_cnts = np.bincount(tr_t["op"], minlength=4).astype(np.float64)
+    if balance_ops:
+        inv_sqrt = 1.0 / np.sqrt(np.maximum(op_cnts, 1.0))
+        op_w_np = (inv_sqrt / inv_sqrt.mean()).astype(np.float32)
+        op_weights_gpu = torch.from_numpy(op_w_np).to(device)
+    else:
+        op_weights_gpu = None
+
     n_te_loci = len(te_pack["coords"])
     te_real_dyads_mean = np.array([np.mean([len(d) for d in dl]) for dl in te_pack["locus_dyads"]], dtype=np.float64)
     te_real_cov_mean = np.array([_dyads_to_cov_frac(np.stack([dyads_to_vec(d) for d in dl])).mean() for dl in te_pack["locus_dyads"]], dtype=np.float64)
@@ -1089,11 +1356,13 @@ def train_and_benchmark_edit_graph_flow(
     out_dir.mkdir(parents=True, exist_ok=True)
     arm_results: dict[str, dict] = {}
     te_nll_per_step: dict[str, np.ndarray] = {}
+    trained_models: dict[str, BiophysicalEditGraphFlow] = {}
 
     for mode in ("dna_agnostic", "nuc_only", "full_admc3"):
         t0 = time.perf_counter()
         torch.manual_seed(seed)
-        rng = np.random.default_rng(seed)
+        gen_tr = torch.Generator(device=device)
+        gen_tr.manual_seed(seed)
 
         model = BiophysicalEditGraphFlow(n_bins=N_BINS, n_tfs=len(tfs), feature_mode=mode).to(device)
         tf_params = [p for n, p in model.named_parameters() if "w_tf_" in n]
@@ -1109,14 +1378,10 @@ def train_and_benchmark_edit_graph_flow(
         best_va = 1e9
         best_sd = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
 
-        def _fetch_feats(pack_d: dict, lids: np.ndarray, flip_mask: np.ndarray | None = None):
-            qf = torch.from_numpy(pack_d["q_feats_norm"][lids]).to(device, non_blocking=True)
-            tfs_b = (
-                torch.from_numpy(pack_d["tf_sym"][lids].astype(np.float32)).to(device, non_blocking=True)
-                if mode == "full_admc3" else None
-            )
-            if flip_mask is not None and np.any(flip_mask):
-                fm = torch.from_numpy(flip_mask).to(device)
+        def _fetch_gpu(split_k: str, lids_t: torch.Tensor, fm: torch.Tensor | None = None):
+            qf = gpu_packs[split_k]["q"][lids_t]
+            tfs_b = gpu_packs[split_k]["tf"][lids_t].to(dtype=torch.float32) if mode == "full_admc3" else None
+            if fm is not None:
                 qf = torch.where(fm[:, None, None], qf.flip(2), qf)
                 if tfs_b is not None:
                     tfs_b = torch.where(fm[:, None, None], tfs_b.flip(2), tfs_b)
@@ -1124,41 +1389,35 @@ def train_and_benchmark_edit_graph_flow(
 
         for ep in range(1, epochs + 1):
             model.train()
-            perm = rng.permutation(N_tr_t)
+            perm = torch.randperm(N_tr_t, device=device, generator=gen_tr)
             for s0 in range(0, N_tr_t, batch_size):
                 idx = perm[s0 : s0 + batch_size]
                 if len(idx) < 8:
                     continue
-                lids = tr_t["lid"][idx]
-                st_b = torch.from_numpy(tr_t["state"][idx]).to(device, non_blocking=True)
-                op_b = torch.from_numpy(tr_t["op"][idx]).to(device, non_blocking=True)
-                u_b = torch.from_numpy(tr_t["u"][idx]).to(device, non_blocking=True)
-                dt_b = torch.from_numpy(tr_t["dt"][idx]).to(device, non_blocking=True)
+                lids = tr_t_gpu["lid"][idx]
+                st_b = tr_t_gpu["state"][idx]
+                op_b = tr_t_gpu["op"][idx]
+                u_b = tr_t_gpu["u"][idx]
+                dt_b = tr_t_gpu["dt"][idx]
 
-                # Exact RC augmentation on edit transitions (LEFT <-> RIGHT, bin u -> G-1-u)!
-                flip = rng.random(len(idx)) < 0.5
-                qf_b, tfs_b = _fetch_feats(tr_pack, lids, flip)
-                if np.any(flip):
-                    fm = torch.from_numpy(flip).to(device)
-                    st_b = torch.where(fm[:, None], st_b.flip(1), st_b)
-                    u_b = torch.where(fm, (N_BINS - 1) - u_b, u_b)
-                    op_rc = torch.where(op_b == OP_LEFT, torch.full_like(op_b, OP_RIGHT),
-                                        torch.where(op_b == OP_RIGHT, torch.full_like(op_b, OP_LEFT), op_b))
-                    op_b = torch.where(fm, op_rc, op_b)
+                fm = torch.rand(len(idx), device=device, generator=gen_tr) < 0.5
+                qf_b, tfs_b = _fetch_gpu("tr", lids, fm)
+                st_b = torch.where(fm[:, None], st_b.flip(1), st_b)
+                u_b = torch.where(fm, (N_BINS - 1) - u_b, u_b)
+                op_rc = torch.where(op_b == OP_LEFT, torch.full_like(op_b, OP_RIGHT),
+                                    torch.where(op_b == OP_RIGHT, torch.full_like(op_b, OP_LEFT), op_b))
+                op_b = torch.where(fm, op_rc, op_b)
 
-                # Sample real steady-state fiber batch for pseudo-likelihood thermodynamic anchoring
-                r_idx = rng.integers(0, N_tr_r, size=len(idx))
-                r_lids = tr_r["lid"][r_idx]
-                r_st = torch.from_numpy(tr_r["state"][r_idx]).to(device, non_blocking=True)
-                r_flip = rng.random(len(idx)) < 0.5
-                r_qf, r_tfs = _fetch_feats(tr_pack, r_lids, r_flip)
-                if np.any(r_flip):
-                    rfm = torch.from_numpy(r_flip).to(device)
-                    r_st = torch.where(rfm[:, None], r_st.flip(1), r_st)
+                r_idx = torch.randint(0, N_tr_r, (len(idx),), device=device, generator=gen_tr)
+                r_lids = tr_r_gpu["lid"][r_idx]
+                r_st = tr_r_gpu["state"][r_idx]
+                rfm = torch.rand(len(idx), device=device, generator=gen_tr) < 0.5
+                r_qf, r_tfs = _fetch_gpu("tr", r_lids, rfm)
+                r_st = torch.where(rfm[:, None], r_st.flip(1), r_st)
 
                 opt.zero_grad(set_to_none=True)
                 rates, log_r, legal = model(st_b, qf_b, tfs_b)
-                l_flow, _ = edit_flow_ctmc_loss(rates, log_r, legal, op_b, u_b, dt_b)
+                l_flow, _ = edit_flow_ctmc_loss(rates, log_r, legal, op_b, u_b, dt_b, op_weights=op_weights_gpu)
                 l_pl = pseudo_likelihood_steady_loss(model, r_st, r_qf, r_tfs)
                 loss = l_flow + 2.0 * l_pl
                 loss.backward()
@@ -1166,19 +1425,14 @@ def train_and_benchmark_edit_graph_flow(
                 opt.step()
             sched.step()
 
-            # Validation NLL
             model.eval()
             with torch.no_grad():
                 va_loss_s, va_n = 0.0, 0
-                for s0 in range(0, len(va_t["lid"]), 512):
-                    s1 = min(s0 + 512, len(va_t["lid"]))
-                    qf_v, tfs_v = _fetch_feats(va_pack, va_t["lid"][s0:s1])
-                    st_v = torch.from_numpy(va_t["state"][s0:s1]).to(device)
-                    op_v = torch.from_numpy(va_t["op"][s0:s1]).to(device)
-                    u_v = torch.from_numpy(va_t["u"][s0:s1]).to(device)
-                    dt_v = torch.from_numpy(va_t["dt"][s0:s1]).to(device)
-                    r_v, lr_v, lg_v = model(st_v, qf_v, tfs_v)
-                    lv, _ = edit_flow_ctmc_loss(r_v, lr_v, lg_v, op_v, u_v, dt_v)
+                for s0 in range(0, len(va_t["lid"]), 1024):
+                    s1 = min(s0 + 1024, len(va_t["lid"]))
+                    qf_v, tfs_v = _fetch_gpu("va", va_t_gpu["lid"][s0:s1])
+                    r_v, lr_v, lg_v = model(va_t_gpu["state"][s0:s1], qf_v, tfs_v)
+                    lv, _ = edit_flow_ctmc_loss(r_v, lr_v, lg_v, va_t_gpu["op"][s0:s1], va_t_gpu["u"][s0:s1], va_t_gpu["dt"][s0:s1])
                     va_loss_s += float(lv.item()) * (s1 - s0)
                     va_n += (s1 - s0)
                 va_nll = va_loss_s / max(va_n, 1)
@@ -1188,18 +1442,19 @@ def train_and_benchmark_edit_graph_flow(
 
         model.load_state_dict({k: v.to(device) for k, v in best_sd.items()})
         model.eval()
+        trained_models[mode] = model
 
         # 1. Held-out Edit-Graph Next-Edit Evaluation (chr20:49-63 Mb)
         step_nlls, step_ces, top1_c, top5_c = [], [], 0, 0
         op_acc = {0: [0, 0], 1: [0, 0], 2: [0, 0], 3: [0, 0]}
         with torch.no_grad():
-            for s0 in range(0, len(te_t["lid"]), 512):
-                s1 = min(s0 + 512, len(te_t["lid"]))
-                qf_e, tfs_e = _fetch_feats(te_pack, te_t["lid"][s0:s1])
-                st_e = torch.from_numpy(te_t["state"][s0:s1]).to(device)
-                op_e = torch.from_numpy(te_t["op"][s0:s1]).to(device)
-                u_e = torch.from_numpy(te_t["u"][s0:s1]).to(device)
-                dt_e = torch.from_numpy(te_t["dt"][s0:s1]).to(device)
+            for s0 in range(0, len(te_t["lid"]), 1024):
+                s1 = min(s0 + 1024, len(te_t["lid"]))
+                qf_e, tfs_e = _fetch_gpu("te", te_t_gpu["lid"][s0:s1])
+                st_e = te_t_gpu["state"][s0:s1]
+                op_e = te_t_gpu["op"][s0:s1]
+                u_e = te_t_gpu["u"][s0:s1]
+                dt_e = te_t_gpu["dt"][s0:s1]
                 r_e, lr_e, lg_e = model(st_e, qf_e, tfs_e)
                 b_idx = torch.arange(s1 - s0, device=device)
                 nll_vec = -lr_e[b_idx, op_e, u_e] + dt_e * r_e.sum(dim=(1, 2))
@@ -1222,7 +1477,7 @@ def train_and_benchmark_edit_graph_flow(
         ce_all = np.concatenate(step_ces)
         te_nll_per_step[mode] = nll_all
 
-        # 2. Steady-State Gillespie CTMC Rollout from empty fibers (16 simulated fibers per held-out locus!)
+        # 2. Steady-State Vectorized Gillespie CTMC Rollout from empty fibers (16 fibers/locus)
         n_rep = 16
         sim_dyads_mean = np.zeros(n_te_loci, dtype=np.float64)
         sim_cov_mean = np.zeros(n_te_loci, dtype=np.float64)
@@ -1231,10 +1486,10 @@ def train_and_benchmark_edit_graph_flow(
         with torch.no_grad():
             for l0 in range(0, n_te_loci, 64):
                 l1 = min(l0 + 64, n_te_loci)
-                lids_rep = np.repeat(np.arange(l0, l1, dtype=np.int32), n_rep)
-                qf_s, tfs_s = _fetch_feats(te_pack, lids_rep)
+                lids_rep = torch.arange(l0, l1, device=device, dtype=torch.long).repeat_interleave(n_rep)
+                qf_s, tfs_s = _fetch_gpu("te", lids_rep)
                 st_sim = model.simulate_gillespie(
-                    qf_s, tfs_s, batch_size=len(lids_rep), horizon_T=2.0, max_jumps=32, seed=seed + l0
+                    qf_s, tfs_s, batch_size=len(lids_rep), horizon_T=horizon_T, max_jumps=48, seed=seed + l0
                 ).cpu().numpy()
                 sim_states_all.append(st_sim)
                 st_r = st_sim.reshape(l1 - l0, n_rep, N_BINS)
@@ -1269,9 +1524,8 @@ def train_and_benchmark_edit_graph_flow(
                     else:
                         t1_t = t2_t = None
 
-                    # Paired CRN (common random numbers) Gillespie rollout on HP1 vs HP2!
-                    s1_sim = model.simulate_gillespie(q1_t, t1_t, batch_size=nb * n_rep_hp, horizon_T=2.0, max_jumps=32, seed=seed + 500 + p0).cpu().numpy()
-                    s2_sim = model.simulate_gillespie(q2_t, t2_t, batch_size=nb * n_rep_hp, horizon_T=2.0, max_jumps=32, seed=seed + 500 + p0).cpu().numpy()
+                    s1_sim = model.simulate_gillespie(q1_t, t1_t, batch_size=nb * n_rep_hp, horizon_T=horizon_T, max_jumps=48, seed=seed + 500 + p0).cpu().numpy()
+                    s2_sim = model.simulate_gillespie(q2_t, t2_t, batch_size=nb * n_rep_hp, horizon_T=horizon_T, max_jumps=48, seed=seed + 500 + p0).cpu().numpy()
                     c1_s = _dyads_to_cov_frac(s1_sim).reshape(nb, n_rep_hp).mean(axis=1)
                     c2_s = _dyads_to_cov_frac(s2_sim).reshape(nb, n_rep_hp).mean(axis=1)
                     for k_loc in range(nb):
@@ -1294,10 +1548,11 @@ def train_and_benchmark_edit_graph_flow(
                 "neg_delta_cov_vs_delta_m6a_r": round(pearson_r(rm, -sd), 5),
             }
 
-        # Learned biophysical drivers
         learned_bio = {
             "b_ins_del": round(float(model.b_ins_del.detach()), 4),
             "b_slide": round(float(model.b_slide.detach()), 4),
+            "mu_site": round(float(model.mu_site.detach()), 4),
+            "w_anuc_energy": None if model.w_anuc_energy is None else round(float(model.w_anuc_energy.detach()), 4),
             "w_pair_energy_128_to_248bp": [round(float(x), 4) for x in model.w_pair_energy.detach().cpu()],
             "w_slide_nbr": [round(float(x), 4) for x in model.w_slide_nbr.detach().cpu()],
         }
@@ -1306,9 +1561,10 @@ def train_and_benchmark_edit_graph_flow(
             ws = model.w_tf_slide.detach().cpu().numpy()
             learned_bio["w_qfeat_energy"] = [round(float(x), 4) for x in model.w_qfeat_energy.detach().cpu()]
             learned_bio["w_remodel_evict"] = [round(float(x), 4) for x in model.w_remodel_evict.detach().cpu()]
-            learned_bio["top_tf_evictors"] = [(tfs[i], round(float(we[i]), 4)) for i in np.argsort(-we)[:8]]
-            learned_bio["top_tf_stabilizers"] = [(tfs[i], round(float(we[i]), 4)) for i in np.argsort(we)[:8]]
-            learned_bio["top_tf_sliders"] = [(tfs[i], round(float(ws[i]), 4)) for i in np.argsort(-np.abs(ws))[:8]]
+            learned_bio["w_remodel_slide"] = [round(float(x), 4) for x in model.w_remodel_slide.detach().cpu()]
+            learned_bio["top_tf_evictors"] = [(tfs[i], round(float(we[i]), 4)) for i in np.argsort(-we)[:10]]
+            learned_bio["top_tf_stabilizers"] = [(tfs[i], round(float(we[i]), 4)) for i in np.argsort(we)[:10]]
+            learned_bio["top_tf_sliders"] = [(tfs[i], round(float(ws[i]), 4)) for i in np.argsort(-np.abs(ws))[:10]]
 
         res = {
             "mode": mode,
@@ -1344,7 +1600,7 @@ def train_and_benchmark_edit_graph_flow(
         gr = res["test_gillespie_rollout"]
         print(
             f"[{mode:12s}] {res['elapsed_s']:5.1f}s | EDIT nll={ep_r['ctmc_nll']:.4f} ce={ep_r['cond_ce']:.4f} "
-            f"top1={ep_r['top1_acc']:.3f} top5={ep_r['top5_acc']:.3f} | "
+            f"top1={ep_r['top1_acc']:.3f} top5={ep_r['top5_acc']:.3f} op={ep_r['op_type_acc']} | "
             f"ROLLOUT dyads={gr['sim_mean_dyads']:.2f}(real {gr['real_mean_dyads']:.2f}) "
             f"loc_cov_r={gr['locus_cov_mean_r']:.4f} loc_m6a_r={gr['locus_neg_cov_vs_m6a_r']:.4f} "
             f"het_std_r={gr['locus_cov_heterogeneity_std_r']:.4f} NRL={gr['nrl_median_sim_bp']:.0f}bp(JSD={gr['nrl_hist_jsd']:.4f}) | "
@@ -1355,7 +1611,6 @@ def train_and_benchmark_edit_graph_flow(
     # Paired bootstrap on held-out edit-step NLL (clustered by test locus!)
     te_lids = te_t["lid"]
     uniq_te_lids = np.unique(te_lids)
-    # Precompute per-locus mean NLL for exact cluster bootstrap over held-out loci
     loc_nll_map = {}
     for m_name, vec in te_nll_per_step.items():
         l_means = np.array([vec[te_lids == lid].mean() for lid in uniq_te_lids], dtype=np.float64)
@@ -1379,12 +1634,59 @@ def train_and_benchmark_edit_graph_flow(
             "z": round(obs / max(se, 1e-9), 2),
         }
 
+    # 4. Derive concrete probabilistic edit graph for a showcase active regulatory held-out locus
+    #    (pick a high-heterogeneity locus spanning both open 0-1 nuc and closed 2-3 nuc fibers!)
+    full_m = trained_models["full_admc3"]
+    best_lid, best_score = 0, -1.0
+    for lid in range(n_te_loci):
+        dl = te_pack["locus_dyads"][lid]
+        if len(dl) < 12:
+            continue
+        nd = np.array([len(d) for d in dl])
+        if int((nd <= 1).sum()) >= 3 and int((nd >= 2).sum()) >= 4:
+            sc = float(nd.std()) * float(te_pack["locus_m6a"][lid].mean()) * len(dl)
+            if sc > best_score:
+                best_score, best_lid = sc, lid
+
+    qf_ex = gpu_packs["te"]["q"][best_lid : best_lid + 1]
+    tf_ex = gpu_packs["te"]["tf"][best_lid : best_lid + 1].to(dtype=torch.float32)
+    showcase_graph = derive_probabilistic_locus_edit_graph(
+        te_pack["locus_dyads"][best_lid], full_m, qf_ex, tf_ex, merge_tol_bins=1, k_nn=3, max_edge_cost=2.5
+    )
+    # Identify top active TFs at this showcase locus
+    tf_loc_max = te_pack["tf_sym"][best_lid].astype(np.float32).max(axis=1)
+    top_loc_tfs = [(tfs[int(i)], round(float(tf_loc_max[i]), 3)) for i in np.argsort(-tf_loc_max)[:6]]
+    showcase_graph.update({
+        "chrom": "chr20",
+        "coord_start": int(te_pack["coords"][best_lid]),
+        "coord_end": int(te_pack["coords"][best_lid]) + 512,
+        "mean_m6a": round(float(te_pack["locus_m6a"][best_lid].mean()), 4),
+        "top_tfs_at_locus": top_loc_tfs,
+        "q_feats_norm": te_pack["q_feats_norm"][best_lid].tolist(),
+    })
+
+    # 5. Benchmark 1,000-fiber per-locus probabilistic edit-graph feasibility & scaling!
+    scaling_1000x = benchmark_1000_fiber_locus_scaling(full_m, te_pack, device=device, seed=seed)
+    print("\n1,000-FIBER PER-LOCUS EDIT GRAPH SCALING BENCHMARK:", flush=True)
+    for r in scaling_1000x:
+        print(
+            f"  N={r['n_fibers_per_locus']:4d} fibers | unique states: {r['median_unique_states_8bp']:5.1f} (8bp) / "
+            f"{r['median_unique_states_16bp']:5.1f} (16bp) | edges={r['median_edges_16bp']:5.1f} | "
+            f"time={r['median_wall_ms_per_locus']:6.2f} ms/locus | 100k loci (64c)={r['est_100k_loci_64cores_s']:5.1f}s | pi SE={r['top_state_pi_se']:.4f}",
+            flush=True,
+        )
+
     summary = {
         "device": str(device),
+        "dyad_source": dyad_source,
+        "balance_ops": balance_ops,
+        "horizon_T": horizon_T,
         "total_wall_s": round(time.perf_counter() - t_all, 2),
         "bundle_stats": {"tr": tr_pack["stats"], "va": va_pack["stats"], "te": te_pack["stats"]},
         "arms": arm_results,
         "paired_bootstrap_locus_nll": boots,
+        "showcase_locus_edit_graph": showcase_graph,
+        "scaling_1000x_fibers_per_locus": scaling_1000x,
     }
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(summary, indent=2) + "\n")
@@ -1403,12 +1705,15 @@ def main() -> None:
     ap.add_argument("--atlas", type=Path, default=DEFAULT_ATLAS)
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     ap.add_argument("--out-json", type=Path, default=DEFAULT_OUT_JSON)
+    ap.add_argument("--dyad-source", choices=("fibertools", "mdlm"), default="fibertools")
+    ap.add_argument("--no-balance-ops", action="store_true")
+    ap.add_argument("--horizon-T", type=float, default=6.0)
     ap.add_argument("--min-fibers", type=int, default=8)
     ap.add_argument("--max-train-loci", type=int, default=2000)
     ap.add_argument("--max-val-loci", type=int, default=500)
     ap.add_argument("--max-test-loci", type=int, default=1000)
     ap.add_argument("--epochs", type=int, default=12)
-    ap.add_argument("--batch-size", type=int, default=256)
+    ap.add_argument("--batch-size", type=int, default=512)
     ap.add_argument("--lr", type=float, default=0.015)
     ap.add_argument("--seed", type=int, default=17)
     args = ap.parse_args()
@@ -1420,6 +1725,9 @@ def main() -> None:
         atlas_path=args.atlas,
         out_dir=args.out_dir,
         out_json=args.out_json,
+        dyad_source=args.dyad_source,
+        balance_ops=(not args.no_balance_ops),
+        horizon_T=args.horizon_T,
         min_fibers=args.min_fibers,
         max_train_loci=args.max_train_loci,
         max_val_loci=args.max_val_loci,
