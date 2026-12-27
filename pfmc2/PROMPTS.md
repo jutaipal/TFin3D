@@ -73,3 +73,4 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 - "what I want is an edit graph between the single fiber states, and then flow on that, does that make sense?"
 - "OK, please go on"
 - "OK go on, and can you figure out the edits and their weights also, present as image. is it feasible to derive edit graph with probabilities for individual loci with 1000 fibers?"
+- "can you show the graph as fibers edited to other fibers also?"
