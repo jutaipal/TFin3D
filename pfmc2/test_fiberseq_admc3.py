@@ -1596,6 +1596,62 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
         self.assertGreater(bio["end_breathing_intact_core"]["frac_left_only_open"], 0.10)
         self.assertGreater(bio["end_breathing_intact_core"]["frac_right_only_open"], 0.10)
 
+    def test_motif_peeled_end_asymmetry_recovers_planted_arm_peeler(self):
+        from fiberseq_hsmm import FiberSeqHSMM
+        from fiberseq_kmer_bg import kmer5_name, kmer_indices_from_seq_u8
+        from fiberseq_nuc_motifs import compute_dyad_single_molecule_phenotypes, scan_motifs_on_nucleosome_phenotypes
+
+        rng = np.random.default_rng(1234)
+        gc_c = np.array(
+            [sum(ch in ("C", "G") for ch in (kmer5_name(i)[:2] + kmer5_name(i)[3:])) for i in range(256)],
+            dtype=np.float64,
+        )
+        p_op = np.array([0.008, 0.08, 0.25, 0.50, 0.70])[gc_c.astype(int)]
+        p_pr = p_op * 0.015
+        hsmm = FiberSeqHSMM(
+            p5_open=p_op,
+            p5_prot=p_pr,
+            dur_N=np.where((np.arange(206) >= 85) & (np.arange(206) <= 205), 1.0 / 121.0, 0.0),
+            dur_F=np.where((np.arange(61) >= 10) & (np.arange(61) <= 60), 1.0 / 51.0, 0.0),
+        )
+
+        # Plant exact consensus of CTCF's atlas PFM on the LEFT arm (-55 bp) of 50 dyads that peel LEFT,
+        # and on the RIGHT arm (+55 bp) of 50 dyads that peel RIGHT (with 100 background dyads)!
+        from pilot_fiberseq_121tf_vep_admc3 import DEFAULT_ATLAS, load_all_unique_tfs_panel
+        tfs_a, pfms_a, _ = load_all_unique_tfs_panel(DEFAULT_ATLAS)
+        pfm_c = np.asarray(pfms_a[tfs_a.index("CTCF")])
+        ctcf_seq = np.argmax(pfm_c, axis=0 if pfm_c.shape[0] == 4 else 1).astype(np.uint8)
+        D, F_per, W, hw = 200, 8, 221, 110
+        x = np.arange(-hw, hw + 1)
+        sq_list, md_list, pn_list, did_list = [], [], [], []
+        for d in range(D):
+            base_sq = rng.integers(0, 4, size=W, dtype=np.uint8)
+            mode = 0 if d < 50 else (1 if d < 100 else 2)
+            if mode == 0:
+                base_sq[hw - 62 : hw - 62 + len(ctcf_seq)] = ctcf_seq
+                is_op = (x < -36) | (x > 74)  # Left arm peeled, both linkers open!
+            elif mode == 1:
+                base_sq[hw + 45 : hw + 45 + len(ctcf_seq)] = ctcf_seq
+                is_op = (x < -74) | (x > 36)  # Right arm peeled, both linkers open!
+            else:
+                is_op = np.abs(x) > 74        # Canonical full octamer
+            sq_d = np.tile(base_sq, (F_per, 1))
+            k5, v5 = kmer_indices_from_seq_u8(sq_d, k=5)
+            pe = np.where(is_op[None, :], p_op[np.maximum(k5, 0)], p_pr[np.maximum(k5, 0)])
+            md_d = np.where(v5 & (rng.random((F_per, W)) < pe), 240, 0).astype(np.uint8)
+            sq_list.append(sq_d)
+            md_list.append(md_d)
+            pn_list.append(np.tile((~is_op).astype(np.float32), (F_per, 1)))
+            did_list.append(np.full(F_per, d, dtype=np.int32))
+
+        pheno = compute_dyad_single_molecule_phenotypes(
+            np.concatenate(sq_list, 0), np.concatenate(md_list, 0), np.concatenate(pn_list, 0), np.concatenate(did_list, 0), hsmm,
+        )
+        res = scan_motifs_on_nucleosome_phenotypes(pheno, hit_pval=2e-3, min_bracketed=2)
+        ctcf_row = next(r for r in res["rows"] if r["tf"] == "CTCF")
+        self.assertGreater(ctcf_row["peel_arm_log2"], 1.5)
+        self.assertGreater(ctcf_row["r_arm_peel_gc_ctrl"], 0.45)
+
 
 if __name__ == "__main__":
     unittest.main()
