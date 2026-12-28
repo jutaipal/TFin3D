@@ -350,33 +350,55 @@ class CrystalDatasetV3:
 
 
 class MdGistDataset:
-    def __init__(self, npz_path: Path, split: str = "train", val_frac: float = 0.15, seed: int = 42):
-        d = np.load(npz_path, allow_pickle=False)
-        pdbs = np.asarray([str(x) for x in d["pdb"]])
-        uniq = sorted(set(pdbs.tolist()))
-        rng = np.random.default_rng(seed)
-        perm = rng.permutation(len(uniq))
-        n_val = max(1, int(round(len(uniq) * val_frac))) if len(uniq) >= 5 else 0
-        val_pdbs = set(uniq[i] for i in perm[:n_val])
-        if split == "val":
-            idxs = np.nonzero([p in val_pdbs for p in pdbs])[0]
-        elif split == "train":
-            idxs = np.nonzero([p not in val_pdbs for p in pdbs])[0]
-        else:
-            idxs = np.arange(len(pdbs))
+    def __init__(
+        self,
+        npz_paths: Path | list[Path],
+        split: str = "train",
+        val_frac: float = 0.15,
+        seed: int = 42,
+        exclude_pdbs: set[str] | None = None,
+    ):
+        paths = [npz_paths] if isinstance(npz_paths, Path) else list(npz_paths)
+        excl = {x.upper() for x in (exclude_pdbs or set())}
+        self.coords, self.atype, self.flags = [], [], []
+        aa_l, ca_l, cm_l, ib_l, g_l, dH_l, TdS_l = [], [], [], [], [], [], []
+        for pi, p in enumerate(paths):
+            d = np.load(p, allow_pickle=False)
+            raw_pdbs = [str(x).upper() for x in d["pdb"]]
+            pdbs = np.asarray([f"{pi}:{x}" for x in raw_pdbs])
+            uniq = sorted(set(f"{pi}:{x}" for x in raw_pdbs if x not in excl))
+            rng = np.random.default_rng(seed + pi * 17)
+            perm = rng.permutation(len(uniq))
+            n_val = max(1, int(round(len(uniq) * val_frac))) if len(uniq) >= 5 else 0
+            val_pdbs = set(uniq[i] for i in perm[:n_val])
+            if split == "val":
+                idxs = np.nonzero([(rp not in excl) and (x in val_pdbs) for rp, x in zip(raw_pdbs, pdbs)])[0]
+            elif split == "train":
+                idxs = np.nonzero([(rp not in excl) and (x not in val_pdbs) for rp, x in zip(raw_pdbs, pdbs)])[0]
+            else:
+                idxs = np.nonzero([rp not in excl for rp in raw_pdbs])[0]
+            if len(idxs) == 0:
+                continue
+            offsets = d["offsets"]
+            coords, atype, flags = d["coords"], d["atype"], d["flags"]
+            self.coords.extend([coords[offsets[i] : offsets[i + 1]] for i in idxs])
+            self.atype.extend([atype[offsets[i] : offsets[i + 1]] for i in idxs])
+            self.flags.extend([flags[offsets[i] : offsets[i + 1]] for i in idxs])
+            aa_l.append(d["aa_idx"][idxs].astype(np.int64))
+            ca_l.append(d["chi_angles"][idxs].astype(np.float32))
+            cm_l.append(d["chi_mask"][idxs].astype(np.float32))
+            ib_l.append(d["is_bound"][idxs].astype(np.uint8))
+            g_l.append(d["g_water"][idxs])
+            dH_l.append(d["dH_water"][idxs])
+            TdS_l.append(d["TdS_water"][idxs])
 
-        offsets = d["offsets"]
-        coords, atype, flags = d["coords"], d["atype"], d["flags"]
-        self.coords = [coords[offsets[i] : offsets[i + 1]] for i in idxs]
-        self.atype = [atype[offsets[i] : offsets[i + 1]] for i in idxs]
-        self.flags = [flags[offsets[i] : offsets[i + 1]] for i in idxs]
-        self.aa_idx = d["aa_idx"][idxs].astype(np.int64)
-        self.chi_angles = d["chi_angles"][idxs].astype(np.float32)
-        self.chi_mask = d["chi_mask"][idxs].astype(np.float32)
-        self.is_bound = d["is_bound"][idxs].astype(np.uint8)
-        self.g_water = d["g_water"][idxs]      # (N, 24, 24, 24) float16
-        self.dH_water = d["dH_water"][idxs]    # (N, 24, 24, 24) float16
-        self.TdS_water = d["TdS_water"][idxs]  # (N, 24, 24, 24) float16
+        self.aa_idx = np.concatenate(aa_l, axis=0) if aa_l else np.zeros(0, dtype=np.int64)
+        self.chi_angles = np.concatenate(ca_l, axis=0) if ca_l else np.zeros((0, 4), dtype=np.float32)
+        self.chi_mask = np.concatenate(cm_l, axis=0) if cm_l else np.zeros((0, 4), dtype=np.float32)
+        self.is_bound = np.concatenate(ib_l, axis=0) if ib_l else np.zeros(0, dtype=np.uint8)
+        self.g_water = np.concatenate(g_l, axis=0) if g_l else np.zeros((0, GRID_SIZE, GRID_SIZE, GRID_SIZE), dtype=np.float16)
+        self.dH_water = np.concatenate(dH_l, axis=0) if dH_l else np.zeros((0, GRID_SIZE, GRID_SIZE, GRID_SIZE), dtype=np.float16)
+        self.TdS_water = np.concatenate(TdS_l, axis=0) if TdS_l else np.zeros((0, GRID_SIZE, GRID_SIZE, GRID_SIZE), dtype=np.float16)
 
     def __len__(self) -> int:
         return len(self.aa_idx)
@@ -421,7 +443,7 @@ def train_v3(
     npz_path: Path,
     extra_sabdab_npz: Path | None,
     sabdab_max_n: int | None,
-    md_gist_npz: Path | None,
+    md_gist_npz: Path | list[Path] | None,
     tag: str,
     epochs: int,
     batch_size: int,
@@ -432,6 +454,7 @@ def train_v3(
     seed: int,
     out_dir: Path,
     init_ckpt: Path | None = None,
+    exclude_md_pdbs: set[str] | None = None,
 ) -> dict:
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -441,8 +464,12 @@ def train_v3(
     ds_tr = CrystalDatasetV3(npz_path, 0, extra_train_npz=extra_sabdab_npz, extra_max_n=sabdab_max_n, seed=seed)
     ds_va = CrystalDatasetV3(npz_path, 1)
     ds_te = CrystalDatasetV3(npz_path, 2)
-    ds_md = MdGistDataset(md_gist_npz, split="train", seed=seed) if (md_gist_npz is not None and md_gist_npz.exists()) else None
-    ds_md_va = MdGistDataset(md_gist_npz, split="val", seed=seed) if (md_gist_npz is not None and md_gist_npz.exists()) else None
+    md_paths = []
+    if md_gist_npz is not None:
+        raw_p = [md_gist_npz] if isinstance(md_gist_npz, Path) else list(md_gist_npz)
+        md_paths = [p for p in raw_p if p.exists()]
+    ds_md = MdGistDataset(md_paths, split="train", seed=seed, exclude_pdbs=exclude_md_pdbs) if md_paths else None
+    ds_md_va = MdGistDataset(md_paths, split="val", seed=seed, exclude_pdbs=exclude_md_pdbs) if md_paths else None
     print(
         f"[{tag}] train={len(ds_tr)} val={len(ds_va)} test={len(ds_te)} "
         f"md_gist_tr={len(ds_md) if ds_md is not None else 0} md_gist_va={len(ds_md_va) if ds_md_va is not None else 0} base_ch={base_ch}",
@@ -577,12 +604,31 @@ def train_v3(
         tr_l, md_l = _run_ep(ds_tr, True, rng)
         with torch.no_grad():
             va_l, _ = _run_ep(ds_va, False, np.random.default_rng(seed + 999))
+            va_md = 0.0
+            if ds_md_va is not None and len(ds_md_va) > 0:
+                model.eval()
+                md_va_tot, md_va_nb = 0.0, 0
+                for ms in range(0, len(ds_md_va), 48):
+                    mbi = np.arange(ms, min(ms + 48, len(ds_md_va)))
+                    mc_l = [ds_md_va.coords[i] for i in mbi]
+                    ma_l = [ds_md_va.atype[i] for i in mbi]
+                    mf_l = [ds_md_va.flags[i] for i in mbi]
+                    maa = torch.from_numpy(ds_md_va.aa_idx[mbi]).to(device)
+                    g_t = torch.from_numpy(ds_md_va.g_water[mbi].astype(np.float32)).unsqueeze(1).to(device)
+                    dH_t = torch.from_numpy(ds_md_va.dH_water[mbi].astype(np.float32)).unsqueeze(1).to(device)
+                    TdS_t = torch.from_numpy(ds_md_va.TdS_water[mbi].astype(np.float32)).unsqueeze(1).to(device)
+                    mx_in, _, _ = voxelize_batch_gpu(mc_l, ma_l, mf_l, device)
+                    mout = model(mx_in, maa, resolution_A=None)
+                    md_va_tot += float(gist_distillation_loss(mout, g_t, dH_t, TdS_t).item())
+                    md_va_nb += 1
+                va_md = md_va_tot / max(md_va_nb, 1)
         sched.step()
-        if va_l < best_val:
-            best_val = va_l
+        sel_val = va_l + (0.6 * va_md if ds_md_va is not None else 0.0)
+        if sel_val < best_val:
+            best_val = sel_val
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         if ep == 1 or ep % 2 == 0 or ep == epochs:
-            print(f"[{tag}] ep {ep:02d}/{epochs} train={tr_l:.4f} md={md_l:.4f} val={va_l:.4f} ({time.time()-t0:.1f}s)", flush=True)
+            print(f"[{tag}] ep {ep:02d}/{epochs} train={tr_l:.4f} md={md_l:.4f} val={va_l:.4f} val_md={va_md:.4f} ({time.time()-t0:.1f}s)", flush=True)
 
     assert best_state is not None
     model.load_state_dict(best_state)
@@ -737,7 +783,7 @@ def main() -> None:
     p.add_argument("--npz", type=Path, required=True)
     p.add_argument("--extra-sabdab-npz", type=Path, default=None)
     p.add_argument("--sabdab-max-n", type=int, default=15000)
-    p.add_argument("--md-gist-npz", type=Path, default=None)
+    p.add_argument("--md-gist-npz", nargs="+", type=Path, default=None)
     p.add_argument("--tag", type=str, default="pu_water")
     p.add_argument("--epochs", type=int, default=8)
     p.add_argument("--batch-size", type=int, default=96)
@@ -747,6 +793,7 @@ def main() -> None:
     p.add_argument("--md-every", type=int, default=2)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--init-ckpt", type=Path, default=None)
+    p.add_argument("--exclude-md-pdbs", nargs="*", default=[])
     p.add_argument("--out-dir", type=Path, required=True)
     args = p.parse_args()
 
@@ -765,6 +812,7 @@ def main() -> None:
         seed=args.seed,
         out_dir=args.out_dir,
         init_ckpt=args.init_ckpt,
+        exclude_md_pdbs=set(args.exclude_md_pdbs),
     )
 
 

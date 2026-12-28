@@ -1,0 +1,544 @@
+{
+  "model_v2_cryst2000_sabdab": {
+    "tag": "cryst2000_sabdab",
+    "n_uniq_8mers": 201,
+    "n_near_ham2": 22,
+    "n_contact_res": 14,
+    "zeroshot_aff_20C_all": {
+      "d_logp_id": {
+        "spearman": 0.1785,
+        "pearson": 0.1813
+      },
+      "d_chi_entropy": {
+        "spearman": -0.145,
+        "pearson": -0.1413
+      },
+      "d_hoh_displace": {
+        "spearman": -0.1883,
+        "pearson": -0.1753
+      },
+      "d_hoh_bridge": {
+        "spearman": 0.1911,
+        "pearson": 0.2129
+      },
+      "decoy_score": {
+        "spearman": 0.1892,
+        "pearson": 0.2066
+      }
+    },
+    "zeroshot_aff_20C_ham2": {
+      "d_logp_id": {
+        "spearman": 0.3032,
+        "pearson": 0.2158
+      },
+      "d_chi_entropy": {
+        "spearman": -0.0017,
+        "pearson": 0.0962
+      },
+      "d_hoh_displace": {
+        "spearman": 0.0288,
+        "pearson": 0.0358
+      },
+      "d_hoh_bridge": {
+        "spearman": -0.2129,
+        "pearson": -0.1022
+      },
+      "decoy_score": {
+        "spearman": 0.127,
+        "pearson": 0.2089
+      }
+    },
+    "zeroshot_ddH_all": {
+      "d_logp_id": {
+        "spearman": -0.0786,
+        "pearson": -0.0097
+      },
+      "d_chi_entropy": {
+        "spearman": -0.2613,
+        "pearson": -0.2621
+      },
+      "d_hoh_displace": {
+        "spearman": -0.1533,
+        "pearson": -0.1389
+      },
+      "d_hoh_bridge": {
+        "spearman": 0.1787,
+        "pearson": 0.1768
+      },
+      "decoy_score": {
+        "spearman": -0.0314,
+        "pearson": -0.0153
+      }
+    },
+    "zeroshot_ddS_all": {
+      "d_logp_id": {
+        "spearman": -0.0536,
+        "pearson": 0.0103
+      },
+      "d_chi_entropy": {
+        "spearman": -0.2862,
+        "pearson": -0.2832
+      },
+      "d_hoh_displace": {
+        "spearman": -0.1782,
+        "pearson": -0.1608
+      },
+      "d_hoh_bridge": {
+        "spearman": 0.21,
+        "pearson": 0.2038
+      },
+      "decoy_score": {
+        "spearman": -0.002,
+        "pearson": 0.0072
+      }
+    },
+    "cv5_aff_20C_all": {
+      "spearman": 0.1811,
+      "pearson": 0.1869
+    },
+    "cv5_ddH_all": {
+      "spearman": 0.268,
+      "pearson": 0.2736
+    },
+    "cv5_ddS_all": {
+      "spearman": 0.2961,
+      "pearson": 0.2888
+    }
+  },
+  "model_v3_pu_water_md_gist": {
+    "tag": "pu_water_md_gist",
+    "n_uniq_8mers": 201,
+    "n_near_ham2": 22,
+    "n_contact_res": 14,
+    "zeroshot_aff_20C_all": {
+      "d_logp_id": {
+        "spearman": 0.1683,
+        "pearson": 0.1971
+      },
+      "d_chi_entropy": {
+        "spearman": -0.047,
+        "pearson": -0.0806
+      },
+      "d_hoh_displace": {
+        "spearman": -0.1832,
+        "pearson": -0.1672
+      },
+      "d_hoh_bridge": {
+        "spearman": 0.1262,
+        "pearson": 0.129
+      },
+      "decoy_score": {
+        "spearman": 0.1355,
+        "pearson": 0.1899
+      },
+      "gist_dH_disp": {
+        "spearman": -0.1954,
+        "pearson": -0.2025
+      },
+      "gist_TdS_disp": {
+        "spearman": 0.1432,
+        "pearson": 0.1461
+      },
+      "gist_dH_bridge": {
+        "spearman": 0.1407,
+        "pearson": 0.0982
+      },
+      "gist_TdS_bridge": {
+        "spearman": -0.0179,
+        "pearson": -0.0266
+      },
+      "gist_dH_total": {
+        "spearman": -0.1791,
+        "pearson": -0.1822
+      },
+      "gist_TdS_total": {
+        "spearman": 0.138,
+        "pearson": 0.136
+      },
+      "gist_dG_total": {
+        "spearman": -0.1884,
+        "pearson": -0.1892
+      }
+    },
+    "zeroshot_aff_20C_ham2": {
+      "d_logp_id": {
+        "spearman": 0.0265,
+        "pearson": 0.0034
+      },
+      "d_chi_entropy": {
+        "spearman": 0.1225,
+        "pearson": 0.2032
+      },
+      "d_hoh_displace": {
+        "spearman": 0.048,
+        "pearson": 0.0604
+      },
+      "d_hoh_bridge": {
+        "spearman": -0.1575,
+        "pearson": -0.1173
+      },
+      "decoy_score": {
+        "spearman": 0.1575,
+        "pearson": 0.169
+      },
+      "gist_dH_disp": {
+        "spearman": 0.1835,
+        "pearson": 0.0469
+      },
+      "gist_TdS_disp": {
+        "spearman": -0.1338,
+        "pearson": -0.0517
+      },
+      "gist_dH_bridge": {
+        "spearman": 0.083,
+        "pearson": 0.0521
+      },
+      "gist_TdS_bridge": {
+        "spearman": -0.0638,
+        "pearson": -0.0582
+      },
+      "gist_dH_total": {
+        "spearman": 0.1462,
+        "pearson": 0.0561
+      },
+      "gist_TdS_total": {
+        "spearman": -0.1282,
+        "pearson": -0.0606
+      },
+      "gist_dG_total": {
+        "spearman": 0.1462,
+        "pearson": 0.0549
+      }
+    },
+    "zeroshot_ddH_all": {
+      "d_logp_id": {
+        "spearman": 0.0326,
+        "pearson": 0.0718
+      },
+      "d_chi_entropy": {
+        "spearman": -0.3256,
+        "pearson": -0.2718
+      },
+      "d_hoh_displace": {
+        "spearman": -0.1652,
+        "pearson": -0.1531
+      },
+      "d_hoh_bridge": {
+        "spearman": 0.1881,
+        "pearson": 0.165
+      },
+      "decoy_score": {
+        "spearman": 0.1511,
+        "pearson": 0.1014
+      },
+      "gist_dH_disp": {
+        "spearman": 0.0849,
+        "pearson": 0.11
+      },
+      "gist_TdS_disp": {
+        "spearman": -0.1641,
+        "pearson": -0.202
+      },
+      "gist_dH_bridge": {
+        "spearman": 0.1531,
+        "pearson": 0.2304
+      },
+      "gist_TdS_bridge": {
+        "spearman": 0.0548,
+        "pearson": -0.0479
+      },
+      "gist_dH_total": {
+        "spearman": 0.0855,
+        "pearson": 0.1319
+      },
+      "gist_TdS_total": {
+        "spearman": -0.1326,
+        "pearson": -0.1979
+      },
+      "gist_dG_total": {
+        "spearman": 0.0742,
+        "pearson": 0.1189
+      }
+    },
+    "zeroshot_ddS_all": {
+      "d_logp_id": {
+        "spearman": 0.0564,
+        "pearson": 0.0951
+      },
+      "d_chi_entropy": {
+        "spearman": -0.339,
+        "pearson": -0.2864
+      },
+      "d_hoh_displace": {
+        "spearman": -0.1896,
+        "pearson": -0.1745
+      },
+      "d_hoh_bridge": {
+        "spearman": 0.2082,
+        "pearson": 0.1824
+      },
+      "decoy_score": {
+        "spearman": 0.176,
+        "pearson": 0.1245
+      },
+      "gist_dH_disp": {
+        "spearman": 0.063,
+        "pearson": 0.0903
+      },
+      "gist_TdS_disp": {
+        "spearman": -0.151,
+        "pearson": -0.1903
+      },
+      "gist_dH_bridge": {
+        "spearman": 0.1761,
+        "pearson": 0.246
+      },
+      "gist_TdS_bridge": {
+        "spearman": 0.0485,
+        "pearson": -0.0519
+      },
+      "gist_dH_total": {
+        "spearman": 0.0658,
+        "pearson": 0.1149
+      },
+      "gist_TdS_total": {
+        "spearman": -0.12,
+        "pearson": -0.1872
+      },
+      "gist_dG_total": {
+        "spearman": 0.0528,
+        "pearson": 0.1008
+      }
+    },
+    "cv5_aff_20C_all": {
+      "spearman": 0.2053,
+      "pearson": 0.2028
+    },
+    "cv5_ddH_all": {
+      "spearman": 0.4318,
+      "pearson": 0.442
+    },
+    "cv5_ddS_all": {
+      "spearman": 0.4625,
+      "pearson": 0.4608
+    }
+  },
+  "model_v3_unified_prot_dna_md_gist": {
+    "tag": "unified_prot_dna_md_gist",
+    "n_uniq_8mers": 201,
+    "n_near_ham2": 22,
+    "n_contact_res": 14,
+    "zeroshot_aff_20C_all": {
+      "d_logp_id": {
+        "spearman": 0.1546,
+        "pearson": 0.1977
+      },
+      "d_chi_entropy": {
+        "spearman": -0.0541,
+        "pearson": -0.0965
+      },
+      "d_hoh_displace": {
+        "spearman": -0.2014,
+        "pearson": -0.1817
+      },
+      "d_hoh_bridge": {
+        "spearman": 0.1383,
+        "pearson": 0.1391
+      },
+      "decoy_score": {
+        "spearman": 0.1946,
+        "pearson": 0.195
+      },
+      "gist_dH_disp": {
+        "spearman": -0.1032,
+        "pearson": -0.1262
+      },
+      "gist_TdS_disp": {
+        "spearman": 0.0484,
+        "pearson": 0.0758
+      },
+      "gist_dH_bridge": {
+        "spearman": 0.1239,
+        "pearson": 0.1319
+      },
+      "gist_TdS_bridge": {
+        "spearman": -0.1,
+        "pearson": -0.1109
+      },
+      "gist_dH_total": {
+        "spearman": -0.0687,
+        "pearson": -0.0914
+      },
+      "gist_TdS_total": {
+        "spearman": 0.029,
+        "pearson": 0.0517
+      },
+      "gist_dG_total": {
+        "spearman": -0.0725,
+        "pearson": -0.0996
+      }
+    },
+    "zeroshot_aff_20C_ham2": {
+      "d_logp_id": {
+        "spearman": -0.1338,
+        "pearson": -0.0536
+      },
+      "d_chi_entropy": {
+        "spearman": 0.118,
+        "pearson": 0.1687
+      },
+      "d_hoh_displace": {
+        "spearman": 0.0186,
+        "pearson": 0.0647
+      },
+      "d_hoh_bridge": {
+        "spearman": -0.1067,
+        "pearson": -0.1068
+      },
+      "decoy_score": {
+        "spearman": 0.2761,
+        "pearson": 0.1907
+      },
+      "gist_dH_disp": {
+        "spearman": 0.127,
+        "pearson": 0.0456
+      },
+      "gist_TdS_disp": {
+        "spearman": -0.1462,
+        "pearson": -0.047
+      },
+      "gist_dH_bridge": {
+        "spearman": 0.0548,
+        "pearson": 0.076
+      },
+      "gist_TdS_bridge": {
+        "spearman": 0.0265,
+        "pearson": -0.0549
+      },
+      "gist_dH_total": {
+        "spearman": 0.1248,
+        "pearson": 0.0538
+      },
+      "gist_TdS_total": {
+        "spearman": -0.127,
+        "pearson": -0.0515
+      },
+      "gist_dG_total": {
+        "spearman": 0.118,
+        "pearson": 0.0541
+      }
+    },
+    "zeroshot_ddH_all": {
+      "d_logp_id": {
+        "spearman": 0.0399,
+        "pearson": 0.0665
+      },
+      "d_chi_entropy": {
+        "spearman": -0.3135,
+        "pearson": -0.2528
+      },
+      "d_hoh_displace": {
+        "spearman": -0.1784,
+        "pearson": -0.158
+      },
+      "d_hoh_bridge": {
+        "spearman": 0.2471,
+        "pearson": 0.2318
+      },
+      "decoy_score": {
+        "spearman": 0.2042,
+        "pearson": 0.1792
+      },
+      "gist_dH_disp": {
+        "spearman": 0.3021,
+        "pearson": 0.288
+      },
+      "gist_TdS_disp": {
+        "spearman": -0.3147,
+        "pearson": -0.3096
+      },
+      "gist_dH_bridge": {
+        "spearman": 0.3648,
+        "pearson": 0.3806
+      },
+      "gist_TdS_bridge": {
+        "spearman": -0.2834,
+        "pearson": -0.3018
+      },
+      "gist_dH_total": {
+        "spearman": 0.3407,
+        "pearson": 0.327
+      },
+      "gist_TdS_total": {
+        "spearman": -0.3416,
+        "pearson": -0.3298
+      },
+      "gist_dG_total": {
+        "spearman": 0.3375,
+        "pearson": 0.3246
+      }
+    },
+    "zeroshot_ddS_all": {
+      "d_logp_id": {
+        "spearman": 0.0643,
+        "pearson": 0.0899
+      },
+      "d_chi_entropy": {
+        "spearman": -0.3276,
+        "pearson": -0.2688
+      },
+      "d_hoh_displace": {
+        "spearman": -0.2059,
+        "pearson": -0.181
+      },
+      "d_hoh_bridge": {
+        "spearman": 0.2698,
+        "pearson": 0.2517
+      },
+      "decoy_score": {
+        "spearman": 0.236,
+        "pearson": 0.2043
+      },
+      "gist_dH_disp": {
+        "spearman": 0.2986,
+        "pearson": 0.2802
+      },
+      "gist_TdS_disp": {
+        "spearman": -0.3187,
+        "pearson": -0.3078
+      },
+      "gist_dH_bridge": {
+        "spearman": 0.3988,
+        "pearson": 0.403
+      },
+      "gist_TdS_bridge": {
+        "spearman": -0.3143,
+        "pearson": -0.3204
+      },
+      "gist_dH_total": {
+        "spearman": 0.3429,
+        "pearson": 0.3238
+      },
+      "gist_TdS_total": {
+        "spearman": -0.3499,
+        "pearson": -0.331
+      },
+      "gist_dG_total": {
+        "spearman": 0.3386,
+        "pearson": 0.3204
+      }
+    },
+    "cv5_aff_20C_all": {
+      "spearman": 0.1951,
+      "pearson": 0.182
+    },
+    "cv5_ddH_all": {
+      "spearman": 0.4606,
+      "pearson": 0.4591
+    },
+    "cv5_ddS_all": {
+      "spearman": 0.4822,
+      "pearson": 0.4752
+    }
+  }
+}
