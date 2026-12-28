@@ -1,0 +1,327 @@
+{
+  "per_pdb": [
+    {
+      "pdb": "8PM5",
+      "resolution": 2.4,
+      "n_waters": 261,
+      "direct_base": 10,
+      "water_base": 16,
+      "vdw_base": 26,
+      "bb": 73
+    },
+    {
+      "pdb": "8PM7",
+      "resolution": 1.7,
+      "n_waters": 415,
+      "direct_base": 10,
+      "water_base": 17,
+      "vdw_base": 22,
+      "bb": 68
+    },
+    {
+      "pdb": "8PMC",
+      "resolution": 1.85,
+      "n_waters": 293,
+      "direct_base": 10,
+      "water_base": 16,
+      "vdw_base": 23,
+      "bb": 65
+    },
+    {
+      "pdb": "8PMF",
+      "resolution": 0.95,
+      "n_waters": 397,
+      "direct_base": 2,
+      "water_base": 5,
+      "vdw_base": 6,
+      "bb": 15
+    },
+    {
+      "pdb": "8PMN",
+      "resolution": 1.3,
+      "n_waters": 267,
+      "direct_base": 2,
+      "water_base": 5,
+      "vdw_base": 5,
+      "bb": 15
+    },
+    {
+      "pdb": "8PMV",
+      "resolution": 2.1,
+      "n_waters": 59,
+      "direct_base": 10,
+      "water_base": 8,
+      "vdw_base": 21,
+      "bb": 66
+    },
+    {
+      "pdb": "8PN4",
+      "resolution": 2.6,
+      "n_waters": 166,
+      "direct_base": 11,
+      "water_base": 7,
+      "vdw_base": 22,
+      "bb": 71
+    },
+    {
+      "pdb": "8PNA",
+      "resolution": 1.45,
+      "n_waters": 226,
+      "direct_base": 2,
+      "water_base": 5,
+      "vdw_base": 7,
+      "bb": 15
+    },
+    {
+      "pdb": "8PNC",
+      "resolution": 2.05,
+      "n_waters": 325,
+      "direct_base": 11,
+      "water_base": 16,
+      "vdw_base": 23,
+      "bb": 70
+    },
+    {
+      "pdb": "3HDD",
+      "resolution": 2.2,
+      "n_waters": 31,
+      "direct_base": 3,
+      "water_base": 4,
+      "vdw_base": 7,
+      "bb": 17
+    },
+    {
+      "pdb": "1APL",
+      "resolution": 2.7,
+      "n_waters": 0,
+      "direct_base": 6,
+      "water_base": 0,
+      "vdw_base": 9,
+      "bb": 19
+    },
+    {
+      "pdb": "6ES2",
+      "resolution": 2.95,
+      "n_waters": 1,
+      "direct_base": 6,
+      "water_base": 0,
+      "vdw_base": 10,
+      "bb": 26
+    },
+    {
+      "pdb": "8OSB",
+      "resolution": 2.9,
+      "n_waters": 1,
+      "direct_base": 2,
+      "water_base": 0,
+      "vdw_base": 5,
+      "bb": 14
+    }
+  ],
+  "hd_60_contact_profile": {
+    "1": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 1
+    },
+    "2": {
+      "direct_base": 12,
+      "water_base": 19,
+      "vdw_base": 25,
+      "backbone": 27
+    },
+    "3": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 29
+    },
+    "4": {
+      "direct_base": 4,
+      "water_base": 0,
+      "vdw_base": 4,
+      "backbone": 10
+    },
+    "5": {
+      "direct_base": 31,
+      "water_base": 24,
+      "vdw_base": 31,
+      "backbone": 33
+    },
+    "6": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 31
+    },
+    "7": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 3
+    },
+    "8": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 31
+    },
+    "10": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 4
+    },
+    "11": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 4
+    },
+    "13": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 2
+    },
+    "14": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 9
+    },
+    "15": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 4
+    },
+    "18": {
+      "direct_base": 2,
+      "water_base": 0,
+      "vdw_base": 5,
+      "backbone": 13
+    },
+    "25": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 35
+    },
+    "28": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 24
+    },
+    "31": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 34
+    },
+    "32": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 2
+    },
+    "41": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 6
+    },
+    "42": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 8
+    },
+    "43": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 3
+    },
+    "44": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 12
+    },
+    "46": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 1,
+      "backbone": 29
+    },
+    "47": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 33,
+      "backbone": 10
+    },
+    "48": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 31
+    },
+    "50": {
+      "direct_base": 0,
+      "water_base": 11,
+      "vdw_base": 35,
+      "backbone": 31
+    },
+    "51": {
+      "direct_base": 34,
+      "water_base": 26,
+      "vdw_base": 34,
+      "backbone": 0
+    },
+    "53": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 36
+    },
+    "54": {
+      "direct_base": 2,
+      "water_base": 14,
+      "vdw_base": 9,
+      "backbone": 0
+    },
+    "55": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 30
+    },
+    "57": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 34
+    },
+    "58": {
+      "direct_base": 0,
+      "water_base": 5,
+      "vdw_base": 9,
+      "backbone": 3
+    },
+    "59": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 2
+    },
+    "60": {
+      "direct_base": 0,
+      "water_base": 0,
+      "vdw_base": 0,
+      "backbone": 3
+    }
+  }
+}

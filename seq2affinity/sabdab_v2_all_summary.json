@@ -1,0 +1,8 @@
+{
+  "n_candidates_nr_xray20": 545,
+  "n_pdbs_requested": 545,
+  "n_pdbs_with_contacts": 535,
+  "total_interface_residues": 17751,
+  "mean_waters_per_box": 13.641428651906935,
+  "frac_with_sc_altloc": 0.01092896174863388
+}

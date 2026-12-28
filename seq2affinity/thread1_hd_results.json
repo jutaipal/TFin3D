@@ -1,0 +1,396 @@
+{
+  "n_homeodomain_genes": 141,
+  "n_clusters_65pct": 38,
+  "fold_sizes": [
+    40,
+    26,
+    25,
+    25,
+    25
+  ],
+  "direct_hbond_positions": [
+    2,
+    4,
+    5,
+    18,
+    51,
+    54
+  ],
+  "water_vdw_contact_positions": [
+    2,
+    4,
+    5,
+    18,
+    46,
+    47,
+    50,
+    51,
+    54,
+    58
+  ],
+  "all_dna_contact_positions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    14,
+    15,
+    18,
+    25,
+    28,
+    31,
+    32,
+    41,
+    42,
+    43,
+    44,
+    46,
+    47,
+    48,
+    50,
+    51,
+    53,
+    54,
+    55,
+    57,
+    58,
+    59,
+    60
+  ],
+  "n_vh_barhl2_8mers": 141,
+  "models": {
+    "B0_moods_oracle_pwm": {
+      "spearman": 0.4284,
+      "pearson": 0.4624,
+      "top10_recall": 0.5721
+    },
+    "B1_nearest_homolog_pwm": {
+      "mean_nearest_train_seq_id": 0.5621,
+      "max_nearest_train_seq_id": 0.6333,
+      "spearman": 0.2028,
+      "pearson": 0.2241,
+      "top10_recall": 0.2836,
+      "resid_spearman": 0.0871
+    },
+    "B1_nearest_homolog_adm": {
+      "spearman": 0.2228,
+      "pearson": 0.2417,
+      "top10_recall": 0.2974,
+      "resid_spearman": 0.0875
+    },
+    "M1_fullseq_60aa_mono_pwm": {
+      "n_prot_pos": 60,
+      "test_spearman": 0.2605,
+      "test_pearson": 0.2941,
+      "test_top10_recall": 0.3242,
+      "test_nonadditive_resid_spearman": 0.105,
+      "train_spearman": 0.5334,
+      "overfit_gap_spearman": 0.2729,
+      "vh_heldout_ddH_spearman": null,
+      "vh_heldout_ddS_spearman": null,
+      "barhl2_causal_mutant_shift_spearman": 0.069,
+      "barhl2_causal_mutants_detail": [
+        [
+          "HOXA3",
+          0.1728
+        ],
+        [
+          "MEOX2",
+          0.1764
+        ],
+        [
+          "ALX4",
+          -0.1057
+        ],
+        [
+          "CDX1",
+          0.2245
+        ],
+        [
+          "EMX1",
+          -0.0426
+        ],
+        [
+          "HMX3",
+          -0.0054
+        ],
+        [
+          "DLX1",
+          0.0633
+        ]
+      ]
+    },
+    "M1b_fullseq_60aa_adm": {
+      "n_prot_pos": 60,
+      "test_spearman": 0.3578,
+      "test_pearson": 0.3808,
+      "test_top10_recall": 0.364,
+      "test_nonadditive_resid_spearman": 0.199,
+      "train_spearman": 0.6962,
+      "overfit_gap_spearman": 0.3384,
+      "vh_heldout_ddH_spearman": null,
+      "vh_heldout_ddS_spearman": null,
+      "barhl2_causal_mutant_shift_spearman": 0.1089,
+      "barhl2_causal_mutants_detail": [
+        [
+          "HOXA3",
+          0.1999
+        ],
+        [
+          "MEOX2",
+          0.1849
+        ],
+        [
+          "ALX4",
+          -0.0492
+        ],
+        [
+          "CDX1",
+          0.198
+        ],
+        [
+          "EMX1",
+          0.0932
+        ],
+        [
+          "HMX3",
+          0.0393
+        ],
+        [
+          "DLX1",
+          0.0961
+        ]
+      ]
+    },
+    "M2_direct_hbond_only_mono": {
+      "n_prot_pos": 6,
+      "test_spearman": 0.2552,
+      "test_pearson": 0.2914,
+      "test_top10_recall": 0.3153,
+      "test_nonadditive_resid_spearman": 0.1044,
+      "train_spearman": 0.3863,
+      "overfit_gap_spearman": 0.1311,
+      "vh_heldout_ddH_spearman": null,
+      "vh_heldout_ddS_spearman": null,
+      "barhl2_causal_mutant_shift_spearman": 0.1201,
+      "barhl2_causal_mutants_detail": [
+        [
+          "HOXA3",
+          0.1491
+        ],
+        [
+          "MEOX2",
+          0.2793
+        ],
+        [
+          "ALX4",
+          0.4488
+        ],
+        [
+          "CDX1",
+          0.063
+        ],
+        [
+          "EMX1",
+          -0.2616
+        ],
+        [
+          "HMX3",
+          0.1316
+        ],
+        [
+          "DLX1",
+          0.0308
+        ]
+      ]
+    },
+    "M3_water_vdw_contact_mono": {
+      "n_prot_pos": 10,
+      "test_spearman": 0.2695,
+      "test_pearson": 0.303,
+      "test_top10_recall": 0.3282,
+      "test_nonadditive_resid_spearman": 0.1134,
+      "train_spearman": 0.4137,
+      "overfit_gap_spearman": 0.1442,
+      "vh_heldout_ddH_spearman": null,
+      "vh_heldout_ddS_spearman": null,
+      "barhl2_causal_mutant_shift_spearman": 0.1694,
+      "barhl2_causal_mutants_detail": [
+        [
+          "HOXA3",
+          0.2802
+        ],
+        [
+          "MEOX2",
+          0.3343
+        ],
+        [
+          "ALX4",
+          0.2825
+        ],
+        [
+          "CDX1",
+          0.1286
+        ],
+        [
+          "EMX1",
+          -0.1565
+        ],
+        [
+          "HMX3",
+          -0.0677
+        ],
+        [
+          "DLX1",
+          0.3844
+        ]
+      ]
+    },
+    "M4_water_vdw_contact_adm": {
+      "n_prot_pos": 10,
+      "test_spearman": 0.3597,
+      "test_pearson": 0.3806,
+      "test_top10_recall": 0.3748,
+      "test_nonadditive_resid_spearman": 0.2027,
+      "train_spearman": 0.5832,
+      "overfit_gap_spearman": 0.2236,
+      "vh_heldout_ddH_spearman": null,
+      "vh_heldout_ddS_spearman": null,
+      "barhl2_causal_mutant_shift_spearman": 0.127,
+      "barhl2_causal_mutants_detail": [
+        [
+          "HOXA3",
+          0.1732
+        ],
+        [
+          "MEOX2",
+          0.2495
+        ],
+        [
+          "ALX4",
+          0.17
+        ],
+        [
+          "CDX1",
+          0.1534
+        ],
+        [
+          "EMX1",
+          0.0452
+        ],
+        [
+          "HMX3",
+          -0.0967
+        ],
+        [
+          "DLX1",
+          0.1947
+        ]
+      ]
+    },
+    "M5_thermo_water_adm": {
+      "n_prot_pos": 10,
+      "test_spearman": 0.3455,
+      "test_pearson": 0.3651,
+      "test_top10_recall": 0.3595,
+      "test_nonadditive_resid_spearman": 0.1964,
+      "train_spearman": 0.6045,
+      "overfit_gap_spearman": 0.259,
+      "vh_heldout_ddH_spearman": 0.6784,
+      "vh_heldout_ddS_spearman": 0.6537,
+      "barhl2_causal_mutant_shift_spearman": -0.0781,
+      "barhl2_causal_mutants_detail": [
+        [
+          "HOXA3",
+          -0.0716
+        ],
+        [
+          "MEOX2",
+          -0.0855
+        ],
+        [
+          "ALX4",
+          -0.08
+        ],
+        [
+          "CDX1",
+          -0.0143
+        ],
+        [
+          "EMX1",
+          -0.0344
+        ],
+        [
+          "HMX3",
+          -0.1861
+        ],
+        [
+          "DLX1",
+          -0.0745
+        ]
+      ]
+    },
+    "M5b_all_dna_contact_adm": {
+      "n_prot_pos": 34,
+      "test_spearman": 0.3523,
+      "test_pearson": 0.3719,
+      "test_top10_recall": 0.3446,
+      "test_nonadditive_resid_spearman": 0.2058,
+      "train_spearman": 0.6918,
+      "overfit_gap_spearman": 0.3396,
+      "vh_heldout_ddH_spearman": 0.6464,
+      "vh_heldout_ddS_spearman": 0.6495,
+      "barhl2_causal_mutant_shift_spearman": -0.0772,
+      "barhl2_causal_mutants_detail": [
+        [
+          "HOXA3",
+          0.0684
+        ],
+        [
+          "MEOX2",
+          -0.2081
+        ],
+        [
+          "ALX4",
+          -0.1746
+        ],
+        [
+          "CDX1",
+          0.0712
+        ],
+        [
+          "EMX1",
+          -0.0396
+        ],
+        [
+          "HMX3",
+          -0.0567
+        ],
+        [
+          "DLX1",
+          -0.2007
+        ]
+      ]
+    },
+    "M6_shuffled_contact_null": {
+      "n_prot_pos": 10,
+      "test_spearman": 0.3037,
+      "test_pearson": 0.3165,
+      "test_top10_recall": 0.3143,
+      "test_nonadditive_resid_spearman": 0.1809,
+      "train_spearman": 0.5291,
+      "overfit_gap_spearman": 0.2254,
+      "vh_heldout_ddH_spearman": null,
+      "vh_heldout_ddS_spearman": null,
+      "barhl2_causal_mutant_shift_spearman": null,
+      "barhl2_causal_mutants_detail": []
+    }
+  }
+}

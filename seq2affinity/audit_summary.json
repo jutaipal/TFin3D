@@ -1,0 +1,266 @@
+{
+  "osmala": {
+    "total_motifs_S4": 3933,
+    "studies_S4": {
+      "Jolma2013": 820,
+      "Jolma2015": 593,
+      "Nitta2015": 10,
+      "Morgunova2015": 1,
+      "Xie2025": 1348,
+      "Yin2017": 1161
+    },
+    "experiments_S4": {
+      "HT-SELEX": 1738,
+      "CAP-SELEX": 1898,
+      "Methyl-HT-SELEX": 297
+    },
+    "methyl_selex_S4": {
+      "NA": 3636,
+      "MethylPlus": 245,
+      "Multiple effects": 21,
+      "Inconclusive": 31
+    },
+    "s2a_total": 3277,
+    "s2a_ssdna_excluded": 73,
+    "s2a_experiments": {
+      "HT-SELEX": 1650,
+      "CAP-SELEX": 1627
+    },
+    "s2a_types": {
+      "monomeric": 832,
+      "dimeric": 710,
+      "tetrameric": 23,
+      "trimeric": 12,
+      "ssDNA binding": 73,
+      "composite": 1212,
+      "spacing": 415
+    },
+    "s2a_organisms": {
+      "Homo_sapiens": 3147,
+      "Mus_musculus": 130
+    },
+    "s2a_ds_single": {
+      "motifs": 1577,
+      "unique_tf1_symbols": 667,
+      "unique_ortholog_groups": 599,
+      "human_gene_groups": 590,
+      "mouse_gene_groups": 77,
+      "human_mouse_overlap": 68,
+      "unique_dbd_clean": 941,
+      "with_dbd_clean": 1577,
+      "gene_groups_in_tfin3d_t1_3": 119,
+      "gene_groups_in_tfin3d_t1": 55,
+      "top_families": {
+        "Homeodomain": {
+          "motifs": 439,
+          "monomeric": 355,
+          "gene_groups": 156
+        },
+        "C2H2 ZF": {
+          "motifs": 190,
+          "monomeric": 181,
+          "gene_groups": 119
+        },
+        "Nuclear receptor": {
+          "motifs": 140,
+          "monomeric": 25,
+          "gene_groups": 35
+        },
+        "bHLH": {
+          "motifs": 131,
+          "monomeric": 0,
+          "gene_groups": 60
+        },
+        "bZIP": {
+          "motifs": 128,
+          "monomeric": 0,
+          "gene_groups": 40
+        },
+        "Ets": {
+          "motifs": 85,
+          "monomeric": 66,
+          "gene_groups": 24
+        },
+        "Forkhead": {
+          "motifs": 64,
+          "monomeric": 32,
+          "gene_groups": 25
+        },
+        "Homeodomain; POU": {
+          "motifs": 60,
+          "monomeric": 49,
+          "gene_groups": 14
+        },
+        "T-box": {
+          "motifs": 48,
+          "monomeric": 21,
+          "gene_groups": 14
+        },
+        "Homeodomain; Paired box": {
+          "motifs": 24,
+          "monomeric": 17,
+          "gene_groups": 5
+        },
+        "IRF": {
+          "motifs": 21,
+          "monomeric": 2,
+          "gene_groups": 8
+        },
+        "RFX": {
+          "motifs": 19,
+          "monomeric": 1,
+          "gene_groups": 6
+        },
+        "HSF": {
+          "motifs": 18,
+          "monomeric": 0,
+          "gene_groups": 6
+        },
+        "CUT; Homeodomain": {
+          "motifs": 17,
+          "monomeric": 14,
+          "gene_groups": 5
+        },
+        "Rel": {
+          "motifs": 17,
+          "monomeric": 2,
+          "gene_groups": 7
+        },
+        "AP-2": {
+          "motifs": 17,
+          "monomeric": 0,
+          "gene_groups": 4
+        },
+        "E2F": {
+          "motifs": 16,
+          "monomeric": 0,
+          "gene_groups": 6
+        },
+        "HMG/Sox": {
+          "motifs": 16,
+          "monomeric": 16,
+          "gene_groups": 12
+        },
+        "GATA": {
+          "motifs": 15,
+          "monomeric": 14,
+          "gene_groups": 6
+        },
+        "Grainyhead": {
+          "motifs": 10,
+          "monomeric": 0,
+          "gene_groups": 4
+        }
+      }
+    },
+    "s2a_ds_pairs": {
+      "motifs": 1627,
+      "unique_tf_pairs": 1179,
+      "composite": 1212,
+      "spacing": 415,
+      "both_have_dbd_clean": 1627,
+      "both_have_single_s2a_motif": 1511,
+      "both_in_tfin3d_t1_3": 75,
+      "both_in_tfin3d_t1": 11,
+      "top_family_pairs": {
+        "Homeodomain + T-box": 249,
+        "Ets + Homeodomain": 222,
+        "Ets + bHLH": 92,
+        "Ets + Forkhead": 85,
+        "Homeodomain + Homeodomain": 80,
+        "Homeodomain + TEA": 65,
+        "Homeodomain + bHLH": 59,
+        "Ets + bZIP": 51,
+        "Ets + T-box": 50,
+        "Homeodomain + Paired box": 32,
+        "Homeodomain + Homeodomain; Paired box": 31,
+        "TEA + bHLH": 29,
+        "CUT; Homeodomain + Homeodomain": 27,
+        "HMG/Sox + Homeodomain": 25,
+        "Forkhead + bHLH": 23
+      }
+    },
+    "tfin3d_motif_ids_in_S4": 159,
+    "tfin3d_total_motif_ids": 159
+  },
+  "skempi2": {
+    "total_mutations": 7085,
+    "unique_pdbs": 345,
+    "parsed_ddg_mutations": 6798,
+    "parsed_ddg_pdbs": 341,
+    "explicit_dH_mutations": 443,
+    "explicit_dH_pdbs": 52,
+    "explicit_dS_mutations": 443,
+    "explicit_dS_pdbs": 52,
+    "hold_out_types": {
+      "": 3774,
+      "Pr/PI": 1349,
+      "AB/AG": 1149,
+      "TCR/pMHC": 751,
+      "AB/AG,Pr/PI": 62
+    }
+  },
+  "sabdab": {
+    "total_rows": 20700,
+    "unique_pdbs": 10517,
+    "xray_le_2p0A_prot_pep_rows": 1368,
+    "xray_le_2p0A_prot_pep_pdbs": 956,
+    "xray_le_2p2A_prot_pep_rows": 2098,
+    "xray_le_2p2A_prot_pep_pdbs": 1382,
+    "with_affinity_rows": 1307,
+    "with_affinity_pdbs": 735,
+    "with_delta_g_rows": 1270
+  },
+  "rcsb_counts_2026_12_27": {
+    "xray_le_2p0A_protein_with_solvent": 104988,
+    "xray_le_2p2A_protein_dna_with_solvent": 2721,
+    "xray_le_2p5A_protein_dna": 3982
+  },
+  "morgunova_2025_ena_PRJEB65950": {
+    "doi": "10.1038/s41594-024-01449-6",
+    "total_runs": 50,
+    "temperature_selex_runs": 10,
+    "temperatures_C": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ],
+    "cycles": [
+      3,
+      4
+    ],
+    "barhl2_paralog_swap_mutant_runs": 30,
+    "mutant_targets": [
+      "ALX4",
+      "CDX1",
+      "DLX1",
+      "EMX1",
+      "HMX3",
+      "HOXA3",
+      "HOXB13",
+      "LBX1",
+      "MEOX2",
+      "NANOG",
+      "NKX1-2",
+      "PBX1",
+      "PKNOX1",
+      "SIX6"
+    ],
+    "methyl_selex_runs": 4,
+    "pdb_ids": [
+      "7Z5I",
+      "7Z5K",
+      "8PM5",
+      "8PM7",
+      "8PMC",
+      "8PMF",
+      "8PMN",
+      "8PMV",
+      "8PN4",
+      "8PNA",
+      "8PNC"
+    ]
+  }
+}

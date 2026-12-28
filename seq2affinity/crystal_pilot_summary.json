@@ -1,0 +1,19 @@
+{
+  "n_pdbs_requested": 400,
+  "pdbs_with_clean_contacts": 352,
+  "status_counts": {
+    "ok": 400
+  },
+  "total_interface_residues": 16218,
+  "split_residue_counts": {
+    "train": 11415,
+    "val": 2583,
+    "test": 2220
+  },
+  "mean_waters_per_box": 22.924343322234556,
+  "frac_with_sc_altloc": 0.051486003206313975,
+  "mean_inter_atoms_per_box": 47.54451843630534,
+  "mean_patch_size_a": 17.20779380934764,
+  "median_resolution": 1.5,
+  "seed": 42
+}
