@@ -250,7 +250,7 @@ def scan_motifs_on_nucleosome_phenotypes(
 
     # Per-TF threshold at exact empirical (1 - hit_pval) quantile on interior [15..W-15]
     q_lvl = 1.0 - float(hit_pval)
-    thrs = np.quantile(scores_sub[:, :, 15:-15].reshape(-1, M), q_lvl, axis=0).astype(np.float32)  # [M]
+    thrs = np.quantile(scores_sub[:, :, 15:-15].transpose(0, 2, 1).reshape(-1, M), q_lvl, axis=0).astype(np.float32)  # [M]
     del scores_sub
 
     # Compute local GC per zone across all D dyads!
