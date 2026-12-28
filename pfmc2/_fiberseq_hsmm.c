@@ -508,3 +508,111 @@ int hsmm_forward_backward_batch_c(
     }
     return 0;
 }
+
+/* ============================================================================
+ * ZERO-LENGTH-BIAS 2-STATE (O <-> P) K-MER VITERBI MASK MINER (O(L) linear time!)
+ * Exact flat duration prior: mines ALL protection masks of ANY width [6..L]
+ * with strictly symmetric switch penalty (exact [0..L-1] RC equivariance!).
+ * ============================================================================ */
+typedef struct {
+    int32_t start_i, end_i, L;
+    double switch_pen;
+    const float *eO_all;
+    const float *eP_all;
+    uint8_t *out_state; /* [N * L]: 0 = Open, 1 = Protected */
+} MaskMinerArg;
+
+static void *mask_miner_worker(void *arg) {
+    MaskMinerArg *W = (MaskMinerArg *)arg;
+    const int L = W->L;
+    const double pen = W->switch_pen;
+    uint8_t *bt0 = (uint8_t *)malloc((size_t)L);
+    uint8_t *bt1 = (uint8_t *)malloc((size_t)L);
+
+    for (int i = W->start_i; i < W->end_i; ++i) {
+        size_t off = (size_t)i * (size_t)L;
+        const float *eO = W->eO_all + off;
+        const float *eP = W->eP_all + off;
+        uint8_t *st = W->out_state + off;
+
+        double v0 = (double)eO[0];
+        double v1 = (double)eP[0];
+        bt0[0] = 0;
+        bt1[0] = 1;
+        for (int t = 1; t < L; ++t) {
+            double c00 = v0;
+            double c10 = v1 - pen;
+            double nv0;
+            if (c00 >= c10) { nv0 = c00 + (double)eO[t]; bt0[t] = 0; }
+            else            { nv0 = c10 + (double)eO[t]; bt0[t] = 1; }
+
+            double c11 = v1;
+            double c01 = v0 - pen;
+            double nv1;
+            if (c11 >= c01) { nv1 = c11 + (double)eP[t]; bt1[t] = 1; }
+            else            { nv1 = c01 + (double)eP[t]; bt1[t] = 0; }
+
+            v0 = nv0;
+            v1 = nv1;
+        }
+        uint8_t cur = (v1 > v0) ? 1 : 0;
+        st[L - 1] = cur;
+        for (int t = L - 1; t >= 1; --t) {
+            cur = (cur == 0) ? bt0[t] : bt1[t];
+            st[t - 1] = cur;
+        }
+        /* Symmetrically trim uninformative C/G tie bases (eO == eP) from both ends of every P run
+         * so boundaries are 100% bit-for-bit reverse-complement equivariant! */
+        int t = 0;
+        while (t < L) {
+            if (st[t] == 1) {
+                int a = t;
+                while (t < L && st[t] == 1) t++;
+                int b = t;
+                int la = a;
+                while (la < b && fabsf(eO[la] - eP[la]) < 1e-7f) st[la++] = 0;
+                int rb = b - 1;
+                while (rb >= la && fabsf(eO[rb] - eP[rb]) < 1e-7f) st[rb--] = 0;
+            } else {
+                t++;
+            }
+        }
+    }
+    free(bt0);
+    free(bt1);
+    return NULL;
+}
+
+int viterbi_2state_mask_batch_c(
+    int32_t N,
+    int32_t L,
+    double switch_pen,
+    const float *eO_all,
+    const float *eP_all,
+    uint8_t *out_state,
+    int32_t n_threads
+) {
+    if (N <= 0 || L <= 0) return 0;
+    if (n_threads < 1) n_threads = 1;
+    if (n_threads > N) n_threads = N;
+    if (n_threads > 32) n_threads = 32;
+    if (n_threads == 1) {
+        MaskMinerArg A = {0, N, L, switch_pen, eO_all, eP_all, out_state};
+        mask_miner_worker(&A);
+        return 0;
+    }
+    pthread_t th[32];
+    MaskMinerArg args[32];
+    int chunk = (N + n_threads - 1) / n_threads;
+    int launched = 0;
+    for (int t = 0; t < n_threads; ++t) {
+        int s = t * chunk;
+        int e = (s + chunk < N) ? (s + chunk) : N;
+        if (s >= e) break;
+        args[t] = (MaskMinerArg){s, e, L, switch_pen, eO_all, eP_all, out_state};
+        pthread_create(&th[t], NULL, mask_miner_worker, &args[t]);
+        launched++;
+    }
+    for (int t = 0; t < launched; ++t) pthread_join(th[t], NULL);
+    return 0;
+}

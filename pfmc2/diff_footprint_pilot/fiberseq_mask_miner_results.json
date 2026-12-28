@@ -1,0 +1,143 @@
+{
+  "dataset": "PUBLIC GM12878 chr20 (Hia5)",
+  "elapsed_s": 16.5,
+  "n_fibers": 33176,
+  "n_loci": 2381,
+  "total_mined_masks": 56009,
+  "n_static_small": 44,
+  "n_moving_observed": 14,
+  "n_moving_null_dose_matched": 6,
+  "moving_vs_null_overall_ratio": 2.33,
+  "moving_width_excess_vs_null": [
+    {
+      "width_bp": "12-24",
+      "obs_moving": 5,
+      "null_7mer_dose_matched": 5,
+      "excess_ratio": 1.0
+    },
+    {
+      "width_bp": "25-36",
+      "obs_moving": 1,
+      "null_7mer_dose_matched": 0,
+      "excess_ratio": 1.0
+    },
+    {
+      "width_bp": "37-50",
+      "obs_moving": 0,
+      "null_7mer_dose_matched": 1,
+      "excess_ratio": 0.0
+    },
+    {
+      "width_bp": "51-70",
+      "obs_moving": 1,
+      "null_7mer_dose_matched": 0,
+      "excess_ratio": 1.0
+    },
+    {
+      "width_bp": "71-95",
+      "obs_moving": 6,
+      "null_7mer_dose_matched": 0,
+      "excess_ratio": 6.0
+    }
+  ],
+  "chromatin_5mc_width_shift": {
+    "unmeth_median_nuc_plus_bp": 140.0,
+    "meth_median_nuc_plus_bp": 135.0,
+    "unmeth_h1_chromatosome_pct": 16.26,
+    "meth_h1_chromatosome_pct": 10.27,
+    "unmeth_hp1_clamp_ge280_pct": 2.48,
+    "meth_hp1_clamp_ge280_pct": 2.65
+  },
+  "object_catalog": [
+    {
+      "class": "Static Small TF",
+      "width_range_bp": "12-36",
+      "mode": "static",
+      "count": 1,
+      "median_width_bp": 20.0,
+      "median_s_prot_nats": 5.9,
+      "candidate_identity": "Sequence-specific TF (CTCF core, ETS, SP/KLF, POU, FOX)"
+    },
+    {
+      "class": "Static Large Complex / PIC",
+      "width_range_bp": "37-85",
+      "mode": "static",
+      "count": 12,
+      "median_width_bp": 81.0,
+      "median_s_prot_nats": 22.9,
+      "candidate_identity": "Paused Pol II / Pre-Initiation Complex / Multi-TF Enhanceosome / CTCF+Cohesin"
+    },
+    {
+      "class": "Moving Small-Med Complex",
+      "width_range_bp": "16-48",
+      "mode": "moving",
+      "count": 3,
+      "median_width_bp": 21.0,
+      "median_s_prot_nats": 6.6,
+      "candidate_identity": "Elongating RNA Pol II (~35-45 bp) / Transient TF / Translocating Helicase"
+    },
+    {
+      "class": "Moving Large Complex",
+      "width_range_bp": "49-95",
+      "mode": "moving",
+      "count": 7,
+      "median_width_bp": 87.0,
+      "median_s_prot_nats": 27.0,
+      "candidate_identity": "ATP-Dependent Chromatin Remodeler (SWI/SNF, CHD, INO80 ~50-75 bp) / Loop Extruder"
+    },
+    {
+      "class": "Sub-Nucleosome: Tetrasome",
+      "width_range_bp": "60-95",
+      "mode": "chromatin",
+      "count": 4303,
+      "median_width_bp": 81.0,
+      "median_s_prot_nats": 23.3,
+      "candidate_identity": "(H3-H4)2 Tetramer / Remodeled Sub-Nucleosome (~63-85 bp)"
+    },
+    {
+      "class": "Sub-Nucleosome: Hexasome",
+      "width_range_bp": "96-128",
+      "mode": "chromatin",
+      "count": 13948,
+      "median_width_bp": 117.0,
+      "median_s_prot_nats": 34.9,
+      "candidate_identity": "Asymmetric One-End Peeled Nucleosome / Hexasome (~110-125 bp)"
+    },
+    {
+      "class": "Core Nucleosome",
+      "width_range_bp": "129-162",
+      "mode": "chromatin",
+      "count": 20091,
+      "median_width_bp": 143.0,
+      "median_s_prot_nats": 41.8,
+      "candidate_identity": "Canonical 147-bp Histone Octamer Core Particle"
+    },
+    {
+      "class": "H1 Chromatosome",
+      "width_range_bp": "163-215",
+      "mode": "chromatin",
+      "count": 5460,
+      "median_width_bp": 172.5,
+      "median_s_prot_nats": 47.4,
+      "candidate_identity": "Linker Histone H1-Bound Chromatosome (~167-195 bp, +20-45 bp linker protection)"
+    },
+    {
+      "class": "Extended / Overlapping Nuc",
+      "width_range_bp": "216-279",
+      "mode": "chromatin",
+      "count": 457,
+      "median_width_bp": 249.0,
+      "median_s_prot_nats": 70.5,
+      "candidate_identity": "Overlapping Dinucleosome / Tightly Packed Remodeled Pair (~220-275 bp)"
+    },
+    {
+      "class": "HP1 / Multi-Nuc Clamp",
+      "width_range_bp": "280-650",
+      "mode": "chromatin",
+      "count": 1002,
+      "median_width_bp": 320.0,
+      "median_s_prot_nats": 86.9,
+      "candidate_identity": "HP1 / Polycomb-Bridged Di- & Tri-Nucleosome Heterochromatin Clamp (~300-600 bp)"
+    }
+  ]
+}

@@ -1652,6 +1652,77 @@ class FiberSeqAndADMC3Tests(unittest.TestCase):
         self.assertGreater(ctcf_row["peel_arm_log2"], 1.5)
         self.assertGreater(ctcf_row["r_arm_peel_gc_ctrl"], 0.45)
 
+    def test_2state_kmer_mask_miner_rc_and_static_vs_moving_vs_chromatin_binders(self):
+        from fiberseq_hsmm import FiberSeqHSMM
+        from fiberseq_kmer_bg import kmer5_name, kmer_indices_from_seq_u8
+        from fiberseq_mask_miner import decode_2state_kmer_masks, mine_locus_protection_masks
+
+        rng = np.random.default_rng(2026)
+        gc_c = np.array(
+            [sum(ch in ("C", "G") for ch in (kmer5_name(i)[:2] + kmer5_name(i)[3:])) for i in range(256)],
+            dtype=np.float64,
+        )
+        p_op = np.array([0.01, 0.12, 0.35, 0.58, 0.78])[gc_c.astype(int)]
+        p_pr = p_op * 0.012
+        hsmm = FiberSeqHSMM(
+            p5_open=p_op,
+            p5_prot=p_pr,
+            dur_N=np.where((np.arange(206) >= 85) & (np.arange(206) <= 205), 1.0 / 121.0, 0.0),
+            dur_F=np.where((np.arange(61) >= 10) & (np.arange(61) <= 60), 1.0 / 51.0, 0.0),
+        )
+
+        # 1. Exact [0..L-1] RC equivariance of 2-state zero-length-bias C99 Viterbi
+        L = 1024
+        sq_r = rng.integers(0, 4, size=(4, L), dtype=np.uint8)
+        md_r = (rng.random((4, L)) < 0.25).astype(np.uint8) * 240
+        df = decode_2state_kmer_masks(sq_r, md_r, hsmm, switch_pen=3.5, threads=2)
+        dr = decode_2state_kmer_masks((3 - sq_r[:, ::-1]).astype(np.uint8), md_r[:, ::-1].copy(), hsmm, switch_pen=3.5, threads=2)
+        self.assertTrue(np.array_equal(df["state"][:, ::-1], dr["state"]))
+
+        # 2. Plant 4 distinct physical classes across 3 synthetic loci (M=30 fibers/locus):
+        #    Locus 0 (Active Open + Static 32-bp TF at 500..532 on 70% of fibers)
+        #    Locus 1 (Expressed Gene Body: open DNA + Moving 40-bp Pol II at RANDOM positions on 50% of fibers!)
+        #    Locus 2 (Heterochromatin: 185-bp H1 chromatosome at 150..335 + 340-bp HP1 clamp at 520..860)
+        M = 30
+        sq_l, md_l, sls = [], [], []
+        for li in range(3):
+            # Use GC-balanced sequence so k-mer signal is crisp
+            base_sq = rng.integers(0, 4, size=L, dtype=np.uint8)
+            sq_d = np.tile(base_sq, (M, 1))
+            k5, v5 = kmer_indices_from_seq_u8(sq_d, k=5)
+            prot = np.zeros((M, L), dtype=bool)
+            if li == 0:
+                prot[:21, 500:532] = True  # Static 32-bp TF!
+            elif li == 1:
+                for f in range(15):
+                    p0 = int(rng.integers(140, 820))
+                    prot[f, p0 : p0 + 40] = True  # Moving 40-bp Pol II!
+            else:
+                prot[:, 150:335] = True  # 185-bp H1 chromatosome
+                prot[:, 520:860] = True  # 340-bp HP1 dinucleosome clamp
+            pe = np.where(prot, p_pr[np.maximum(k5, 0)], p_op[np.maximum(k5, 0)])
+            md_d = np.where(v5 & (rng.random((M, L)) < pe), 240, 0).astype(np.uint8)
+            sq_l.append(sq_d); md_l.append(md_d)
+            sls.append((li * M, (li + 1) * M))
+
+        res = mine_locus_protection_masks(
+            np.concatenate(sq_l, 0), np.concatenate(md_l, 0), sls, hsmm,
+            switch_pen=3.5, min_s_prot=6.5, min_exp_open=2.5, threads=2, simulate_null=True,
+        )
+        # Locus 0 recovers Static Small TF (~32 bp)
+        l0_stat = (res["locus_idx"] == 0) & res["static_small_flag"]
+        self.assertGreater(int(l0_stat.sum()), 10)
+        self.assertLess(abs(float(np.median(res["width"][l0_stat])) - 32.0), 10.0)
+        # Locus 1 recovers Moving 40-bp Pol II with massive excess over dose-matched 7-mer null!
+        l1_mov = (res["locus_idx"] == 1) & res["moving_flag"]
+        self.assertGreater(int(l1_mov.sum()), 8)
+        self.assertLess(abs(float(np.median(res["width"][l1_mov])) - 40.0), 12.0)
+        self.assertGreater(int(l1_mov.sum()), 3 * max(int((res["null_moving_widths"] >= 25).sum()), 1))
+        # Locus 2 recovers H1 chromatosome (~185 bp) and HP1 clamp (~340 bp)!
+        l2_w = res["width"][res["locus_idx"] == 2]
+        self.assertGreater(int(((l2_w >= 165) & (l2_w <= 210)).sum()), 15)
+        self.assertGreater(int(((l2_w >= 300) & (l2_w <= 380)).sum()), 15)
+
 
 if __name__ == "__main__":
     unittest.main()
