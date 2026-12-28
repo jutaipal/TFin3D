@@ -8,7 +8,13 @@ import unittest
 
 import numpy as np
 
-from dna_leash import apply_dna_leash_transform, generate_covariant_leash_poses, wlc_elastic_energy_kcal
+from dna_leash import (
+    apply_dna_leash_transform,
+    boltzmann_coop_free_energy,
+    eb_interface_energy,
+    generate_covariant_leash_poses,
+    wlc_elastic_energy_kcal,
+)
 
 
 class TestDnaLeash(unittest.TestCase):
@@ -47,6 +53,25 @@ class TestDnaLeash(unittest.TestCase):
         d_away = float(np.linalg.norm(coords2[4].mean(0) - xyz1_same.mean(0)))    # theta_max, phi_rel=180
         self.assertLess(d_toward, d_rigid - 4.0, "phi=0 concave bend must move same-face TF2 >4A closer")
         self.assertGreater(d_away, d_rigid + 3.0, "phi=180 convex bend must move same-face TF2 >3A further")
+
+    def test_eb_energy_and_boltzmann_invariants(self):
+        # Unbound limit -> exactly 0.0
+        self.assertEqual(eb_interface_energy(0.0, 0, 0), 0.0)
+        # 2-residue grazing hit with mean +2.0 (sum=4.0) MUST rank strictly below real 8-res interface with mean +1.5 (sum=12.0)
+        e_graze = eb_interface_energy(4.0, n_res=2, n_clash=0, n0=6.0)
+        e_real = eb_interface_energy(12.0, n_res=8, n_clash=0, n0=6.0)
+        self.assertLess(e_graze, e_real)
+        # Clashes strictly reduce EB energy
+        self.assertLess(eb_interface_energy(12.0, 8, n_clash=4), e_real)
+        # All-unbound Boltzmann partition free energy == 0.0 identically
+        unbound_states = [(0.0, dg, 0) for dg in (0.0, 0.5, 1.5, 3.0)]
+        self.assertAlmostEqual(boltzmann_coop_free_energy(unbound_states), 0.0, places=9)
+        # Severe clash on rigid pose lowers free energy below 0 (conformational entropy loss)
+        clash_states = [(0.0, 0.0, -1), (0.0, 1.0, 0), (0.0, 2.0, 0)]
+        self.assertLess(boltzmann_coop_free_energy(clash_states), -0.5)
+        # Strong favorable bent contact raises free energy strictly above 0
+        coop_states = [(0.0, 0.0, 0), (6.0, 0.8, 1), (0.0, 2.0, 0)]
+        self.assertGreater(boltzmann_coop_free_energy(coop_states), 2.5)
 
 
 if __name__ == "__main__":

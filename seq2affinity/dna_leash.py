@@ -177,3 +177,54 @@ def generate_covariant_leash_poses(
             phi_w = phi0 + math.radians(phi_rel_deg)
             coords_list.append(apply_dna_leash_transform(xyz2, z1, z2, th, phi_w, tw))
     return poses, coords_list
+
+
+def eb_interface_energy(
+    sum_decoy: float,
+    n_res: int,
+    n_clash: int,
+    n0: float = 6.0,
+    clash_pen: float = 0.35,
+) -> float:
+    """Empirical-Bayes size-regularized cooperative interface energy (in whole-interface logit/k_B T units):
+        E_EB = (n0 / (n_res + n0)) * (sum_decoy - clash_pen * n_clash)
+    Properties:
+      - Unbound limit (n_res = 0, n_clash = 0) -> exactly 0.0 (no discontinuity).
+      - Small grazing contacts (n_res = 2) are shrunk by n_res/(n_res + n0) = 0.25x relative to their mean,
+        preventing noisy 2-residue bent touches from dominating top-10% rankings.
+      - Large DBD constructs saturate cleanly at n0 * mean_decoy (size-normalized).
+      - Directly commensurable with WLC elastic cost beta_phys * dg_dna (in k_B T units).
+    """
+    if n_res <= 0:
+        return 0.0
+    return float((n0 / (float(n_res) + n0)) * (float(sum_decoy) - clash_pen * float(n_clash)))
+
+
+def boltzmann_coop_free_energy(
+    pose_states: list[tuple[float, float, int]],
+    baseline_unbound: float = 0.0,
+    clash_val: float = -10.0,
+    beta_dna: float = 1.0 / KBT_KCAL,
+) -> float:
+    """Exact Boltzmann cooperative free energy over all DNA leash conformations:
+        dF_coop = ln( sum_q w_q * exp(E_q) )
+    where w_q = exp(-beta_dna * dg_dna_q) / sum_j exp(-beta_dna * dg_dna_j) is the normalized
+    prior WLC Boltzmann probability of DNA conformation q.
+      - state ==  1: contacting pose with E_q = energy_q
+      - state ==  0: unbound clash-free pose with E_q = baseline_unbound (0.0)
+      - state == -1: severe steric clash with E_q = clash_val (-10.0)
+    Guarantees dF_coop == baseline_unbound identically when all poses are unbound, and
+    dF_coop < baseline_unbound when conformations clash (conformational entropy loss).
+    """
+    log_w_raw = [-beta_dna * dg for (_, dg, _) in pose_states]
+    m_w = max(log_w_raw)
+    log_Z0 = m_w + math.log(sum(math.exp(lw - m_w) for lw in log_w_raw))
+
+    log_terms = []
+    for (e_q, _, st_q), lw in zip(pose_states, log_w_raw):
+        val = e_q if st_q == 1 else (clash_val if st_q == -1 else baseline_unbound)
+        log_terms.append((lw - log_Z0) + val)
+
+    m_t = max(log_terms)
+    return m_t + math.log(sum(math.exp(max(-60.0, lt - m_t)) for lt in log_terms))
+
