@@ -47,7 +47,33 @@
   - Compiled all `10,767` experimentally assayed CAP-SELEX TF pairs from ENA `PRJEB66722` (`Xie2025`, `2,526` runs) + `PRJEB7934` (`Jolma2015`, `14,710` runs) + Osmala `Table S4` (`1,334` positives); scored all **`808`** pairs in `TFin3D` (`79` positives, `729` unlabeled; **`286`** exact-PDB Tier 1–2 pairs with `16` positives) across `54` `(spacing, orientation)` B-DNA placements with `model_v2_cryst2000_sabdab`.
   - **Tier 1–2 exact PDB (`n = 286`, `16` pos):** Pure geometry baselines fail (`steric_only` `PU-AUC = 0.477`, `max_n_contact_res` `0.432`, `p > 0.6`), while size-normalized crystal-contact compatibility **`max_mean_decoy`** reaches **`PU-AUC = 0.657`** (**`est. true AUC = 0.696`** if 20% of unlabeled pairs are false negatives), **`Lift@10% = 2.47×`**, **`Lift@20% = 1.88×` (`Recall@20% = 37.5%`)**, **`p = 0.0175`**.
   - **Tier 1–3 all atlas (`n = 808`, `79` pos):** `max_n_contact_res` is coin-flip (`0.501`, `Lift@10% = 0.63×`, `p = 0.49`), while **`max_mean_decoy`** reaches **`PU-AUC = 0.623`** (**`est. true AUC = 0.653`** at 20% hidden positives), **`Lift@10% = 2.27×`**, **`p = 1.68 × 10⁻⁴`** (`max_J_decoy`: `PU-AUC = 0.620`, `Lift@20% = 1.71×`, `Recall@20% = 34.2%`, `p = 2.21 × 10⁻⁴`).
-  - **Key physical diagnosis:** On ideal straight B-DNA without loop/DNA-bend relaxation, only `2/10` independent monomer PDBs touch within `5.5 Å` at the exact spacing, confirming that **flexible pose generation (Boltz/AF3 + B-DNA bend/loop relaxation) scored by our crystal-lattice thermodynamic voxel model** is the key upgrade to unlock full CAP-SELEX accuracy.
+  - **Key physical diagnosis:** On ideal straight B-DNA without loop/DNA-bend relaxation, only `2/10` (`0/10` at `<=5.2 Å` with `>=2` residues) independent monomer PDBs touch at the exact spacing, motivating a biophysical elastic DNA leash.
+
+### 4. Biophysical Elastic DNA Leash Benchmark (`dna_leash.py`, `eval_dna_leash_capselex.py`)
+Head-to-head comparison of **4 DNA mechanics arms** on the exact same frozen `model_v2_cryst2000_sabdab` checkpoint (15 covariant arc-length-preserving B-DNA bend/twist conformations using experimental persistence lengths $L_p = 500\text{ Å}$, $C = 850\text{ Å}$, hard physical ceiling $\theta \le \min(24^\circ, 4.5^\circ/\text{bp})$, $|\Delta\omega| \le \min(18^\circ, 3.5^\circ/\text{bp})$):
+1. `rigid`: straight ideal B-DNA;
+2. `hard_border_leash`: zero elastic penalty inside the hard ceiling (analogue of `self-abstracting-networks`'s 10%-TV hard leash);
+3. `wlc_harmonic`: smooth harmonic Worm-Like Chain elastic free-energy penalty $\Delta G_{\text{DNA}}(\theta, \Delta\omega)$ inside the hard ceiling;
+4. `wlc_boltzmann`: exact Boltzmann free-energy partition integral over all 15 WLC poses (plus `lse_*` continuous spacing aggregation inspired by `self-abstracting-networks: sahu-soft-spacing`).
+
+| Arm / Score | Spacing Contact (`n=10`) | Spacing AUROC (`n=10`) | Tier 1–2 PU-AUC (`n=286`, `16` pos) | Est. True AUC (`20%` FN) | `Lift@10%` | `Lift@20%` (`Rec@20%`) | MWU `p` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `n_leash_contact_placements` *(geom ctrl)* | `6 / 10` | — | `0.3646` | `0.3307` | `0.62×` | `0.31×` (`6.2%`) | `0.966` |
+| `rigid_sum_dec` | `0 / 10` | `0.6114` | `0.6472` | `0.6840` | `2.47×` | `1.88×` (`37.5%`) | `0.0213` |
+| `hard_sum_dec` *(SAN hard border)* | `6 / 10` | `0.5542` | `0.6569` | `0.6962` | `2.47×` | `1.88×` (`37.5%`) | `0.0175` |
+| **`wlc_sum_dec` *(harmonic WLC)*** | `6 / 10` | `0.4553` | **`0.6671`** | `0.7089` | `1.85×` | `1.88×` (`37.5%`) | `0.0124` |
+| `boltz_sum_dec` *(WLC Boltzmann)* | `6 / 10` | `0.6097` | `0.6660` | `0.7075` | `1.85×` | `1.88×` (`37.5%`) | `0.0129` |
+| `rigid_mean_dec` | `0 / 10` | `0.5897` | `0.6569` | `0.6962` | `2.47×` | `1.88×` (`37.5%`) | `0.0175` |
+| `hard_mean_dec` *(SAN hard border)* | `6 / 10` | **`0.6892`** | `0.6545` *(↓)* | `0.6931` | `1.23×` *(↓)* | `1.25×` (`25.0%`) | `0.0190` |
+| `wlc_mean_dec` *(harmonic WLC)* | `6 / 10` | **`0.6892`** | `0.6674` | `0.7092` | `0.62×` *(↓)* | `0.94×` (`18.8%`) | `0.0123` |
+| **`boltz_mean_dec` *(WLC Boltzmann)*** | `6 / 10` | `0.6081` | **`0.6729`** | **`0.7161`** | `0.62×` *(↓)* | `1.57×` (`31.2%`) | **`0.0101`** |
+| **`lse_rigid_mean_dec` *(soft-spacing LSE)*** | `0 / 10` | — | `0.6553` | `0.6942` | **`3.08×`** | **`2.19×` (`43.8%`)** | `0.0185` |
+
+- **Key conclusions & honest trade-offs:**
+  - **DNA leash recovers real physical contacts (`0/10 → 6/10`)** at experimental CAP-SELEX spacings (`MEIS2–ONECUT1` `#1/21`, `CREB1–ELK1` `0.889`, `ELK1–ONECUT1` `0.850`, `TBX3–ONECUT1` `0.850`) and lifts `mean_dec` spacing AUROC from `0.5897 → 0.6892` (`+0.100`).
+  - **Hard borders alone underperform smooth WLC physics on PU classification:** Unlike high-dimensional many-PWM optimization in `self-abstracting-networks`, a zero-penalty hard border (`hard_mean_dec`) degrades PU-AUC (`0.6569 → 0.6545`) and halves `Lift@10%` (`2.47× → 1.23×`) by allowing spurious extreme bends. Adding the harmonic WLC penalty + Boltzmann partition integral strictly improves PU-AUC (`0.6569 → 0.6674 → 0.6729`, `p = 0.0101`; `sum_dec`: `0.6472 → 0.6671`).
+  - **`sahu-soft-spacing` continuous Boltzmann LSE across placements (`lse_rigid_mean_dec`)** boosts top-end enrichment to **`Lift@10% = 3.08×`**, **`Lift@20% = 2.19×` (`43.8%` recall)**, **`PU-AP = 0.1424`**.
+  - **Known failure mode to fix next:** On `mean_dec`, taking `max` over `54 × 15 = 810` bent poses allows tiny 2-residue grazing contacts to produce high-variance top-10% false positives (`Lift@10%` drops to `0.62×` on `wlc/boltz_mean_dec`), whereas `sum_dec` avoids this (`Lift@20% = 1.88×`). Next step: size-regularized empirical-Bayes `mean_dec` shrinkage (`n/(n+n0)`) + joint conformational/spacing Boltzmann integration.
 
 ---
 
@@ -67,5 +93,5 @@ Under strict **$\le 65\%$ DBD sequence-identity single-linkage leave-cluster-out
   - Adding PDB `HOH` water-bridge/vdW positions (`pos 50, 58, 46, 47`) on top of direct H-bonds raises zero-shot causal specificity-shift correlation on held-out **BARHL2 paralog-swap mutants** from `0.069` (60-aa) → `0.120` (direct H-bond) → **`0.169`** (10 contact+`HOH` pos: `DLX1 +0.384`, `MEOX2 +0.334`, `ALX4 +0.283`, `HOXA3 +0.280`).
 
 ## Provenance Files
-- Thread 2 v2: [crystal_v2_2000_summary.json](crystal_v2_2000_summary.json), [sabdab_v2_all_summary.json](sabdab_v2_all_summary.json), [v2_skempi_ternary_results.json](v2_skempi_ternary_results.json), [v2_capselex_spacing_results.json](v2_capselex_spacing_results.json)
+- Thread 2 v2: [crystal_v2_2000_summary.json](crystal_v2_2000_summary.json), [sabdab_v2_all_summary.json](sabdab_v2_all_summary.json), [v2_skempi_ternary_results.json](v2_skempi_ternary_results.json), [v2_capselex_spacing_results.json](v2_capselex_spacing_results.json), [capselex_pu_classification_results.json](capselex_pu_classification_results.json), [v2_dna_leash_capselex_results.json](v2_dna_leash_capselex_results.json)
 - Thread 1: [morgunova_barhl2_selex.json](morgunova_barhl2_selex.json), [hd_water_contacts.json](hd_water_contacts.json), [thread1_hd_results.json](thread1_hd_results.json), [thread1_multifamily_results.json](thread1_multifamily_results.json)
