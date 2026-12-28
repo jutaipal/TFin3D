@@ -1,0 +1,371 @@
+{
+  "n_homeodomain_genes": 141,
+  "n_clusters_65pct": 38,
+  "templates": [
+    "8PMF",
+    "3HDD"
+  ],
+  "zeroshot_v4_3d_channels_141_hd": {
+    "d_logp_id": 0.1202,
+    "decoy_score": 0.0458,
+    "d_chi_entropy": -0.0827,
+    "d_hoh_bridge": -0.0166,
+    "gist_dH_total": 0.0719,
+    "gist_TdS_total": -0.0614
+  },
+  "models": {
+    "M3_seq_only_mono": {
+      "test_spearman": 0.2698,
+      "test_pearson": 0.3038,
+      "test_top10_recall": 0.3229,
+      "train_spearman": 0.3377,
+      "overfit_gap": 0.0679,
+      "barhl2_causal_mutant_spearman": 0.0828,
+      "barhl2_mutants_detail": [
+        [
+          "HOXA3",
+          -0.0082
+        ],
+        [
+          "MEOX2",
+          0.4821
+        ],
+        [
+          "ALX4",
+          0.076
+        ],
+        [
+          "CDX1",
+          -0.0284
+        ],
+        [
+          "EMX1",
+          -0.1599
+        ],
+        [
+          "HMX3",
+          0.0387
+        ],
+        [
+          "DLX1",
+          0.1792
+        ]
+      ]
+    },
+    "M4_seq_only_adm": {
+      "test_spearman": 0.3661,
+      "test_pearson": 0.3848,
+      "test_top10_recall": 0.3599,
+      "train_spearman": 0.4786,
+      "overfit_gap": 0.1124,
+      "barhl2_causal_mutant_spearman": 0.1063,
+      "barhl2_mutants_detail": [
+        [
+          "HOXA3",
+          0.3703
+        ],
+        [
+          "MEOX2",
+          0.256
+        ],
+        [
+          "ALX4",
+          0.0332
+        ],
+        [
+          "CDX1",
+          0.0041
+        ],
+        [
+          "EMX1",
+          -0.059
+        ],
+        [
+          "HMX3",
+          0.0118
+        ],
+        [
+          "DLX1",
+          0.1276
+        ]
+      ]
+    },
+    "P0_v2_dc_6param_mono": {
+      "test_spearman": 0.2628,
+      "test_pearson": 0.296,
+      "test_top10_recall": 0.3085,
+      "train_spearman": 0.2641,
+      "overfit_gap": 0.0013,
+      "barhl2_causal_mutant_spearman": 0.3093,
+      "barhl2_mutants_detail": [
+        [
+          "HOXA3",
+          0.3175
+        ],
+        [
+          "MEOX2",
+          0.3209
+        ],
+        [
+          "ALX4",
+          0.3306
+        ],
+        [
+          "CDX1",
+          0.2737
+        ],
+        [
+          "EMX1",
+          0.1546
+        ],
+        [
+          "HMX3",
+          0.3682
+        ],
+        [
+          "DLX1",
+          0.3995
+        ]
+      ],
+      "mean_w_phys": {
+        "d_logp_id": -0.0281,
+        "decoy_score": 0.0262,
+        "d_chi_entropy": -0.0029,
+        "d_hoh_bridge": -0.0431,
+        "gist_dH_total": 0.0,
+        "gist_TdS_total": 0.0
+      }
+    },
+    "P0_v4_dc_6param_mono": {
+      "test_spearman": 0.2711,
+      "test_pearson": 0.2997,
+      "test_top10_recall": 0.3004,
+      "train_spearman": 0.2883,
+      "overfit_gap": 0.0172,
+      "barhl2_causal_mutant_spearman": -0.3209,
+      "barhl2_mutants_detail": [
+        [
+          "HOXA3",
+          -0.2738
+        ],
+        [
+          "MEOX2",
+          -0.2091
+        ],
+        [
+          "ALX4",
+          -0.3633
+        ],
+        [
+          "CDX1",
+          -0.3639
+        ],
+        [
+          "EMX1",
+          -0.3201
+        ],
+        [
+          "HMX3",
+          -0.485
+        ],
+        [
+          "DLX1",
+          -0.2312
+        ]
+      ],
+      "mean_w_phys": {
+        "d_logp_id": 0.0414,
+        "decoy_score": -0.0316,
+        "d_chi_entropy": 0.0024,
+        "d_hoh_bridge": 0.0148,
+        "gist_dH_total": 0.0158,
+        "gist_TdS_total": 0.0127
+      }
+    },
+    "P0b_v4_dc_6param_adm": {
+      "test_spearman": 0.3649,
+      "test_pearson": 0.3783,
+      "test_top10_recall": 0.3315,
+      "train_spearman": 0.4273,
+      "overfit_gap": 0.0624,
+      "barhl2_causal_mutant_spearman": -0.3153,
+      "barhl2_mutants_detail": [
+        [
+          "HOXA3",
+          -0.2729
+        ],
+        [
+          "MEOX2",
+          -0.2104
+        ],
+        [
+          "ALX4",
+          -0.347
+        ],
+        [
+          "CDX1",
+          -0.3835
+        ],
+        [
+          "EMX1",
+          -0.3264
+        ],
+        [
+          "HMX3",
+          -0.4544
+        ],
+        [
+          "DLX1",
+          -0.2126
+        ]
+      ],
+      "mean_w_phys": {
+        "d_logp_id": 0.0438,
+        "decoy_score": -0.0327,
+        "d_chi_entropy": 0.0056,
+        "d_hoh_bridge": 0.0165,
+        "gist_dH_total": 0.0341,
+        "gist_TdS_total": 0.0307
+      }
+    },
+    "P1_v4_dc_prior_mono": {
+      "test_spearman": 0.2718,
+      "test_pearson": 0.3037,
+      "test_top10_recall": 0.3309,
+      "train_spearman": 0.365,
+      "overfit_gap": 0.0932,
+      "barhl2_causal_mutant_spearman": -0.0678,
+      "barhl2_mutants_detail": [
+        [
+          "HOXA3",
+          -0.1054
+        ],
+        [
+          "MEOX2",
+          0.3297
+        ],
+        [
+          "ALX4",
+          -0.1175
+        ],
+        [
+          "CDX1",
+          -0.1608
+        ],
+        [
+          "EMX1",
+          -0.2063
+        ],
+        [
+          "HMX3",
+          -0.1076
+        ],
+        [
+          "DLX1",
+          -0.107
+        ]
+      ],
+      "mean_w_phys": {
+        "d_logp_id": 0.029,
+        "decoy_score": -0.0034,
+        "d_chi_entropy": 0.0028,
+        "d_hoh_bridge": 0.022,
+        "gist_dH_total": 0.0069,
+        "gist_TdS_total": 0.0141
+      }
+    },
+    "P2_v2_dc_prior_adm": {
+      "test_spearman": 0.3686,
+      "test_pearson": 0.3882,
+      "test_top10_recall": 0.3647,
+      "train_spearman": 0.4978,
+      "overfit_gap": 0.1292,
+      "barhl2_causal_mutant_spearman": 0.1847,
+      "barhl2_mutants_detail": [
+        [
+          "HOXA3",
+          0.4507
+        ],
+        [
+          "MEOX2",
+          0.3679
+        ],
+        [
+          "ALX4",
+          0.1305
+        ],
+        [
+          "CDX1",
+          0.038
+        ],
+        [
+          "EMX1",
+          -0.0316
+        ],
+        [
+          "HMX3",
+          0.0611
+        ],
+        [
+          "DLX1",
+          0.2761
+        ]
+      ],
+      "mean_w_phys": {
+        "d_logp_id": -0.0044,
+        "decoy_score": 0.0178,
+        "d_chi_entropy": 0.0025,
+        "d_hoh_bridge": -0.0255,
+        "gist_dH_total": 0.0,
+        "gist_TdS_total": 0.0
+      }
+    },
+    "P2_v4_dc_prior_adm": {
+      "test_spearman": 0.373,
+      "test_pearson": 0.3915,
+      "test_top10_recall": 0.362,
+      "train_spearman": 0.5001,
+      "overfit_gap": 0.1272,
+      "barhl2_causal_mutant_spearman": 0.0825,
+      "barhl2_mutants_detail": [
+        [
+          "HOXA3",
+          0.2963
+        ],
+        [
+          "MEOX2",
+          0.2646
+        ],
+        [
+          "ALX4",
+          0.035
+        ],
+        [
+          "CDX1",
+          -0.0366
+        ],
+        [
+          "EMX1",
+          -0.0402
+        ],
+        [
+          "HMX3",
+          -0.0027
+        ],
+        [
+          "DLX1",
+          0.061
+        ]
+      ],
+      "mean_w_phys": {
+        "d_logp_id": 0.024,
+        "decoy_score": -0.0045,
+        "d_chi_entropy": -0.0067,
+        "d_hoh_bridge": 0.0216,
+        "gist_dH_total": 0.0094,
+        "gist_TdS_total": 0.0109
+      }
+    }
+  },
+  "elapsed_s": 472.5
+}

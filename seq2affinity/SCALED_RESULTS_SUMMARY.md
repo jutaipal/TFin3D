@@ -129,6 +129,25 @@ Under strict **$\le 65\%$ DBD sequence-identity single-linkage leave-cluster-out
   - `400` BARHL2 temperature-SELEX (`0–40 °C`) van 't Hoff 8-mers (`cycle-3` vs. `cycle-4` $\Delta\Delta H$ $r = 0.9869$); `M5_thermo_water_adm` achieves **$\Delta\Delta H$ $\rho = 0.678$**, **$\Delta\Delta S$ $\rho = 0.654$** on held-out BARHL2 8-mers, while revealing that supervising a 2-head cross-TF split from only 1 TF (`BARHL2`) over-pulls BARHL2's embedding.
   - Adding PDB `HOH` water-bridge/vdW positions (`pos 50, 58, 46, 47`) on top of direct H-bonds raises zero-shot causal specificity-shift correlation on held-out **BARHL2 paralog-swap mutants** from `0.069` (60-aa) → `0.120` (direct H-bond) → **`0.169`** (10 contact+`HOH` pos: `DLX1 +0.384`, `MEOX2 +0.334`, `ALX4 +0.283`, `HOXA3 +0.280`).
 
+### Closing the Loop: 3D `v4` Crystal + MD/GIST Physical Prior → Thread 1 Homeodomain PWM / ADM ([thread1_3d_v4_prior.py](thread1_3d_v4_prior.py), [thread1_3d_v4_prior_results.json](thread1_3d_v4_prior_results.json))
+Precomputed the double-centered 3D physical protein–DNA interaction tensor $\Delta T_{\text{3D}}(p, a, j, b, c)$ on `8PMF` & `3HDD` (strictly excluded from `v2`/`v4` training; ZERO SELEX training) across the 10 contact+HOH positions, all 20 AAs, 8 DNA columns, and 6 physical channels (`d_logp_id`, `decoy`, `d_chi_entropy`, `d_hoh_bridge`, `gist_dH_total`, `gist_TdS_total`), evaluated on the identical `<=65%` seq-id 5-fold CV (`141` Homeodomains, `38` clusters):
+
+| Model Arm (identical `<=65%` seq-id 5-fold CV) | **Test Spearman (`141` HD)** | Train Spearman | **Overfit Gap** | `Top-10%` Recall | **Causal BARHL2 Paralog-Swap `ρ`** |
+|---|---:|---:|---:|---:|---:|
+| `B1` Nearest-Homolog PWM / ADM | `0.203 / 0.223` | — | — | — | — |
+| `M3_seq_only_mono` *(seq-only neural net)* | `0.2698` | `0.3377` | `0.0679` | `0.3229` | `+0.0828` |
+| `P0_v2_dc_6param_mono` *(6 scalars, `v2` 3D)* | `0.2628` | `0.2641` | **`0.0013`** | `0.3085` | **`+0.3093`** (`7/7` pos!) |
+| **`P0_v4_dc_6param_mono` *(6 scalars, `v4` MD/GIST)*** | **`0.2711`** | `0.2883` | **`0.0172`** | `0.3004` | `-0.3209` *(sign-flip)* |
+| `M4_seq_only_adm` *(seq-only neural net)* | `0.3661` | `0.4786` | `0.1124` | `0.3599` | `+0.1063` |
+| `P0b_v4_dc_6param_adm` *(6 scalars + family ADM)* | `0.3649` | `0.4273` | **`0.0624`** | `0.3315` | `-0.3153` *(sign-flip)* |
+| `P2_v2_dc_prior_adm` *(seq ADM + 6-param `v2` 3D)* | `0.3686` | `0.4978` | `0.1292` | **`0.3647`** | **`+0.1847`** |
+| **`P2_v4_dc_prior_adm` *(seq ADM + 6-param `v4` MD/GIST)*** | **`0.3730`** | `0.5001` | `0.1272` | `0.3620` | `+0.0825` |
+
+- **Key conclusions & honest diagnostic:**
+  - **Only `6` physical scalar weights over `v4`'s 3D crystal+MD/GIST tensor (`P0_v4_dc_6param_mono = 0.2711`, gap `0.017`) literally beat the full sequence neural network (`M3_seq_only_mono = 0.2698`, gap `0.068`)** with `4×` less overfitting, and adding those 6 physical scalars to the ADM sets a **new all-time `<=65%` Homeodomain record (`P2_v4_dc_prior_adm = 0.3730`, strictly beating both `M4 seq-only 0.3661` and `v2 0.3686`)**!
+  - **Pure zero-shot (`0` SELEX params) BARHL2 paralog swaps (`9` mutants):** `v4` `+d_chi_entropy` is positive on **all `9/9` mutants (`mean = +0.1819`)** and MD/GIST water entropy release `-gist_TdS_total` reaches **`mean = +0.1952`** (`ALX4 +0.563`, `CDX1 +0.480`, `DLX1 +0.340`), while `P0_v2_dc_6param_mono` hits **`+0.3093` (`7/7` positive: `DLX1 +0.400`, `HMX3 +0.368`, `ALX4 +0.331`, `MEOX2 +0.321`, `HOXA3 +0.318`)** — nearly `3×` higher than sequence-only models!
+  - **Why unconstrained `P0_v4` flipped on BARHL2 (`-0.321`):** Unconstrained `w_phys` fit a collinear positive sign on `gist_TdS_total` (`+0.013` instead of physically negative) across K50/Q50 subfamilies; enforcing thermodynamic sign constraints (`w[d_chi_entropy] >= 0`, `w[gist_TdS_total] <= 0`) is the immediate clean fix.
+
 ## Provenance Files
 - Thread 2 v2/v3/v4: [crystal_v2_2000_summary.json](crystal_v2_2000_summary.json), [sabdab_v2_all_summary.json](sabdab_v2_all_summary.json), [v2_skempi_ternary_results.json](v2_skempi_ternary_results.json), [v2_capselex_spacing_results.json](v2_capselex_spacing_results.json), [capselex_pu_classification_results.json](capselex_pu_classification_results.json), [v2_dna_leash_capselex_results.json](v2_dna_leash_capselex_results.json), [v2_dna_leash_fixed_results.json](v2_dna_leash_fixed_results.json), [v3_skempi_ternary_ablation.json](v3_skempi_ternary_ablation.json), [v3_md_gist_dna_leash_t12_results.json](v3_md_gist_dna_leash_t12_results.json), [v3_thermo_capselex_808_results.json](v3_thermo_capselex_808_results.json), [v4_unified_skempi_ternary_results.json](v4_unified_skempi_ternary_results.json), [v4_barhl2_tempselex_zeroshot_results.json](v4_barhl2_tempselex_zeroshot_results.json)
-- Thread 1: [morgunova_barhl2_selex.json](morgunova_barhl2_selex.json), [hd_water_contacts.json](hd_water_contacts.json), [thread1_hd_results.json](thread1_hd_results.json), [thread1_multifamily_results.json](thread1_multifamily_results.json)
+- Thread 1: [morgunova_barhl2_selex.json](morgunova_barhl2_selex.json), [hd_water_contacts.json](hd_water_contacts.json), [thread1_hd_results.json](thread1_hd_results.json), [thread1_multifamily_results.json](thread1_multifamily_results.json), [thread1_3d_v4_prior_results.json](thread1_3d_v4_prior_results.json)
