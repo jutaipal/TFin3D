@@ -1,0 +1,303 @@
+{
+  "n_jaspar_housekeeping_pfms": 13,
+  "n_boltz2_monomer_targets": 8,
+  "n_tier4_passed": 1,
+  "elapsed_s": 5.0,
+  "results": [
+    {
+      "tag": "SP1_MA0079_5",
+      "tf": "SP1",
+      "motif_id": "MA0079.5",
+      "family": "C2H2_ZF",
+      "uniprot": "P08047",
+      "dbd_len": 93,
+      "dbd_span": [
+        622,
+        714
+      ],
+      "n_zn": 3,
+      "width": 9,
+      "consensus": "GGGGCGGGG",
+      "dna_true": "CGAGGGGCGGGGCGA",
+      "dna_shuf": "CGAGGGGGGCGGCGA",
+      "yaml_true": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/SP1_MA0079_5_true.yaml",
+      "yaml_shuf": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/SP1_MA0079_5_shuf.yaml",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.015,dpLDDT=+0.022)"
+        ],
+        "conf_true": 0.9616,
+        "plddt_true": 0.9636,
+        "conf_shuf": 0.9469,
+        "plddt_shuf": 0.9415,
+        "conf_delta": 0.0148,
+        "plddt_delta": 0.0222,
+        "groove_frac": 1.0
+      },
+      "pfm_position": 5.107,
+      "phi_deg": 85.7,
+      "r_A": 0.96,
+      "pfmc2_relpath": null,
+      "validation_errors": null
+    },
+    {
+      "tag": "SP3_MA0746_3",
+      "tf": "SP3",
+      "motif_id": "MA0746.3",
+      "family": "C2H2_ZF",
+      "uniprot": "Q02447",
+      "dbd_len": 93,
+      "dbd_span": [
+        617,
+        709
+      ],
+      "n_zn": 3,
+      "width": 11,
+      "consensus": "GCCACGCCCAC",
+      "dna_true": "CGAGCCACGCCCACCGA",
+      "dna_shuf": "CGACCGCACCCGCACGA",
+      "yaml_true": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/SP3_MA0746_3_true.yaml",
+      "yaml_shuf": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/SP3_MA0746_3_shuf.yaml",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=+0.005,dpLDDT=+0.001)"
+        ],
+        "conf_true": 0.96,
+        "plddt_true": 0.9619,
+        "conf_shuf": 0.955,
+        "plddt_shuf": 0.9613,
+        "conf_delta": 0.005,
+        "plddt_delta": 0.0006,
+        "groove_frac": 0.909
+      },
+      "pfm_position": 5.966,
+      "phi_deg": 143.02,
+      "r_A": 3.11,
+      "pfmc2_relpath": null,
+      "validation_errors": null
+    },
+    {
+      "tag": "KLF5_MA0599_1",
+      "tf": "KLF5",
+      "motif_id": "MA0599.1",
+      "family": "C2H2_ZF",
+      "uniprot": "Q13887",
+      "dbd_len": 89,
+      "dbd_span": [
+        369,
+        457
+      ],
+      "n_zn": 3,
+      "width": 10,
+      "consensus": "GCCCCGCCCC",
+      "dna_true": "CGAGCCCCGCCCCCGA",
+      "dna_shuf": "CGACCGCCCCGCCCGA",
+      "yaml_true": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/KLF5_MA0599_1_true.yaml",
+      "yaml_shuf": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/KLF5_MA0599_1_shuf.yaml",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.004,dpLDDT=-0.005)"
+        ],
+        "conf_true": 0.9738,
+        "plddt_true": 0.9781,
+        "conf_shuf": 0.9774,
+        "plddt_shuf": 0.9833,
+        "conf_delta": -0.0035,
+        "plddt_delta": -0.0052,
+        "groove_frac": 1.0
+      },
+      "pfm_position": 5.676,
+      "phi_deg": 149.56,
+      "r_A": 3.65,
+      "pfmc2_relpath": null,
+      "validation_errors": null
+    },
+    {
+      "tag": "KLF9_MA1107_3",
+      "tf": "KLF9",
+      "motif_id": "MA1107.3",
+      "family": "C2H2_ZF",
+      "uniprot": "Q13886",
+      "dbd_len": 93,
+      "dbd_span": [
+        139,
+        231
+      ],
+      "n_zn": 3,
+      "width": 11,
+      "consensus": "GCCACACCCAC",
+      "dna_true": "CGAGCCACACCCACCGA",
+      "dna_shuf": "CGACACCACGCCCACGA",
+      "yaml_true": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/KLF9_MA1107_3_true.yaml",
+      "yaml_shuf": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/KLF9_MA1107_3_shuf.yaml",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.005,dpLDDT=-0.006)"
+        ],
+        "conf_true": 0.9733,
+        "plddt_true": 0.9748,
+        "conf_shuf": 0.9781,
+        "plddt_shuf": 0.9808,
+        "conf_delta": -0.0048,
+        "plddt_delta": -0.006,
+        "groove_frac": 0.909
+      },
+      "pfm_position": 5.899,
+      "phi_deg": 140.14,
+      "r_A": 2.57,
+      "pfmc2_relpath": null,
+      "validation_errors": null
+    },
+    {
+      "tag": "ZBTB33_MA0527_2",
+      "tf": "ZBTB33",
+      "motif_id": "MA0527.2",
+      "family": "C2H2_ZF",
+      "uniprot": "Q86T24",
+      "dbd_len": 90,
+      "dbd_span": [
+        490,
+        579
+      ],
+      "n_zn": 3,
+      "width": 10,
+      "consensus": "TCTCGCGAGA",
+      "dna_true": "CGATCTCGCGAGACGA",
+      "dna_shuf": "CGACTGGAGTCACCGA",
+      "yaml_true": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/ZBTB33_MA0527_2_true.yaml",
+      "yaml_shuf": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/ZBTB33_MA0527_2_shuf.yaml",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "conf_true": 0.9563,
+        "plddt_true": 0.9738,
+        "conf_shuf": 0.8125,
+        "plddt_shuf": 0.7809,
+        "conf_delta": 0.1438,
+        "plddt_delta": 0.1929,
+        "groove_frac": 0.8
+      },
+      "pfm_position": 3.599,
+      "phi_deg": 149.06,
+      "r_A": 4.32,
+      "pfmc2_relpath": "tier4_pfmc2/ZBTB33_MA0527_2_boltz2.pfmc2",
+      "validation_errors": []
+    },
+    {
+      "tag": "REST_MA0138_3",
+      "tf": "REST",
+      "motif_id": "MA0138.3",
+      "family": "C2H2_ZF",
+      "uniprot": "Q13127",
+      "dbd_len": 264,
+      "dbd_span": [
+        155,
+        418
+      ],
+      "n_zn": 8,
+      "width": 20,
+      "consensus": "TCAGCACCATGGACAGCGCC",
+      "dna_true": "CGATCAGCACCATGGACAGCGCCCGA",
+      "dna_shuf": "CGACGCCGCACGTCACTGAAACGCGA",
+      "yaml_true": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/REST_MA0138_3_true.yaml",
+      "yaml_shuf": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/REST_MA0138_3_shuf.yaml",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.795,pLDDT=0.766)"
+        ],
+        "conf_true": 0.7955,
+        "plddt_true": 0.7655,
+        "conf_shuf": 0.6942,
+        "plddt_shuf": 0.6673,
+        "conf_delta": 0.1012,
+        "plddt_delta": 0.0983,
+        "groove_frac": 0.8
+      },
+      "pfm_position": 11.593,
+      "phi_deg": 279.02,
+      "r_A": 9.09,
+      "pfmc2_relpath": null,
+      "validation_errors": null
+    },
+    {
+      "tag": "GABPA_MA0062_4",
+      "tf": "GABPA",
+      "motif_id": "MA0062.4",
+      "family": "ETS",
+      "uniprot": "Q06546",
+      "dbd_len": 96,
+      "dbd_span": [
+        315,
+        410
+      ],
+      "n_zn": 0,
+      "width": 10,
+      "consensus": "CACTTCCTGT",
+      "dna_true": "CGACACTTCCTGTCGA",
+      "dna_shuf": "CGATTTCCTGCCACGA",
+      "yaml_true": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/GABPA_MA0062_4_true.yaml",
+      "yaml_shuf": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/GABPA_MA0062_4_shuf.yaml",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "failed_shuffled_control(dconf=-0.002,dpLDDT=-0.003)"
+        ],
+        "conf_true": 0.9692,
+        "plddt_true": 0.9708,
+        "conf_shuf": 0.971,
+        "plddt_shuf": 0.9734,
+        "conf_delta": -0.0018,
+        "plddt_delta": -0.0026,
+        "groove_frac": 0.6
+      },
+      "pfm_position": 5.546,
+      "phi_deg": 257.14,
+      "r_A": 12.98,
+      "pfmc2_relpath": null,
+      "validation_errors": null
+    },
+    {
+      "tag": "E2F1_MA0024_3",
+      "tf": "E2F1",
+      "motif_id": "MA0024.3",
+      "family": "E2F",
+      "uniprot": "Q01094",
+      "dbd_len": 84,
+      "dbd_span": [
+        115,
+        198
+      ],
+      "n_zn": 0,
+      "width": 12,
+      "consensus": "TTTGGCGCCAAA",
+      "dna_true": "CGATTTGGCGCCAAACGA",
+      "dna_shuf": "CGAGCACAATTGCTGCGA",
+      "yaml_true": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/E2F1_MA0024_3_true.yaml",
+      "yaml_shuf": "/home/agy/.gemini/antigravity-cli/brain/0c5a0be2-4d09-4fe5-ae87-0333f83b6171/scratch/wt_tfin3d/pfmc2/housekeeping_expansion/yamls/E2F1_MA0024_3_shuf.yaml",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "low_conf(conf=0.886,pLDDT=0.874)",
+          "failed_shuffled_control(dconf=-0.045,dpLDDT=-0.047)"
+        ],
+        "conf_true": 0.8858,
+        "plddt_true": 0.874,
+        "conf_shuf": 0.9305,
+        "plddt_shuf": 0.9215,
+        "conf_delta": -0.0446,
+        "plddt_delta": -0.0475,
+        "groove_frac": 0.667
+      },
+      "pfm_position": 5.299,
+      "phi_deg": 251.97,
+      "r_A": 14.25,
+      "pfmc2_relpath": null,
+      "validation_errors": null
+    }
+  ]
+}
