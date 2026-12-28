@@ -74,6 +74,27 @@ After diagnosing two failure modes in the initial unregularized run (`v2_dna_lea
   - **Massive real-world PU jump on all `808` CAP-SELEX pairs (`79` positives, zero CAP-SELEX training):** **`PU-AUC = 0.6852`** (`+0.062` over rigid `0.6232`, est. true AUC **`0.731`** at 20% FN, **`p = 3.12 × 10⁻⁸`** — 4 orders of magnitude stronger than rigid!), **`Lift@10% = 2.90×` (`3.03×` with `lse_wlc_eb_dec`)**, **`Lift@20% = 2.21×` (`44.3%` recall = `35 / 79` positives in top 20%)**!
   - **Strict monotonic ordering across BOTH Tier 1–2 (`n=286`) AND Tier 1–3 (`n=808`):** `rigid` (`0.644 / 0.626`) < `hard_border` (`0.671 / 0.674`) < **`wlc_eb` (`0.6851 / 0.6852`)** — confirming that smooth WLC elasticity inside hard physical borders strictly beats zero-penalty hard borders in low-dimensional DNA mechanics, while `sahu-soft-spacing` continuous LSE lifts top-10% enrichment to `3.03×`.
 
+### 5. `v3` — Resolution-Debiased PU Water (Fix A) + Small-Voxel Explicit-Solvent MD / GIST (Fix B)
+**Diagnosis of PDB water sensitivity:** Inside `crystal_v2_2000`, `<1.1 Å` structures average `29.2 HOH/box` vs. `18.3 HOH/box` at `1.7–1.8 Å` (`37%` missing), and `sabdab_v2_all` drops to `11.6 HOH/box` at `1.9–2.0 Å` (`60%` missing). Treating unmodeled low-resolution solvent voxels as hard BCE negatives biases water maps and hides room-temperature mobile / "unhappy" hydrophobic waters.
+
+**Implementation ([voxel_lattice_v3.py](voxel_lattice_v3.py), [voxel_md_gist.py](voxel_md_gist.py)):**
+- **Fix A (`v3_pu_water`):** Resolution nuisance FiLM gate on `hoh_out` only (evaluated at `0.90 Å` at inference) + resolution-aware Positive–Unlabeled solvent loss $w_{\text{neg}}(r) = \text{clip}((2.1 - r)/1.2,\, 0.15,\, 1.0)^2$ on non-steric empty voxels.
+- **Fix B (`v3_pu_water_md_gist`):** OpenMM 8.6.1 CUDA explicit-solvent MD (`AMBER14SB + TIP3P-FB`, `298.15 K`, `150 mM NaCl`, `4 fs` HMR, bulk calibration $E_{\text{bulk}} = -11.637\text{ kcal/mol}$) on **`60` diverse `<=30%` seq-id TRAIN crystal-packing dimers (both bound dimer & matched unbound monomer → `1,910` full `24³` boxes = `26.4M` GIST voxels; zero overlap with val/test, SKEMPI, or `TFin3D`)**, distilling continuous water density `log(g_water)`, excess enthalpy `dH_water` (`<0` happy H-bond vs. `>0` unhappy hydrophobic), and Rayleigh-debiased vMF ordering entropy `-TΔS_water` into the fast 2 ms voxel U-Net.
+
+**Unseen-Fold MD/GIST Generalization (`284` boxes across `9` completely unseen `<=30%` seq-id folds):**
+- `log(g_water)` **`r = 0.8859`** · hydrated `dH_water` **`r = 0.5707`** · hydrated `-TΔS_water` **`r = 0.4326`** · zero-shot ultra-high-res (`<1.25 Å`) PDB `HOH` recovery from MD-only `g_water`: **`AUROC = 0.8517`** · zero-shot crystal decoy `d_logp_id` AUC jumped **`0.6120 → 0.7280` (`+0.116`)**!
+
+**3-Arm Controlled Ablation on Full SKEMPI 2.0 (`4,323` single muts / `309` unseen PDBs; `1,201` AB/AG+TCR; `298` ITC $\Delta H / -T\Delta S$) & `TFin3D` / CAP-SELEX ([v3_skempi_ternary_ablation.json](v3_skempi_ternary_ablation.json), [v3_md_gist_dna_leash_t12_results.json](v3_md_gist_dna_leash_t12_results.json)):**
+
+| Model Arm (identical `base_ch=24`) | Zero-Shot `dd_neg_logp_id` (`4,323` muts) | Zero-Shot `dd_hoh_disp` (`4,323` muts) | **SKEMPI All CV (`309` PDBs)** `ρ / r` | **SKEMPI AB/AG+TCR CV (`81` PDBs)** `ρ / r` | **ITC $\Delta\Delta H$ / $-T\Delta\Delta S$ CV (`298` muts)** | `TFin3D` Ternary (`decoy/comb`) | T1–2 CAP-SELEX `boltz_sum_dec` (`n=286`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`v2` (`cryst2000_sabdab`)** | `0.210 / 0.243` | `0.167 / 0.165` | `0.3683 / 0.3988` | `0.3486 / 0.3114` | `0.089 / 0.006` | `4/4` `#1/21` | `0.664` (`1.85×` L10, `37.5%` R20) |
+| **`v3_pu_water` (Fix A only)** | — | — | `0.3559 / 0.3955` | `0.3677 / 0.3334` | `0.223 / 0.098` | `4/4` `#1/21` | — |
+| **`v3_pu_water_md_gist` (7 std feats)** | **`0.353 / 0.363`** | **`0.239 / 0.269`** | `0.4266 / 0.4523` | `0.3627 / 0.3267` | `0.199 / 0.076` | `4/4` `#1/21` | **`0.684` (`3.08×` L10, `43.8%` R20, `p=0.0067`)** |
+| **`v3_pu_water_md_gist` (+5 GIST feats)** | *(same)* | *(same)* | **`0.4351 / 0.4575`** | **`0.4207 / 0.3521`** | **`0.239 / 0.079`** | `4/4` `#1/21` | *(next: add `d_logp_id` + GIST to leash)* |
+
+- **Why voxel MD/GIST produced a `+0.067` SKEMPI / `+0.072` AB/AG+TCR / `+0.143` zero-shot `dd_neg_logp_id` leap:** Training on matched **bound + unbound explicit-solvent MD surfaces** both grounded the encoder's unbound reference state (turning `d_logp_id` into a genuine interface-vs-hydrated-surface transfer free energy) and distilled continuous room-temperature water enthalpy/entropy (directly boosting loop-to-loop AB/AG+TCR interfaces by `+0.058` Spearman and ITC $\Delta\Delta H$ by `2.7×`, with opposite-sign zero-shot GIST compensation `r = -0.164` vs $\Delta\Delta H$ / `+0.135` vs $-T\Delta\Delta S$).
+
 ---
 
 ## Thread 1 — Scaled Multi-Family Protein Sequence → PWM / ADM (`204` Ortholog-Grouped TFs, `4` Folds)
@@ -92,5 +113,5 @@ Under strict **$\le 65\%$ DBD sequence-identity single-linkage leave-cluster-out
   - Adding PDB `HOH` water-bridge/vdW positions (`pos 50, 58, 46, 47`) on top of direct H-bonds raises zero-shot causal specificity-shift correlation on held-out **BARHL2 paralog-swap mutants** from `0.069` (60-aa) → `0.120` (direct H-bond) → **`0.169`** (10 contact+`HOH` pos: `DLX1 +0.384`, `MEOX2 +0.334`, `ALX4 +0.283`, `HOXA3 +0.280`).
 
 ## Provenance Files
-- Thread 2 v2: [crystal_v2_2000_summary.json](crystal_v2_2000_summary.json), [sabdab_v2_all_summary.json](sabdab_v2_all_summary.json), [v2_skempi_ternary_results.json](v2_skempi_ternary_results.json), [v2_capselex_spacing_results.json](v2_capselex_spacing_results.json), [capselex_pu_classification_results.json](capselex_pu_classification_results.json), [v2_dna_leash_capselex_results.json](v2_dna_leash_capselex_results.json), [v2_dna_leash_fixed_results.json](v2_dna_leash_fixed_results.json)
+- Thread 2 v2/v3: [crystal_v2_2000_summary.json](crystal_v2_2000_summary.json), [sabdab_v2_all_summary.json](sabdab_v2_all_summary.json), [v2_skempi_ternary_results.json](v2_skempi_ternary_results.json), [v2_capselex_spacing_results.json](v2_capselex_spacing_results.json), [capselex_pu_classification_results.json](capselex_pu_classification_results.json), [v2_dna_leash_capselex_results.json](v2_dna_leash_capselex_results.json), [v2_dna_leash_fixed_results.json](v2_dna_leash_fixed_results.json), [v3_skempi_ternary_ablation.json](v3_skempi_ternary_ablation.json), [v3_md_gist_dna_leash_t12_results.json](v3_md_gist_dna_leash_t12_results.json)
 - Thread 1: [morgunova_barhl2_selex.json](morgunova_barhl2_selex.json), [hd_water_contacts.json](hd_water_contacts.json), [thread1_hd_results.json](thread1_hd_results.json), [thread1_multifamily_results.json](thread1_multifamily_results.json)

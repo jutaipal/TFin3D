@@ -42,6 +42,7 @@ from eval_capselex_pu_classify import load_all_t123_monomers, pu_metrics
 from eval_capselex_spacing import best_pwm_match, place_in_bdna
 from voxel_lattice_model import voxelize_batch_gpu
 from voxel_lattice_v2 import CrystalLatticeVoxelNetV2, compute_thermo_scores_v2
+from voxel_lattice_v3 import CrystalLatticeVoxelNetV3, compute_thermo_scores_v3
 
 
 def prepare_monomer_cache(m: dict) -> None:
@@ -194,13 +195,14 @@ def score_placements_with_leash(
     # Fast GPU batched inference (batch_size=512 + bfloat16 autocast on CUDA)
     arr_dec = np.zeros(len(batch_c), dtype=np.float32)
     use_amp = (device.type == "cuda")
+    score_fn = compute_thermo_scores_v3 if isinstance(model, CrystalLatticeVoxelNetV3) else compute_thermo_scores_v2
     for s in range(0, len(batch_c), 512):
         e = min(s + 512, len(batch_c))
         aa_t = torch.tensor(batch_aa[s:e], dtype=torch.long, device=device)
         xb, _, _ = voxelize_batch_gpu(batch_c[s:e], batch_a[s:e], batch_f[s:e], device, drop_inter=False)
         xu, _, _ = voxelize_batch_gpu(batch_c[s:e], batch_a[s:e], batch_f[s:e], device, drop_inter=True)
         with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=use_amp):
-            th = compute_thermo_scores_v2(model, xb, xu, aa_t)
+            th = score_fn(model, xb, xu, aa_t)
         arr_dec[s:e] = th["decoy_score"].float().cpu().numpy()
 
     pose_score_map: dict[tuple[int, int], dict] = {}
@@ -330,7 +332,9 @@ def main() -> None:
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     ck = torch.load(args.ckpt, map_location=device, weights_only=True)
-    model = CrystalLatticeVoxelNetV2(base_ch=ck.get("base_ch", 24)).to(device)
+    is_v3 = ck.get("arch") == "v3" or ("res_film.weight" in ck["state_dict"])
+    cls = CrystalLatticeVoxelNetV3 if is_v3 else CrystalLatticeVoxelNetV2
+    model = cls(base_ch=ck.get("base_ch", 24)).to(device)
     model.load_state_dict(ck["state_dict"])
     model.eval()
 
