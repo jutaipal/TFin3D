@@ -337,7 +337,8 @@ def extract_crystal_contacts(
 
         coords = []
         atype = []
-        flags = []  # bitmask: 1=is_inter, 2=is_target_sc, 4=is_target_bb, 8=is_water, 16=is_primary_partner
+        flags = []  # bitmask: 1=is_inter, 2=is_target_sc, 4=is_target_bb, 8=is_water, 16=is_primary_partner, 32=is_other_sc
+        res_groups = []  # 0=target/water, 1..255=unique neighboring residue group ID for whole-sidechain masking
         b_norms = []
         occs = []
 
@@ -345,6 +346,7 @@ def extract_crystal_contacts(
         n_waters = 0
         n_target_sc = 0
         _, partner_c, partner_img = patch_key
+        rg_map: dict[tuple[int, int, int], int] = {}
 
         for (mc, mr, mimg, aname), (m, a, r) in best_marks.items():
             is_water = r.name == "HOH"
@@ -363,6 +365,7 @@ def extract_crystal_contacts(
             is_primary_partner = (not is_water) and (mc == partner_c) and (mimg == partner_img)
             is_target_sc = is_self_res and (aname not in BACKBONE_ATOMS)
             is_target_bb = is_self_res and (aname in BACKBONE_ATOMS)
+            is_other_sc = (not is_water) and (not is_self_res) and (aname not in BACKBONE_ATOMS)
 
             f = 0
             if is_inter:
@@ -378,10 +381,22 @@ def extract_crystal_contacts(
                 n_waters += 1
             if is_primary_partner:
                 f |= 16
+            if is_other_sc:
+                f |= 32
+
+            if is_water or is_self_res:
+                rg_id = 0
+            else:
+                rk = (mc, mr, mimg)
+                rg_id = rg_map.get(rk)
+                if rg_id is None:
+                    rg_id = min(255, len(rg_map) + 1)
+                    rg_map[rk] = rg_id
 
             coords.append(loc.astype(np.float32))
             atype.append(tid)
             flags.append(f)
+            res_groups.append(rg_id)
             b_norms.append(float((a.b_iso - mu_b) / sd_b))
             occs.append(float(a.occ))
 
@@ -412,6 +427,7 @@ def extract_crystal_contacts(
             "coords": np.asarray(coords, dtype=np.float32),
             "atype": np.asarray(atype, dtype=np.uint8),
             "flags": np.asarray(flags, dtype=np.uint8),
+            "res_group": np.asarray(res_groups, dtype=np.uint8),
             "b_norms": np.asarray(b_norms, dtype=np.float32),
             "occs": np.asarray(occs, dtype=np.float32),
         })
@@ -453,7 +469,7 @@ def _process_one(args: tuple[str, Path, dict]) -> tuple[str, list[dict], str]:
 def save_dataset_npz(records: list[dict], out_npz: Path, split_map: dict[str, int]) -> None:
     """Pack ragged local atomic environments into a single fast memory-mappable .npz archive."""
     offsets = [0]
-    all_coords, all_atype, all_flags, all_b, all_occ = [], [], [], [], []
+    all_coords, all_atype, all_flags, all_rg, all_b, all_occ = [], [], [], [], [], []
     meta_aa, meta_altloc, meta_zb, meta_split = [], [], [], []
     meta_chi, meta_chimask = [], []
     meta_normal, meta_patch_na, meta_patch_nb, meta_nw, meta_res = [], [], [], [], []
@@ -465,6 +481,7 @@ def save_dataset_npz(records: list[dict], out_npz: Path, split_map: dict[str, in
         all_coords.append(r["coords"])
         all_atype.append(r["atype"])
         all_flags.append(r["flags"])
+        all_rg.append(r.get("res_group", np.zeros(n, dtype=np.uint8)))
         all_b.append(r["b_norms"])
         all_occ.append(r["occs"])
         meta_aa.append(r["aa_idx"])
@@ -489,6 +506,7 @@ def save_dataset_npz(records: list[dict], out_npz: Path, split_map: dict[str, in
         coords=np.concatenate(all_coords, axis=0) if all_coords else np.zeros((0, 3), np.float32),
         atype=np.concatenate(all_atype, axis=0) if all_atype else np.zeros((0,), np.uint8),
         flags=np.concatenate(all_flags, axis=0) if all_flags else np.zeros((0,), np.uint8),
+        res_group=np.concatenate(all_rg, axis=0) if all_rg else np.zeros((0,), np.uint8),
         b_norms=np.concatenate(all_b, axis=0) if all_b else np.zeros((0,), np.float32),
         occs=np.concatenate(all_occ, axis=0) if all_occ else np.zeros((0,), np.float32),
         aa_idx=np.asarray(meta_aa, dtype=np.int64),

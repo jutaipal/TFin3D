@@ -242,7 +242,8 @@ def extract_skempi_pdb_envs(args: tuple[str, list[dict], Path]) -> list[dict]:
                         is_inter = ch_i in other_chains
                         is_self = atom_rkey[idx] == rkey
                         is_target_sc = is_self and (atom_name[idx] not in BACKBONE_ATOMS)
-                        fl = (1 if is_inter else 0) | (2 if is_target_sc else 0)
+                        is_other_sc = (not is_self) and (atom_name[idx] not in BACKBONE_ATOMS)
+                        fl = (1 if is_inter else 0) | (2 if is_target_sc else 0) | (32 if is_other_sc else 0)
                         if is_inter:
                             n_inter += 1
                         c_list.append(loc)

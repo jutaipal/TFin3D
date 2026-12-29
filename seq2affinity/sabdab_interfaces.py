@@ -147,6 +147,8 @@ def extract_abag_interface(
 
             coords, atype, flags, b_norms, occs = [], [], [], [], []
             n_inter, n_w, n_sc = 0, 0, 0
+            rg_map: dict[tuple, int] = {}
+            res_groups = []
             for idx, loc in zip(near[in_box], loc_all[in_box]):
                 cname, arkey, aname, tid, is_water, b_iso, occ, _ = all_atoms[idx]
                 if not is_water and cname not in valid_chains:
@@ -155,7 +157,22 @@ def extract_abag_interface(
                 is_self = (not is_water) and (arkey == rkey)
                 is_target_sc = is_self and (aname not in BACKBONE_ATOMS)
                 is_target_bb = is_self and (aname in BACKBONE_ATOMS)
-                fl = (1 if is_inter else 0) | (2 if is_target_sc else 0) | (4 if is_target_bb else 0) | (8 if is_water else 0) | (16 if is_inter else 0)
+                is_other_sc = (not is_water) and (not is_self) and (aname not in BACKBONE_ATOMS)
+                fl = (
+                    (1 if is_inter else 0)
+                    | (2 if is_target_sc else 0)
+                    | (4 if is_target_bb else 0)
+                    | (8 if is_water else 0)
+                    | (16 if is_inter else 0)
+                    | (32 if is_other_sc else 0)
+                )
+                if is_water or is_self:
+                    rg_id = 0
+                else:
+                    rg_id = rg_map.get(arkey)
+                    if rg_id is None:
+                        rg_id = min(255, len(rg_map) + 1)
+                        rg_map[arkey] = rg_id
                 if is_inter:
                     n_inter += 1
                 if is_water:
@@ -165,6 +182,7 @@ def extract_abag_interface(
                 coords.append(loc.astype(np.float32))
                 atype.append(tid)
                 flags.append(fl)
+                res_groups.append(rg_id)
                 b_norms.append(float((b_iso - mu_b) / sd_b))
                 occs.append(occ)
 
@@ -192,6 +210,7 @@ def extract_abag_interface(
                 "coords": np.asarray(coords, dtype=np.float32),
                 "atype": np.asarray(atype, dtype=np.uint8),
                 "flags": np.asarray(flags, dtype=np.uint8),
+                "res_group": np.asarray(res_groups, dtype=np.uint8),
                 "b_norms": np.asarray(b_norms, dtype=np.float32),
                 "occs": np.asarray(occs, dtype=np.float32),
             })
