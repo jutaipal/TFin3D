@@ -83,3 +83,8 @@ Add PFM-relative protein COM cylindrical coordinates with B-DNA extrapolation
 - Add regression tests, example PFM and reproducible documentation.
 - Record original development prompts and AI code authorship.
 ```
+
+2026-12-31 (branch `fix/sign-constrained-thermo-prior`, branched from `seq2affinity-thermo-3d` `616f4e3`):
+- "should we do more MD to make the models better, or will it be diminshing returns?"
+- "can you check all the per|mut stuff and others, from tfin3d and self-abstracting-networks"
+- "OK go forward"

@@ -33,7 +33,6 @@ import numpy as np
 
 from crystal_lattice import AA_TO_IDX, BACKBONE_ATOMS, atom_type_id, backbone_frame, compute_chi_angles, download_cif
 from voxel_lattice_model import BOX_HALF, GRID_SIZE
-from voxel_md_gist import calibrate_bulk_tip3pfb_energy, run_gist_md_for_pdb_str
 
 DNA_RES = {"DA", "DT", "DG", "DC"}
 DNA_AROMATIC_C = {"C2", "C4", "C5", "C6", "C8"}
@@ -338,6 +337,8 @@ def build_tfdna_md_gist_dataset(
 
     cand_pdbs = [p for p in query_rcsb_compact_tfdna(max_rows=300, max_res_A=2.0) if p not in EXCLUDED_PDBS]
     print(f"Found {len(cand_pdbs)} candidate compact <=2.0A protein-DNA PDBs from RCSB.", flush=True)
+
+    from voxel_md_gist import calibrate_bulk_tip3pfb_energy, run_gist_md_for_pdb_str
 
     e_bulk_298 = calibrate_bulk_tip3pfb_energy(temp_K=298.15, seed=seed)
     e_bulk_275 = calibrate_bulk_tip3pfb_energy(temp_K=275.15, seed=seed + 1) if dual_temp_pdbs > 0 else 0.0

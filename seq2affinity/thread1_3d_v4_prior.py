@@ -417,6 +417,16 @@ def build_tf_3d_prior_and_feats(
     return prior_8x4x6.reshape(32, 6), np.concatenate(per_pos_feats, axis=0)
 
 
+# Thermodynamic sign invariants for PHYS_CHANNELS:
+#   0: d_logp_id      (+1 -> >= 0, higher bound-vs-unbound compatibility -> higher affinity)
+#   1: decoy_score    (+1 -> >= 0, higher native-vs-decoy steric packing -> higher affinity)
+#   2: d_chi_entropy  (+1 -> >= 0, higher retained side-chain entropy -> higher affinity)
+#   3: d_hoh_bridge   ( 0 -> unconstrained: bridging water can stabilize or incur entropic cost)
+#   4: gist_dH_total  (-1 -> <= 0, more favorable negative hydration enthalpy -> higher affinity)
+#   5: gist_TdS_total (-1 -> <= 0, lower water ordering / higher water release -> higher affinity)
+DEFAULT_PHYS_SIGNS: tuple[int, ...] = (1, 1, 1, 0, -1, -1)
+
+
 class Hybrid3DPhysicsADM(nn.Module):
     """Combines:
       1. Direct frozen 3D physical PWM prior `sum_c w_c * prior_3d[:, c]` (ONLY 6 physical scalars!), plus
@@ -430,14 +440,27 @@ class Hybrid3DPhysicsADM(nn.Module):
         use_3d_prior: bool = True,
         pure_prior_only: bool = False,
         hidden: int = 48,
+        sign_constrained_phys: bool = False,
+        phys_signs: tuple[int, ...] = DEFAULT_PHYS_SIGNS,
     ):
         super().__init__()
         self.use_adm = use_adm
         self.use_3d_prior = use_3d_prior
         self.pure_prior_only = pure_prior_only
+        self.sign_constrained_phys = sign_constrained_phys
+        if len(phys_signs) != len(PHYS_CHANNELS):
+            raise ValueError(f"phys_signs must have length {len(PHYS_CHANNELS)}, got {len(phys_signs)}")
+        self.register_buffer("phys_signs", torch.tensor(phys_signs, dtype=torch.float32))
         self.d_out = 32 + (112 if use_adm else 0)
         if use_3d_prior:
-            self.w_phys = nn.Parameter(torch.zeros(6))
+            if sign_constrained_phys:
+                # Start signed channels near softplus(-4.0) ~= 0.018 with exact sign, unconstrained at 0.0
+                init = torch.tensor(
+                    [-4.0 if s != 0 else 0.0 for s in phys_signs], dtype=torch.float32
+                )
+                self.w_phys = nn.Parameter(init)
+            else:
+                self.w_phys = nn.Parameter(torch.zeros(6))
             # Shared family-average DNA consensus bias (separates conserved TAAT core from AA-specific 3D delta!)
             self.family_bias = nn.Parameter(torch.zeros(self.d_out))
         if not pure_prior_only:
@@ -451,12 +474,22 @@ class Hybrid3DPhysicsADM(nn.Module):
                 nn.Linear(hidden, self.d_out),
             )
 
+    def effective_w_phys(self) -> torch.Tensor:
+        """Return the effective signed physical prior weights (6,)."""
+        if not self.use_3d_prior:
+            return torch.zeros(len(PHYS_CHANNELS), device=self.phys_signs.device, dtype=self.phys_signs.dtype)
+        if not self.sign_constrained_phys:
+            return self.w_phys
+        pos_mag = F.softplus(self.w_phys)
+        return torch.where(self.phys_signs == 0, self.w_phys, self.phys_signs * pos_mag)
+
     def predict_tables(self, x_prot: torch.Tensor, prior_3d: torch.Tensor) -> torch.Tensor:
         """x_prot: (B, D_in), prior_3d: (B, 32, 6) -> (B, d_out)."""
         B = prior_3d.shape[0]
         out = torch.zeros((B, self.d_out), device=prior_3d.device, dtype=prior_3d.dtype)
         if self.use_3d_prior:
-            mono_p = (prior_3d * self.w_phys[None, None, :]).sum(dim=-1)  # (B, 32)
+            w_eff = self.effective_w_phys()
+            mono_p = (prior_3d * w_eff[None, None, :]).sum(dim=-1)  # (B, 32)
             out = out + self.family_bias[None, :]
             out[:, :32] = out[:, :32] + mono_p
         if not self.pure_prior_only:
@@ -576,22 +609,25 @@ def main() -> None:
             xm_c, xd_c = encode_8mer_features(cand_w)
             mut_eval_cache[i] = (tf_name, torch.from_numpy(xm_c), torch.from_numpy(xd_c), np.asarray(exp_shift))
 
-    # Controlled 8-arm ablation on the IDENTICAL 5-fold <=65% seq-id split:
-    # Clean zero-overfit design: `seq` uses ONLY the 6-scalar double-centered 3D physical prior (NO noisy 32-dim PCA!)
-    # (name, feat_mode, prior_src, use_adm, pure_prior_only)
+    # Controlled 11-arm ablation on the IDENTICAL 5-fold <=65% seq-id split:
+    # Includes both unconstrained and thermodynamically sign-constrained v4 arms to test the K50/Q50 collinearity fix!
+    # (name, feat_mode, prior_src, use_adm, pure_prior_only, sign_constrained_phys)
     arms = [
-        ("M3_seq_only_mono",           "seq",     None, False, False),
-        ("M4_seq_only_adm",            "seq",     None, True,  False),
-        ("P0_v2_dc_6param_mono",       "seq",     "v2", False, True),
-        ("P0_v4_dc_6param_mono",       "seq",     "v4", False, True),
-        ("P0b_v4_dc_6param_adm",       "seq",     "v4", True,  True),
-        ("P1_v4_dc_prior_mono",        "seq",     "v4", False, False),
-        ("P2_v2_dc_prior_adm",         "seq",     "v2", True,  False),
-        ("P2_v4_dc_prior_adm",         "seq",     "v4", True,  False),
+        ("M3_seq_only_mono",             "seq",     None, False, False, False),
+        ("M4_seq_only_adm",              "seq",     None, True,  False, False),
+        ("P0_v2_dc_6param_mono",         "seq",     "v2", False, True,  False),
+        ("P0_v4_dc_6param_mono",         "seq",     "v4", False, True,  False),
+        ("P0_v4_dc_6param_mono_signed",  "seq",     "v4", False, True,  True),
+        ("P0b_v4_dc_6param_adm",         "seq",     "v4", True,  True,  False),
+        ("P0b_v4_dc_6param_adm_signed",  "seq",     "v4", True,  True,  True),
+        ("P1_v4_dc_prior_mono",          "seq",     "v4", False, False, False),
+        ("P2_v2_dc_prior_adm",           "seq",     "v2", True,  False, False),
+        ("P2_v4_dc_prior_adm",           "seq",     "v4", True,  False, False),
+        ("P2_v4_dc_prior_adm_signed",    "seq",     "v4", True,  False, True),
     ]
 
     results = {}
-    for name, feat_mode, prior_src, use_adm, pure_prior in arms:
+    for name, feat_mode, prior_src, use_adm, pure_prior, sign_constrained in arms:
         P_arr = P_v4 if prior_src == "v4" else (P_v2 if prior_src == "v2" else np.zeros_like(P_v4))
         F_arr = F_v4 if prior_src == "v4" else (F_v2 if prior_src == "v2" else np.zeros((len(data), 1), dtype=np.float32))
 
@@ -626,6 +662,7 @@ def main() -> None:
                 use_3d_prior=(prior_src is not None),
                 pure_prior_only=pure_prior,
                 hidden=48,
+                sign_constrained_phys=sign_constrained,
             )
             lr = 2e-2 if pure_prior else 4e-3
             wd = 1e-3 if pure_prior else 3e-2
@@ -651,7 +688,7 @@ def main() -> None:
             with torch.no_grad():
                 tabs_all = model.predict_tables(X_t, P_t)
                 if prior_src is not None:
-                    learned_w_phys.append(model.w_phys.detach().numpy().copy())
+                    learned_w_phys.append(model.effective_w_phys().detach().numpy().copy())
                 for i in te_idx:
                     xm, xd, _ = kmer_tensors[i]
                     x_dna = torch.cat([xm, xd], dim=-1) if use_adm else xm
