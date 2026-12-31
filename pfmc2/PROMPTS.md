@@ -72,3 +72,8 @@ Author of code: ChatGPT (OpenAI). Research direction: Jussi Taipale.
 
 
 
+
+2026-12-31 (branch `fix/tier4-motif-disrupting-null`, branched from `pilot/housekeeping-tier4-expansion` `19c3d9e`):
+- "should we do more MD to make the models better, or will it be diminshing returns?"
+- "can you check all the per|mut stuff and others, from tfin3d and self-abstracting-networks"
+- "OK go forward"

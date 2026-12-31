@@ -75,25 +75,258 @@ def extract_c2h2_dbd(seq, *, flank_aa=6, max_fingers=12):
     return seq[lo:hi], len(best)
 
 
-def make_consensus_and_shuffled(pfm, *, flank="CGA", seed=42):
-    """Build consensus duplex + composition-matched shuffled-DNA control (verified low similarity)."""
+def pfm_to_logodds(pfm, pseudocount=0.10):
+    """Convert a 4xW PFM to log2-odds PWM against uniform 0.25 background."""
+    arr = np.asarray(pfm, dtype=np.float64)
+    col_sums = np.maximum(arr.sum(axis=0, keepdims=True), 1e-12)
+    probs = (arr / col_sums + pseudocount) / (1.0 + 4.0 * pseudocount)
+    return np.log2(probs / 0.25)
+
+
+def score_pfm_max_window(pfm, dna_seq, *, pseudocount=0.10):
+    """Return (max_score_bits, best_pos, best_strand) across all sliding W-mer windows on both strands."""
+    pwm = pfm_to_logodds(pfm, pseudocount=pseudocount)
+    w = pwm.shape[1]
+    base_map = {"A": 0, "C": 1, "G": 2, "T": 3}
+
+    def _scan_one(seq):
+        n = len(seq)
+        if n < w:
+            return -1e9, 0
+        idx = [base_map.get(c, -1) for c in seq.upper()]
+        best_s = -1e9
+        best_p = 0
+        for start in range(n - w + 1):
+            s = 0.0
+            valid = True
+            for j in range(w):
+                bi = idx[start + j]
+                if bi < 0:
+                    valid = False
+                    break
+                s += pwm[bi, j]
+            if valid and s > best_s:
+                best_s = s
+                best_p = start
+        return float(best_s), int(best_p)
+
+    s_fwd, p_fwd = _scan_one(dna_seq)
+    s_rc, p_rc = _scan_one(_rc_dna(dna_seq))
+    if s_rc > s_fwd:
+        return s_rc, p_rc, "-"
+    return s_fwd, p_fwd, "+"
+
+
+def _max_sliding_identity(cons, dna_seq):
+    """Return maximum base-identity fraction of `cons` against any W-mer window in `dna_seq` (both strands)."""
+    w = len(cons)
+    if w == 0 or len(dna_seq) < w:
+        return 0.0
+    best = 0
+    for strand_seq in (dna_seq.upper(), _rc_dna(dna_seq.upper())):
+        for start in range(len(strand_seq) - w + 1):
+            m = sum(a == b for a, b in zip(strand_seq[start : start + w], cons))
+            if m > best:
+                best = m
+    return best / float(w)
+
+
+def _max_homopolymer_run(seq):
+    if not seq:
+        return 0
+    best = cur = 1
+    for i in range(1, len(seq)):
+        if seq[i] == seq[i - 1]:
+            cur += 1
+            if cur > best:
+                best = cur
+        else:
+            cur = 1
+    return best
+
+
+def _seq_shannon_entropy(seq):
+    if not seq:
+        return 0.0
+    n = len(seq)
+    ent = 0.0
+    for b in BASES:
+        c = seq.count(b)
+        if c > 0:
+            p = c / n
+            ent -= p * float(np.log2(p))
+    return ent
+
+
+def make_consensus_and_shuffled(pfm, *, flank="CGA", seed=42, n_shuffles=400):
+    """Build consensus duplex + composition-matched shuffled-DNA control.
+
+    Minimizes the maximum sliding-window PFM log-odds score across the full flanked duplex
+    on both strands (breaking ties by sliding base identity and homopolymer run length),
+    while strictly preserving the exact mononucleotide composition of the motif core.
+    """
     w = pfm.shape[1]
     cons = "".join(BASES[int(np.argmax(pfm[:, i]))] for i in range(w))
     rng = np.random.default_rng(seed)
     chars = list(cons)
     best_shuf = None
+    best_key = (1e18, 1.0, w + 1, w + 1)
     best_matches = w + 1
-    for _ in range(200):
+    for _ in range(n_shuffles):
         rng.shuffle(chars)
         cand = "".join(chars)
-        # Check similarity on both strands so shuffled control doesn't accidentally match RC!
+        full_cand = flank + cand + flank
+        # Score full flanked duplex across all sliding windows on both strands so shifted
+        # core hits (e.g. ETS GGAA/TTCC) are penalized directly.
+        s_max, _, _ = score_pfm_max_window(pfm, full_cand)
+        id_max = _max_sliding_identity(cons, full_cand)
+        run_max = _max_homopolymer_run(cand)
         m_fwd = sum(a == b for a, b in zip(cand, cons))
         m_rc = sum(a == b for a, b in zip(_rc_dna(cand), cons))
         m_max = max(m_fwd, m_rc)
-        if m_max < best_matches:
+        key = (round(s_max, 6), round(id_max, 6), run_max, m_max)
+        if key < best_key:
+            best_key = key
             best_matches = m_max
             best_shuf = cand
     return flank + cons + flank, flank + best_shuf + flank, cons, best_shuf, int(best_matches)
+
+
+def make_consensus_and_control(
+    pfm,
+    *,
+    flank="CGA",
+    seed=42,
+    mode="auto",
+    max_pfm_retention=0.45,
+    max_sliding_identity=0.65,
+    min_entropy_bits=1.15,
+    n_shuffles=400,
+    n_disrupted_trials=400,
+):
+    """Build consensus duplex and a verified motif-disrupting negative control.
+
+    For normal-complexity motifs, uses a PFM-minimized composition-preserving shuffle
+    (`control_type='composition_shuffle'`). For low-complexity / homopolymeric motifs
+    (e.g. SP1/SP3/KLF GC-boxes) or motifs where even the best composition-preserving
+    permutation retains a strong motif hit (`shuf_retention > max_pfm_retention`), high
+    sliding identity (`>= max_sliding_identity`), low base entropy (`< min_entropy_bits`),
+    or a `>= 5`-bp homopolymer tract, falls back in `mode='auto'` (or always in
+    `mode='motif_disrupted'`) to a non-homopolymeric motif-disrupting control
+    (`control_type='motif_disrupted_control'`) of identical duplex length.
+    """
+    if mode not in ("auto", "composition", "motif_disrupted"):
+        raise ValueError(f"Unsupported control mode: {mode}")
+
+    dna_true, dna_shuf, cons, shuf_core, shuf_matches = make_consensus_and_shuffled(
+        pfm, flank=flank, seed=seed, n_shuffles=n_shuffles
+    )
+    cons_bits, _, _ = score_pfm_max_window(pfm, dna_true)
+    shuf_bits, _, _ = score_pfm_max_window(pfm, dna_shuf)
+    denom = max(cons_bits, 1e-6)
+    shuf_retention = shuf_bits / denom
+    shuf_sliding_id = _max_sliding_identity(cons, dna_shuf)
+    shuf_max_run = _max_homopolymer_run(shuf_core)
+    cons_entropy = _seq_shannon_entropy(cons)
+
+    fallback_reasons = []
+    if shuf_retention > max_pfm_retention:
+        fallback_reasons.append(f"pfm_retention={shuf_retention:.2f}")
+    if shuf_sliding_id >= max_sliding_identity:
+        fallback_reasons.append(f"sliding_id={shuf_sliding_id:.2f}")
+    if cons_entropy < min_entropy_bits:
+        fallback_reasons.append(f"low_entropy={cons_entropy:.2f}")
+    if shuf_max_run >= 5:
+        fallback_reasons.append(f"homopolymer_run={shuf_max_run}")
+
+    use_disrupted = (mode == "motif_disrupted") or (mode == "auto" and len(fallback_reasons) > 0)
+    if not use_disrupted:
+        return dict(
+            dna_true=dna_true,
+            dna_ctrl=dna_shuf,
+            cons=cons,
+            ctrl_core=shuf_core,
+            best_matches=int(shuf_matches),
+            control_type="composition_shuffle",
+            fallback_reasons=[],
+            cons_pfm_bits=round(cons_bits, 4),
+            shuf_pfm_bits=round(shuf_bits, 4),
+            ctrl_pfm_bits=round(shuf_bits, 4),
+            shuf_pfm_retention=round(shuf_retention, 4),
+            ctrl_pfm_retention=round(shuf_retention, 4),
+            shuf_sliding_identity=round(shuf_sliding_id, 4),
+            ctrl_sliding_identity=round(shuf_sliding_id, 4),
+            cons_entropy_bits=round(cons_entropy, 4),
+        )
+
+    # Construct non-homopolymeric motif-disrupting candidate cores (exact same length W):
+    # combine deterministic transversions, worst-PFM-column base picks, and anti-consensus draws,
+    # keeping max homopolymer run <= 3 to avoid degenerate poly-N tracts.
+    w = pfm.shape[1]
+    pwm = pfm_to_logodds(pfm)
+    rng = np.random.default_rng(seed + 10007)
+    tv1 = {"A": "C", "C": "A", "G": "T", "T": "G"}
+    tv2 = {"A": "T", "T": "A", "G": "C", "C": "G"}
+    candidates = [
+        "".join(tv1[b] for b in cons),
+        "".join(tv2[b] for b in cons),
+        "".join(BASES[int(np.argmin(pwm[:, j]))] for j in range(w)),
+    ]
+    col_probs = []
+    for j in range(w):
+        logits = -pwm[:, j]
+        logits = logits - logits.max()
+        pr = np.exp(logits)
+        pr = pr / pr.sum()
+        col_probs.append(pr)
+    for _ in range(n_disrupted_trials):
+        cand = "".join(BASES[int(rng.choice(4, p=col_probs[j]))] for j in range(w))
+        candidates.append(cand)
+    for pat in ("ATAT", "TATA", "ATCA", "TGAT", "CTAG", "GATC"):
+        candidates.append((pat * ((w // len(pat)) + 2))[:w])
+
+    best_core = None
+    best_bits = 1e18
+    best_matches = w + 1
+    best_id = 1.0
+    best_key = (1, 1e18, 1.0, w + 1)
+    for cand in candidates:
+        full_cand = flank + cand + flank
+        run_pen = 1 if _max_homopolymer_run(full_cand) > 3 else 0
+        s_max, _, _ = score_pfm_max_window(pfm, full_cand)
+        id_max = _max_sliding_identity(cons, full_cand)
+        m_max = max(
+            sum(a == b for a, b in zip(cand, cons)),
+            sum(a == b for a, b in zip(_rc_dna(cand), cons)),
+        )
+        key = (run_pen, round(s_max, 6), round(id_max, 6), m_max)
+        if key < best_key:
+            best_key = key
+            best_core = cand
+            best_bits = s_max
+            best_id = id_max
+            best_matches = m_max
+
+    dna_ctrl = flank + best_core + flank
+    ctrl_retention = best_bits / denom
+    return dict(
+        dna_true=dna_true,
+        dna_ctrl=dna_ctrl,
+        cons=cons,
+        ctrl_core=best_core,
+        best_matches=int(best_matches),
+        control_type="motif_disrupted_control",
+        fallback_reasons=fallback_reasons,
+        cons_pfm_bits=round(cons_bits, 4),
+        shuf_pfm_bits=round(shuf_bits, 4),
+        ctrl_pfm_bits=round(best_bits, 4),
+        shuf_pfm_retention=round(shuf_retention, 4),
+        ctrl_pfm_retention=round(ctrl_retention, 4),
+        shuf_sliding_identity=round(shuf_sliding_id, 4),
+        ctrl_sliding_identity=round(best_id, 4),
+        cons_entropy_bits=round(cons_entropy, 4),
+    )
+
 
 
 def write_yaml(out_path, proteins, dna_fwd, n_zn=0, msa_map=None):
@@ -364,7 +597,18 @@ def _ensure_cache_pfm(cache_dir, mmeta, *, subdir=None):
     return dst
 
 
-def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir, out_dir, *, max_tokens=420, msa_map=None):
+def build_manifest_and_yamls(
+    atlas_dir,
+    tier1_summary,
+    capselex_json,
+    cache_dir,
+    out_dir,
+    *,
+    max_tokens=420,
+    msa_map=None,
+    control_mode="auto",
+    max_pfm_retention=0.45,
+):
     """Build complete Tier-4 target manifest and Boltz-2 YAML files (C2H2 ZFs + POU/T-box composites)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     yaml_dir = out_dir / "yamls"
@@ -419,7 +663,11 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
         pfm_path = _ensure_cache_pfm(cache_dir, mmeta)
         pfm = read_pfm(pfm_path)
         w = int(pfm.shape[1])
-        dna_true, dna_shuf, cons, shuf_core, max_m = make_consensus_and_shuffled(pfm, seed=100 + idx)
+        ctrl = make_consensus_and_control(
+            pfm, seed=100 + idx, mode=control_mode, max_pfm_retention=max_pfm_retention
+        )
+        dna_true, dna_shuf = ctrl["dna_true"], ctrl["dna_ctrl"]
+        cons, shuf_core, max_m = ctrl["cons"], ctrl["ctrl_core"], ctrl["best_matches"]
         n_tokens = len(dbd_seq) + 2 * len(dna_true) + n_zf
         if n_tokens > max_tokens:
             skipped.append((tf, mid, f"too_large({n_tokens}>{max_tokens})"))
@@ -445,6 +693,10 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
             consensus=cons,
             shuf_core=shuf_core,
             shuf_max_match=max_m,
+            control_type=ctrl["control_type"],
+            cons_pfm_bits=ctrl["cons_pfm_bits"],
+            ctrl_pfm_bits=ctrl["ctrl_pfm_bits"],
+            ctrl_pfm_retention=ctrl["ctrl_pfm_retention"],
             pfm_filename=Path(mmeta["filename"]).name,
             yaml_true=str(y_true.relative_to(out_dir)),
             yaml_shuf=str(y_shuf.relative_to(out_dir)),
@@ -474,7 +726,11 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
                 up2, s2, e2 = b2
                 dbd1 = fetch_human_uniprot_seq(up1, cache_dir)[s1 - 1 : e1]
                 dbd2 = fetch_human_uniprot_seq(up2, cache_dir)[s2 - 1 : e2]
-                dna_true, dna_shuf, cons, shuf_core, max_m = make_consensus_and_shuffled(cap_pfm, flank="CGA", seed=900 + cap_idx)
+                ctrl = make_consensus_and_control(
+                    cap_pfm, flank="CGA", seed=900 + cap_idx, mode=control_mode, max_pfm_retention=max_pfm_retention
+                )
+                dna_true, dna_shuf = ctrl["dna_true"], ctrl["dna_ctrl"]
+                cons, shuf_core, max_m = ctrl["cons"], ctrl["ctrl_core"], ctrl["best_matches"]
                 cap_idx += 1
                 job_id = f"{item['symbol']}_{mid}"
                 y_true = yaml_dir / f"{job_id}_true.yaml"
@@ -496,6 +752,10 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
                     consensus=cons,
                     shuf_core=shuf_core,
                     shuf_max_match=max_m,
+                    control_type=ctrl["control_type"],
+                    cons_pfm_bits=ctrl["cons_pfm_bits"],
+                    ctrl_pfm_bits=ctrl["ctrl_pfm_bits"],
+                    ctrl_pfm_retention=ctrl["ctrl_pfm_retention"],
                     pfm_filename=Path(mmeta["filename"]).name,
                     yaml_true=str(y_true.relative_to(out_dir)),
                     yaml_shuf=str(y_shuf.relative_to(out_dir)),
@@ -516,6 +776,9 @@ def build_manifest_and_yamls(atlas_dir, tier1_summary, capselex_json, cache_dir,
         n_c2h2_ready=len(c2h2_jobs),
         n_c2h2_skipped=len(skipped),
         n_capselex_composite_flagged=len(cap_jobs),
+        control_mode=control_mode,
+        max_pfm_retention=max_pfm_retention,
+        n_motif_disrupted_controls=sum(1 for m in manifest if m.get("control_type") == "motif_disrupted_control"),
         median_c2h2_tokens=int(np.median([m["n_tokens"] for m in c2h2_jobs])) if c2h2_jobs else 0,
         max_c2h2_tokens=int(max(m["n_tokens"] for m in c2h2_jobs)) if c2h2_jobs else 0,
         est_single_gpu_minutes=est_gpu_min,
@@ -568,11 +831,24 @@ def main():
     ap.add_argument("--recycling", type=int, default=3)
     ap.add_argument("--sampling-steps", type=int, default=50)
     ap.add_argument("--skip-dimers", action="store_true", help="Skip the 5 POU+T-box CAP-SELEX dimer co-folding jobs")
+    ap.add_argument(
+        "--control-mode",
+        choices=("auto", "composition", "motif_disrupted"),
+        default="auto",
+        help="Negative DNA control strategy (auto uses motif-disrupted control when composition shuffle retains > max_pfm_retention)",
+    )
+    ap.add_argument("--max-pfm-retention", type=float, default=0.45)
     args = ap.parse_args()
 
     t0 = time.monotonic()
     manifest, summary, protein_seqs, meta_by_mid = build_manifest_and_yamls(
-        args.atlas, args.tier1_summary, args.capselex_json, args.cache, args.out,
+        args.atlas,
+        args.tier1_summary,
+        args.capselex_json,
+        args.cache,
+        args.out,
+        control_mode=args.control_mode,
+        max_pfm_retention=args.max_pfm_retention,
     )
     print(f"Built Tier-4 batch manifest in {time.monotonic()-t0:.1f}s:", flush=True)
     print(json.dumps(summary, indent=2), flush=True)

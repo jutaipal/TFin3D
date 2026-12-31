@@ -39,7 +39,7 @@ from batch_tier4_boltz2 import (  # noqa: E402
     emit_tier4_pfmc2,
     evaluate_tier4_gates,
     extract_c2h2_dbd,
-    make_consensus_and_shuffled,
+    make_consensus_and_control,
     prefetch_unique_msas,
     write_yaml,
 )
@@ -107,6 +107,13 @@ def main() -> None:
     ap.add_argument("--accelerator", choices=("gpu", "cpu"), default="gpu")
     ap.add_argument("--no-kernels", action="store_true")
     ap.add_argument("--skip-boltz", action="store_true")
+    ap.add_argument(
+        "--control-mode",
+        choices=("auto", "composition", "motif_disrupted"),
+        default="auto",
+        help="Negative DNA control strategy (auto uses motif-disrupted control when composition shuffle retains > max_pfm_retention)",
+    )
+    ap.add_argument("--max-pfm-retention", type=float, default=0.45)
     args = ap.parse_args()
 
     t0 = time.monotonic()
@@ -159,7 +166,14 @@ def main() -> None:
     jobs = []
     for idx_j, tf, mid, fam, acc, dbd_seq, span, n_zn in raw_jobs:
         pfm = pfms[mid]
-        dna_true, dna_shuf, cons, _, _ = make_consensus_and_shuffled(pfm, flank="CGA", seed=100 + idx_j)
+        ctrl = make_consensus_and_control(
+            pfm,
+            flank="CGA",
+            seed=100 + idx_j,
+            mode=args.control_mode,
+            max_pfm_retention=args.max_pfm_retention,
+        )
+        dna_true, dna_shuf, cons = ctrl["dna_true"], ctrl["dna_ctrl"], ctrl["cons"]
         tag = f"{tf}_{mid.replace('.', '_')}"
         y_true = yaml_dir / f"{tag}_true.yaml"
         y_shuf = yaml_dir / f"{tag}_shuf.yaml"
@@ -170,9 +184,18 @@ def main() -> None:
             "dbd_len": len(dbd_seq), "dbd_span": list(span), "n_zn": n_zn,
             "width": int(pfm.shape[1]), "consensus": cons,
             "dna_true": dna_true, "dna_shuf": dna_shuf,
+            "control_type": ctrl["control_type"],
+            "cons_pfm_bits": ctrl["cons_pfm_bits"],
+            "ctrl_pfm_bits": ctrl["ctrl_pfm_bits"],
+            "shuf_pfm_retention": ctrl["shuf_pfm_retention"],
+            "ctrl_pfm_retention": ctrl["ctrl_pfm_retention"],
             "yaml_true": str(y_true), "yaml_shuf": str(y_shuf),
         })
-        print(f"  [YAML] {tag:<18} dbd={len(dbd_seq):3d}aa n_zn={n_zn} dna={dna_true} vs shuf={dna_shuf}", flush=True)
+        print(
+            f"  [YAML] {tag:<18} dbd={len(dbd_seq):3d}aa n_zn={n_zn} ctrl={ctrl['control_type']} "
+            f"ret={ctrl['ctrl_pfm_retention']:.2f} dna={dna_true} vs ctrl={dna_shuf}",
+            flush=True,
+        )
 
     # 3. Run Boltz-2 GPU inference across all 16 YAMLs (8 true + 8 shuffled controls)
     boltz_out = out_dir / "boltz_runs"
